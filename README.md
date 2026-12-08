@@ -8,7 +8,25 @@ Dit is **bouwfase 1**: een interactief prototype voor iOS en Android (React Nati
 
 ---
 
-## De app openen in Expo Go
+## Snel testen op je telefoon (zonder computer-installatie)
+
+De app is gepubliceerd als **EAS Update** in het Expo-project `@samedayapp/sameday`.
+
+1. Open **Expo Go** op je iPhone en log in met het Expo-account **samedayapp** (rechtsboven, het account-icoon).
+2. Scan deze QR-code met de **Camera-app** van je iPhone en tik op de melding *Open in Expo Go*:
+
+<img src="docs/expo-go-qr.png" width="260" alt="QR-code voor SameDay in Expo Go">
+
+Of open deze link op je telefoon:
+`exp://u.expo.dev/49adea5d-ef53-46d0-891d-e0cfc229fa3d?runtime-version=exposdk%3A58.0.0&channel-name=preview`
+
+Deze QR-code blijft altijd werken: hij wijst naar het kanaal `preview`, dat steeds de nieuwste gepubliceerde versie toont. Een nieuwe versie publiceren gaat met:
+```bash
+EXPO_TOKEN=<token> npm run publish:preview
+```
+Sluit daarna Expo Go helemaal af en open de app opnieuw om de update te laden.
+
+## De app lokaal ontwikkelen met Expo Go
 
 ### Wat heb je nodig
 - **Node.js 20 of nieuwer** op je computer ([nodejs.org](https://nodejs.org)).

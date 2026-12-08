@@ -41,6 +41,18 @@
     "description": "Same table. Same question. A little older.",
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "samedayapp",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/49adea5d-ef53-46d0-891d-e0cfc229fa3d"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "49adea5d-ef53-46d0-891d-e0cfc229fa3d"
+      }
     }
   }
 }
