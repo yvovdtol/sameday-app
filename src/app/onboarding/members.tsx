@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { FadeIn } from '@/components/FadeIn';
+import { TableScene } from '@/components/icons/Doodles';
 import { MemberRow } from '@/components/MemberRow';
 import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Divider, Screen } from '@/components/ui';
@@ -33,9 +34,10 @@ export default function MembersStep() {
       <FadeIn index={1}>
         <Card style={{ paddingVertical: spacing.sm }}>
           {members.length === 0 ? (
-            <AppText color={colors.inkMuted} style={{ paddingVertical: spacing.md }}>
-              {t('onboarding.membersEmpty')}
-            </AppText>
+            <View style={{ alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md }}>
+              <TableScene scale={0.8} />
+              <AppText color={colors.inkMuted}>{t('onboarding.membersEmpty')}</AppText>
+            </View>
           ) : (
             members.map((m, i) => (
               <Animated.View key={m.id} layout={LinearTransition.springify().damping(20)}>

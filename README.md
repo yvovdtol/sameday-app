@@ -88,6 +88,7 @@ npx expo-doctor     # controleert afhankelijkheden en configuratie
 - **Internationale feestdagen en culturele voorkeuren:** algemeen, christelijk, islamitisch, joods, hindoeïstisch en de maankalender, gefilterd op land of regio. Op de feestdag zelf (en de avond ervoor) krijg je een passende vraag; daarvoor zie je een aankondiging.
 - **Frequentie:** elke dag, doordeweeks, 3× per week of in het weekend.
 - **Meertalig:** Nederlands en Engels. De taal van het toestel wordt automatisch herkend.
+- **Eigen pictogrammen en doodles:** 174 SameDay-pictogrammen en 9 doodles in één handgetekende stijl, zonder emoji of externe iconenbibliotheek. Zie [docs/ICONS.md](docs/ICONS.md) en *Instellingen → SameDay-pictogrammen*.
 
 ## Projectstructuur
 

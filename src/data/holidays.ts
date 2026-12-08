@@ -14,7 +14,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['INT'],
     dates: { fixed: '01-01' },
-    emoji: '✨',
+    icon: 'fireworks',
   },
   {
     id: 'kings-day',
@@ -22,7 +22,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['NL'],
     dates: { fixed: '04-27' },
-    emoji: '👑',
+    icon: 'crown',
   },
   {
     id: 'mothers-day',
@@ -30,7 +30,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['NL', 'BE', 'US', 'DE'],
     dates: ['2025-05-11', '2026-05-10', '2027-05-09'],
-    emoji: '💐',
+    icon: 'bouquet',
   },
   {
     id: 'fathers-day',
@@ -38,7 +38,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['NL', 'GB', 'US'],
     dates: ['2025-06-15', '2026-06-21', '2027-06-20'],
-    emoji: '🌿',
+    icon: 'mugHeart',
   },
   {
     id: 'thanksgiving',
@@ -46,7 +46,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['US'],
     dates: ['2025-11-27', '2026-11-26', '2027-11-25'],
-    emoji: '🍂',
+    icon: 'pumpkin',
   },
   {
     id: 'sinterklaas',
@@ -54,7 +54,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'secular',
     regions: ['NL', 'BE'],
     dates: { fixed: '12-05' },
-    emoji: '🎁',
+    icon: 'mitre',
   },
   {
     id: 'easter',
@@ -62,7 +62,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'christian',
     regions: ['INT'],
     dates: ['2025-04-20', '2026-04-05', '2027-03-28'],
-    emoji: '🌷',
+    icon: 'easterEgg',
   },
   {
     id: 'christmas',
@@ -70,7 +70,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'christian',
     regions: ['INT'],
     dates: { fixed: '12-25' },
-    emoji: '🎄',
+    icon: 'christmasTree',
   },
   {
     id: 'eid-al-fitr',
@@ -78,7 +78,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'islamic',
     regions: ['INT'],
     dates: ['2025-03-30', '2026-03-20', '2027-03-10'],
-    emoji: '🌙',
+    icon: 'crescentStar',
   },
   {
     id: 'eid-al-adha',
@@ -86,7 +86,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'islamic',
     regions: ['INT'],
     dates: ['2025-06-06', '2026-05-27', '2027-05-17'],
-    emoji: '🌙',
+    icon: 'lantern',
   },
   {
     id: 'rosh-hashanah',
@@ -94,7 +94,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'jewish',
     regions: ['INT'],
     dates: ['2025-09-23', '2026-09-12', '2027-10-02'],
-    emoji: '🍎',
+    icon: 'honeyPot',
   },
   {
     id: 'hanukkah',
@@ -107,7 +107,7 @@ export const HOLIDAYS: Holiday[] = [
       ...range('2026-12-05', 8),
       ...range('2027-12-25', 8),
     ],
-    emoji: '🕎',
+    icon: 'menorah',
   },
   {
     id: 'holi',
@@ -115,7 +115,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'hindu',
     regions: ['INT'],
     dates: ['2025-03-14', '2026-03-04', '2027-03-22'],
-    emoji: '🎨',
+    icon: 'colorSplash',
   },
   {
     id: 'diwali',
@@ -123,7 +123,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'hindu',
     regions: ['INT'],
     dates: ['2025-10-20', '2026-11-08', '2027-10-29'],
-    emoji: '🪔',
+    icon: 'diya',
   },
   {
     id: 'lunar-new-year',
@@ -131,7 +131,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'lunar',
     regions: ['INT'],
     dates: ['2025-01-29', '2026-02-17', '2027-02-06'],
-    emoji: '🏮',
+    icon: 'paperLantern',
   },
   {
     id: 'mid-autumn',
@@ -139,7 +139,7 @@ export const HOLIDAYS: Holiday[] = [
     tradition: 'lunar',
     regions: ['INT'],
     dates: ['2025-10-06', '2026-09-25', '2027-09-15'],
-    emoji: '🥮',
+    icon: 'mooncake',
   },
 ];
 

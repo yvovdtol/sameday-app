@@ -1,6 +1,7 @@
 import { Redirect, router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
+import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
@@ -48,12 +49,14 @@ export default function WelcomeScreen() {
       <View style={styles.hero}>
         <FadeIn index={0}>
           <LogoMark size={120} />
+          <SparkleCluster scale={0.8} style={styles.sparkles} />
         </FadeIn>
         <FadeIn index={1} style={{ alignItems: 'center', gap: spacing.sm }}>
           <Wordmark size={48} />
           <AppText variant="quote" color={colors.terracotta} align="center">
             {t('common.slogan')}
           </AppText>
+          <Squiggle width={88} />
         </FadeIn>
         <FadeIn index={2}>
           <AppText variant="body" color={colors.inkSoft} align="center" style={styles.tagline}>
@@ -69,5 +72,6 @@ const styles = StyleSheet.create({
   content: { justifyContent: 'center' },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl },
   tagline: { maxWidth: 320 },
+  sparkles: { position: 'absolute', right: -44, top: -18 },
   privacy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: spacing.xs },
 });

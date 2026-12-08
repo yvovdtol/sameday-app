@@ -4,6 +4,9 @@ import { ScrollView, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
+import { TableScene } from '@/components/icons/Doodles';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
+import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/data/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
@@ -63,7 +66,7 @@ export default function MemoriesScreen() {
               <AppText variant="overline" color={colors.ochre}>
                 {t('memories.onThisDay')} · {formatDate(onThisDay.date, locale, { year: 'numeric' })}
               </AppText>
-              <Icon name="compare" size={18} color={colors.ochre} />
+              <SameDayIcon name="yearLoop" size={26} variant="duo" color={colors.onAccent} />
             </View>
             <AppText variant="caption" color={colors.inkFaint}>
               {t('memories.onThisDayBody')}
@@ -118,9 +121,12 @@ export default function MemoriesScreen() {
       )}
       ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
       ListEmptyComponent={
-        <AppText color={colors.inkMuted} style={{ marginTop: spacing.xl }}>
-          {t('memories.empty')}
-        </AppText>
+        <View style={styles.empty}>
+          <TableScene scale={0.9} />
+          <AppText color={colors.inkMuted} align="center">
+            {t('memories.empty')}
+          </AppText>
+        </View>
       }
       renderItem={({ item }) => (
         <MemoryCard entry={item} members={members} filter={filter} timesAsked={entriesForQuestion(item.questionId, data.entries).length} />
@@ -151,9 +157,12 @@ function MemoryCard({
           {formatDate(entry.date, locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
         </AppText>
         {q ? (
-          <AppText variant="caption" color={colors.inkMuted}>
-            {t(`categories.${q.category}`)}
-          </AppText>
+          <View style={styles.category}>
+            <SameDayIcon name={CATEGORY_ICONS[q.category]} size={18} variant="duo" />
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t(`categories.${q.category}`)}
+            </AppText>
+          </View>
         ) : null}
       </View>
       {q ? <AppText variant="heading">{questionText(q, locale)}</AppText> : null}
@@ -175,7 +184,7 @@ function MemoryCard({
                 {a.answer ? <AppText variant="quote">“{a.answer}”</AppText> : null}
                 {a.highlight ? (
                   <View style={styles.highlight}>
-                    <Icon name="sparkle" size={12} color={colors.sage} />
+                    <SameDayIcon name="sparkle" size={13} variant="duo" />
                     <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
                       {a.highlight}
                     </AppText>
@@ -204,6 +213,8 @@ function MemoryCard({
 }
 
 const styles = StyleSheet.create({
+  empty: { alignItems: 'center', gap: spacing.md, marginTop: spacing.xl },
+  category: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sectionHeader: { marginTop: spacing.lg, marginBottom: spacing.sm },
   answerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },

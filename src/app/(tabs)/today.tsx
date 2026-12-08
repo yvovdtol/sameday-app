@@ -2,6 +2,9 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
+import { LeafSprig } from '@/components/icons/Doodles';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
+import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
 import { AppText, Button, Card, Icon, PressableScale, Screen } from '@/components/ui';
 import { questionText, youngestAge } from '@/domain/questionEngine';
@@ -36,14 +39,13 @@ export default function TodayScreen() {
         ? t('today.start')
         : t('today.startAnyway');
 
+  const bannerHoliday = today.holiday ?? today.upcoming?.holiday;
   const holidayLine = today.holiday
-    ? `${today.holiday.emoji ?? ''} ${t('today.holidayToday', { name: today.holiday.name[locale] })}`
+    ? t('today.holidayToday', { name: today.holiday.name[locale] })
     : today.upcoming
-      ? `${today.upcoming.holiday.emoji ?? ''} ${
-          today.upcoming.inDays === 1
-            ? t('today.upcomingTomorrow', { name: today.upcoming.holiday.name[locale] })
-            : t('today.upcoming', { name: today.upcoming.holiday.name[locale], days: today.upcoming.inDays })
-        }`
+      ? today.upcoming.inDays === 1
+        ? t('today.upcomingTomorrow', { name: today.upcoming.holiday.name[locale] })
+        : t('today.upcoming', { name: today.upcoming.holiday.name[locale], days: today.upcoming.inDays })
       : null;
 
   return (
@@ -65,8 +67,9 @@ export default function TodayScreen() {
       {holidayLine ? (
         <FadeIn index={1}>
           <View style={styles.holiday}>
+            {bannerHoliday ? <SameDayIcon name={bannerHoliday.icon} size={22} variant="duo" /> : null}
             <AppText variant="label" color={colors.inkSoft}>
-              {holidayLine.trim()}
+              {holidayLine}
             </AppText>
           </View>
         </FadeIn>
@@ -80,6 +83,7 @@ export default function TodayScreen() {
               {t('today.questionLabel')}
             </AppText>
             <View style={styles.categoryPill}>
+              <SameDayIcon name={CATEGORY_ICONS[question.category]} size={16} variant="duo" />
               <AppText variant="caption" color={colors.inkSoft}>
                 {t(`categories.${question.category}`)}
               </AppText>
@@ -90,7 +94,7 @@ export default function TodayScreen() {
 
           {hasYoung && question.youngText ? (
             <View style={styles.youngRow}>
-              <Icon name="sparkle" size={14} color={colors.ochre} />
+              <SameDayIcon name="sparkle" size={15} variant="duo" />
               <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
                 {question.youngText[locale]}
               </AppText>
@@ -103,7 +107,7 @@ export default function TodayScreen() {
               style={styles.anniversary}
               accessibilityLabel={t('today.compare')}
             >
-              <Icon name="calendar" size={18} color={colors.terracotta} />
+              <SameDayIcon name="yearLoop" size={30} variant="duo" />
               <View style={{ flex: 1 }}>
                 <AppText variant="label">
                   {today.daily.reason === 'anniversary'
@@ -147,12 +151,12 @@ export default function TodayScreen() {
 
       {/* Highlight of the day */}
       <FadeIn index={3}>
-        <Card tone="sage" style={{ gap: spacing.sm }}>
+        <Card tone="sage" style={{ gap: spacing.sm, overflow: 'hidden' }}>
+          <LeafSprig scale={0.9} style={styles.sprig} />
           <View style={styles.questionTop}>
             <AppText variant="overline" color={colors.sage}>
               {t('today.highlightLabel')}
             </AppText>
-            <Icon name="sparkle" size={16} color={colors.sage} />
           </View>
           <AppText variant="heading">{t('today.highlightPrompt')}</AppText>
           {today.entry && today.entry.answers.some((a) => a.highlight) ? (
@@ -193,7 +197,11 @@ export default function TodayScreen() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  sprig: { position: 'absolute', right: 6, bottom: -6, opacity: 0.9 },
   holiday: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     alignSelf: 'flex-start',
     backgroundColor: colors.ochreSoft,
     borderRadius: radii.pill,
@@ -203,6 +211,9 @@ const styles = StyleSheet.create({
   questionCard: { gap: spacing.lg, paddingVertical: spacing.xxl },
   questionTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   categoryPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: colors.surfaceMuted,
     borderRadius: radii.pill,
     paddingHorizontal: 10,

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
+import { Squiggle } from '@/components/icons/Doodles';
 import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/data/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
@@ -54,6 +55,7 @@ export default function CompareScreen() {
           {t(`categories.${question.category}`)}
         </AppText>
         <AppText variant="question">{questionText(question, locale)}</AppText>
+        <Squiggle width={96} />
       </FadeIn>
 
       {then ? (

@@ -147,6 +147,8 @@ export const nl = {
     resetAll: 'Opnieuw beginnen',
     resetConfirm: 'Alle gezinsgegevens en herinneringen op dit toestel worden gewist.',
     version: 'Prototype · versie {version}',
+    brand: 'Huisstijl',
+    icons: 'SameDay-pictogrammen',
   },
   categories: {
     gratitude: 'Dankbaarheid',
@@ -180,6 +182,21 @@ export const nl = {
     US: 'Verenigde Staten',
     DE: 'Duitsland',
     INT: 'Internationaal',
+  },
+  icons: {
+    title: 'Pictogrammen',
+    subtitle: '{count} eigen SameDay-pictogrammen en {doodles} doodles, in één handgetekende stijl.',
+    line: 'Lijn',
+    duo: 'Met kleur',
+    doodles: 'Doodles',
+    groups: {
+      interface: 'Interface',
+      moods: 'Weer en gevoel',
+      table: 'Aan tafel',
+      nature: 'Natuur en dieren',
+      play: 'Spelen en dagelijks leven',
+      occasions: 'Feestdagen en rituelen',
+    },
   },
   languages: {
     nl: 'Nederlands',

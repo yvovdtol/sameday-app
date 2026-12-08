@@ -58,6 +58,7 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="answer" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
       <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="icons" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="member" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
     </Stack>
   );

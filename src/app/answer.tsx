@@ -5,6 +5,7 @@ import Animated, { FadeIn as RFadeIn, LinearTransition, SlideInRight, ZoomIn } f
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
+import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, Progress, TextField } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/data/questions';
 import { questionText, speakingOrder } from '@/domain/questionEngine';
@@ -185,9 +186,13 @@ export default function AnswerScreen() {
 
         {phase.kind === 'done' ? (
           <View style={styles.done}>
-            <Animated.View entering={ZoomIn.springify().damping(14)} style={styles.doneBadge}>
-              <Icon name="check" size={40} color={colors.onAccent} strokeWidth={2.4} />
-            </Animated.View>
+            <View>
+              <Animated.View entering={ZoomIn.springify().damping(14)} style={styles.doneBadge}>
+                <Icon name="check" size={40} color={colors.onAccent} strokeWidth={2.4} />
+              </Animated.View>
+              <SparkleCluster scale={0.9} style={styles.doneSparkles} />
+              <HeartTrail scale={0.55} style={styles.doneTrail} />
+            </View>
             <FadeIn index={1} style={{ gap: spacing.sm, alignItems: 'center' }}>
               <AppText variant="title" align="center">
                 {t('answer.savedTitle')}
@@ -308,6 +313,8 @@ const styles = StyleSheet.create({
   speaker: { alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
   upNext: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
   done: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xxxl },
+  doneSparkles: { position: 'absolute', right: -48, top: -26 },
+  doneTrail: { position: 'absolute', left: -78, bottom: -6 },
   doneBadge: {
     width: 88,
     height: 88,

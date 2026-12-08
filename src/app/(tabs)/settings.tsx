@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
+import { CATEGORY_ICONS } from '@/components/icons/semantic';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { MemberRow } from '@/components/MemberRow';
 import {
   AppText,
@@ -98,6 +100,7 @@ export default function SettingsScreen() {
               <Chip
                 key={c}
                 label={t(`categories.${c}`)}
+                leading={<SameDayIcon name={CATEGORY_ICONS[c]} size={20} variant="duo" color={s.categories.includes(c) ? colors.onAccent : colors.ink} />}
                 selected={s.categories.includes(c)}
                 onPress={() => {
                   const next = toggle(s.categories, c);
@@ -183,7 +186,19 @@ export default function SettingsScreen() {
         </Card>
       </FadeIn>
 
-      <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
+      {/* Brand */}
+      <FadeIn index={7} style={styles.section}>
+        <SectionTitle>{t('settings.brand')}</SectionTitle>
+        <Card style={{ paddingVertical: spacing.xs }}>
+          <ListRow
+            leading={<SameDayIcon name="sparkles" size={26} variant="duo" />}
+            title={t('settings.icons')}
+            onPress={() => router.push('/icons')}
+          />
+        </Card>
+      </FadeIn>
+
+      <FadeIn index={8} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
         <Button
           variant="secondary"
           label={t('settings.resetDemo')}

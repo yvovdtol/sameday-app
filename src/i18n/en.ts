@@ -149,6 +149,8 @@ export const en: Dictionary = {
     resetAll: 'Start over',
     resetConfirm: 'All family data and memories on this device will be erased.',
     version: 'Prototype · version {version}',
+    brand: 'Brand',
+    icons: 'SameDay icons',
   },
   categories: {
     gratitude: 'Gratitude',
@@ -182,6 +184,21 @@ export const en: Dictionary = {
     US: 'United States',
     DE: 'Germany',
     INT: 'International',
+  },
+  icons: {
+    title: 'Icons',
+    subtitle: '{count} custom SameDay icons and {doodles} doodles, in one hand-drawn style.',
+    line: 'Line',
+    duo: 'With colour',
+    doodles: 'Doodles',
+    groups: {
+      interface: 'Interface',
+      moods: 'Weather and feelings',
+      table: 'At the table',
+      nature: 'Nature and animals',
+      play: 'Play and everyday life',
+      occasions: 'Holidays and rituals',
+    },
   },
   languages: {
     nl: 'Nederlands',

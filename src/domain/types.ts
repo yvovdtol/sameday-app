@@ -71,6 +71,11 @@ export type Tradition =
   | 'hindu'
   | 'lunar';
 
+/** Pictograms available for holidays (kept as plain strings in the domain layer). */
+export type HolidayIcon =
+  | 'fireworks' | 'crown' | 'bouquet' | 'mugHeart' | 'pumpkin' | 'mitre' | 'easterEgg' | 'christmasTree'
+  | 'crescentStar' | 'lantern' | 'honeyPot' | 'menorah' | 'colorSplash' | 'diya' | 'paperLantern' | 'mooncake';
+
 export type Region = 'NL' | 'BE' | 'GB' | 'US' | 'DE' | 'INT';
 
 export interface Holiday {
@@ -81,7 +86,8 @@ export interface Holiday {
   regions: Region[];
   /** Concrete dates (yyyy-mm-dd) for lunar/movable feasts, or a fixed MM-DD. */
   dates: string[] | { fixed: string };
-  emoji?: string;
+  /** Name of a SameDay pictogram (see src/components/icons). */
+  icon: HolidayIcon;
 }
 
 export type Frequency = 'daily' | 'weekdays' | 'threePerWeek' | 'weekends';
