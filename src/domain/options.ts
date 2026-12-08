@@ -1,7 +1,6 @@
-import type { Frequency, QuestionCategory, Region, Tradition } from './types';
+import type { Frequency, QuestionCategory, Tradition } from './types';
 
 export const TRADITIONS: Tradition[] = ['secular', 'christian', 'islamic', 'jewish', 'hindu', 'lunar'];
-export const REGIONS: Region[] = ['NL', 'BE', 'GB', 'US', 'DE', 'INT'];
 export const FREQUENCIES: Frequency[] = ['daily', 'weekdays', 'threePerWeek', 'weekends'];
 export const CATEGORIES: QuestionCategory[] = [
   'gratitude',

@@ -3,8 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { Squiggle } from '@/components/icons/Doodles';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
-import { QUESTIONS_BY_ID } from '@/data/questions';
+import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
@@ -15,7 +16,7 @@ import { ageOn, formatDate } from '@/utils/date';
 /** 7. Then and now – answers from now and a year ago side by side. */
 export default function CompareScreen() {
   const { questionId } = useLocalSearchParams<{ questionId: string }>();
-  const { data, t, locale } = useApp();
+  const { data, t, locale, dateLocale } = useApp();
   const today = useToday();
   const members = data.family?.members ?? [];
   const question = QUESTIONS_BY_ID[questionId ?? ''];
@@ -37,6 +38,8 @@ export default function CompareScreen() {
     );
   }
 
+  // Answers are shown exactly as written; say so when they were written in another language.
+  const otherLanguage = [now, ...earlier].some((e) => e?.locale && e.locale !== locale);
   const answerFor = (e: Entry | undefined, id: string) => e?.answers.find((a) => a.memberId === id);
   const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
 
@@ -60,11 +63,19 @@ export default function CompareScreen() {
 
       {then ? (
         <>
+          {otherLanguage ? (
+            <FadeIn index={1} style={styles.verbatim}>
+              <SameDayIcon name="globe" size={18} variant="duo" />
+              <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
+                {t('compare.verbatim')}
+              </AppText>
+            </FadeIn>
+          ) : null}
           <FadeIn index={1} style={styles.columnsHeader}>
-            <ColumnLabel title={t('compare.then')} date={formatDate(then.date, locale)} tone="then" />
+            <ColumnLabel title={t('compare.then')} date={formatDate(then.date, dateLocale)} tone="then" />
             <ColumnLabel
               title={t('compare.now')}
-              date={nowDate ? formatDate(nowDate, locale) : '—'}
+              date={nowDate ? formatDate(nowDate, dateLocale) : '—'}
               tone="now"
             />
           </FadeIn>
@@ -106,7 +117,7 @@ export default function CompareScreen() {
           {older.map((e) => (
             <Card key={e.id} tone="muted" style={{ gap: spacing.sm }}>
               <AppText variant="caption" color={colors.inkMuted}>
-                {formatDate(e.date, locale)}
+                {formatDate(e.date, dateLocale)}
               </AppText>
               {e.answers
                 .filter((a) => a.answer)
@@ -157,7 +168,7 @@ function CompareRow({
   return (
     <Card style={{ gap: spacing.md, padding: spacing.lg }}>
       <View style={styles.memberRow}>
-        <Avatar kind={member.avatar} size={36} />
+        <Avatar member={member} size={36} />
         <AppText variant="bodyStrong" style={{ flex: 1 }}>
           {member.firstName}
         </AppText>
@@ -186,6 +197,7 @@ function CompareRow({
 }
 
 const styles = StyleSheet.create({
+  verbatim: { flexDirection: 'row', gap: spacing.xs, alignItems: 'flex-start' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   columnsHeader: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
   columnLabel: {

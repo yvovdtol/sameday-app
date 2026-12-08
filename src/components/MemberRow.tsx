@@ -13,7 +13,7 @@ export function MemberRow({ member, onPress }: { member: FamilyMember; onPress?:
   const age = ageOn(member.birthDate);
   const content = (
     <>
-      <Avatar kind={member.avatar} size={48} />
+      <Avatar member={member} size={48} />
       <View style={{ flex: 1 }}>
         <AppText variant="bodyStrong">{member.firstName}</AppText>
         <AppText variant="caption" color={colors.inkMuted}>
@@ -41,7 +41,7 @@ export function AvatarStack({ members, size = 34 }: { members: FamilyMember[]; s
           key={m.id}
           style={{ marginLeft: i === 0 ? 0 : -size * 0.28, borderRadius: size, borderWidth: 2, borderColor: colors.surface }}
         >
-          <Avatar kind={m.avatar} size={size} />
+          <Avatar member={m} size={size} />
         </View>
       ))}
     </View>

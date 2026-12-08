@@ -7,7 +7,7 @@ import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, Progress, TextField } from '@/components/ui';
-import { QUESTIONS_BY_ID } from '@/data/questions';
+import { QUESTIONS_BY_ID } from '@/content/questions';
 import { questionText, speakingOrder } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
@@ -53,6 +53,8 @@ export default function AnswerScreen() {
       id: createId(),
       date: today.today,
       questionId: question.id,
+      // The language of this evening's answers; they are never translated later.
+      locale,
       speakingOrder: order.map((m) => m.id),
       answers: [],
     };
@@ -145,7 +147,7 @@ export default function AnswerScreen() {
                         {i + 1}
                       </AppText>
                     </View>
-                    <Avatar kind={m.avatar} size={40} />
+                    <Avatar member={m} size={40} />
                     <AppText variant="bodyStrong" style={{ flex: 1 }}>
                       {m.firstName}
                     </AppText>
@@ -241,7 +243,7 @@ function Turn({ member, questionLine, highlight, answer, onHighlight, onAnswer, 
     <Animated.View entering={SlideInRight.springify().damping(20)} style={{ gap: spacing.lg }}>
       <View style={styles.speaker}>
         <Animated.View entering={ZoomIn.delay(120).springify().damping(12)}>
-          <Avatar kind={member.avatar} size={88} ring />
+          <Avatar member={member} size={88} ring />
         </Animated.View>
         <AppText variant="title" align="center">
           {t('answer.turn', { name: member.firstName })}
@@ -281,7 +283,7 @@ function Turn({ member, questionLine, highlight, answer, onHighlight, onAnswer, 
       {upNext.length > 0 ? (
         <View style={styles.upNext}>
           {upNext.map((m) => (
-            <Avatar key={m.id} kind={m.avatar} size={26} style={{ opacity: 0.7 }} />
+            <Avatar key={m.id} member={m} size={26} style={{ opacity: 0.7 }} />
           ))}
         </View>
       ) : null}

@@ -1,4 +1,5 @@
-import type { AppData, Entry, Family, FamilyMember, Locale, LocalizedText, Settings } from '@/domain/types';
+import { countryInfo } from '@/content/countries';
+import type { AppData, CountryCode, Entry, Family, FamilyMember, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
 
 /**
@@ -22,7 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
     'holidays',
   ],
   traditions: ['secular', 'christian'],
-  region: 'NL',
+  country: 'NL',
   ageAdaptive: true,
   reminderTime: '18:00',
 };
@@ -37,15 +38,17 @@ function birth(age: number, monthDay: string, today: string): string {
 
 function demoMembers(today: string): FamilyMember[] {
   return [
-    { id: 'm-sanne', firstName: 'Sanne', birthDate: birth(39, '04-18', today), avatar: 'sun', role: 'parent' },
-    { id: 'm-ruben', firstName: 'Ruben', birthDate: birth(41, '09-02', today), avatar: 'star', role: 'parent' },
-    { id: 'm-noor', firstName: 'Noor', birthDate: birth(14, '02-11', today), avatar: 'rainbow', role: 'child' },
-    { id: 'm-daan', firstName: 'Daan', birthDate: birth(10, '06-23', today), avatar: 'leaf', role: 'child' },
-    { id: 'm-lieke', firstName: 'Lieke', birthDate: birth(5, '03-07', today), avatar: 'heart', role: 'child' },
+    { id: 'm-sanne', firstName: 'Sanne', birthDate: birth(39, '04-18', today), avatar: 'sunflower', avatarTone: 'ochre', role: 'parent' },
+    { id: 'm-ruben', firstName: 'Ruben', birthDate: birth(41, '09-02', today), avatar: 'initial', avatarTone: 'sky', role: 'parent' },
+    { id: 'm-noor', firstName: 'Noor', birthDate: birth(14, '02-11', today), avatar: 'butterfly', avatarTone: 'plum', role: 'child' },
+    { id: 'm-daan', firstName: 'Daan', birthDate: birth(10, '06-23', today), avatar: 'ball', avatarTone: 'terracotta', role: 'child' },
+    { id: 'm-lieke', firstName: 'Lieke', birthDate: birth(5, '03-07', today), avatar: 'rabbit', avatarTone: 'rose', role: 'child' },
   ];
 }
 
-type DemoAnswer = { h?: LocalizedText; a?: LocalizedText };
+/** Demo answers exist in Dutch and English; other languages see the English ones. */
+type DemoText = { nl: string; en: string };
+type DemoAnswer = { h?: DemoText; a?: DemoText };
 type DemoEntry = { date: string; questionId: string; answers: Record<string, DemoAnswer> };
 
 function demoEntries(today: string): DemoEntry[] {
@@ -222,7 +225,14 @@ function demoEntries(today: string): DemoEntry[] {
   ];
 }
 
-export function createDemoData(locale: Locale): AppData {
+/**
+ * The demo family, keeping the user's language and country. Demo answers are
+ * stored in Dutch or English (marked with the entry's `locale`), exactly like
+ * real answers: they are never translated afterwards.
+ */
+export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | 'traditions'>): AppData {
+  const { locale } = settings;
+  const written: 'nl' | 'en' = locale === 'nl' ? 'nl' : 'en';
   const today = todayISO();
   const members = demoMembers(today);
   const family: Family = {
@@ -237,6 +247,7 @@ export function createDemoData(locale: Locale): AppData {
       id: `e-demo-${i}`,
       date: e.date,
       questionId: e.questionId,
+      locale: written,
       speakingOrder: order,
       answers: order.map((id) => {
         const m = members.find((x) => x.id === id)!;
@@ -244,8 +255,8 @@ export function createDemoData(locale: Locale): AppData {
         return {
           memberId: id,
           ageAtAnswer: ageOn(m.birthDate, e.date),
-          highlight: a.h?.[locale],
-          answer: a.a?.[locale],
+          highlight: a.h?.[written],
+          answer: a.a?.[written],
         };
       }),
     };
@@ -253,11 +264,20 @@ export function createDemoData(locale: Locale): AppData {
   return {
     onboarded: true,
     family,
-    settings: { ...DEFAULT_SETTINGS, locale },
+    settings: { ...DEFAULT_SETTINGS, locale, country: settings.country, traditions: settings.traditions },
     entries,
   };
 }
 
-export function createEmptyData(locale: Locale): AppData {
-  return { onboarded: false, family: null, settings: { ...DEFAULT_SETTINGS, locale }, entries: [] };
+/**
+ * Fresh, empty data. On first start `locale` and `country` come from the
+ * device settings, and the country suggests which traditions to switch on.
+ */
+export function createEmptyData(locale: Locale, country: CountryCode, traditions?: Settings['traditions']): AppData {
+  return {
+    onboarded: false,
+    family: null,
+    settings: { ...DEFAULT_SETTINGS, locale, country, traditions: traditions ?? countryInfo(country).traditions },
+    entries: [],
+  };
 }

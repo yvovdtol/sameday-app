@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { Avatar } from '@/components/avatars/Avatar';
 import { AvatarPicker } from '@/components/AvatarPicker';
 import { FadeIn } from '@/components/FadeIn';
 import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Screen, Stepper, TextField } from '@/components/ui';
-import type { AvatarKind } from '@/domain/types';
+import type { AvatarId, AvatarTone } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { ageOn, birthDateFromAge } from '@/utils/date';
@@ -20,7 +21,8 @@ export default function FamilyStep() {
   const [familyName, setFamilyName] = useState(family?.name ?? '');
   const [firstName, setFirstName] = useState(me?.firstName ?? '');
   const [age, setAge] = useState(me ? ageOn(me.birthDate) : 38);
-  const [avatar, setAvatar] = useState<AvatarKind>(me?.avatar ?? 'sun');
+  const [avatar, setAvatar] = useState<AvatarId>(me?.avatar ?? 'sunflower');
+  const [tone, setTone] = useState<AvatarTone | undefined>(me?.avatarTone);
 
   const canContinue = familyName.trim().length > 0 && firstName.trim().length > 0;
 
@@ -32,6 +34,7 @@ export default function FamilyStep() {
       firstName: firstName.trim(),
       birthDate: me && ageOn(me.birthDate) === age ? me.birthDate : birthDateFromAge(age),
       avatar,
+      ...(tone ? { avatarTone: tone } : null),
       role: 'parent',
     });
     router.push('/onboarding/members');
@@ -81,10 +84,26 @@ export default function FamilyStep() {
             <Stepper value={age} onChange={setAge} min={16} max={99} label={t('member.age')} format={(v) => t('common.yearsShort', { age: v })} />
           </View>
           <View style={{ gap: spacing.sm }}>
-            <AppText variant="overline" color={colors.inkMuted}>
-              {t('member.avatar')}
-            </AppText>
-            <AvatarPicker value={avatar} onChange={setAvatar} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <Avatar member={{ avatar, avatarTone: tone, firstName }} size={56} ring />
+              <View style={{ flex: 1, gap: 2 }}>
+                <AppText variant="overline" color={colors.inkMuted}>
+                  {t('member.avatar')}
+                </AppText>
+                <AppText variant="caption" color={colors.inkMuted}>
+                  {t('member.avatarBody', { name: firstName.trim() || t('member.firstName').toLowerCase() })}
+                </AppText>
+              </View>
+            </View>
+            <AvatarPicker
+              firstName={firstName}
+              avatar={avatar}
+              tone={tone}
+              onChange={(a, c) => {
+                setAvatar(a);
+                setTone(c);
+              }}
+            />
           </View>
         </Card>
       </FadeIn>

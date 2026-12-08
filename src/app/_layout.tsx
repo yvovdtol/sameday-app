@@ -10,6 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ErrorToast } from '@/components/ErrorToast';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { colors } from '@/theme/tokens';
 
@@ -46,6 +47,7 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
   if (!appReady) return null;
 
   return (
+    <>
     <Stack
       screenOptions={{
         headerShown: false,
@@ -58,8 +60,10 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="answer" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
       <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
-      <Stack.Screen name="icons" options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="member" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="country" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
     </Stack>
+    <ErrorToast />
+    </>
   );
 }

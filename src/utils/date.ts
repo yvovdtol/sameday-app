@@ -1,4 +1,5 @@
-import type { Locale } from '@/domain/types';
+import type { CountryCode, Locale } from '@/domain/types';
+import { localeInfo } from '@/i18n/locales';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -56,22 +57,33 @@ export function birthDateFromAge(age: number, on: string = todayISO()): string {
   return toISODate(candidate);
 }
 
-const localeTag: Record<Locale, string> = { nl: 'nl-NL', en: 'en-GB' };
+/**
+ * BCP 47 tag for dates: the app language combined with the chosen country,
+ * e.g. Dutch in Belgium → nl-BE, English in the US → en-US.
+ */
+export function dateLocaleTag(locale: Locale, country: CountryCode): string {
+  return country && country !== 'INT' ? `${locale}-${country}` : localeInfo(locale).defaultTag;
+}
 
+/** Format a yyyy-mm-dd date; `tag` comes from dateLocaleTag (useApp().dateLocale). */
 export function formatDate(
   iso: string,
-  locale: Locale,
+  tag: string,
   opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' },
 ): string {
   try {
-    return new Intl.DateTimeFormat(localeTag[locale], opts).format(fromISODate(iso));
+    return new Intl.DateTimeFormat(tag, opts).format(fromISODate(iso));
   } catch {
-    return iso;
+    try {
+      return new Intl.DateTimeFormat(tag.split('-')[0], opts).format(fromISODate(iso));
+    } catch {
+      return iso;
+    }
   }
 }
 
-export function formatWeekday(iso: string, locale: Locale): string {
-  return formatDate(iso, locale, { weekday: 'long', day: 'numeric', month: 'long' });
+export function formatWeekday(iso: string, tag: string): string {
+  return formatDate(iso, tag, { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 /** Deterministic number for a date, used to rotate questions & speaking order. */

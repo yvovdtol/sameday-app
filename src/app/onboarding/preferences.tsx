@@ -1,11 +1,9 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Chip, ChipGroup, Screen } from '@/components/ui';
-import { FREQUENCIES, REGIONS, toggle, TRADITIONS } from '@/domain/options';
-import type { Locale } from '@/domain/types';
-import { SUPPORTED_LOCALES } from '@/i18n';
+import { LanguageCountry } from '@/components/LanguageCountry';
+import { FREQUENCIES, toggle, TRADITIONS } from '@/domain/options';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -34,7 +32,16 @@ export default function PreferencesStep() {
         <AppText color={colors.inkSoft}>{t('onboarding.preferencesBody')}</AppText>
       </FadeIn>
 
-      <FadeIn index={1}>
+      <FadeIn index={1} style={{ gap: spacing.xs }}>
+        <Card>
+          <LanguageCountry />
+        </Card>
+        <AppText variant="caption" color={colors.inkFaint} style={{ paddingHorizontal: spacing.xs }}>
+          {t('onboarding.suggested')}
+        </AppText>
+      </FadeIn>
+
+      <FadeIn index={2}>
         <Card style={{ gap: spacing.md }}>
           <AppText variant="overline" color={colors.inkMuted}>
             {t('settings.culture')}
@@ -49,18 +56,10 @@ export default function PreferencesStep() {
               />
             ))}
           </ChipGroup>
-          <AppText variant="overline" color={colors.inkMuted} style={{ marginTop: spacing.xs }}>
-            {t('settings.region')}
-          </AppText>
-          <ChipGroup>
-            {REGIONS.map((r) => (
-              <Chip key={r} label={t(`regions.${r}`)} selected={s.region === r} onPress={() => actions.updateSettings({ region: r })} />
-            ))}
-          </ChipGroup>
         </Card>
       </FadeIn>
 
-      <FadeIn index={2}>
+      <FadeIn index={3}>
         <Card style={{ gap: spacing.md }}>
           <AppText variant="overline" color={colors.inkMuted}>
             {t('onboarding.frequencyTitle')}
@@ -70,16 +69,6 @@ export default function PreferencesStep() {
               <Chip key={f} label={t(`frequency.${f}`)} selected={s.frequency === f} onPress={() => actions.updateSettings({ frequency: f })} />
             ))}
           </ChipGroup>
-          <AppText variant="overline" color={colors.inkMuted} style={{ marginTop: spacing.xs }}>
-            {t('settings.language')}
-          </AppText>
-          <View>
-            <ChipGroup>
-              {SUPPORTED_LOCALES.map((l: Locale) => (
-                <Chip key={l} label={t(`languages.${l}`)} selected={s.locale === l} onPress={() => actions.updateSettings({ locale: l })} />
-              ))}
-            </ChipGroup>
-          </View>
         </Card>
       </FadeIn>
     </Screen>

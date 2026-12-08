@@ -57,24 +57,28 @@ Handige toetsen in de terminal: `r` herlaadt de app, `j` opent de debugger, `shi
 |---|--------|---------------|
 | 1 | Welkom | Eerste start van de app (of *Instellingen → Opnieuw beginnen*) |
 | 2 | Onboarding: gezin samenstellen | *Stel je gezin samen* |
-| 3 | Gezinsleden toevoegen (naam, leeftijd, avatar) | Onboarding stap 2 → *Gezinslid toevoegen* |
+| 3 | Gezinsleden toevoegen (naam, leeftijd, eigen teken) | Onboarding stap 2 → *Gezinslid toevoegen* |
 | 4 | Vandaag: hoogtepunt + vraag | Na de onboarding, of via *Bekijk het voorbeeldgezin* |
 | 5 | Antwoorden met wisselende spreekvolgorde | Vandaag → *Begin het gesprek* (probeer *Andere volgorde*) |
 | 6 | Herinneringen | Tab *Herinneringen* (filter per gezinslid) |
 | 7 | Toen en nu, naast elkaar | Vandaag → *Vergelijk antwoorden*, of Herinneringen → *Vergelijk* |
-| 8 | Instellingen | Tab *Instellingen*: leeftijden, categorieën, taal, frequentie, tradities |
+| 8 | Instellingen | Tab *Instellingen*: gezinsleden, uitklapbare vraagcategorieën, taal en land, frequentie, tradities |
 
 **Tip:** met *Bekijk het voorbeeldgezin* laad je de fictieve Familie Jansen (2 ouders, kinderen van 14, 10 en 5 jaar) met herinneringen van de afgelopen weken en van precies een jaar geleden. De vraag van vandaag is daardoor de vraag van vorig jaar, zodat je meteen het vergelijkscherm ziet.
 
 Dingen om te proberen:
 - Zet bij *Instellingen → Feestdagen en tradities* bijvoorbeeld **Joods**, **Islamitisch** of **Hindoeïstisch** aan en kijk naar de banner en de vraag op het Vandaag-scherm.
-- Wissel de taal naar **English**: de hele interface verandert direct.
+- Wissel de taal naar bijvoorbeeld **Deutsch** of **Türkçe**: interface en vragen veranderen direct, maar bewaarde antwoorden blijven precies zoals ze zijn geschreven (met de melding in welke taal).
+- Kies bij *Taal en land → Land* een ander land (met zoekveld): de feestdagen en datumnotatie passen zich aan, los van de taal.
+- Tik bij *Vraagcategorieën* op een categorie voor voorbeeldvragen (afgestemd op de jongste aan tafel) en zet categorieën met de schakelaar aan of uit.
+- Tik op een gezinslid en kies een eigen teken: 50 pictogrammen in vijf groepen, of alleen de eerste letter, in zes zachte kleuren.
 - Kijk in het antwoordscherm hoe de vraag voor **Lieke (5)** eenvoudiger is geformuleerd dan voor de rest.
 
 ### Controles voor ontwikkelaars
 ```bash
 npm run typecheck   # TypeScript
 npm run lint        # ESLint (eslint-config-expo)
+npm run check:i18n  # controleert of alle 8 talen compleet zijn (teksten, vragen, feestdagen, landen)
 npx expo-doctor     # controleert afhankelijkheden en configuratie
 ```
 
@@ -84,11 +88,13 @@ npx expo-doctor     # controleert afhankelijkheden en configuratie
 
 - **Leeftijdsbewuste vragen:** elke vraag heeft een minimumleeftijd en waar nodig een eenvoudiger formulering voor kinderen tot ongeveer 7 jaar. Leeftijden groeien automatisch mee, omdat we een geboortedatum opslaan.
 - **Wisselende spreekvolgorde:** per dag vast (iedereen ziet dezelfde volgorde), wie gisteren begon begint vandaag niet, en je kunt opnieuw schudden.
-- **Het SameDay-ritueel:** als er precies een jaar (of meer) geleden een vraag is gesteld, komt die vandaag terug.
-- **Internationale feestdagen en culturele voorkeuren:** algemeen, christelijk, islamitisch, joods, hindoeïstisch en de maankalender, gefilterd op land of regio. Op de feestdag zelf (en de avond ervoor) krijg je een passende vraag; daarvoor zie je een aankondiging.
+- **Het SameDay-ritueel:** als er precies een jaar (of meer) geleden een vraag is gesteld, komt die vandaag terug. Andere vragen komen na 6 tot 12 maanden terug, afgewisseld met nieuwe vragen.
+- **Vraagcategorieën:** acht categorieën met elk minstens vijf vragen, plus feestdagvragen. Per categorie een korte uitleg, voorbeeldvragen en een eigen schakelaar; uitgeschakelde categorieën doen echt niet meer mee.
+- **Persoonlijke tekens:** elk gezinslid kiest een eigen pictogram (dieren, natuur en bloemen, lucht en sterren, sport en spel, symbolen) of alleen de eerste letter, in een eigen kleur. Het teken staat bij de vraag, de spreekvolgorde, antwoorden en herinneringen.
+- **Internationale feestdagen en culturele voorkeuren:** algemeen, christelijk, islamitisch, joods, hindoeïstisch en de maankalender, plus landspecifieke dagen (Koningsdag, Sinterklaas, Sint-Maarten, Keti Koti, Driekoningen, Día de Muertos, 23 Nisan, Thanksgiving in de VS en Canada, Moeder- en Vaderdag op de juiste datum per land). Feestdagvragen zijn optioneel.
 - **Frequentie:** elke dag, doordeweeks, 3× per week of in het weekend.
-- **Meertalig:** Nederlands en Engels. De taal van het toestel wordt automatisch herkend.
-- **Eigen pictogrammen en doodles:** 174 SameDay-pictogrammen en 9 doodles in één handgetekende stijl, zonder emoji of externe iconenbibliotheek. Zie [docs/ICONS.md](docs/ICONS.md) en *Instellingen → SameDay-pictogrammen*.
+- **Meertalig en internationaal:** Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees en Turks. Taal en land (32 landen of internationaal) stel je los van elkaar in; bij de eerste start stelt de app beide voor op basis van je toestel. Vragen hebben een taalonafhankelijke id, dus een vraag kan ook na een taalwissel terugkomen. Antwoorden worden nooit vertaald.
+- **Eigen pictogrammen en doodles:** 179 SameDay-pictogrammen en 9 doodles in één handgetekende stijl, zonder emoji of externe iconenbibliotheek. Zie [docs/ICONS.md](docs/ICONS.md).
 
 ## Projectstructuur
 
@@ -104,9 +110,10 @@ src/
     compare.tsx        7. toen en nu
     (tabs)/settings.tsx 8. instellingen
   components/          herbruikbare UI (knoppen, kaarten, chips, avatars, iconen…)
+  content/             vragencatalogus + vraagteksten per taal, feestdagen, landen
   domain/              types en logica (vraagkeuze, feestdagen, spreekvolgorde)
-  data/                voorbeeldvragen, feestdagen, fictief voorbeeldgezin
-  i18n/                vertalingen (nl, en)
+  data/                fictief voorbeeldgezin en datamigratie
+  i18n/                talen (locales.ts) en woordenboeken per taal
   services/            opslag: lokale repository + voorbereide Supabase-repository
   state/               AppProvider (centrale state) en hooks
   theme/               design tokens: kleuren, typografie, afstanden

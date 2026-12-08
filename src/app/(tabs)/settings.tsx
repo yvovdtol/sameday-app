@@ -3,8 +3,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
-import { CATEGORY_ICONS } from '@/components/icons/semantic';
-import { SameDayIcon } from '@/components/icons/SameDayIcon';
+import { CategorySettings } from '@/components/CategorySettings';
+import { LanguageCountry } from '@/components/LanguageCountry';
 import { MemberRow } from '@/components/MemberRow';
 import {
   AppText,
@@ -20,8 +20,7 @@ import {
   TextField,
   ToggleRow,
 } from '@/components/ui';
-import { CATEGORIES, FREQUENCIES, REGIONS, toggle, TRADITIONS } from '@/domain/options';
-import { SUPPORTED_LOCALES } from '@/i18n';
+import { FREQUENCIES, toggle, TRADITIONS } from '@/domain/options';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -94,40 +93,19 @@ export default function SettingsScreen() {
       {/* Categories */}
       <FadeIn index={2} style={styles.section}>
         <SectionTitle>{t('settings.categories')}</SectionTitle>
-        <Card>
-          <ChipGroup>
-            {CATEGORIES.map((c) => (
-              <Chip
-                key={c}
-                label={t(`categories.${c}`)}
-                leading={<SameDayIcon name={CATEGORY_ICONS[c]} size={20} variant="duo" color={s.categories.includes(c) ? colors.onAccent : colors.ink} />}
-                selected={s.categories.includes(c)}
-                onPress={() => {
-                  const next = toggle(s.categories, c);
-                  // Keep at least one regular category so there is always a question.
-                  if (next.some((x) => x !== 'holidays')) actions.updateSettings({ categories: next });
-                }}
-              />
-            ))}
-          </ChipGroup>
+        <Card style={{ gap: spacing.xs, paddingVertical: spacing.md }}>
+          <AppText variant="caption" color={colors.inkMuted}>
+            {t('settings.categoriesBody')}
+          </AppText>
+          <CategorySettings />
         </Card>
       </FadeIn>
 
-      {/* Language */}
+      {/* Language & country */}
       <FadeIn index={3} style={styles.section}>
-        <SectionTitle>{t('settings.language')}</SectionTitle>
+        <SectionTitle>{t('settings.languageAndCountry')}</SectionTitle>
         <Card>
-          <ChipGroup>
-            {SUPPORTED_LOCALES.map((l) => (
-              <Chip
-                key={l}
-                label={t(`languages.${l}`)}
-                selected={s.locale === l}
-                onPress={() => actions.updateSettings({ locale: l })}
-                leading={<Icon name="globe" size={16} color={s.locale === l ? colors.onAccent : colors.inkMuted} />}
-              />
-            ))}
-          </ChipGroup>
+          <LanguageCountry />
         </Card>
       </FadeIn>
 
@@ -154,6 +132,9 @@ export default function SettingsScreen() {
       <FadeIn index={5} style={styles.section}>
         <SectionTitle>{t('settings.culture')}</SectionTitle>
         <Card style={{ gap: spacing.md }}>
+          <AppText variant="caption" color={colors.inkMuted}>
+            {s.categories.includes('holidays') ? t('settings.cultureBody') : t('settings.holidaysOff')}
+          </AppText>
           <ChipGroup>
             {TRADITIONS.map((tr) => (
               <Chip
@@ -162,14 +143,6 @@ export default function SettingsScreen() {
                 selected={s.traditions.includes(tr)}
                 onPress={() => actions.updateSettings({ traditions: toggle(s.traditions, tr) })}
               />
-            ))}
-          </ChipGroup>
-          <AppText variant="overline" color={colors.inkMuted} style={{ marginTop: spacing.xs }}>
-            {t('settings.region')}
-          </AppText>
-          <ChipGroup>
-            {REGIONS.map((r) => (
-              <Chip key={r} label={t(`regions.${r}`)} selected={s.region === r} onPress={() => actions.updateSettings({ region: r })} />
             ))}
           </ChipGroup>
         </Card>
@@ -186,19 +159,7 @@ export default function SettingsScreen() {
         </Card>
       </FadeIn>
 
-      {/* Brand */}
-      <FadeIn index={7} style={styles.section}>
-        <SectionTitle>{t('settings.brand')}</SectionTitle>
-        <Card style={{ paddingVertical: spacing.xs }}>
-          <ListRow
-            leading={<SameDayIcon name="sparkles" size={26} variant="duo" />}
-            title={t('settings.icons')}
-            onPress={() => router.push('/icons')}
-          />
-        </Card>
-      </FadeIn>
-
-      <FadeIn index={8} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
+      <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
         <Button
           variant="secondary"
           label={t('settings.resetDemo')}

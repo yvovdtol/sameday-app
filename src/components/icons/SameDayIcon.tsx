@@ -11,7 +11,7 @@ import type { Glyph, IconTone } from './types';
 
 export type { IconTone } from './types';
 
-/** All SameDay pictograms, grouped for documentation and the icon gallery. */
+/** All SameDay pictograms, grouped for documentation. */
 export const ICON_GROUPS = {
   interface: interfaceGlyphs,
   moods: moodGlyphs,
@@ -60,6 +60,9 @@ export const SPOT_TONES: Record<IconTone, string> = {
 };
 
 export const toneColor = (tone: IconTone): string => SPOT_TONES[tone];
+
+/** The colour spot tone a pictogram was designed with. */
+export const toneOf = (name: IconName): IconTone => GLYPHS[name].tone as IconTone;
 
 export interface SameDayIconProps {
   name: IconName;

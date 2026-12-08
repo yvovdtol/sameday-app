@@ -8,7 +8,7 @@ import { TableScene } from '@/components/icons/Doodles';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
-import { QUESTIONS_BY_ID } from '@/data/questions';
+import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
@@ -18,7 +18,7 @@ import { addYears, formatDate, todayISO } from '@/utils/date';
 /** 6. Memories – read back earlier answers. */
 export default function MemoriesScreen() {
   const insets = useSafeAreaInsets();
-  const { data, t, locale } = useApp();
+  const { data, t, locale, dateLocale } = useApp();
   const members = data.family?.members ?? [];
   const [filter, setFilter] = useState<string | null>(null);
 
@@ -40,10 +40,10 @@ export default function MemoriesScreen() {
       groups.set(key, [...(groups.get(key) ?? []), e]);
     }
     return [...groups.entries()].map(([key, items]) => ({
-      title: formatDate(`${key}-01`, locale, { month: 'long', year: 'numeric' }),
+      title: formatDate(`${key}-01`, dateLocale, { month: 'long', year: 'numeric' }),
       data: items,
     }));
-  }, [sorted, filter, locale]);
+  }, [sorted, filter, dateLocale]);
 
   const onThisDay = data.entries.find((e) => e.date === addYears(todayISO(), -1));
 
@@ -64,7 +64,7 @@ export default function MemoriesScreen() {
           >
             <View style={styles.rowBetween}>
               <AppText variant="overline" color={colors.ochre}>
-                {t('memories.onThisDay')} · {formatDate(onThisDay.date, locale, { year: 'numeric' })}
+                {t('memories.onThisDay')} · {formatDate(onThisDay.date, dateLocale, { year: 'numeric' })}
               </AppText>
               <SameDayIcon name="yearLoop" size={26} variant="duo" color={colors.onAccent} />
             </View>
@@ -77,7 +77,7 @@ export default function MemoriesScreen() {
             <View style={{ flexDirection: 'row', gap: 4, marginTop: spacing.xs }}>
               {onThisDay.answers.map((a) => {
                 const m = members.find((x) => x.id === a.memberId);
-                return m ? <Avatar key={m.id} kind={m.avatar} size={26} /> : null;
+                return m ? <Avatar key={m.id} member={m} size={26} /> : null;
               })}
             </View>
           </Card>
@@ -93,7 +93,7 @@ export default function MemoriesScreen() {
               label={m.firstName}
               selected={filter === m.id}
               onPress={() => setFilter(filter === m.id ? null : m.id)}
-              leading={<Avatar kind={m.avatar} size={22} />}
+              leading={<Avatar member={m} size={22} />}
             />
           ))}
         </ScrollView>
@@ -146,15 +146,17 @@ function MemoryCard({
   filter: string | null;
   timesAsked: number;
 }) {
-  const { t, locale } = useApp();
+  const { t, locale, dateLocale } = useApp();
   const q = QUESTIONS_BY_ID[entry.questionId];
+  // Saved answers are never translated: mark evenings written in another language.
+  const writtenIn = entry.locale && entry.locale !== locale ? t('memories.writtenIn', { language: t(`languages.${entry.locale}`) }) : null;
   const answers = entry.answers.filter((a) => (a.answer || a.highlight) && (!filter || a.memberId === filter));
 
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={styles.rowBetween}>
         <AppText variant="caption" color={colors.inkMuted}>
-          {formatDate(entry.date, locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
+          {formatDate(entry.date, dateLocale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
         </AppText>
         {q ? (
           <View style={styles.category}>
@@ -165,7 +167,15 @@ function MemoryCard({
           </View>
         ) : null}
       </View>
-      {q ? <AppText variant="heading">{questionText(q, locale)}</AppText> : null}
+      <AppText variant="heading">{questionText(entry.questionId, locale)}</AppText>
+      {writtenIn ? (
+        <View style={styles.writtenIn}>
+          <SameDayIcon name="globe" size={15} variant="duo" />
+          <AppText variant="caption" color={colors.inkMuted}>
+            {writtenIn}
+          </AppText>
+        </View>
+      ) : null}
 
       <View style={{ gap: spacing.md }}>
         {answers.map((a) => {
@@ -173,7 +183,7 @@ function MemoryCard({
           if (!m) return null;
           return (
             <View key={a.memberId} style={styles.answerRow}>
-              <Avatar kind={m.avatar} size={32} />
+              <Avatar member={m} size={32} />
               <View style={{ flex: 1, gap: 2 }}>
                 <AppText variant="label">
                   {m.firstName}{' '}
@@ -213,6 +223,7 @@ function MemoryCard({
 }
 
 const styles = StyleSheet.create({
+  writtenIn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -spacing.xs },
   empty: { alignItems: 'center', gap: spacing.md, marginTop: spacing.xl },
   category: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

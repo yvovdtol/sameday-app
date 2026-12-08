@@ -3,16 +3,16 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { LeafSprig } from '@/components/icons/Doodles';
-import { SameDayIcon } from '@/components/icons/SameDayIcon';
+import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
 import { AppText, Button, Card, Icon, PressableScale, Screen } from '@/components/ui';
-import { questionText, youngestAge } from '@/domain/questionEngine';
+import { hasYoungWording, holidayNamePath, questionText, youngestAge } from '@/domain/questionEngine';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
-import { QUESTIONS_BY_ID } from '@/data/questions';
+import { QUESTIONS_BY_ID } from '@/content/questions';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { formatDate, formatWeekday } from '@/utils/date';
+import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
 
 function greetingKey(): 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' {
   const h = new Date().getHours();
@@ -23,13 +23,15 @@ function greetingKey(): 'today.greetingMorning' | 'today.greetingAfternoon' | 't
 
 /** 4. Today – highlight of the day and tonight's question. */
 export default function TodayScreen() {
-  const { data, t, locale } = useApp();
+  const { data, t, locale, dateLocale } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
   const previous = today.daily.previous;
   const first = today.order[0];
-  const hasYoung = data.settings.ageAdaptive && youngestAge(family) <= 7 && !!question.youngText;
+  const youngWording = hasYoungWording(question, locale, family, data.settings)
+    ? questionText(question, locale, youngestAge(family), true)
+    : null;
 
   const primaryLabel = today.complete
     ? t('today.viewToday')
@@ -41,11 +43,11 @@ export default function TodayScreen() {
 
   const bannerHoliday = today.holiday ?? today.upcoming?.holiday;
   const holidayLine = today.holiday
-    ? t('today.holidayToday', { name: today.holiday.name[locale] })
+    ? t('today.holidayToday', { name: t.dynamic(holidayNamePath(today.holiday)) })
     : today.upcoming
       ? today.upcoming.inDays === 1
-        ? t('today.upcomingTomorrow', { name: today.upcoming.holiday.name[locale] })
-        : t('today.upcoming', { name: today.upcoming.holiday.name[locale], days: today.upcoming.inDays })
+        ? t('today.upcomingTomorrow', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)) })
+        : t('today.upcoming', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)), days: today.upcoming.inDays })
       : null;
 
   return (
@@ -54,7 +56,7 @@ export default function TodayScreen() {
       <FadeIn index={0} style={{ gap: spacing.xs }}>
         <View style={styles.header}>
           <AppText variant="overline" color={colors.terracotta}>
-            {formatWeekday(today.today, locale)}
+            {formatWeekday(today.today, dateLocale)}
           </AppText>
           <AvatarStack members={family.members} size={30} />
         </View>
@@ -67,7 +69,7 @@ export default function TodayScreen() {
       {holidayLine ? (
         <FadeIn index={1}>
           <View style={styles.holiday}>
-            {bannerHoliday ? <SameDayIcon name={bannerHoliday.icon} size={22} variant="duo" /> : null}
+            {bannerHoliday ? <SameDayIcon name={bannerHoliday.icon as IconName} size={22} variant="duo" /> : null}
             <AppText variant="label" color={colors.inkSoft}>
               {holidayLine}
             </AppText>
@@ -92,11 +94,11 @@ export default function TodayScreen() {
 
           <AppText variant="question">{questionText(question, locale)}</AppText>
 
-          {hasYoung && question.youngText ? (
+          {youngWording ? (
             <View style={styles.youngRow}>
               <SameDayIcon name="sparkle" size={15} variant="duo" />
               <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
-                {question.youngText[locale]}
+                {youngWording}
               </AppText>
             </View>
           ) : null}
@@ -112,7 +114,9 @@ export default function TodayScreen() {
                 <AppText variant="label">
                   {today.daily.reason === 'anniversary'
                     ? t('today.anniversary')
-                    : t('today.askedBefore', { date: formatDate(previous.date, locale) })}
+                    : today.daily.reason === 'resurfaced'
+                      ? t('today.resurfaced', { months: Math.max(6, Math.round(daysBetween(previous.date, today.today) / 30.4)) })
+                      : t('today.askedBefore', { date: formatDate(previous.date, dateLocale) })}
                 </AppText>
                 <AppText variant="caption" color={colors.terracotta}>
                   {t('today.compare')} →
@@ -123,7 +127,7 @@ export default function TodayScreen() {
 
           {first && !today.complete ? (
             <View style={styles.firstRow}>
-              <Avatar kind={first.avatar} size={28} />
+              <Avatar member={first} size={28} />
               <AppText variant="label" color={colors.inkSoft}>
                 {t('today.order', { name: first.firstName })}
               </AppText>
@@ -132,7 +136,7 @@ export default function TodayScreen() {
 
           {!today.isQuestionDay && !today.started ? (
             <AppText variant="caption" color={colors.inkMuted}>
-              {t('today.restDayBody', { date: formatWeekday(today.nextQuestionDay, locale) })}
+              {t('today.restDayBody', { date: formatWeekday(today.nextQuestionDay, dateLocale) })}
             </AppText>
           ) : null}
 
@@ -168,7 +172,7 @@ export default function TodayScreen() {
                   if (!m) return null;
                   return (
                     <View key={a.memberId} style={styles.highlightRow}>
-                      <Avatar kind={m.avatar} size={28} />
+                      <Avatar member={m} size={28} />
                       <AppText variant="body" style={{ flex: 1 }}>
                         <AppText variant="bodyStrong">{m.firstName} </AppText>
                         {a.highlight}

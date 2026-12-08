@@ -43,7 +43,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "doctor": "expo-doctor",
-    "publish:preview": "eas update --branch preview --environment preview --platform all"
+    "publish:preview": "eas update --branch preview --environment preview --platform all",
+    "check:i18n": "node --no-warnings scripts/check-i18n.mts"
   },
   "private": true
 }

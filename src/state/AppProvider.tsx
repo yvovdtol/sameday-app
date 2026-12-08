@@ -1,16 +1,24 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
+import { migrateData } from '@/data/migrate';
 import type { AppData, Entry, FamilyMember, Locale, Settings } from '@/domain/types';
-import { createTranslator, deviceLocale, type Translate } from '@/i18n';
+import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { createRepository } from '@/services/repositories';
 import { createId } from '@/utils/random';
-import { todayISO } from '@/utils/date';
+import { dateLocaleTag, todayISO } from '@/utils/date';
+
+export type AppError = 'loadFailed' | 'saveFailed';
 
 interface AppContextValue {
   ready: boolean;
   data: AppData;
   locale: Locale;
+  /** Intl tag for dates: language + chosen country (e.g. nl-BE). */
+  dateLocale: string;
   t: Translate;
+  /** Last storage problem, shown as a calm message; cleared with dismissError. */
+  error: AppError | null;
+  dismissError(): void;
   actions: {
     startOnboarding(): void;
     setFamilyName(name: string): void;
@@ -29,7 +37,9 @@ const AppContext = createContext<AppContextValue | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const repo = useMemo(() => createRepository(), []);
   const [ready, setReady] = useState(false);
-  const [data, setData] = useState<AppData>(() => createEmptyData(deviceLocale()));
+  // First start: language and country suggested from the device settings.
+  const [data, setData] = useState<AppData>(() => createEmptyData(deviceLocale(), deviceCountry()));
+  const [error, setError] = useState<AppError | null>(null);
   // Latest state for actions, so they never act on a stale closure.
   const dataRef = useRef(data);
 
@@ -38,12 +48,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     repo
       .load()
       .then((stored) => {
-        if (alive && stored) {
-          dataRef.current = stored;
-          setData(stored);
+        if (!alive || !stored) return;
+        const { data: current, changed } = migrateData(stored);
+        dataRef.current = current;
+        setData(current);
+        // Store the upgraded settings once; answers are never rewritten.
+        if (changed) {
+          repo
+            .saveSettings(current.family?.id ?? null, current.settings)
+            .then(() => current.family && repo.saveFamily(current.family))
+            .catch((err) => console.warn('[SameDay] Could not store migrated data', err));
         }
       })
-      .catch((err) => console.warn('[SameDay] Could not load data', err))
+      .catch((err) => {
+        console.warn('[SameDay] Could not load data', err);
+        if (alive) setError('loadFailed');
+      })
       .finally(() => alive && setReady(true));
     return () => {
       alive = false;
@@ -51,7 +71,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [repo]);
 
   const persist = useCallback((task: Promise<void>) => {
-    task.catch((err) => console.warn('[SameDay] Could not save data', err));
+    task.catch((err) => {
+      console.warn('[SameDay] Could not save data', err);
+      setError('saveFailed');
+    });
   }, []);
 
   const commit = useCallback((next: AppData) => {
@@ -64,7 +87,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       startOnboarding() {
         const cur = dataRef.current;
         const next: AppData = {
-          ...createEmptyData(cur.settings.locale),
+          ...createEmptyData(cur.settings.locale, cur.settings.country, cur.settings.traditions),
           family: { id: createId(), name: '', createdAt: todayISO(), members: [] },
         };
         commit(next);
@@ -101,7 +124,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persist(repo.setOnboarded(true));
       },
       loadDemo() {
-        const next = createDemoData(dataRef.current.settings.locale);
+        const next = createDemoData(dataRef.current.settings);
         commit(next);
         persist(repo.replaceAll(next));
       },
@@ -114,12 +137,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       saveEntry(entry) {
         const cur = dataRef.current;
         if (!cur.family) return;
-        const entries = [...cur.entries.filter((e) => e.id !== entry.id), entry];
+        // Remember the language the answers were written in; keep it when an
+        // evening is continued later in another language.
+        const existing = cur.entries.find((e) => e.id === entry.id);
+        const stamped: Entry = { ...entry, locale: entry.locale ?? existing?.locale ?? cur.settings.locale };
+        const entries = [...cur.entries.filter((e) => e.id !== entry.id), stamped];
         commit({ ...cur, entries });
-        persist(repo.saveEntry(cur.family.id, entry));
+        persist(repo.saveEntry(cur.family.id, stamped));
       },
       resetAll() {
-        const next = createEmptyData(dataRef.current.settings.locale);
+        const { locale, country, traditions } = dataRef.current.settings;
+        const next = createEmptyData(locale, country, traditions);
         commit(next);
         persist(repo.clear());
       },
@@ -127,9 +155,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [commit, persist, repo],
   );
 
-  const locale = data.settings.locale;
+  const { locale, country } = data.settings;
   const t = useMemo(() => createTranslator(locale), [locale]);
-  const value = useMemo(() => ({ ready, data, locale, t, actions }), [ready, data, locale, t, actions]);
+  const dateLocale = dateLocaleTag(locale, country);
+  const dismissError = useCallback(() => setError(null), []);
+  const value = useMemo(
+    () => ({ ready, data, locale, dateLocale, t, error, dismissError, actions }),
+    [ready, data, locale, dateLocale, t, error, dismissError, actions],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

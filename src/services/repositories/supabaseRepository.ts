@@ -4,7 +4,7 @@ import type { SameDayRepository } from './types';
 
 /**
  * Supabase implementation of the repository (prepared, not yet active).
- * Table and column names match supabase/migrations/0001_init.sql. Row Level
+ * Table and column names match supabase/migrations (0001_init + 0002_avatars_i18n). Row Level
  * Security guarantees a signed-in parent can only reach their own family.
  */
 export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepository {
@@ -23,10 +23,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
       const [{ data: fam, error: e1 }, { data: members, error: e2 }, { data: entries, error: e3 }] =
         await Promise.all([
           supabase.from('families').select('id, name, created_at, settings, onboarded').eq('id', familyId).single(),
-          supabase.from('members').select('id, first_name, birth_date, avatar, role').eq('family_id', familyId),
+          supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role').eq('family_id', familyId),
           supabase
             .from('entries')
-            .select('id, date, question_id, speaking_order, answers(member_id, age_at_answer, highlight, answer)')
+            .select('id, date, question_id, locale, speaking_order, answers(member_id, age_at_answer, highlight, answer)')
             .eq('family_id', familyId),
         ]);
       if (e1 || e2 || e3) throw e1 ?? e2 ?? e3;
@@ -42,6 +42,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
             firstName: m.first_name,
             birthDate: m.birth_date,
             avatar: m.avatar,
+            ...(m.avatar_tone ? { avatarTone: m.avatar_tone } : null),
             role: m.role,
           })),
         },
@@ -49,6 +50,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           id: e.id,
           date: e.date,
           questionId: e.question_id,
+          ...(e.locale ? { locale: e.locale } : null),
           speakingOrder: e.speaking_order,
           answers: (e.answers ?? []).map((a) => ({
             memberId: a.member_id,
@@ -82,6 +84,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         first_name: m.firstName,
         birth_date: m.birthDate,
         avatar: m.avatar,
+        avatar_tone: m.avatarTone ?? null,
         role: m.role,
       }));
       const { error: e2 } = await supabase.from('members').upsert(rows);
@@ -104,6 +107,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         family_id: familyId,
         date: entry.date,
         question_id: entry.questionId,
+        locale: entry.locale ?? null,
         speaking_order: entry.speakingOrder,
       });
       if (e1) throw e1;

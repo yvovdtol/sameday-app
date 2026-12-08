@@ -1,6 +1,10 @@
 # SameDay-pictogrammen en doodles
 
-SameDay heeft een eigen pictogrammenset: **174 pictogrammen** en **9 doodles**, allemaal als herbruikbare SVG-componenten (`react-native-svg`). We gebruiken geen emoji en geen externe iconenbibliotheek. Je bekijkt de hele set in de app via **Instellingen → Huisstijl → SameDay-pictogrammen**.
+SameDay heeft een eigen pictogrammenset: **179 pictogrammen** en **9 doodles**, allemaal als herbruikbare SVG-componenten (`react-native-svg`). We gebruiken geen emoji en geen externe iconenbibliotheek.
+
+## Persoonlijke tekens (avatars)
+
+50 pictogrammen zijn ook beschikbaar als persoonlijk teken voor gezinsleden, in vijf groepen: dieren, natuur en bloemen, lucht en sterren, sport en spel, symbolen (`src/components/avatars/library.ts`). Daarnaast kan iemand kiezen voor alleen de eerste letter (in Fraunces). Het teken staat in een zachte cirkel in een van de zes paletkleuren; de gebruiker kiest de kleur, anders geldt de kleur van het pictogram zelf. `<Avatar member={m} />` tekent het teken overal op dezelfde manier.
 
 ## Stijlregels
 
@@ -38,8 +42,8 @@ In de interface-componenten (`Button`, `ListRow`, `IconButton`) gebruik je `icon
 | Interface | `src/components/icons/glyphs/interface.ts` | 48 |
 | Weer en gevoel | `glyphs/moods.ts` | 24 |
 | Aan tafel | `glyphs/table.ts` | 18 |
-| Natuur en dieren | `glyphs/nature.ts` | 20 |
-| Spelen en dagelijks leven | `glyphs/play.ts` | 37 |
+| Natuur en dieren | `glyphs/nature.ts` | 24 |
+| Spelen en dagelijks leven | `glyphs/play.ts` | 38 |
 | Feestdagen en rituelen | `glyphs/occasions.ts` | 27 |
 | Doodles | `src/components/icons/Doodles.tsx` | 9 |
 

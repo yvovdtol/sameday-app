@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AvatarPicker } from '@/components/AvatarPicker';
 import { AppText, Button, Card, Chip, ChipGroup, IconButton, Screen, Stepper, TextField } from '@/components/ui';
-import { Avatar, AVATAR_KINDS } from '@/components/avatars/Avatar';
-import type { AvatarKind, MemberRole } from '@/domain/types';
+import { Avatar } from '@/components/avatars/Avatar';
+import { suggestAvatar } from '@/components/avatars/library';
+import type { AvatarId, AvatarTone, MemberRole } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { ageOn, birthDateFromAge } from '@/utils/date';
@@ -17,11 +18,11 @@ export default function MemberEditor() {
   const members = data.family?.members ?? [];
   const existing = members.find((m) => m.id === id);
   const taken = members.filter((m) => m.id !== id).map((m) => m.avatar);
-  const firstFree = AVATAR_KINDS.find((k) => !taken.includes(k)) ?? 'star';
 
   const [firstName, setFirstName] = useState(existing?.firstName ?? '');
   const [age, setAge] = useState(existing ? ageOn(existing.birthDate) : 8);
-  const [avatar, setAvatar] = useState<AvatarKind>(existing?.avatar ?? firstFree);
+  const [avatar, setAvatar] = useState<AvatarId>(() => existing?.avatar ?? suggestAvatar(taken));
+  const [tone, setTone] = useState<AvatarTone | undefined>(existing?.avatarTone);
   const [role, setRole] = useState<MemberRole>(existing?.role ?? 'child');
 
   const canSave = firstName.trim().length > 0;
@@ -33,6 +34,7 @@ export default function MemberEditor() {
       firstName: firstName.trim(),
       birthDate: existing && ageOn(existing.birthDate) === age ? existing.birthDate : birthDateFromAge(age),
       avatar,
+      ...(tone ? { avatarTone: tone } : null),
       role,
     });
     router.back();
@@ -64,7 +66,7 @@ export default function MemberEditor() {
       </View>
 
       <View style={styles.preview}>
-        <Avatar kind={avatar} size={96} ring />
+        <Avatar member={{ avatar, avatarTone: tone, firstName }} size={96} ring />
         <AppText variant="heading">{firstName.trim() || ' '}</AppText>
       </View>
 
@@ -104,7 +106,19 @@ export default function MemberEditor() {
           <AppText variant="overline" color={colors.inkMuted}>
             {t('member.avatar')}
           </AppText>
-          <AvatarPicker value={avatar} onChange={setAvatar} taken={taken} />
+          <AppText variant="caption" color={colors.inkMuted}>
+            {t('member.avatarBody', { name: firstName.trim() || t('member.firstName').toLowerCase() })}
+          </AppText>
+          <AvatarPicker
+            firstName={firstName}
+            avatar={avatar}
+            tone={tone}
+            taken={taken}
+            onChange={(a, c) => {
+              setAvatar(a);
+              setTone(c);
+            }}
+          />
         </View>
       </Card>
     </Screen>
