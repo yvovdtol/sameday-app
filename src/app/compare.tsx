@@ -1,0 +1,208 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { Avatar } from '@/components/avatars/Avatar';
+import { FadeIn } from '@/components/FadeIn';
+import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { QUESTIONS_BY_ID } from '@/data/questions';
+import { entriesForQuestion, questionText } from '@/domain/questionEngine';
+import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { useApp } from '@/state/AppProvider';
+import { useToday } from '@/state/useToday';
+import { colors, radii, spacing } from '@/theme/tokens';
+import { ageOn, formatDate } from '@/utils/date';
+
+/** 7. Then and now – answers from now and a year ago side by side. */
+export default function CompareScreen() {
+  const { questionId } = useLocalSearchParams<{ questionId: string }>();
+  const { data, t, locale } = useApp();
+  const today = useToday();
+  const members = data.family?.members ?? [];
+  const question = QUESTIONS_BY_ID[questionId ?? ''];
+  const all = question ? entriesForQuestion(question.id, data.entries) : [];
+
+  // "Now" is tonight when this is tonight's question, otherwise the latest time it was asked.
+  const isTonight = question?.id === today.questionId;
+  const now: Entry | undefined = isTonight ? all.find((e) => e.date === today.today) : all[0];
+  const nowDate = now?.date ?? (isTonight ? today.today : undefined);
+  const earlier = all.filter((e) => !nowDate || e.date < nowDate);
+  const then = earlier[0];
+  const older = earlier.slice(1);
+
+  if (!question) {
+    return (
+      <Screen>
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  const answerFor = (e: Entry | undefined, id: string) => e?.answers.find((a) => a.memberId === id);
+  const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
+
+  return (
+    <Screen>
+      <View style={styles.topBar}>
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+        <AppText variant="label" color={colors.inkMuted}>
+          {t('compare.title')}
+        </AppText>
+        <View style={{ width: 44 }} />
+      </View>
+
+      <FadeIn index={0} style={{ gap: spacing.sm }}>
+        <AppText variant="overline" color={colors.terracotta}>
+          {t(`categories.${question.category}`)}
+        </AppText>
+        <AppText variant="question">{questionText(question, locale)}</AppText>
+      </FadeIn>
+
+      {then ? (
+        <>
+          <FadeIn index={1} style={styles.columnsHeader}>
+            <ColumnLabel title={t('compare.then')} date={formatDate(then.date, locale)} tone="then" />
+            <ColumnLabel
+              title={t('compare.now')}
+              date={nowDate ? formatDate(nowDate, locale) : '—'}
+              tone="now"
+            />
+          </FadeIn>
+
+          {rowMembers.map((m, i) => (
+            <FadeIn key={m.id} index={2 + i}>
+              <CompareRow
+                member={m}
+                then={answerFor(then, m.id)}
+                now={answerFor(now, m.id)}
+                nowAge={now ? undefined : ageOn(m.birthDate)}
+              />
+            </FadeIn>
+          ))}
+
+          {isTonight && !today.complete ? (
+            <FadeIn index={2 + rowMembers.length}>
+              <Button
+                label={today.started ? t('today.continueAnswering') : t('today.start')}
+                icon="arrowRight"
+                onPress={() => router.push('/answer')}
+              />
+            </FadeIn>
+          ) : null}
+        </>
+      ) : (
+        <FadeIn index={1}>
+          <Card tone="muted">
+            <AppText color={colors.inkSoft}>{t('compare.notEnough')}</AppText>
+          </Card>
+        </FadeIn>
+      )}
+
+      {older.length > 0 ? (
+        <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+          <AppText variant="overline" color={colors.inkMuted}>
+            {t('compare.older')}
+          </AppText>
+          {older.map((e) => (
+            <Card key={e.id} tone="muted" style={{ gap: spacing.sm }}>
+              <AppText variant="caption" color={colors.inkMuted}>
+                {formatDate(e.date, locale)}
+              </AppText>
+              {e.answers
+                .filter((a) => a.answer)
+                .map((a) => {
+                  const m = members.find((x) => x.id === a.memberId);
+                  return m ? (
+                    <AppText key={a.memberId} variant="body">
+                      <AppText variant="bodyStrong">{m.firstName}: </AppText>
+                      {a.answer}
+                    </AppText>
+                  ) : null;
+                })}
+            </Card>
+          ))}
+        </View>
+      ) : null}
+    </Screen>
+  );
+}
+
+function ColumnLabel({ title, date, tone }: { title: string; date: string; tone: 'then' | 'now' }) {
+  return (
+    <View style={[styles.columnLabel, tone === 'now' && { backgroundColor: colors.ink }]}>
+      <AppText variant="overline" color={tone === 'now' ? colors.ochre : colors.inkMuted}>
+        {title}
+      </AppText>
+      <AppText variant="caption" color={tone === 'now' ? colors.onAccent : colors.inkSoft} numberOfLines={1}>
+        {date}
+      </AppText>
+    </View>
+  );
+}
+
+function CompareRow({
+  member,
+  then,
+  now,
+  nowAge,
+}: {
+  member: FamilyMember;
+  then?: Answer;
+  now?: Answer;
+  nowAge?: number;
+}) {
+  const { t } = useApp();
+  const ageThen = then?.ageAtAnswer;
+  const ageNow = now?.ageAtAnswer ?? nowAge;
+  return (
+    <Card style={{ gap: spacing.md, padding: spacing.lg }}>
+      <View style={styles.memberRow}>
+        <Avatar kind={member.avatar} size={36} />
+        <AppText variant="bodyStrong" style={{ flex: 1 }}>
+          {member.firstName}
+        </AppText>
+        {ageThen !== undefined && ageNow !== undefined ? (
+          <View style={styles.agePill}>
+            <AppText variant="caption" color={colors.inkSoft}>
+              {t('compare.ageThenNow', { then: ageThen, now: ageNow })}
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+      <View style={styles.columns}>
+        <View style={[styles.cell, styles.cellThen]}>
+          <AppText variant="quote" color={then?.answer ? colors.inkSoft : colors.inkFaint}>
+            {then?.answer ? `“${then.answer}”` : t('compare.noAnswer')}
+          </AppText>
+        </View>
+        <View style={[styles.cell, styles.cellNow]}>
+          <AppText variant="quote" color={now?.answer ? colors.ink : colors.inkFaint}>
+            {now?.answer ? `“${now.answer}”` : t('compare.noAnswer')}
+          </AppText>
+        </View>
+      </View>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  columnsHeader: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
+  columnLabel: {
+    flex: 1,
+    backgroundColor: colors.backgroundDeep,
+    borderRadius: radii.md,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    gap: 2,
+  },
+  memberRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  agePill: {
+    backgroundColor: colors.ochreSoft,
+    borderRadius: radii.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  columns: { flexDirection: 'row', gap: spacing.sm },
+  cell: { flex: 1, borderRadius: radii.md, padding: spacing.md, minHeight: 72 },
+  cellThen: { backgroundColor: colors.surfaceMuted },
+  cellNow: { backgroundColor: colors.terracottaSoft },
+});

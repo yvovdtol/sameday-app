@@ -1,0 +1,80 @@
+import type { Locale } from '@/domain/types';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Local calendar date as yyyy-mm-dd (no timezone shifts). */
+export function toISODate(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function fromISODate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+export function todayISO(): string {
+  return toISODate(new Date());
+}
+
+export function addDays(iso: string, days: number): string {
+  const d = fromISODate(iso);
+  d.setDate(d.getDate() + days);
+  return toISODate(d);
+}
+
+export function addYears(iso: string, years: number): string {
+  const d = fromISODate(iso);
+  d.setFullYear(d.getFullYear() + years);
+  return toISODate(d);
+}
+
+export function daysBetween(fromIso: string, toIso: string): number {
+  const ms = fromISODate(toIso).getTime() - fromISODate(fromIso).getTime();
+  return Math.round(ms / 86_400_000);
+}
+
+/** Whole years between birthDate and `on` (defaults to today). */
+export function ageOn(birthDate: string, on: string = todayISO()): number {
+  const b = fromISODate(birthDate);
+  const o = fromISODate(on);
+  let age = o.getFullYear() - b.getFullYear();
+  const beforeBirthday =
+    o.getMonth() < b.getMonth() || (o.getMonth() === b.getMonth() && o.getDate() < b.getDate());
+  if (beforeBirthday) age -= 1;
+  return Math.max(0, age);
+}
+
+/**
+ * Onboarding only asks for an age. We store an approximate birth date
+ * (mid-year) so ages keep growing naturally over the years.
+ */
+export function birthDateFromAge(age: number, on: string = todayISO()): string {
+  const o = fromISODate(on);
+  const candidate = new Date(o.getFullYear() - age, 6, 1);
+  // Make sure the computed age matches what the parent entered.
+  if (ageOn(toISODate(candidate), on) !== age) candidate.setFullYear(candidate.getFullYear() - 1);
+  return toISODate(candidate);
+}
+
+const localeTag: Record<Locale, string> = { nl: 'nl-NL', en: 'en-GB' };
+
+export function formatDate(
+  iso: string,
+  locale: Locale,
+  opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' },
+): string {
+  try {
+    return new Intl.DateTimeFormat(localeTag[locale], opts).format(fromISODate(iso));
+  } catch {
+    return iso;
+  }
+}
+
+export function formatWeekday(iso: string, locale: Locale): string {
+  return formatDate(iso, locale, { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+/** Deterministic number for a date, used to rotate questions & speaking order. */
+export function dayNumber(iso: string): number {
+  return Math.floor(fromISODate(iso).getTime() / 86_400_000);
+}

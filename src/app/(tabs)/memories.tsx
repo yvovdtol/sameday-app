@@ -1,0 +1,221 @@
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { ScrollView, SectionList, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Avatar } from '@/components/avatars/Avatar';
+import { FadeIn } from '@/components/FadeIn';
+import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
+import { QUESTIONS_BY_ID } from '@/data/questions';
+import { entriesForQuestion, questionText } from '@/domain/questionEngine';
+import type { Entry, FamilyMember } from '@/domain/types';
+import { useApp } from '@/state/AppProvider';
+import { colors, radii, spacing } from '@/theme/tokens';
+import { addYears, formatDate, todayISO } from '@/utils/date';
+
+/** 6. Memories – read back earlier answers. */
+export default function MemoriesScreen() {
+  const insets = useSafeAreaInsets();
+  const { data, t, locale } = useApp();
+  const members = data.family?.members ?? [];
+  const [filter, setFilter] = useState<string | null>(null);
+
+  const sorted = useMemo(
+    () =>
+      [...data.entries]
+        .filter((e) => e.answers.some((a) => a.answer || a.highlight))
+        .sort((a, b) => (a.date < b.date ? 1 : -1)),
+    [data.entries],
+  );
+
+  const sections = useMemo(() => {
+    const visible = filter
+      ? sorted.filter((e) => e.answers.some((a) => a.memberId === filter && (a.answer || a.highlight)))
+      : sorted;
+    const groups = new Map<string, Entry[]>();
+    for (const e of visible) {
+      const key = e.date.slice(0, 7);
+      groups.set(key, [...(groups.get(key) ?? []), e]);
+    }
+    return [...groups.entries()].map(([key, items]) => ({
+      title: formatDate(`${key}-01`, locale, { month: 'long', year: 'numeric' }),
+      data: items,
+    }));
+  }, [sorted, filter, locale]);
+
+  const onThisDay = data.entries.find((e) => e.date === addYears(todayISO(), -1));
+
+  const header = (
+    <View style={{ gap: spacing.lg, paddingBottom: spacing.sm }}>
+      <FadeIn index={0} style={{ gap: 4 }}>
+        <AppText variant="title">{t('memories.title')}</AppText>
+        <AppText color={colors.inkMuted}>{t('memories.subtitle', { count: sorted.length })}</AppText>
+      </FadeIn>
+
+      {onThisDay && QUESTIONS_BY_ID[onThisDay.questionId] ? (
+        <FadeIn index={1}>
+          <Card
+            tone="ink"
+            onPress={() => router.push({ pathname: '/compare', params: { questionId: onThisDay.questionId } })}
+            accessibilityLabel={t('memories.onThisDay')}
+            style={{ gap: spacing.sm }}
+          >
+            <View style={styles.rowBetween}>
+              <AppText variant="overline" color={colors.ochre}>
+                {t('memories.onThisDay')} · {formatDate(onThisDay.date, locale, { year: 'numeric' })}
+              </AppText>
+              <Icon name="compare" size={18} color={colors.ochre} />
+            </View>
+            <AppText variant="caption" color={colors.inkFaint}>
+              {t('memories.onThisDayBody')}
+            </AppText>
+            <AppText variant="heading" color={colors.onAccent}>
+              {questionText(QUESTIONS_BY_ID[onThisDay.questionId], locale)}
+            </AppText>
+            <View style={{ flexDirection: 'row', gap: 4, marginTop: spacing.xs }}>
+              {onThisDay.answers.map((a) => {
+                const m = members.find((x) => x.id === a.memberId);
+                return m ? <Avatar key={m.id} kind={m.avatar} size={26} /> : null;
+              })}
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
+
+      <FadeIn index={2}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
+          <Chip label={t('memories.all')} selected={filter === null} onPress={() => setFilter(null)} />
+          {members.map((m) => (
+            <Chip
+              key={m.id}
+              label={m.firstName}
+              selected={filter === m.id}
+              onPress={() => setFilter(filter === m.id ? null : m.id)}
+              leading={<Avatar kind={m.avatar} size={22} />}
+            />
+          ))}
+        </ScrollView>
+      </FadeIn>
+    </View>
+  );
+
+  return (
+    <SectionList
+      style={{ flex: 1, backgroundColor: colors.background }}
+      contentContainerStyle={{
+        paddingTop: insets.top + spacing.md,
+        paddingHorizontal: spacing.xl,
+        paddingBottom: spacing.xxl,
+      }}
+      sections={sections}
+      keyExtractor={(e) => e.id}
+      ListHeaderComponent={header}
+      stickySectionHeadersEnabled={false}
+      showsVerticalScrollIndicator={false}
+      renderSectionHeader={({ section }) => (
+        <AppText variant="overline" color={colors.inkMuted} style={styles.sectionHeader}>
+          {section.title}
+        </AppText>
+      )}
+      ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
+      ListEmptyComponent={
+        <AppText color={colors.inkMuted} style={{ marginTop: spacing.xl }}>
+          {t('memories.empty')}
+        </AppText>
+      }
+      renderItem={({ item }) => (
+        <MemoryCard entry={item} members={members} filter={filter} timesAsked={entriesForQuestion(item.questionId, data.entries).length} />
+      )}
+    />
+  );
+}
+
+function MemoryCard({
+  entry,
+  members,
+  filter,
+  timesAsked,
+}: {
+  entry: Entry;
+  members: FamilyMember[];
+  filter: string | null;
+  timesAsked: number;
+}) {
+  const { t, locale } = useApp();
+  const q = QUESTIONS_BY_ID[entry.questionId];
+  const answers = entry.answers.filter((a) => (a.answer || a.highlight) && (!filter || a.memberId === filter));
+
+  return (
+    <Card style={{ gap: spacing.md }}>
+      <View style={styles.rowBetween}>
+        <AppText variant="caption" color={colors.inkMuted}>
+          {formatDate(entry.date, locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
+        </AppText>
+        {q ? (
+          <AppText variant="caption" color={colors.inkMuted}>
+            {t(`categories.${q.category}`)}
+          </AppText>
+        ) : null}
+      </View>
+      {q ? <AppText variant="heading">{questionText(q, locale)}</AppText> : null}
+
+      <View style={{ gap: spacing.md }}>
+        {answers.map((a) => {
+          const m = members.find((x) => x.id === a.memberId);
+          if (!m) return null;
+          return (
+            <View key={a.memberId} style={styles.answerRow}>
+              <Avatar kind={m.avatar} size={32} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <AppText variant="label">
+                  {m.firstName}{' '}
+                  <AppText variant="caption" color={colors.inkFaint}>
+                    {t('common.yearsShort', { age: a.ageAtAnswer })}
+                  </AppText>
+                </AppText>
+                {a.answer ? <AppText variant="quote">“{a.answer}”</AppText> : null}
+                {a.highlight ? (
+                  <View style={styles.highlight}>
+                    <Icon name="sparkle" size={12} color={colors.sage} />
+                    <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
+                      {a.highlight}
+                    </AppText>
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          );
+        })}
+      </View>
+
+      {timesAsked > 1 ? (
+        <PressableScale
+          onPress={() => router.push({ pathname: '/compare', params: { questionId: entry.questionId } })}
+          style={styles.compareLink}
+          accessibilityLabel={t('memories.compare')}
+        >
+          <Icon name="compare" size={16} color={colors.terracotta} />
+          <AppText variant="label" color={colors.terracotta}>
+            {t('memories.askedTimes', { count: timesAsked })} · {t('memories.compare')}
+          </AppText>
+        </PressableScale>
+      ) : null}
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sectionHeader: { marginTop: spacing.lg, marginBottom: spacing.sm },
+  answerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  highlight: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  compareLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.terracottaSoft,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: radii.pill,
+  },
+});
