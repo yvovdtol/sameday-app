@@ -284,7 +284,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!entry) return;
         const next: Entry = { ...entry };
         // Anonymous totals per question only (see services/feedback.ts).
-        void queueFeedback(entry.questionId, feedbackDelta(entry.feedback, feedback), cur.settings.shareFeedback !== false);
+        void queueFeedback(entry.questionId, feedbackDelta(entry.feedback, feedback), cur.settings.shareFeedback === true);
         if (feedback) next.feedback = feedback;
         else delete next.feedback;
         commit({ ...cur, entries: cur.entries.map((e) => (e.id === entryId ? next : e)) });

@@ -6,7 +6,7 @@
 
 | Controle | Commando | Wat het dekt |
 |----------|----------|--------------|
-| Unittests | `npm test` | Vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), snelheid bij 7.300 antwoorden |
+| Unittests | `npm test` | Opslag (ook onleesbare gegevens), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), snelheid bij 7.300 antwoorden |
 | Typen | `npx tsc --noEmit` | Hele app |
 | Lint | `npx expo lint` | Hele app |
 | Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |
@@ -61,3 +61,32 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
   - screenshots zonder echte gezinsgegevens.
 - [ ] **Downloadlink:** pas na publicatie in `src/config/links.ts`.
 - [ ] **Ontwikkeltest:** controleren dat `EXPO_PUBLIC_DEV_TOOLS` niet in de productiebuild staat, zodat de tijdreis-kaart niet in de publieke app zit.
+
+## Wat Expo Go niet (volledig) kan testen
+
+De preview draait in Expo Go. Daarin zitten alleen de standaardmodules van Expo, met het icoon en de instellingen van Expo Go zelf. Een eigen app-build (`eas build --profile preview`) is nodig voor:
+
+| Onderdeel | In Expo Go | Waarom een eigen build |
+|-----------|------------|------------------------|
+| App-icoon, naam, opstartscherm | Toont Expo Go | Alleen in een eigen build zie je het SameDay-icoon en -opstartscherm |
+| Meldingen | Lokale meldingen werken | Eigen meldingskleur en -kanaal (`app.json`), en het gedrag na het herstarten van de telefoon, zijn alleen echt te testen in een eigen build. Pushmeldingen werken niet in Expo Go (Android) |
+| Links naar de app (`sameday://`) | Niet betrouwbaar | Het eigen schema bestaat alleen in een eigen build |
+| Inloggen met Apple/Google (later) | Niet mogelijk | Vereist een eigen build en bundle-ID |
+| Opslag van sessietokens in de Keychain | Werkt, maar in de ruimte van Expo Go | Echte isolatie alleen in een eigen build |
+| Gegevensbehoud | Gedeeld met Expo Go; verwijderen van Expo Go wist alles | Een eigen build heeft eigen opslag |
+| Prestaties | Ontwikkelmodus, trager | Productiebuild is representatief |
+
+## Bèta met testgezinnen (voorbereiding)
+
+1. **Vóór de bèta:**
+   - de controlelijst hierboven;
+   - de databasecontrole in `docs/PRIVACY-EN-JURIDISCH.md`;
+   - de conceptteksten juridisch laten nakijken. Een bèta met echte gezinsgegevens valt ook onder de AVG.
+2. **Builds:**
+   - `eas build --profile preview --platform all` maakt een interne build (`preview`-kanaal);
+   - iOS via TestFlight vraagt een Apple Developer-account (€ 99/jaar), Android via interne tests in Google Play (eenmalig $ 25).
+3. **Testgezinnen:**
+   - 5–10 gezinnen met verschillende samenstellingen, leeftijden en talen;
+   - een korte uitleg, een feedbackkanaal (bijvoorbeeld een formulier) en de afspraak dat het een testversie is.
+4. **Ontwikkeltest uit:** de bèta- en productiebuilds zonder `EXPO_PUBLIC_DEV_TOOLS`.
+5. **Updates:** kleine fixes via `eas update` op het kanaal van de build; nieuwe native modules vragen een nieuwe build.

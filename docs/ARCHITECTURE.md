@@ -60,7 +60,7 @@ Alle animaties komen uit `src/theme/motion.ts`: alleen fades en crossfades (≈ 
 
 ## Supabase activeren
 
-1. Maak een Supabase-project aan en voer de migraties in `supabase/migrations/` op volgorde uit (`0001` t/m `0005`), via de SQL-editor of `supabase db push`. `0003` is puur aanvullend: een nieuwe tabel `highlights` (met RLS), eenmalig gevuld uit `answers.highlight` met `on conflict do nothing`; er wordt niets verwijderd, zodat oudere app-versies blijven werken. `0005` brengt het schema gelijk met het huidige datamodel (`families.meta`, gearchiveerde leden, favorieten, afwezigen, duimpjes) en zorgt dat het verwijderen van één gezinslid nooit antwoorden of hoogtepunten meeneemt. **Nog nooit op een echt project uitgevoerd: eerst testen op een staging-project.**
+1. Maak een Supabase-project aan en voer de migraties in `supabase/migrations/` op volgorde uit (`0001` t/m `0006`), via de SQL-editor of `supabase db push`. `0003` is puur aanvullend: een nieuwe tabel `highlights` (met RLS), eenmalig gevuld uit `answers.highlight` met `on conflict do nothing`; er wordt niets verwijderd, zodat oudere app-versies blijven werken. `0005` brengt het schema gelijk met het huidige datamodel (`families.meta`, gearchiveerde leden, favorieten, afwezigen, duimpjes) en zorgt dat het verwijderen van één gezinslid nooit antwoorden of hoogtepunten meeneemt. **Nog nooit op een echt project uitgevoerd: eerst testen op een staging-project.**
 2. Kopieer `.env.example` naar `.env.local` en vul `EXPO_PUBLIC_SUPABASE_URL` en `EXPO_PUBLIC_SUPABASE_ANON_KEY` in.
 3. Bouw de inlogschermen (bijv. e-mail met magic link of Sign in with Apple/Google) met `getSupabase().auth`.
 4. Zet `USE_SUPABASE = true` in `src/services/repositories/index.ts`.

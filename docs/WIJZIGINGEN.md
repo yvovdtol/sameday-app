@@ -6,6 +6,17 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Privacy en voorbereiding op de bèta
+- **Wat:**
+  - "Help de vragen verbeteren" (anonieme duimpjes-totalen) staat nu standaard uit. Bestaande installaties zijn eenmalig teruggezet; er werd nog nooit iets verstuurd.
+  - Engels is de standaardtaal; de toesteltaal wordt voorgesteld.
+  - Databasemigratie `0006` (concept): strengere scheiding tussen gezinnen en een functie om een account te verwijderen.
+  - Nieuw: `docs/PRIVACY-EN-JURIDISCH.md` (privacy- en juridische eisen per markt) en de bèta-voorbereiding in `docs/TESTPLAN.md`.
+  - Bijzondere momenten (feestdagthema's, verjaardagsfelicitatie, Nieuwjaar en voornemens, kwartaal- en jaarterugblik) staan gepland voor versie 1.1/1.2 in `docs/ROADMAP.md`.
+- **Gevolg voor social media:**
+  - Bijzondere momenten en feestdagthema's zijn **nog niet beschikbaar**.
+  - Maak geen privacyclaims buiten wat in `docs/PRIVACY-EN-JURIDISCH.md` als ✅ staat. Ook "veilig in de cloud" of "versleuteld" mag niet: er is nog geen cloud en de lokale opslag is niet versleuteld.
+
 ## 2026-12-09 – Oude tafelillustratie vervangen door het logo
 - **Wat:**
   - De oude tafelillustratie (`TableScene`: een ovale tafel met vijf stoelen) stond nog onder Herinneringen, Mijn gezin, de onboarding, het jaaroverzicht en op de deelkaart. Overal staat nu het officiële beeldmerk.

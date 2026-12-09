@@ -16,7 +16,7 @@
 | Functie | Status | Toelichting |
 |--------|--------|-------------|
 | Platforms | ✅ | iOS en Android (React Native + Expo SDK 58), en een webversie voor ontwikkeling |
-| Talen | ✅ | 8 talen (nl, en, de, fr, es, it, pt, tr), inclusief alle vragen en vervolgvragen; enkelvoud en meervoud kloppen per taal |
+| Talen | ✅ | 8 talen (nl, en, de, fr, es, it, pt, tr), inclusief alle vragen en vervolgvragen; enkelvoud en meervoud kloppen per taal. Engels is de standaard- en terugvaltaal; de toesteltaal wordt voorgesteld en is altijd te wijzigen. Datums en tijden volgen taal en land |
 | Landen en feestdagen | ✅ | 33 landen, 21 feestdagen; het gezin kiest zelf zijn tradities (nooit afgeleid uit het land) |
 | Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
 | Opslag | ✅ | Alleen lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
@@ -51,7 +51,7 @@
 | Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |
 | Ontwikkeltest terugkerende vragen | 🟡 | Alleen in de ontwikkelomgeving en in test-updates: "tijdreizen" naar een halfjaar of jaar later. Niet in de publieke app |
 | Duimpjes op vragen | ✅ | Optioneel en wijzigbaar. Ze sturen de vraagkeuze een beetje bij, zonder categorieën uit te zetten |
-| Anonieme vraagstatistiek | 🟡 | Alleen totalen per vraag, uit te zetten; wordt pas verstuurd als de cloud actief is. ⛔ niet juridisch gecontroleerd |
+| Anonieme vraagstatistiek | 🟡 | Alleen totalen per vraag. Standaard uit (opt-in); wordt pas verstuurd als de cloud actief is. ⛔ niet juridisch gecontroleerd |
 
 ## Herinneringen en Mijn gezin
 

@@ -46,6 +46,9 @@ export const CATEGORIES: QuestionCategory[] = [
 
 /** Categories added in catalog version 2: switched on once for existing families. */
 export const CATALOG_VERSION = 2;
+
+/** Version of the privacy defaults; 1 = optional sharing is opt-in. */
+export const PRIVACY_VERSION = 1;
 export const NEW_IN_V2: QuestionCategory[] = ['humor', 'dilemmas', 'favorites', 'knowing', 'world', 'statements', 'special'];
 
 /** Categories that hold questions for specific days instead of the rotation. */

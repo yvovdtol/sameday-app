@@ -1,5 +1,5 @@
 import { isKnownCountry } from '@/content/countries';
-import { CATALOG_VERSION, CATEGORIES, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, TRADITIONS } from '@/domain/options';
+import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, TRADITIONS } from '@/domain/options';
 import type { AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
 import { DEFAULT_SETTINGS } from './demoFamily';
@@ -46,7 +46,10 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     days,
     resurfaceAfter: rest.resurfaceAfter === 'halfYear' ? 'halfYear' : 'year',
     notifications: !!rest.notifications,
-    shareFeedback: rest.shareFeedback !== false,
+    // Since privacy version 1 sharing is opt-in. Nothing was ever sent before
+    // (the cloud was never active), so earlier "on by default" values are reset once.
+    shareFeedback: (rest.privacyVersion ?? 0) >= PRIVACY_VERSION ? rest.shareFeedback === true : false,
+    privacyVersion: PRIVACY_VERSION,
     catalogVersion: CATALOG_VERSION,
   };
 

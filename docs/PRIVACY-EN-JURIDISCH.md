@@ -1,0 +1,87 @@
+# Privacy, beveiliging en juridische eisen
+
+> **Concept, geen juridisch advies.** Dit document brengt in kaart wat er nodig is voor een internationale lancering. Een jurist met kennis van privacyrecht en kinderen moet het controleren voordat iets hiervan als definitief wordt gepresenteerd. Stand: 9 december 2026.
+
+## 1. Welke gegevens SameDay verwerkt
+
+| Gegeven | Van wie | Waarom nodig | Waar nu |
+|---------|---------|--------------|---------|
+| Gezinsnaam | gezin | herkenning in de app | toestel |
+| Voornaam | volwassenen en kinderen | beurten en herinneringen | toestel |
+| Geschatte leeftijd (referentiedatum, geen geboortedatum) | volwassenen en kinderen | vragen passend bij leeftijd | toestel |
+| Pictogram en kleur | volwassenen en kinderen | herkenning | toestel |
+| Antwoorden en hoogtepunten (vrije tekst) | volwassenen en kinderen | de kern van de app | toestel |
+| Verjaardag (alleen dag en maand) | optioneel | verjaardagsvraag | toestel |
+| Instellingen (taal, land, tradities, vraagdagen, herinneringstijd) | gezin | werking | toestel |
+| Duimpjes per vraag | gezin | vraagkeuze; anonieme totalen alleen met toestemming | toestel; totalen nog nooit verstuurd |
+
+**Niet verwerkt:**
+- e-mail (pas bij een account), achternaam, foto's, locatie;
+- advertentie-ID's, tracking of analytics.
+
+**Gevoelig:**
+- Vrije tekst kan gevoelige informatie bevatten (gezondheid, geloof, gevoelens).
+- Feestdagtradities kunnen een religieuze overtuiging verraden. Dat is een bijzonder persoonsgegeven onder de AVG, art. 9.
+- Dit telt mee bij de risicoanalyse (DPIA).
+
+## 2. Stand van de beveiliging (gecontroleerd in de code)
+
+| Onderwerp | Stand | Toelichting |
+|-----------|-------|-------------|
+| Authenticatie | ⛔ niet gebouwd | Voorstel: Supabase Auth met e-mail (magic link) en Sign in with Apple/Google, alleen voor ouders. Sessietokens in de Keychain/Keystore (`expo-secure-store`, al voorbereid) |
+| Scheiding tussen gezinnen | 🟡 voorbereid | Row Level Security op alle tabellen (`0001`–`0005`). `0006` voegt samengestelde sleutels toe, zodat een rij nooit naar een avond of gezinslid van een ander gezin kan wijzen. Nog niet getest op een echt project |
+| Opslag op het toestel | 🟡 | AsyncStorage, **niet versleuteld**. Voldoende voor een test met fictieve gegevens, niet voor echte gezinnen. Aanbeveling vóór de bèta: gegevens versleutelen met een sleutel uit `expo-secure-store`, of vertrouwen op versleuteling van het besturingssysteem en dat zo vermelden |
+| Onleesbare opslag | ✅ | Wordt bewaard als kopie (`sameday:data:v1:unreadable`) en gemeld; nooit overschreven (getest) |
+| API-sleutels | ✅ | Alleen de publieke *anon key* hoort in de app (via `EXPO_PUBLIC_…`). `.env` staat in `.gitignore`; er staan geen sleutels in de repository (gecontroleerd). De *service-role key* komt nooit in de app. Het Expo-token staat alleen als netwerkgeheim in de cloudomgeving |
+| Minimale gegevens | ✅ | Geschatte leeftijd in plaats van een geboortedatum; verjaardag zonder jaar; geen achternaam of foto's |
+| Exporteren | ✅ | JSON en leesbare tekst (getest) |
+| Verwijderen | 🟡 | Alles op het toestel: ✅. Account en cloud: `delete_my_account()` in `0006` is voorbereid, maar niet getest |
+| Optioneel delen | ✅ | Anonieme duimpjes-totalen staan **standaard uit** (opt-in). Bestaande installaties zijn eenmalig teruggezet; er werd nog nooit iets verstuurd |
+| Meldingen | ✅ | Lokaal, zonder namen of antwoorden (getest per taal) |
+| Delen van vragen | ✅ | Alleen de vraag, nooit antwoorden of namen (getest) |
+| Marketing | ✅ | Geen gebruikersgegevens in marketing. De Social Media Manager leest alleen `brand/`, `docs/` en de generieke vragenbibliotheek; daarin staan geen gezinsgegevens |
+
+### Controle database (vóór de bèta, op een staging-project)
+- [ ] Twee testgezinnen aanmaken en met elk account proberen de rijen van het andere gezin te lezen, wijzigen en verwijderen. Dat moet steeds mislukken.
+- [ ] Een antwoord invoegen met een `entry_id` van het andere gezin. `0006` moet dat weigeren.
+- [ ] Eén gezinslid met herinneringen verwijderen moet geweigerd worden. Het hele gezin verwijderen moet slagen.
+- [ ] `delete_my_account()`: daarna zijn er geen rijen meer, de inlog werkt niet meer, en een medebeheerder van een ander gezin behoudt diens gezin.
+- [ ] Back-ups: hoe lang bewaart Supabase back-ups na verwijdering? Vermeld dat in de privacyverklaring.
+- [ ] Datalocatie: kies een EU-regio (bijvoorbeeld Frankfurt) voor Europese gezinnen.
+
+## 3. Juridische vereisten per markt (in kaart, niet gecontroleerd)
+
+| Markt / regel | Wat het vraagt (globaal) | Gevolg voor SameDay |
+|---------------|--------------------------|---------------------|
+| **EU / EER – AVG (GDPR)** | Grondslag, informatieplicht, rechten van betrokkenen (inzage, export, verwijdering), privacy by default, verwerkersovereenkomsten, mogelijk een DPIA | Grondslag: overeenkomst (de dienst) en toestemming voor optionele zaken. DPIA aanbevolen (kinderen, vrije tekst, religie). Verwerkersovereenkomsten met Supabase en Expo. Privacyverklaring in alle talen |
+| **AVG art. 8 (kinderen)** | Toestemming van ouders bij kinderen onder 13–16 jaar (verschilt per land) | Kinderen hebben geen account; een ouder voert alles in. Vastleggen dat de ouder het account beheert en instemt namens het gezin |
+| **AVG art. 9** | Bijzondere persoonsgegevens alleen met uitdrukkelijke toestemming | Tradities en vrije tekst: uitdrukkelijke toestemming vragen, of uitleggen dat dit optioneel is |
+| **VK – UK GDPR en Age Appropriate Design Code** | Hoge privacy-standaard voor diensten die kinderen kunnen gebruiken | Standaard uit, geen profilering, duidelijke taal: past bij het ontwerp. Laten toetsen |
+| **VS – COPPA** | Verifieerbare toestemming van ouders bij gegevens van kinderen onder 13 | Laten beoordelen of SameDay onder COPPA valt (de app wordt door ouders bediend, maar bevat antwoorden van kinderen). Eventueel ouderverificatie bij het aanmaken van een account |
+| **VS – CCPA/CPRA en staatswetten** | Informatie, inzage, verwijdering, geen verkoop van gegevens | Geen verkoop of tracking; vermelden in de privacyverklaring |
+| **Brazilië – LGPD** (pt) | Vergelijkbaar met de AVG; toestemming van ouders voor kinderen | Meenemen in de privacyverklaring |
+| **Turkije – KVKK** (tr) | Informatieplicht, uitdrukkelijke toestemming, regels voor doorgifte naar het buitenland | Doorgifte naar de EU-regio laten toetsen |
+| **Apple App Store** | Privacy-labels, verplichte accountverwijdering in de app, een privacybeleid-URL, Sign in with Apple bij inloggen via andere diensten, regels voor de Kids Category | Labels invullen. Accountverwijdering is voorbereid (`0006`). Sign in with Apple aanbieden als Google-login er komt. Niet in de Kids Category (bedoeld voor kinderen alleen) |
+| **Google Play** | Data safety-formulier, beleid voor gezinnen bij doelgroep kinderen, accountverwijdering ook via een weblink | Data safety invullen; doelgroep "volwassenen/ouders" kiezen en laten toetsen; een webpagina om het verwijderen van een account aan te vragen |
+| **ePrivacy / meldingen** | Toestemming voor meldingen | Al geregeld: meldingen staan standaard uit en de app vraagt pas om toestemming als een ouder ze aanzet |
+
+## 4. Benodigde documenten en toestemmingen
+
+- [ ] **Privacyverklaring**, definitief, in 8 talen, ook online (URL voor de stores). Er is een concept in de app (gemarkeerd).
+- [ ] **Gebruiksvoorwaarden**, definitief, met de verantwoordelijke organisatie en contactgegevens. Er is een concept in de app.
+- [ ] **Toestemmingsmomenten:**
+  - bij het aanmaken van een account (voorwaarden en privacy);
+  - bij het optioneel delen (al aanwezig);
+  - bij meldingen (al aanwezig);
+  - bij bijzondere persoonsgegevens (tradities), nog te ontwerpen.
+- [ ] **Verwerkersovereenkomsten** met Supabase en Expo (EAS Update). Kies EU-hosting waar mogelijk.
+- [ ] **DPIA** (risicoanalyse), aanbevolen.
+- [ ] **Verwerkingsregister** (AVG art. 30).
+- [ ] **Procedure voor datalekken** (melden binnen 72 uur) en een contactadres voor privacyvragen.
+- [ ] **Bewaartermijnen**, inclusief back-ups.
+- [ ] **Store-formulieren:** Apple-privacylabels, Google Data safety, leeftijdsclassificatie.
+
+## 5. Niet doen
+- Geen persoonlijke antwoorden, namen of hoogtepunten gebruiken voor marketing, training of statistiek.
+- Geen privacy- of veiligheidsclaims in de app of op social media die hier niet als ✅ staan.
+- Conceptteksten niet als definitief of gecontroleerd presenteren.

@@ -244,7 +244,7 @@ export default function SettingsScreen() {
                 </AppText>
               </View>
               <Switch
-                value={s.shareFeedback !== false}
+                value={s.shareFeedback === true}
                 onValueChange={(v) => {
                   actions.updateSettings({ shareFeedback: v });
                   if (!v) void clearFeedbackOutbox();
