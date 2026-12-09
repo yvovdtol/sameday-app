@@ -7,6 +7,7 @@ import { hasMemories } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { createRepository } from '@/services/repositories';
 import { syncReminders } from '@/services/reminders';
+import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
 import { ageOn, dateLocaleTag, todayISO } from '@/utils/date';
 
@@ -305,7 +306,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const { locale, country } = data.settings;
-  const t = useMemo(() => createTranslator(locale), [locale]);
+  const t = useMemo(() => {
+    setTextLocale(locale);
+    return createTranslator(locale);
+  }, [locale]);
   const dateLocale = dateLocaleTag(locale, country);
   const dismissError = useCallback(() => setError(null), []);
   // Keep the local reminders in step with the settings (never asks for permission).

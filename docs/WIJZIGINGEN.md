@@ -15,6 +15,8 @@
   - Instellingen met inklapbare secties; gearchiveerde gezinsleden terugzetten; jaarlijkse leeftijdscheck.
   - Exporteren (bestand of tekst) en "Alle gegevens verwijderen" met een apart bevestigingsscherm.
   - Conceptteksten voor privacyverklaring en voorwaarden, gemarkeerd als niet juridisch gecontroleerd.
+  - Kopjes in hoofdletters volgen nu de taal (Turks: "TARİH" in plaats van "TARIH").
+  - Testplan voor publicatie: `docs/TESTPLAN.md`.
 - **Gevolg voor social media:**
   - De nieuwe pictogrammen mogen gebruikt worden.
   - Bijzondere dagen, export en de inklapbare instellingen mogen genoemd worden.
