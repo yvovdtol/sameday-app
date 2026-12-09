@@ -200,7 +200,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const existing = cur.highlights.find((h) => h.date === date && h.memberId === m.id);
           // Unchanged text keeps its original language.
           const locale = existing && existing.text === text ? existing.locale : cur.settings.locale;
-          return [{ date, memberId: m.id, text, ageAtHighlight: ageOn(m.birthDate, date), ...(locale ? { locale } : null) }];
+          // A favourite stays a favourite, and the age on that day never changes.
+          return [
+            {
+              date,
+              memberId: m.id,
+              text,
+              ageAtHighlight: existing?.ageAtHighlight ?? ageOn(m.birthDate, date),
+              ...(locale ? { locale } : null),
+              ...(existing?.favorite ? { favorite: true } : null),
+            },
+          ];
         });
         const highlights = [...cur.highlights.filter((h) => h.date !== date), ...day];
         commit({ ...cur, highlights });

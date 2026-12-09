@@ -7,7 +7,8 @@ import { Avatar } from '@/components/avatars/Avatar';
 import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
-import { followUpsFor, questionText, speakingOrder } from '@/domain/questionEngine';
+import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
+import { revealSubtitle } from '@/domain/reveal';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { useApp } from '@/state/AppProvider';
@@ -80,6 +81,12 @@ export default function AnswerScreen() {
   const isLast = answeredCount + 1 >= order.length;
 
   const close = () => router.back();
+  // A question the family answered before: the old answers stay hidden until
+  // everyone has answered (or was skipped) tonight, then they are revealed.
+  const returning = useMemo(
+    () => latestEntryFor(question.id, data.entries.filter((e) => e.answers.some((a) => a.answer)), today.today),
+    [question.id, data.entries, today.today],
+  );
 
   const begin = () => {
     const created: Entry = entry ?? {
@@ -269,12 +276,25 @@ export default function AnswerScreen() {
                 <SparkleCluster scale={0.9} style={styles.doneSparkles} />
                 <HeartTrail scale={0.55} style={styles.doneTrail} />
               </View>
-              <AppText variant="title" align="center">
-                {t('answer.savedTitle')}
-              </AppText>
-              <AppText color={colors.inkSoft} align="center" style={{ maxWidth: 300 }}>
-                {t('answer.savedBody')}
-              </AppText>
+              {returning ? (
+                <>
+                  <AppText variant="title" align="center">
+                    {t('reveal.title')}
+                  </AppText>
+                  <AppText color={colors.inkSoft} align="center" style={{ maxWidth: 300 }}>
+                    {revealSubtitle(t, returning.date, today.today)}
+                  </AppText>
+                </>
+              ) : (
+                <>
+                  <AppText variant="title" align="center">
+                    {t('answer.savedTitle')}
+                  </AppText>
+                  <AppText color={colors.inkSoft} align="center" style={{ maxWidth: 300 }}>
+                    {t(data.settings.resurfaceAfter === 'halfYear' ? 'answer.savedBodyHalfYear' : 'answer.savedBody')}
+                  </AppText>
+                </>
+              )}
               {entry ? (
                 <View style={{ marginTop: spacing.lg }}>
                   <QuestionFeedbackRow entryId={entry.id} />
@@ -303,16 +323,16 @@ export default function AnswerScreen() {
         ) : null}
         {shownStage === 'done' ? (
           <View style={{ gap: spacing.sm }}>
-            {today.daily.previous ? (
+            {returning ? (
               <Button
-                label={t('answer.viewCompare')}
-                icon="compare"
-                onPress={() => router.replace({ pathname: '/compare', params: { questionId: question.id } })}
+                label={t('reveal.button')}
+                icon="yearLoop"
+                onPress={() => router.replace({ pathname: '/compare', params: { questionId: question.id, reveal: '1' } })}
               />
             ) : null}
             <Button
               label={t('answer.backToToday')}
-              variant={today.daily.previous ? 'secondary' : 'primary'}
+              variant={returning ? 'secondary' : 'primary'}
               onPress={close}
             />
           </View>
