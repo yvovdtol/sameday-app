@@ -9,7 +9,9 @@ import {
   type TextInputProps,
   type ViewStyle,
 } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSmoothValue } from '@/theme/motion';
 import { colors, fonts, radii, shadows, spacing } from '@/theme/tokens';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -305,10 +307,14 @@ export function IconButton({
 }
 
 /** Thin progress bar used in onboarding and the answer flow. */
+/** A thin progress line that glides to its new value (instant with "Reduce motion"). */
 export function Progress({ value }: { value: number }) {
+  const clamped = Math.min(1, Math.max(0, value));
+  const smooth = useSmoothValue(clamped);
+  const fill = useAnimatedStyle(() => ({ width: `${smooth.get() * 100}%` }));
   return (
-    <View style={styles.progressTrack} accessibilityRole="progressbar" accessibilityValue={{ now: Math.round(value * 100), min: 0, max: 100 }}>
-      <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(0, value * 100))}%` }]} />
+    <View style={styles.progressTrack} accessibilityRole="progressbar" accessibilityValue={{ now: Math.round(clamped * 100), min: 0, max: 100 }}>
+      <Animated.View style={[styles.progressFill, fill]} />
     </View>
   );
 }

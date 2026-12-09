@@ -10,12 +10,19 @@ import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
-import type { Entry, FamilyMember } from '@/domain/types';
+import type { Entry, FamilyMember, Highlight } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
 
-/** 6. Memories – read back earlier answers. */
+/** One day in the memories: the evening's answers and/or the highlights of that day. */
+interface Day {
+  date: string;
+  entry?: Entry;
+  highlights: Highlight[];
+}
+
+/** 6. Memories – read back earlier answers and highlights. */
 export default function MemoriesScreen() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, dateLocale } = useApp();
@@ -25,25 +32,41 @@ export default function MemoriesScreen() {
   const sorted = useMemo(
     () =>
       [...data.entries]
-        .filter((e) => e.answers.some((a) => a.answer || a.highlight))
+        .filter((e) => e.answers.some((a) => a.answer))
         .sort((a, b) => (a.date < b.date ? 1 : -1)),
     [data.entries],
   );
 
+  const days = useMemo(() => {
+    const byDate = new Map<string, Day>();
+    const day = (date: string) => {
+      const d = byDate.get(date) ?? { date, highlights: [] };
+      byDate.set(date, d);
+      return d;
+    };
+    for (const e of sorted) day(e.date).entry = e;
+    for (const h of data.highlights) day(h.date).highlights.push(h);
+    return [...byDate.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
+  }, [sorted, data.highlights]);
+
   const sections = useMemo(() => {
     const visible = filter
-      ? sorted.filter((e) => e.answers.some((a) => a.memberId === filter && (a.answer || a.highlight)))
-      : sorted;
-    const groups = new Map<string, Entry[]>();
-    for (const e of visible) {
-      const key = e.date.slice(0, 7);
-      groups.set(key, [...(groups.get(key) ?? []), e]);
+      ? days.filter(
+          (d) =>
+            d.entry?.answers.some((a) => a.memberId === filter && a.answer) ||
+            d.highlights.some((h) => h.memberId === filter),
+        )
+      : days;
+    const groups = new Map<string, Day[]>();
+    for (const d of visible) {
+      const key = d.date.slice(0, 7);
+      groups.set(key, [...(groups.get(key) ?? []), d]);
     }
     return [...groups.entries()].map(([key, items]) => ({
       title: formatDate(`${key}-01`, dateLocale, { month: 'long', year: 'numeric' }),
       data: items,
     }));
-  }, [sorted, filter, dateLocale]);
+  }, [days, filter, dateLocale]);
 
   const onThisDay = data.entries.find((e) => e.date === addYears(todayISO(), -1));
 
@@ -110,7 +133,7 @@ export default function MemoriesScreen() {
         paddingBottom: spacing.xxl,
       }}
       sections={sections}
-      keyExtractor={(e) => e.id}
+      keyExtractor={(d) => d.date}
       ListHeaderComponent={header}
       stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}
@@ -129,13 +152,79 @@ export default function MemoriesScreen() {
         </View>
       }
       renderItem={({ item }) => (
-        <MemoryCard entry={item} members={members} filter={filter} timesAsked={entriesForQuestion(item.questionId, data.entries).length} />
+        <MemoryCard
+          day={item}
+          members={members}
+          filter={filter}
+          timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
+        />
       )}
     />
   );
 }
 
 function MemoryCard({
+  day,
+  members,
+  filter,
+  timesAsked,
+}: {
+  day: Day;
+  members: FamilyMember[];
+  filter: string | null;
+  timesAsked: number;
+}) {
+  const { t, dateLocale } = useApp();
+  const highlights = day.highlights.filter((h) => !filter || h.memberId === filter);
+  const q = day.entry ? QUESTIONS_BY_ID[day.entry.questionId] : undefined;
+  const hasAnswers = !!day.entry?.answers.some((a) => a.answer && (!filter || a.memberId === filter));
+
+  return (
+    <Card style={{ gap: spacing.md }}>
+      <View style={styles.rowBetween}>
+        <AppText variant="caption" color={colors.inkMuted}>
+          {formatDate(day.date, dateLocale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
+        </AppText>
+        {q && hasAnswers ? (
+          <View style={styles.category}>
+            <SameDayIcon name={CATEGORY_ICONS[q.category]} size={18} variant="duo" />
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t(`categories.${q.category}`)}
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+      {day.entry && hasAnswers ? (
+        <EveningAnswers entry={day.entry} members={members} filter={filter} timesAsked={timesAsked} />
+      ) : null}
+      {highlights.length > 0 ? (
+        <View style={[styles.highlights, hasAnswers && styles.highlightsAfter]}>
+          <View style={styles.highlightsTitle}>
+            <SameDayIcon name="sparkle" size={14} variant="duo" />
+            <AppText variant="overline" color={colors.sage}>
+              {t('memories.highlights')}
+            </AppText>
+          </View>
+          {highlights.map((h) => {
+            const m = members.find((x) => x.id === h.memberId);
+            if (!m) return null;
+            return (
+              <View key={h.memberId} style={styles.highlightRow}>
+                <Avatar member={m} size={24} />
+                <AppText variant="body" color={colors.inkSoft} style={{ flex: 1 }}>
+                  <AppText variant="label">{m.firstName} </AppText>
+                  {h.text}
+                </AppText>
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
+    </Card>
+  );
+}
+
+function EveningAnswers({
   entry,
   members,
   filter,
@@ -146,27 +235,13 @@ function MemoryCard({
   filter: string | null;
   timesAsked: number;
 }) {
-  const { t, locale, dateLocale } = useApp();
-  const q = QUESTIONS_BY_ID[entry.questionId];
+  const { t, locale } = useApp();
   // Saved answers are never translated: mark evenings written in another language.
   const writtenIn = entry.locale && entry.locale !== locale ? t('memories.writtenIn', { language: t(`languages.${entry.locale}`) }) : null;
-  const answers = entry.answers.filter((a) => (a.answer || a.highlight) && (!filter || a.memberId === filter));
+  const answers = entry.answers.filter((a) => a.answer && (!filter || a.memberId === filter));
 
   return (
-    <Card style={{ gap: spacing.md }}>
-      <View style={styles.rowBetween}>
-        <AppText variant="caption" color={colors.inkMuted}>
-          {formatDate(entry.date, dateLocale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}
-        </AppText>
-        {q ? (
-          <View style={styles.category}>
-            <SameDayIcon name={CATEGORY_ICONS[q.category]} size={18} variant="duo" />
-            <AppText variant="caption" color={colors.inkMuted}>
-              {t(`categories.${q.category}`)}
-            </AppText>
-          </View>
-        ) : null}
-      </View>
+    <>
       <AppText variant="heading">{questionText(entry.questionId, locale)}</AppText>
       {writtenIn ? (
         <View style={styles.writtenIn}>
@@ -192,14 +267,6 @@ function MemoryCard({
                   </AppText>
                 </AppText>
                 {a.answer ? <AppText variant="quote">“{a.answer}”</AppText> : null}
-                {a.highlight ? (
-                  <View style={styles.highlight}>
-                    <SameDayIcon name="sparkle" size={13} variant="duo" />
-                    <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
-                      {a.highlight}
-                    </AppText>
-                  </View>
-                ) : null}
               </View>
             </View>
           );
@@ -218,7 +285,7 @@ function MemoryCard({
           </AppText>
         </PressableScale>
       ) : null}
-    </Card>
+    </>
   );
 }
 
@@ -229,7 +296,10 @@ const styles = StyleSheet.create({
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sectionHeader: { marginTop: spacing.lg, marginBottom: spacing.sm },
   answerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
-  highlight: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  highlights: { gap: spacing.sm },
+  highlightsAfter: { borderTopWidth: 1, borderTopColor: colors.line, paddingTop: spacing.md },
+  highlightsTitle: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  highlightRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   compareLink: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,5 +1,5 @@
 import { countryInfo } from '@/content/countries';
-import type { AppData, CountryCode, Entry, Family, FamilyMember, Locale, Settings } from '@/domain/types';
+import type { AppData, CountryCode, Entry, Family, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
 
 /**
@@ -255,17 +255,24 @@ export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | '
         return {
           memberId: id,
           ageAtAnswer: ageOn(m.birthDate, e.date),
-          highlight: a.h?.[written],
           answer: a.a?.[written],
         };
       }),
     };
   });
+  // Highlights of the day are separate from the question's answers.
+  const highlights: Highlight[] = demoEntries(today).flatMap((e) =>
+    members.flatMap((m) => {
+      const text = e.answers[m.id]?.h?.[written];
+      return text ? [{ date: e.date, memberId: m.id, text, ageAtHighlight: ageOn(m.birthDate, e.date), locale: written }] : [];
+    }),
+  );
   return {
     onboarded: true,
     family,
     settings: { ...DEFAULT_SETTINGS, locale, country: settings.country, traditions: settings.traditions },
     entries,
+    highlights,
   };
 }
 
@@ -279,5 +286,6 @@ export function createEmptyData(locale: Locale, country: CountryCode, traditions
     family: null,
     settings: { ...DEFAULT_SETTINGS, locale, country, traditions: traditions ?? countryInfo(country).traditions },
     entries: [],
+    highlights: [],
   };
 }

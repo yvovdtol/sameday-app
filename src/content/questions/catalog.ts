@@ -15,56 +15,56 @@ import type { Question } from '../../domain/types';
  */
 export const QUESTION_CATALOG: Question[] = [
   // Gratitude
-  { id: 'q-grateful-person', category: 'gratitude', minAge: 4 },
-  { id: 'q-small-thing', category: 'gratitude', minAge: 4 },
+  { id: 'q-grateful-person', category: 'gratitude', minAge: 4, followUps: [3, 6, 10] },
+  { id: 'q-small-thing', category: 'gratitude', minAge: 4, followUps: [3, 6] },
   { id: 'q-thank-someone', category: 'gratitude', minAge: 6 },
   { id: 'q-grateful-body', category: 'gratitude', minAge: 3 },
   { id: 'q-grateful-home', category: 'gratitude', minAge: 5 },
 
   // Feelings
-  { id: 'q-brave', category: 'feelings', minAge: 4 },
-  { id: 'q-weather', category: 'feelings', minAge: 3 },
+  { id: 'q-brave', category: 'feelings', minAge: 4, followUps: [3, 5, 9] },
+  { id: 'q-weather', category: 'feelings', minAge: 3, followUps: [3, 7] },
   { id: 'q-worry', category: 'feelings', minAge: 10 },
-  { id: 'q-comfort', category: 'feelings', minAge: 4 },
+  { id: 'q-comfort', category: 'feelings', minAge: 4, followUps: [3, 7] },
   { id: 'q-happy-place', category: 'feelings', minAge: 3 },
 
   // Dreams
-  { id: 'q-superpower', category: 'dreams', minAge: 3 },
-  { id: 'q-grow-up', category: 'dreams', minAge: 4 },
-  { id: 'q-perfect-day', category: 'dreams', minAge: 5 },
-  { id: 'q-dream-trip', category: 'dreams', minAge: 4 },
+  { id: 'q-superpower', category: 'dreams', minAge: 3, followUps: [3, 5, 9] },
+  { id: 'q-grow-up', category: 'dreams', minAge: 4, followUps: [4, 7, 12] },
+  { id: 'q-perfect-day', category: 'dreams', minAge: 5, followUps: [4, 8] },
+  { id: 'q-dream-trip', category: 'dreams', minAge: 4, followUps: [4, 7] },
   { id: 'q-dream-house', category: 'dreams', minAge: 4 },
 
   // Family
-  { id: 'q-family-trait', category: 'family', minAge: 5 },
+  { id: 'q-family-trait', category: 'family', minAge: 5, followUps: [5, 9] },
   { id: 'q-learn-from', category: 'family', minAge: 7 },
-  { id: 'q-favorite-together', category: 'family', minAge: 3 },
+  { id: 'q-favorite-together', category: 'family', minAge: 3, followUps: [3, 6] },
   { id: 'q-family-recipe', category: 'family', minAge: 4 },
   { id: 'q-family-strength', category: 'family', minAge: 8 },
 
   // Imagination
-  { id: 'q-animal', category: 'imagination', minAge: 3 },
+  { id: 'q-animal', category: 'imagination', minAge: 3, followUps: [3, 5, 8] },
   { id: 'q-invent', category: 'imagination', minAge: 5 },
-  { id: 'q-time-travel', category: 'imagination', minAge: 7 },
+  { id: 'q-time-travel', category: 'imagination', minAge: 7, followUps: [7, 9] },
   { id: 'q-invisible', category: 'imagination', minAge: 4 },
   { id: 'q-talk-animals', category: 'imagination', minAge: 3 },
 
   // Values
-  { id: 'q-kindness', category: 'values', minAge: 4 },
-  { id: 'q-friend', category: 'values', minAge: 5 },
+  { id: 'q-kindness', category: 'values', minAge: 4, followUps: [3, 6] },
+  { id: 'q-friend', category: 'values', minAge: 5, followUps: [4, 8] },
   { id: 'q-change-world', category: 'values', minAge: 9 },
-  { id: 'q-proud', category: 'values', minAge: 4 },
+  { id: 'q-proud', category: 'values', minAge: 4, followUps: [3, 7] },
   { id: 'q-fair', category: 'values', minAge: 6 },
 
   // Memories
   { id: 'q-earliest', category: 'memories', minAge: 6 },
   { id: 'q-best-year', category: 'memories', minAge: 7 },
-  { id: 'q-funny', category: 'memories', minAge: 4 },
+  { id: 'q-funny', category: 'memories', minAge: 4, followUps: [3, 6] },
   { id: 'q-favorite-toy', category: 'memories', minAge: 4 },
   { id: 'q-holiday-memory', category: 'memories', minAge: 5 },
 
   // Future
-  { id: 'q-next-year', category: 'future', minAge: 6 },
+  { id: 'q-next-year', category: 'future', minAge: 6, followUps: [6, 8] },
   { id: 'q-learn-skill', category: 'future', minAge: 5 },
   { id: 'q-letter-future', category: 'future', minAge: 10 },
   { id: 'q-tomorrow', category: 'future', minAge: 3 },

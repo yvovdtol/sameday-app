@@ -2,7 +2,8 @@
  * Checks that every language is complete:
  * - every dictionary has the same keys and the same {placeholders} as Dutch
  * - every catalog question has wording in every language (and a young-child
- *   wording wherever English has one)
+ *   wording wherever English has one), and exactly as many "keep talking"
+ *   follow-ups as the catalog lists ages for
  * - every holiday, country and avatar has a name in every dictionary
  *
  * Run with `npm run check:i18n`. Exits with code 1 when something is missing.
@@ -30,7 +31,7 @@ import { tr } from '../src/i18n/dictionaries/tr.ts';
 
 type Tree = { [key: string]: string | Tree };
 const dictionaries: Record<string, Tree> = { nl, en, de, fr, es, it, pt, tr };
-const questions: Record<string, Record<string, { t: string; y?: string }>> = {
+const questions: Record<string, Record<string, { t: string; y?: string; f?: string[] }>> = {
   nl: qnl, en: qen, de: qde, fr: qfr, es: qes, it: qit, pt: qpt, tr: qtr,
 };
 
@@ -79,6 +80,9 @@ for (const [code, texts] of Object.entries(questions)) {
     const w = texts[id];
     if (!w?.t?.trim()) problems.push(`[${code}] question ${id} has no wording`);
     else if (qen[id]?.y && !w.y) problems.push(`[${code}] question ${id} has no young-child wording`);
+    const want = QUESTION_CATALOG.find((q) => q.id === id)?.followUps?.length ?? 0;
+    const got = (w?.f ?? []).filter((x) => x.trim()).length;
+    if (got !== want) problems.push(`[${code}] question ${id} has ${got} follow-ups, catalog lists ${want}`);
   }
   for (const id of Object.keys(texts)) if (!ids.has(id)) problems.push(`[${code}] wording for unknown question ${id}`);
 }
@@ -93,5 +97,5 @@ if (problems.length) {
 }
 console.log(
   `i18n check OK: ${Object.keys(dictionaries).length} languages, ${source.size} UI texts, ` +
-    `${ids.size} questions, ${HOLIDAY_NAME_KEYS.length} holidays, ${COUNTRY_CODES.length} countries, ${avatars.length} avatars.`,
+    `${ids.size} questions (${QUESTION_CATALOG.reduce((n, q) => n + (q.followUps?.length ?? 0), 0)} follow-ups), ${HOLIDAY_NAME_KEYS.length} holidays, ${COUNTRY_CODES.length} countries, ${avatars.length} avatars.`,
 );

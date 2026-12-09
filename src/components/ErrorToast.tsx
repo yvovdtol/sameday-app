@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { fadeIn, fadeOut } from '@/theme/motion';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '@/state/AppProvider';
 import { colors, radii, shadows, spacing } from '@/theme/tokens';
@@ -22,8 +23,8 @@ export function ErrorToast() {
   if (!error) return null;
   return (
     <Animated.View
-      entering={FadeInDown.duration(240)}
-      exiting={FadeOutDown.duration(200)}
+      entering={fadeIn()}
+      exiting={fadeOut()}
       style={[styles.wrap, { bottom: insets.bottom + spacing.xl }]}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"

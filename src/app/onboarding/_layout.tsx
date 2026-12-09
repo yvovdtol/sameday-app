@@ -7,7 +7,8 @@ export default function OnboardingLayout() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.background },
-        animation: 'slide_from_right',
+        animation: 'fade',
+        animationDuration: 350,
       }}
     />
   );

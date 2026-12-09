@@ -1,10 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AppData, Entry, Family, Settings } from '@/domain/types';
+import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types';
 import type { SameDayRepository } from './types';
 
 /**
  * Supabase implementation of the repository (prepared, not yet active).
- * Table and column names match supabase/migrations (0001_init + 0002_avatars_i18n). Row Level
+ * Table and column names match supabase/migrations (0001_init, 0002_avatars_i18n, 0003_highlights). Row Level
  * Security guarantees a signed-in parent can only reach their own family.
  */
 export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepository {
@@ -20,16 +20,24 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
     async load(): Promise<AppData | null> {
       const familyId = await familyIdForUser();
       if (!familyId) return null;
-      const [{ data: fam, error: e1 }, { data: members, error: e2 }, { data: entries, error: e3 }] =
-        await Promise.all([
+      const [
+        { data: fam, error: e1 },
+        { data: members, error: e2 },
+        { data: entries, error: e3 },
+        { data: highlights, error: e4 },
+      ] = await Promise.all([
           supabase.from('families').select('id, name, created_at, settings, onboarded').eq('id', familyId).single(),
           supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role').eq('family_id', familyId),
           supabase
             .from('entries')
-            .select('id, date, question_id, locale, speaking_order, answers(member_id, age_at_answer, highlight, answer)')
+            .select('id, date, question_id, locale, speaking_order, answers(member_id, age_at_answer, answer)')
+            .eq('family_id', familyId),
+          supabase
+            .from('highlights')
+            .select('date, member_id, text, age_at_highlight, locale')
             .eq('family_id', familyId),
         ]);
-      if (e1 || e2 || e3) throw e1 ?? e2 ?? e3;
+      if (e1 || e2 || e3 || e4) throw e1 ?? e2 ?? e3 ?? e4;
       return {
         onboarded: fam.onboarded,
         settings: fam.settings as Settings,
@@ -55,9 +63,15 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           answers: (e.answers ?? []).map((a) => ({
             memberId: a.member_id,
             ageAtAnswer: a.age_at_answer,
-            highlight: a.highlight ?? undefined,
             answer: a.answer ?? undefined,
           })),
+        })),
+        highlights: (highlights ?? []).map((h) => ({
+          date: h.date,
+          memberId: h.member_id,
+          text: h.text,
+          ...(h.age_at_highlight != null ? { ageAtHighlight: h.age_at_highlight } : null),
+          ...(h.locale ? { locale: h.locale } : null),
         })),
       };
     },
@@ -72,6 +86,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
       if (error) throw error;
       await this.saveFamily(data.family);
       await Promise.all(data.entries.map((e) => this.saveEntry(data.family!.id, e)));
+      const days = [...new Set(data.highlights.map((h) => h.date))];
+      await Promise.all(
+        days.map((d) => this.saveHighlights(data.family!.id, d, data.highlights.filter((h) => h.date === d))),
+      );
       await this.setOnboarded(data.onboarded);
     },
 
@@ -117,12 +135,33 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           family_id: familyId,
           member_id: a.memberId,
           age_at_answer: a.ageAtAnswer,
-          highlight: a.highlight ?? null,
+          // The old `highlight` column is left untouched: highlights live in their own table.
           answer: a.answer ?? null,
         })),
         { onConflict: 'entry_id,member_id' },
       );
       if (e2) throw e2;
+    },
+
+    async saveHighlights(familyId: string, date: string, highlights: Highlight[]) {
+      const rows = highlights
+        .filter((h) => h.text.trim())
+        .map((h) => ({
+          family_id: familyId,
+          member_id: h.memberId,
+          date,
+          text: h.text,
+          age_at_highlight: h.ageAtHighlight ?? null,
+          locale: h.locale ?? null,
+        }));
+      if (rows.length) {
+        const { error } = await supabase.from('highlights').upsert(rows, { onConflict: 'family_id,member_id,date' });
+        if (error) throw error;
+      }
+      const keep = rows.map((r) => r.member_id);
+      const del = supabase.from('highlights').delete().eq('family_id', familyId).eq('date', date);
+      const { error } = await (keep.length ? del.not('member_id', 'in', `(${keep.join(',')})`) : del);
+      if (error) throw error;
     },
 
     async setOnboarded(onboarded: boolean) {

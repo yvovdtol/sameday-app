@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { fadeIn } from '@/theme/motion';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { CATEGORIES, toggle } from '@/domain/options';
@@ -80,7 +81,7 @@ export function CategorySettings() {
             </View>
 
             {expanded ? (
-              <Animated.View entering={FadeIn.duration(220)} style={styles.examples}>
+              <Animated.View entering={fadeIn()} style={styles.examples}>
                 <AppText variant="overline" color={colors.inkMuted}>
                   {t('settings.examples')}
                 </AppText>

@@ -78,6 +78,12 @@ export interface Question {
   minAge: number;
   /** True for questions that are only asked around a holiday. */
   holiday?: boolean;
+  /**
+   * Optional "keep talking" questions: the youngest age for each follow-up,
+   * in the same order as `f` in every text file. Only for questions where a
+   * gentle follow-up helps; never stored, never required.
+   */
+  followUps?: number[];
 }
 
 /** The wording of one question in one language. */
@@ -86,6 +92,8 @@ export interface QuestionWording {
   t: string;
   /** Simpler phrasing for young children (≈3–7), when useful. */
   y?: string;
+  /** Follow-up questions, aligned with the catalog's `followUps` ages. */
+  f?: string[];
 }
 
 export type Tradition =
@@ -140,8 +148,26 @@ export interface Answer {
   memberId: string;
   /** Age of the member at the moment of answering. */
   ageAtAnswer: number;
-  highlight?: string;
   answer?: string;
+  /**
+   * @deprecated Highlights used to be part of an answer. They now live in
+   * AppData.highlights; migrateData moves old values over once.
+   */
+  highlight?: string;
+}
+
+/**
+ * A member's "highlight of the day": fully independent of the daily question.
+ * Optional, one per member per day, written whenever the family likes.
+ */
+export interface Highlight {
+  date: string; // yyyy-mm-dd
+  memberId: string;
+  text: string;
+  /** Age of the member on that day. */
+  ageAtHighlight?: number;
+  /** Language it was written in; shown as written, never translated. */
+  locale?: Locale;
 }
 
 /** One evening at the table. */
@@ -164,4 +190,6 @@ export interface AppData {
   family: Family | null;
   settings: Settings;
   entries: Entry[];
+  /** Highlights of the day, separate from the question's answers. */
+  highlights: Highlight[];
 }

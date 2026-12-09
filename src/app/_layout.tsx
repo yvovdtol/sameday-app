@@ -52,16 +52,19 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.background },
-        animation: 'fade_from_bottom',
+        // Calm, quiet transitions: plain fades, never fast slides or zooms.
+        animation: 'fade',
+        animationDuration: 350,
       }}
     >
       <Stack.Screen name="index" options={{ animation: 'fade' }} />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-      <Stack.Screen name="answer" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-      <Stack.Screen name="compare" options={{ animation: 'slide_from_right' }} />
-      <Stack.Screen name="member" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-      <Stack.Screen name="country" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="answer" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+      <Stack.Screen name="compare" options={{ animation: 'fade' }} />
+      <Stack.Screen name="highlights" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="member" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="country" options={{ presentation: 'modal' }} />
     </Stack>
     <ErrorToast />
     </>

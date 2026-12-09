@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { AppData, Entry, Family, Settings } from '@/domain/types';
+import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types';
 import type { SameDayRepository } from './types';
 
 const STORAGE_KEY = 'sameday:data:v1';
@@ -44,6 +44,11 @@ export function createLocalRepository(): SameDayRepository {
       update((d) => ({
         ...d,
         entries: [...d.entries.filter((e) => e.id !== entry.id), entry],
+      })),
+    saveHighlights: (_familyId: string, date: string, highlights: Highlight[]) =>
+      update((d) => ({
+        ...d,
+        highlights: [...(d.highlights ?? []).filter((h) => h.date !== date), ...highlights],
       })),
     setOnboarded: (onboarded: boolean) => update((d) => ({ ...d, onboarded })),
     async clear() {

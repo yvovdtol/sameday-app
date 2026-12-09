@@ -1,24 +1,36 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn as RFadeIn, LinearTransition, SlideInRight, ZoomIn } from 'react-native-reanimated';
+import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
-import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
-import { AppText, Button, Card, Icon, IconButton, Progress, TextField } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
-import { questionText, speakingOrder } from '@/domain/questionEngine';
+import { followUpsFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
-import { colors, spacing } from '@/theme/tokens';
+import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
+import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { ageOn } from '@/utils/date';
 import { createId } from '@/utils/random';
 
-type Phase = { kind: 'order' } | { kind: 'turn'; index: number } | { kind: 'done' };
+type Stage = 'order' | 'turn' | 'done';
 
-/** 5. Answer flow with a rotating speaking order. */
+const sameIds = (a: FamilyMember[], b: FamilyMember[]) =>
+  a.length === b.length && a.every((m, i) => m.id === b[i].id);
+
+const isOpen = (m: FamilyMember, e: Entry | undefined) => !e?.answers.some((a) => a.memberId === m.id);
+
+/**
+ * 5. Answer flow with a rotating speaking order.
+ *
+ * Calm by design: the top bar and tonight's question never move. Only what
+ * really changes (whose turn it is, the answer field, the stage) crossfades.
+ * There is one answer field for the whole evening, so the keyboard stays open
+ * while the turn passes to the next person. Nothing scrolls by itself.
+ */
 export default function AnswerScreen() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, actions } = useApp();
@@ -38,13 +50,26 @@ export default function AnswerScreen() {
     return speakingOrder(members, today.today, round);
   }, [entry, members, today.today, round]);
 
-  const firstOpen = entry ? order.findIndex((m) => !entry.answers.some((a) => a.memberId === m.id)) : 0;
-  const [phase, setPhase] = useState<Phase>(() =>
-    today.entry ? (firstOpen === -1 ? { kind: 'done' } : { kind: 'turn', index: firstOpen }) : { kind: 'order' },
+  const [stage, setStage] = useState<Stage>(() => {
+    if (!today.entry) return 'order';
+    return order.some((m) => isOpen(m, today.entry)) ? 'turn' : 'done';
+  });
+  const [activeId, setActiveId] = useState<string | null>(() =>
+    today.entry ? (order.find((m) => isOpen(m, today.entry))?.id ?? null) : null,
   );
+  // Drafts per person, so the single answer field never loses text.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [talkOpen, setTalkOpen] = useState(false);
 
-  const [highlight, setHighlight] = useState('');
-  const [answer, setAnswer] = useState('');
+  // Crossfades: the stage below the question, and the person within a turn.
+  const stageFade = useCrossfade(stage);
+  const personFade = useCrossfade(activeId);
+  const orderFade = useCrossfade(order, sameIds);
+
+  const shownStage = stageFade.shown;
+  const shownMember = order.find((m) => m.id === personFade.shown) ?? null;
+  const answeredCount = entry?.answers.length ?? 0;
+  const isLast = answeredCount + 1 >= order.length;
 
   const close = () => router.back();
 
@@ -60,88 +85,99 @@ export default function AnswerScreen() {
     };
     setEntry(created);
     actions.saveEntry(created);
-    setPhase({ kind: 'turn', index: 0 });
+    setActiveId(order[0]?.id ?? null);
+    setStage('turn');
   };
 
   const commitTurn = (skip: boolean) => {
-    if (phase.kind !== 'turn' || !entry) return;
-    const member = order[phase.index];
+    if (stage !== 'turn' || !entry || !activeId) return;
+    const member = order.find((m) => m.id === activeId);
+    if (!member) return;
+    const text = (drafts[member.id] ?? '').trim();
     const a: Answer = {
       memberId: member.id,
       ageAtAnswer: ageOn(member.birthDate, today.today),
-      highlight: skip ? undefined : highlight.trim() || undefined,
-      answer: skip ? undefined : answer.trim() || undefined,
+      answer: skip ? undefined : text || undefined,
     };
     const next: Entry = { ...entry, answers: [...entry.answers.filter((x) => x.memberId !== member.id), a] };
     setEntry(next);
     actions.saveEntry(next);
-    setHighlight('');
-    setAnswer('');
-    const nextIndex = order.findIndex((m, i) => i > phase.index && !next.answers.some((x) => x.memberId === m.id));
-    setPhase(nextIndex === -1 ? { kind: 'done' } : { kind: 'turn', index: nextIndex });
+    const from = order.indexOf(member);
+    const following = order.find((m, i) => i > from && isOpen(m, next)) ?? order.find((m) => isOpen(m, next));
+    if (following) {
+      // The field stays mounted (and focused): only its content crossfades.
+      setActiveId(following.id);
+    } else {
+      Keyboard.dismiss();
+      setStage('done');
+    }
   };
 
-  const answeredCount = entry?.answers.length ?? 0;
+  const progressValue = stage === 'done' ? 1 : answeredCount / Math.max(order.length, 1);
+  const topLabel =
+    stage === 'turn'
+      ? t('answer.progress', { current: Math.min(answeredCount + 1, order.length), total: order.length })
+      : t('answer.title');
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={styles.root}
+      // Android is edge-to-edge: the window no longer resizes for the keyboard,
+      // so both platforms use padding. The offset keeps the footer snug on it.
+      behavior="padding"
+      keyboardVerticalOffset={-insets.bottom}
     >
-      {/* Top bar */}
+      {/* Top bar: fixed. */}
       <View style={[styles.topBar, { paddingTop: insets.top + spacing.sm }]}>
         <IconButton icon="close" label={t('common.cancel')} onPress={close} />
         <AppText variant="label" color={colors.inkMuted}>
-          {phase.kind === 'turn'
-            ? t('answer.progress', { current: answeredCount + 1, total: order.length })
-            : t('answer.title')}
+          {topLabel}
         </AppText>
         <View style={{ width: 44 }} />
       </View>
-      {phase.kind === 'turn' ? (
-        <View style={{ paddingHorizontal: spacing.xl }}>
-          <Progress value={answeredCount / Math.max(order.length, 1)} />
-        </View>
-      ) : null}
+      <View style={styles.progress}>
+        <Progress value={progressValue} />
+      </View>
 
       <ScrollView
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + spacing.xl }]}
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.scroll}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="none"
+        automaticallyAdjustKeyboardInsets={false}
         showsVerticalScrollIndicator={false}
       >
-        {phase.kind === 'order' ? (
-          <>
-            <FadeIn index={0} style={{ gap: spacing.sm }}>
-              <AppText variant="overline" color={colors.terracotta}>
-                {t('today.questionLabel')}
-              </AppText>
-              <AppText variant="question">{questionText(question, locale)}</AppText>
-            </FadeIn>
+        {/* Tonight's question: same place and wording in every stage. */}
+        <Animated.View entering={fadeIn()} style={styles.question}>
+          <AppText variant="overline" color={colors.terracotta}>
+            {t('today.questionLabel')}
+          </AppText>
+          <AppText variant="question" accessibilityRole="header">
+            {questionText(question, locale)}
+          </AppText>
+        </Animated.View>
 
-            <FadeIn index={1}>
-              <Card style={{ gap: spacing.md }}>
-                <View style={styles.rowBetween}>
-                  <AppText variant="overline" color={colors.inkMuted}>
-                    {t('answer.orderTitle')}
-                  </AppText>
-                  {!entry ? (
-                    <Button
-                      small
-                      variant="secondary"
-                      icon="shuffle"
-                      iconPosition="left"
-                      label={t('answer.reshuffle')}
-                      onPress={() => setRound((r) => r + 1)}
-                    />
-                  ) : null}
-                </View>
-                {order.map((m, i) => (
-                  <Animated.View
-                    key={`${m.id}-${round}`}
-                    entering={RFadeIn.delay(i * 60).duration(300)}
-                    layout={LinearTransition.springify().damping(18)}
-                    style={styles.orderRow}
-                  >
+        <Animated.View style={stageFade.style}>
+          {shownStage === 'order' ? (
+            <Card style={{ gap: spacing.md }}>
+              <View style={styles.rowBetween}>
+                <AppText variant="overline" color={colors.inkMuted}>
+                  {t('answer.orderTitle')}
+                </AppText>
+                {!entry ? (
+                  <Button
+                    small
+                    variant="secondary"
+                    icon="shuffle"
+                    iconPosition="left"
+                    label={t('answer.reshuffle')}
+                    onPress={() => setRound((r) => r + 1)}
+                  />
+                ) : null}
+              </View>
+              <Animated.View style={[orderFade.style, { gap: spacing.md }]}>
+                {orderFade.shown.map((m, i) => (
+                  <View key={m.id} style={styles.orderRow}>
                     <View style={[styles.orderNumber, i === 0 && { backgroundColor: colors.ink }]}>
                       <AppText variant="label" color={i === 0 ? colors.onAccent : colors.inkSoft}>
                         {i + 1}
@@ -154,144 +190,175 @@ export default function AnswerScreen() {
                     <AppText variant="caption" color={colors.inkMuted}>
                       {t('common.yearsShort', { age: ageOn(m.birthDate) })}
                     </AppText>
-                  </Animated.View>
+                  </View>
                 ))}
-              </Card>
-            </FadeIn>
-
-            <FadeIn index={2}>
-              <Button label={t('today.start')} icon="arrowRight" onPress={begin} disabled={order.length === 0} />
-            </FadeIn>
-          </>
-        ) : null}
-
-        {phase.kind === 'turn' && order[phase.index] ? (
-          <Turn
-            key={order[phase.index].id}
-            member={order[phase.index]}
-            questionLine={questionText(
-              question,
-              locale,
-              ageOn(order[phase.index].birthDate),
-              data.settings.ageAdaptive,
-            )}
-            highlight={highlight}
-            answer={answer}
-            onHighlight={setHighlight}
-            onAnswer={setAnswer}
-            isLast={answeredCount + 1 >= order.length}
-            onNext={() => commitTurn(false)}
-            onSkip={() => commitTurn(true)}
-            upNext={order.filter((m) => !entry?.answers.some((a) => a.memberId === m.id) && m.id !== order[phase.index].id)}
-          />
-        ) : null}
-
-        {phase.kind === 'done' ? (
-          <View style={styles.done}>
-            <View>
-              <Animated.View entering={ZoomIn.springify().damping(14)} style={styles.doneBadge}>
-                <Icon name="check" size={40} color={colors.onAccent} strokeWidth={2.4} />
               </Animated.View>
-              <SparkleCluster scale={0.9} style={styles.doneSparkles} />
-              <HeartTrail scale={0.55} style={styles.doneTrail} />
+            </Card>
+          ) : null}
+
+          {shownStage === 'turn' && shownMember ? (
+            <View style={{ gap: spacing.md }}>
+              {/* Whose turn: a quiet row of fixed height. */}
+              <Animated.View style={[styles.speaker, personFade.style]} accessibilityLiveRegion="polite">
+                <Avatar member={shownMember} size={44} />
+                <AppText variant="heading" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ flex: 1 }}>
+                  {t('answer.turn', { name: shownMember.firstName })}
+                </AppText>
+              </Animated.View>
+
+              {/* One answer field for the whole evening: only its text fades. */}
+              <Animated.View style={personFade.style}>
+                <TextInput
+                  value={drafts[shownMember.id] ?? ''}
+                  onChangeText={(v) => setDrafts((d) => ({ ...d, [shownMember.id]: v }))}
+                  placeholder={t('answer.answerPlaceholder', { name: shownMember.firstName })}
+                  placeholderTextColor={colors.inkFaint}
+                  selectionColor={colors.terracotta}
+                  accessibilityLabel={t('answer.answer')}
+                  multiline
+                  scrollEnabled
+                  maxLength={1000}
+                  style={styles.input}
+                />
+              </Animated.View>
+
+              <Animated.View style={[personFade.style, { gap: spacing.sm }]}>
+                <TurnExtras
+                  member={shownMember}
+                  questionId={question.id}
+                  open={talkOpen}
+                  onToggle={() => setTalkOpen((o) => !o)}
+                />
+              </Animated.View>
             </View>
-            <FadeIn index={1} style={{ gap: spacing.sm, alignItems: 'center' }}>
+          ) : null}
+
+          {shownStage === 'done' ? (
+            <View style={styles.done}>
+              <View>
+                <View style={styles.doneBadge}>
+                  <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
+                </View>
+                <SparkleCluster scale={0.9} style={styles.doneSparkles} />
+                <HeartTrail scale={0.55} style={styles.doneTrail} />
+              </View>
               <AppText variant="title" align="center">
                 {t('answer.savedTitle')}
               </AppText>
               <AppText color={colors.inkSoft} align="center" style={{ maxWidth: 300 }}>
                 {t('answer.savedBody')}
               </AppText>
-            </FadeIn>
-            <FadeIn index={2} style={{ alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.lg }}>
-              {today.daily.previous ? (
-                <Button
-                  label={t('answer.viewCompare')}
-                  icon="compare"
-                  onPress={() => router.replace({ pathname: '/compare', params: { questionId: question.id } })}
-                />
-              ) : null}
-              <Button
-                label={t('answer.backToToday')}
-                variant={today.daily.previous ? 'secondary' : 'primary'}
-                onPress={close}
-              />
-            </FadeIn>
+            </View>
+          ) : null}
+        </Animated.View>
+      </ScrollView>
+
+      {/* Footer: always in the same place, just above the keyboard when it is open. */}
+      <Animated.View style={[styles.footer, { paddingBottom: insets.bottom + spacing.sm }, stageFade.style]}>
+        {shownStage === 'order' ? (
+          <Button label={t('today.start')} icon="arrowRight" onPress={begin} disabled={order.length === 0} />
+        ) : null}
+        {shownStage === 'turn' ? (
+          <View style={styles.footerRow}>
+            <Button label={t('common.skip')} variant="ghost" onPress={() => commitTurn(true)} style={styles.skip} />
+            <Button
+              label={isLast ? t('answer.finish') : t('answer.next')}
+              icon={isLast ? 'check' : 'arrowRight'}
+              onPress={() => commitTurn(false)}
+              style={{ flex: 1 }}
+            />
           </View>
         ) : null}
-      </ScrollView>
+        {shownStage === 'done' ? (
+          <View style={{ gap: spacing.sm }}>
+            {today.daily.previous ? (
+              <Button
+                label={t('answer.viewCompare')}
+                icon="compare"
+                onPress={() => router.replace({ pathname: '/compare', params: { questionId: question.id } })}
+              />
+            ) : null}
+            <Button
+              label={t('answer.backToToday')}
+              variant={today.daily.previous ? 'secondary' : 'primary'}
+              onPress={close}
+            />
+          </View>
+        ) : null}
+      </Animated.View>
     </KeyboardAvoidingView>
   );
 }
 
-interface TurnProps {
+interface TurnExtrasProps {
   member: FamilyMember;
-  questionLine: string;
-  highlight: string;
-  answer: string;
-  onHighlight: (v: string) => void;
-  onAnswer: (v: string) => void;
-  isLast: boolean;
-  onNext: () => void;
-  onSkip: () => void;
-  upNext: FamilyMember[];
+  questionId: string;
+  open: boolean;
+  onToggle: () => void;
 }
 
-function Turn({ member, questionLine, highlight, answer, onHighlight, onAnswer, isLast, onNext, onSkip, upNext }: TurnProps) {
-  const { t } = useApp();
+/**
+ * Below the answer field, so it can never push anything above it:
+ * the simpler wording for a young child, and the optional "keep talking"
+ * follow-ups (collapsed by default, never saved).
+ */
+function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
+  const { t, locale, data } = useApp();
+  const age = ageOn(member.birthDate);
+  const ageAdaptive = data.settings.ageAdaptive;
+  const plain = questionText(questionId, locale);
+  const forMember = questionText(questionId, locale, age, ageAdaptive);
+  const followUps = followUpsFor(questionId, locale, age, ageAdaptive);
+
   return (
-    <Animated.View entering={SlideInRight.springify().damping(20)} style={{ gap: spacing.lg }}>
-      <View style={styles.speaker}>
-        <Animated.View entering={ZoomIn.delay(120).springify().damping(12)}>
-          <Avatar member={member} size={88} ring />
-        </Animated.View>
-        <AppText variant="title" align="center">
-          {t('answer.turn', { name: member.firstName })}
-        </AppText>
-      </View>
-
-      <Card tone="muted" style={{ gap: spacing.xs, paddingVertical: spacing.lg }}>
-        <AppText variant="overline" color={colors.terracotta}>
-          {t('today.questionLabel')}
-        </AppText>
-        <AppText variant="heading">{questionLine}</AppText>
-      </Card>
-
-      <TextField
-        label={t('answer.answer')}
-        placeholder={t('answer.answerPlaceholder', { name: member.firstName })}
-        value={answer}
-        onChangeText={onAnswer}
-        multiline
-        maxLength={1000}
-      />
-      <TextField
-        label={t('answer.highlight')}
-        placeholder={t('answer.highlightPlaceholder')}
-        value={highlight}
-        onChangeText={onHighlight}
-        multiline
-        maxLength={500}
-        style={{ minHeight: 72 }}
-      />
-
-      <View style={{ gap: spacing.xs }}>
-        <Button label={isLast ? t('answer.finish') : t('answer.next')} icon={isLast ? 'check' : 'arrowRight'} onPress={onNext} />
-        <Button label={t('common.skip')} variant="ghost" onPress={onSkip} />
-      </View>
-
-      {upNext.length > 0 ? (
-        <View style={styles.upNext}>
-          {upNext.map((m) => (
-            <Avatar key={m.id} member={m} size={26} style={{ opacity: 0.7 }} />
-          ))}
+    <>
+      {forMember !== plain ? (
+        <View style={styles.young}>
+          <Icon name="sparkle" size={16} color={colors.ochre} />
+          <AppText variant="body" color={colors.inkSoft} style={{ flex: 1 }}>
+            {t('answer.forYoung', { name: member.firstName, question: forMember })}
+          </AppText>
         </View>
       ) : null}
-    </Animated.View>
+
+      {followUps.length > 0 ? (
+        <View>
+          <Pressable
+            onPress={onToggle}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: open }}
+            hitSlop={8}
+            style={({ pressed }) => [styles.talkToggle, pressed && { opacity: 0.6 }]}
+          >
+            <Icon name="chat" size={18} color={colors.inkSoft} />
+            <AppText variant="label" color={colors.inkSoft}>
+              {t('answer.talkMore')}
+            </AppText>
+            <Icon name={open ? 'chevronUp' : 'chevronDown'} size={16} color={colors.inkMuted} />
+          </Pressable>
+          {open ? (
+            <Animated.View entering={fadeIn()} exiting={fadeOut()} style={styles.talkList}>
+              <AppText variant="caption" color={colors.inkMuted}>
+                {t('answer.talkMoreHint')}
+              </AppText>
+              {followUps.map((f) => (
+                <View key={f} style={styles.talkRow}>
+                  <View style={styles.talkDot} />
+                  <AppText variant="body" style={{ flex: 1 }}>
+                    {f}
+                  </AppText>
+                </View>
+              ))}
+            </Animated.View>
+          ) : null}
+        </View>
+      ) : null}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -299,7 +366,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.sm,
   },
-  scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg },
+  progress: { paddingHorizontal: spacing.xl },
+  scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xl, gap: spacing.lg },
+  question: { gap: spacing.xs },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   orderRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   orderNumber: {
@@ -312,17 +381,58 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  speaker: { alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
-  upNext: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  done: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xxxl },
+  speaker: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: 48 },
+  input: {
+    // Fixed height: long answers scroll inside, the page never grows or jumps.
+    height: 128,
+    borderRadius: radii.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: spacing.md,
+    paddingTop: 14,
+    paddingBottom: 14,
+    fontFamily: fonts.body,
+    fontSize: 17,
+    lineHeight: 24,
+    color: colors.ink,
+    textAlignVertical: 'top',
+  },
+  young: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+    alignItems: 'flex-start',
+    backgroundColor: colors.ochreSoft,
+    borderRadius: radii.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  talkToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6 },
+  talkList: {
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+    padding: spacing.md,
+    borderRadius: radii.md,
+    backgroundColor: colors.surfaceMuted,
+  },
+  talkRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  talkDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.terracotta, marginTop: 9 },
+  done: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
   doneSparkles: { position: 'absolute', right: -48, top: -26 },
   doneTrail: { position: 'absolute', left: -78, bottom: -6 },
   doneBadge: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
     backgroundColor: colors.sage,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  footer: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.sm,
+    backgroundColor: colors.background,
+  },
+  footerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
+  skip: { paddingHorizontal: spacing.md },
 });

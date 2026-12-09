@@ -47,6 +47,24 @@ export function hasYoungWording(question: Question, locale: Locale, family: Fami
   return settings.ageAdaptive && ageBand(youngestAge(family)) === 'young' && !!questionWording(question, locale).y;
 }
 
+/**
+ * Optional "keep talking" follow-ups for one person at the table, in their
+ * language. With age-adaptive questions on, only follow-ups suited to their
+ * age are offered (at most three). Questions without follow-ups return [].
+ * Follow-ups are prompts for the conversation: they are never stored.
+ */
+export function followUpsFor(question: Question | string, locale: Locale, age?: number, ageAdaptive = true): string[] {
+  const q = typeof question === 'string' ? QUESTIONS_BY_ID[question] : question;
+  const ages = q?.followUps;
+  if (!q || !ages?.length) return [];
+  const texts = questionWording(q, locale).f ?? questionWording(q, 'en').f ?? [];
+  return ages
+    .map((minAge, i) => ({ minAge, text: texts[i] }))
+    .filter((x) => !!x.text && (!ageAdaptive || age === undefined || age >= x.minAge))
+    .map((x) => x.text as string)
+    .slice(0, 3);
+}
+
 // ---------------------------------------------------------------------------
 // Holidays & culture
 // ---------------------------------------------------------------------------

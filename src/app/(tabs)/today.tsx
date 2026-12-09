@@ -21,7 +21,7 @@ function greetingKey(): 'today.greetingMorning' | 'today.greetingAfternoon' | 't
   return 'today.greetingEvening';
 }
 
-/** 4. Today – highlight of the day and tonight's question. */
+/** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
   const { data, t, locale, dateLocale } = useApp();
   const today = useToday();
@@ -40,6 +40,11 @@ export default function TodayScreen() {
       : today.isQuestionDay
         ? t('today.start')
         : t('today.startAnyway');
+
+  const todaysHighlights = family.members.flatMap((member) => {
+    const h = data.highlights.find((x) => x.date === today.today && x.memberId === member.id);
+    return h ? [{ member, text: h.text }] : [];
+  });
 
   const bannerHoliday = today.holiday ?? today.upcoming?.holiday;
   const holidayLine = today.holiday
@@ -153,35 +158,37 @@ export default function TodayScreen() {
         </Card>
       </FadeIn>
 
-      {/* Highlight of the day */}
+      {/* Highlights of today: separate from the question, always optional. */}
       <FadeIn index={3}>
-        <Card tone="sage" style={{ gap: spacing.sm, overflow: 'hidden' }}>
+        <Card tone="sage" style={{ gap: spacing.sm, overflow: 'hidden' }} onPress={() => router.push('/highlights')}>
           <LeafSprig scale={0.9} style={styles.sprig} />
-          <View style={styles.questionTop}>
-            <AppText variant="overline" color={colors.sage}>
-              {t('today.highlightLabel')}
+          <AppText variant="overline" color={colors.sage}>
+            {t('today.highlightLabel')}
+          </AppText>
+          <AppText variant="heading">{t('today.highlightPrompt')}</AppText>
+          {todaysHighlights.length > 0 ? (
+            <View style={{ gap: spacing.sm, marginTop: spacing.xs }}>
+              {todaysHighlights.map(({ member, text }) => (
+                <View key={member.id} style={styles.highlightRow}>
+                  <Avatar member={member} size={28} />
+                  <AppText variant="body" style={{ flex: 1 }}>
+                    <AppText variant="bodyStrong">{member.firstName} </AppText>
+                    {text}
+                  </AppText>
+                </View>
+              ))}
+            </View>
+          ) : (
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('today.highlightOptional')}
+            </AppText>
+          )}
+          <View style={styles.highlightAction}>
+            <Icon name={todaysHighlights.length ? 'edit' : 'plus'} size={16} color={colors.ink} />
+            <AppText variant="label">
+              {todaysHighlights.length ? t('today.highlightsEdit') : t('today.highlightsAdd')}
             </AppText>
           </View>
-          <AppText variant="heading">{t('today.highlightPrompt')}</AppText>
-          {today.entry && today.entry.answers.some((a) => a.highlight) ? (
-            <View style={{ gap: spacing.sm, marginTop: spacing.xs }}>
-              {today.entry.answers
-                .filter((a) => a.highlight)
-                .map((a) => {
-                  const m = family.members.find((x) => x.id === a.memberId);
-                  if (!m) return null;
-                  return (
-                    <View key={a.memberId} style={styles.highlightRow}>
-                      <Avatar member={m} size={28} />
-                      <AppText variant="body" style={{ flex: 1 }}>
-                        <AppText variant="bodyStrong">{m.firstName} </AppText>
-                        {a.highlight}
-                      </AppText>
-                    </View>
-                  );
-                })}
-            </View>
-          ) : null}
         </Card>
       </FadeIn>
 
@@ -236,5 +243,6 @@ const styles = StyleSheet.create({
   },
   firstRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   highlightRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  highlightAction: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.xs },
   saved: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
 });

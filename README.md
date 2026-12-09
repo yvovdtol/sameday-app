@@ -58,7 +58,7 @@ Handige toetsen in de terminal: `r` herlaadt de app, `j` opent de debugger, `shi
 | 1 | Welkom | Eerste start van de app (of *Instellingen → Opnieuw beginnen*) |
 | 2 | Onboarding: gezin samenstellen | *Stel je gezin samen* |
 | 3 | Gezinsleden toevoegen (naam, leeftijd, eigen teken) | Onboarding stap 2 → *Gezinslid toevoegen* |
-| 4 | Vandaag: hoogtepunt + vraag | Na de onboarding, of via *Bekijk het voorbeeldgezin* |
+| 4 | Vandaag: de vraag, en los daarvan de hoogtepunten | Na de onboarding, of via *Bekijk het voorbeeldgezin* |
 | 5 | Antwoorden met wisselende spreekvolgorde | Vandaag → *Begin het gesprek* (probeer *Andere volgorde*) |
 | 6 | Herinneringen | Tab *Herinneringen* (filter per gezinslid) |
 | 7 | Toen en nu, naast elkaar | Vandaag → *Vergelijk antwoorden*, of Herinneringen → *Vergelijk* |
@@ -73,6 +73,10 @@ Dingen om te proberen:
 - Tik bij *Vraagcategorieën* op een categorie voor voorbeeldvragen (afgestemd op de jongste aan tafel) en zet categorieën met de schakelaar aan of uit.
 - Tik op een gezinslid en kies een eigen teken: 50 pictogrammen in vijf groepen, of alleen de eerste letter, in zes zachte kleuren.
 - Kijk in het antwoordscherm hoe de vraag voor **Lieke (5)** eenvoudiger is geformuleerd dan voor de rest.
+- Tik tijdens een beurt op **Praat verder** voor twee of drie vervolgvragen die bij de leeftijd passen (bij geschikte vragen; ze worden niet bewaard).
+- Wissel met het toetsenbord open van gezinslid: de vraag blijft staan, alleen naam en antwoordveld vervagen rustig.
+- Tik op Vandaag op de groene kaart **Hoogtepunten van vandaag** om per gezinslid een mooiste moment op te schrijven, helemaal los van de vraag.
+- Zet op je telefoon **Verminder beweging** aan (iOS: Toegankelijkheid → Beweging; Android: Toegankelijkheid → Animaties verwijderen): overgangen worden dan direct.
 
 ### Controles voor ontwikkelaars
 ```bash
@@ -87,6 +91,9 @@ npx expo-doctor     # controleert afhankelijkheden en configuratie
 ## Wat zit erin
 
 - **Leeftijdsbewuste vragen:** elke vraag heeft een minimumleeftijd en waar nodig een eenvoudiger formulering voor kinderen tot ongeveer 7 jaar. Leeftijden groeien automatisch mee, omdat we een geboortedatum opslaan.
+- **De vraag centraal, rustig in beweging:** in het antwoordscherm blijven bovenbalk en vraag op hun plek. Alleen wat echt verandert (naam, antwoordveld, fase) vervaagt in ongeveer 350 ms; geen schuif-, vering- of zoomanimaties, geen automatisch scrollen. Er is één antwoordveld voor de hele avond, zodat het toetsenbord open blijft bij het wisselen. *Verminder beweging* op het toestel wordt gerespecteerd.
+- **Praat verder:** bij geschikte vragen twee of drie vooraf geschreven vervolgvragen per vraag, afgestemd op leeftijd en in alle acht talen. Ingeklapt tot je erom vraagt, nooit bewaard: SameDay stimuleert het gesprek, maar neemt het niet over.
+- **Hoogtepunten van vandaag:** een apart, optioneel onderdeel op het Vandaag-scherm, los van de vraag. Je kunt ze invullen, aanpassen en teruglezen in Herinneringen; leeg laten blokkeert nooit iets.
 - **Wisselende spreekvolgorde:** per dag vast (iedereen ziet dezelfde volgorde), wie gisteren begon begint vandaag niet, en je kunt opnieuw schudden.
 - **Het SameDay-ritueel:** als er precies een jaar (of meer) geleden een vraag is gesteld, komt die vandaag terug. Andere vragen komen na 6 tot 12 maanden terug, afgewisseld met nieuwe vragen.
 - **Vraagcategorieën:** acht categorieën met elk minstens vijf vragen, plus feestdagvragen. Per categorie een korte uitleg, voorbeeldvragen en een eigen schakelaar; uitgeschakelde categorieën doen echt niet meer mee.

@@ -1,4 +1,4 @@
-import type { AppData, Entry, Family, Settings } from '@/domain/types';
+import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types';
 
 /**
  * Storage boundary of the app. The UI only talks to this interface, so the
@@ -13,6 +13,8 @@ export interface SameDayRepository {
   saveFamily(family: Family): Promise<void>;
   saveSettings(familyId: string | null, settings: Settings): Promise<void>;
   saveEntry(familyId: string, entry: Entry): Promise<void>;
+  /** Replace the highlights of one day (empty texts are removed). */
+  saveHighlights(familyId: string, date: string, highlights: Highlight[]): Promise<void>;
   setOnboarded(onboarded: boolean): Promise<void>;
   clear(): Promise<void>;
 }

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { FadeIn } from '@/components/FadeIn';
 import { TableScene } from '@/components/icons/Doodles';
+import { fadeIn, motion } from '@/theme/motion';
 import { MemberRow } from '@/components/MemberRow';
 import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Divider, Screen } from '@/components/ui';
@@ -40,7 +41,7 @@ export default function MembersStep() {
             </View>
           ) : (
             members.map((m, i) => (
-              <Animated.View key={m.id} layout={LinearTransition.springify().damping(20)}>
+              <Animated.View key={m.id} layout={LinearTransition.duration(motion.enter).easing(motion.easing)} entering={fadeIn()}>
                 {i > 0 ? <Divider inset={64} /> : null}
                 <MemberRow member={m} onPress={() => router.push({ pathname: '/member', params: { id: m.id } })} />
               </Animated.View>

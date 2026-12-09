@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { Platform, Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import { motion } from '@/theme/motion';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -10,10 +11,13 @@ export interface PressableScaleProps extends Omit<PressableProps, 'style'> {
   haptic?: boolean;
 }
 
-/** Pressable with a soft spring scale and a light haptic tick. */
+/**
+ * Pressable with quiet touch feedback: a barely visible press-in (timed, no
+ * spring) and a light haptic tick. With "Reduce motion" it only dims.
+ */
 export function PressableScale({
   style,
-  scaleTo = 0.97,
+  scaleTo = 0.985,
   haptic = true,
   onPressIn,
   onPressOut,
@@ -21,8 +25,14 @@ export function PressableScale({
   disabled,
   ...rest
 }: PressableScaleProps) {
-  const scale = useSharedValue(1);
-  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  const reduce = useReducedMotion();
+  const pressed = useSharedValue(0);
+  const animatedStyle = useAnimatedStyle(() => {
+    const p = pressed.get();
+    return reduce
+      ? { opacity: 1 - p * 0.25 }
+      : { opacity: 1 - p * 0.08, transform: [{ scale: 1 - (1 - scaleTo) * p }] };
+  });
 
   return (
     <AnimatedPressable
@@ -31,11 +41,11 @@ export function PressableScale({
       accessibilityRole={rest.accessibilityRole ?? 'button'}
       accessibilityState={{ disabled: !!disabled, ...rest.accessibilityState }}
       onPressIn={(e) => {
-        scale.set(withSpring(scaleTo, { damping: 18, stiffness: 300 }));
+        pressed.set(withTiming(1, { duration: 120, easing: motion.easing }));
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        scale.set(withSpring(1, { damping: 14, stiffness: 220 }));
+        pressed.set(withTiming(0, { duration: 220, easing: motion.easing }));
         onPressOut?.(e);
       }}
       onPress={(e) => {

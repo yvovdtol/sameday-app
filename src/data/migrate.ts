@@ -1,6 +1,6 @@
 import { isKnownCountry } from '@/content/countries';
 import { CATEGORIES, TRADITIONS } from '@/domain/options';
-import type { AppData, AvatarTone, Entry, FamilyMember, Settings } from '@/domain/types';
+import type { AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
 import { DEFAULT_SETTINGS } from './demoFamily';
 
@@ -15,6 +15,8 @@ type LegacySettings = Partial<Settings> & { region?: string };
  * - unknown languages, countries, categories or traditions fall back to defaults
  * - members keep their avatar; v1 avatar kinds are valid pictogram names
  * - entries keep their text exactly as written; `locale` stays unknown for old ones
+ * - v1.1 highlights stored inside answers move to `highlights` (one per member
+ *   per day; an existing separate highlight is never overwritten)
  */
 export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const before = JSON.stringify(raw);
@@ -43,18 +45,41 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   );
   for (const m of members) if (m.avatarTone === undefined) delete m.avatarTone;
 
-  const entries: Entry[] = (raw.entries ?? []).map((e) => ({
-    ...e,
-    ...(e.locale && !isSupportedLocale(e.locale) ? { locale: undefined } : null),
-    answers: e.answers ?? [],
-    speakingOrder: e.speakingOrder ?? [],
-  }));
+  const highlights: Highlight[] = (Array.isArray(raw.highlights) ? raw.highlights : []).filter(
+    (h) => h && typeof h.text === 'string' && h.text.trim() && h.memberId && h.date,
+  );
+  const hasHighlight = (date: string, memberId: string) =>
+    highlights.some((h) => h.date === date && h.memberId === memberId);
+
+  const entries: Entry[] = (raw.entries ?? []).map((e) => {
+    const locale = e.locale && isSupportedLocale(e.locale) ? e.locale : undefined;
+    const answers = (e.answers ?? []).map((a) => {
+      if (a.highlight === undefined) return a;
+      const { highlight, ...answer } = a;
+      const text = typeof highlight === 'string' ? highlight.trim() : '';
+      if (text && !hasHighlight(e.date, a.memberId)) {
+        highlights.push({
+          date: e.date,
+          memberId: a.memberId,
+          text,
+          ageAtHighlight: a.ageAtAnswer,
+          ...(locale ? { locale } : null),
+        });
+      }
+      return answer;
+    });
+    const entry: Entry = { ...e, answers, speakingOrder: e.speakingOrder ?? [] };
+    if (locale) entry.locale = locale;
+    else delete entry.locale;
+    return entry;
+  });
 
   const data: AppData = {
     onboarded: !!raw.onboarded,
     family: raw.family ? { ...raw.family, members } : null,
     settings,
     entries,
+    highlights,
   };
   return { data, changed: JSON.stringify(data) !== before };
 }

@@ -1,8 +1,12 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { fadeIn, motion } from '@/theme/motion';
 
-/** Gentle staggered entrance used across screens. Respects "reduce motion". */
+/**
+ * Calm entrance used across screens: opacity only (no sliding), with a short
+ * stagger. Skipped automatically when "Reduce motion" is on.
+ */
 export function FadeIn({
   children,
   index = 0,
@@ -13,14 +17,7 @@ export function FadeIn({
   style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <Animated.View
-      entering={FadeInDown.duration(480)
-        .delay(80 + index * 70)
-        .springify()
-        .damping(20)
-        .reduceMotion(ReduceMotion.System)}
-      style={style}
-    >
+    <Animated.View entering={fadeIn(index * motion.stagger)} style={style}>
       {children}
     </Animated.View>
   );
