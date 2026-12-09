@@ -45,8 +45,9 @@
 |--------|--------|-------------|
 | Vragenbibliotheek | ✅ | 101 vragen in 16 categorieën (`docs/VRAGENBIBLIOTHEEK.md`) |
 | Categorieën aan/uit | ✅ | Elke categorie heeft een beschrijving, voorbeelden en een schakelaar |
-| Terugkerende vragen | ✅ | Na een jaar komt een vraag terug. De keuze "na een half jaar" zit in de logica, maar staat nog niet in de instellingen (🟡) |
-| Oude antwoorden pas na afloop | 🟡 | De app verbergt de oude antwoorden tijdens het gesprek; de rustige onthulling "Een beetje ouder." volgt |
+| Terugkerende vragen | ✅ | Een beantwoorde vraag komt terug na een jaar, of na een halfjaar (keuze in Instellingen) |
+| Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |
+| Ontwikkeltest terugkerende vragen | 🟡 | Alleen in de ontwikkelomgeving en in test-updates: "tijdreizen" naar een halfjaar of jaar later. Niet in de publieke app |
 | Duimpjes op vragen | ✅ | Optioneel en wijzigbaar. Ze sturen de vraagkeuze een beetje bij, zonder categorieën uit te zetten |
 | Anonieme vraagstatistiek | 🟡 | Alleen totalen per vraag, uit te zetten; wordt pas verstuurd als de cloud actief is. ⛔ niet juridisch gecontroleerd |
 
@@ -54,12 +55,14 @@
 
 | Functie | Status | Toelichting |
 |--------|--------|-------------|
-| Herinneringen | ✅ | Per dag de antwoorden en hoogtepunten; filter op gezinslid; "Op deze dag" |
+| Herinneringen | ✅ | Per dag de antwoorden en hoogtepunten, duidelijk gescheiden; "Op deze dag"; blijft snel bij duizenden antwoorden |
 | Toen en nu | ✅ | Antwoorden van vorig jaar naast die van nu |
-| Zoeken, filters, favorieten, antwoorden bewerken | ⛔ | Fase 2 |
+| Zoeken en filters | ✅ | Zoeken op woorden (ook zonder accenten); filters op gezinslid, soort (antwoorden/hoogtepunten), categorie, jaar en maand, en favorieten |
+| Favorieten | ✅ | Een hartje bij elk antwoord en hoogtepunt |
+| Antwoorden aanpassen en aanvullen | ✅ | Eerdere antwoorden en hoogtepunten wijzigen, vergeten antwoorden toevoegen, of een vergeten avond (tot 30 dagen terug) toevoegen. De leeftijd van toen blijft bewaard |
 | Mijn gezin | ✅ | Gezinsleden, "samen sinds", gedeelde momenten, antwoorden, hoogtepunten, favorieten, terugkerende vragen |
 | Mijlpalen | ✅ | Rustig gevierd (eerste moment, 10/25/50/100 momenten, half jaar, jaar, ...); geen streaks of punten |
-| Jullie jaar in woorden | ⛔ | Scherm bestaat als lege pagina; volgt in fase 2 |
+| Jullie jaar in woorden | ✅ | Jaaroverzicht onder Mijn gezin: momenten, antwoorden, hoogtepunten, favoriete herinneringen, wat er veranderde, mijlpalen en per gezinslid. Werkt ook als het gezin nog geen jaar meedoet |
 | Persoonlijke tekens (avatars) | ✅ | 50 eigen pictogrammen in 5 groepen plus "eigen letter", in 6 kleuren |
 
 ## Delen

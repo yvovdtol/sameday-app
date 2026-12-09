@@ -13,8 +13,23 @@ export function fromISODate(iso: string): Date {
   return new Date(y, m - 1, d);
 }
 
+/**
+ * Developer test only (see src/dev/devTools.ts): shifts "today" so returning
+ * questions can be tried without waiting half a year. Always 0 in the
+ * published app.
+ */
+let dayOffset = 0;
+export function setDayOffset(days: number) {
+  dayOffset = days;
+}
+export function getDayOffset() {
+  return dayOffset;
+}
+
 export function todayISO(): string {
-  return toISODate(new Date());
+  const d = new Date();
+  if (dayOffset) d.setDate(d.getDate() + dayOffset);
+  return toISODate(d);
 }
 
 export function addDays(iso: string, days: number): string {

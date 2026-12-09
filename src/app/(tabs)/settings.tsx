@@ -6,6 +6,7 @@ import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { LanguageCountry } from '@/components/LanguageCountry';
 import { LogoMark } from '@/components/Logo';
+import { DevPanel } from '@/dev/DevPanel';
 import { MemberRow } from '@/components/MemberRow';
 import {
   AppText,
@@ -118,6 +119,23 @@ export default function SettingsScreen() {
         <Card style={{ gap: spacing.md }}>
           <QuestionDays />
           <Divider />
+          <View style={{ gap: spacing.xs }}>
+            <AppText variant="bodyStrong">{t('settings.resurface')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('settings.resurfaceBody')}
+            </AppText>
+            <ChipGroup>
+              {(['halfYear', 'year'] as const).map((r) => (
+                <Chip
+                  key={r}
+                  label={t(r === 'year' ? 'settings.resurfaceYear' : 'settings.resurfaceHalfYear')}
+                  selected={(s.resurfaceAfter ?? 'year') === r}
+                  onPress={() => actions.updateSettings({ resurfaceAfter: r })}
+                />
+              ))}
+            </ChipGroup>
+          </View>
+          <Divider />
           <ListRow icon="bell" title={t('settings.reminder')} value={t('settings.reminderValue', { time: s.reminderTime })} />
         </Card>
       </FadeIn>
@@ -193,6 +211,7 @@ export default function SettingsScreen() {
             })
           }
         />
+        <DevPanel />
         <View style={styles.signOff} accessible accessibilityLabel={`SameDay. ${t('common.slogan')}`}>
           <LogoMark size={36} />
           <AppText variant="caption" color={colors.inkMuted} align="center">

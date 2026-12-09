@@ -2,19 +2,6 @@
 
 > Gedeeld document. Alles hieronder is **nog niet beschikbaar**: presenteer het nergens als bestaande functie. De app-sessie werkt dit bij.
 
-## Fase 2: Herinneringen
-- **Na het gesprek: "Een beetje ouder."**
-  - Een rustige onthulling van de oude antwoorden, naast of onder de nieuwe, voor alle eerdere jaren.
-  - Met een ontwikkeltest die niet in de publieke versie komt.
-- **Keuze in de instellingen:** een vraag komt terug na een half jaar of na een jaar.
-- **Herinneringen:**
-  - zoeken op woorden;
-  - filters op gezinslid, categorie, maand/jaar en favorieten;
-  - een hartje voor favorieten;
-  - antwoorden bewerken of alsnog toevoegen.
-- **"Jullie jaar in woorden":** een jaaroverzicht, ook bij minder dan een jaar.
-  - De structuur wordt voorbereid voor een later fotoalbum om te bestellen. De verkoop wordt nog niet gebouwd.
-
 ## Fase 3: Techniek
 - **Instellingen:** herinneringsmeldingen (tijd, weekdagen, uit te zetten), inklapbare secties en een jaarlijkse vriendelijke leeftijdscheck.
 - **Avatars:** meer persoonlijke tekens. Een uitbreiding van de pictogrammenset is in voorbereiding: eten, extra dieren, speelgoed, en pictogrammen voor bijzondere dagen en instellingen.
@@ -33,4 +20,4 @@
 
 ## Later
 - **Social Media Manager:** een aparte contentgenerator in `social-media/`, gebouwd door een tweede Claude-sessie (zie `CLAUDE.md`).
-- **Fotoalbum:** een fotoalbum van het jaar om te bestellen.
+- **Fotoalbum:** een digitaal of gedrukt album van het jaar om te bestellen. De gegevensstructuur staat klaar (`src/domain/yearReview.ts`, versie 1); de verkoop is niet gebouwd.

@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Fase 2: Herinneringen
+- **Wat:**
+  - "Een beetje ouder.": na een terugkerende vraag verschijnen de antwoorden van toen rustig één voor één naast die van nu. Daarvoor blijven ze verborgen.
+  - Keuze in Instellingen: een vraag komt terug na een halfjaar of na een jaar.
+  - Herinneringen: zoeken, filters (gezinslid, soort, categorie, jaar en maand, favorieten), een hartje voor favorieten, antwoorden aanpassen en aanvullen, en een vergeten avond toevoegen.
+  - "Jullie jaar in woorden": een jaaroverzicht onder Mijn gezin.
+- **Gevolg voor social media:** deze functies staan nu als ✅ in `docs/APP-FUNCTIONALITEITEN.md` en mogen genoemd worden. Gebruik nooit echte of voorbeeldantwoorden in content.
+
 ## 2026-12-09 – Nieuw logo
 - **Wat:**
   - Het goedgekeurde logo is uitgewerkt: vier gezinsleden rond een tafel met een hart, het woordmerk "SameDay" met een terracotta stip, en de slogan.
