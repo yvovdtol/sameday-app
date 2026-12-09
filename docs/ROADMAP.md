@@ -2,17 +2,13 @@
 
 > Gedeeld document. Alles hieronder is **nog niet beschikbaar**: presenteer het nergens als bestaande functie. De app-sessie werkt dit bij.
 
-## Fase 3: Techniek
-- **Instellingen:** herinneringsmeldingen (tijd, weekdagen, uit te zetten), inklapbare secties en een jaarlijkse vriendelijke leeftijdscheck.
-- **Avatars:** meer persoonlijke tekens. Een uitbreiding van de pictogrammenset is in voorbereiding: eten, extra dieren, speelgoed, en pictogrammen voor bijzondere dagen en instellingen.
-- **Bijzondere dagen:** scherm om verjaardagen, vakanties, jubilea en eigen dagen toe te voegen.
-- **Gezinsleden:** verwijderde leden worden gearchiveerd en kunnen terug.
+## Fase 3: Techniek (nog open)
 - **Account en cloud:**
   - een account voor ouders, één gezinsaccount met meerdere profielen;
   - cloudopslag (Supabase, met Row Level Security), synchronisatie, offline werken en herstel op een nieuwe telefoon;
-  - lokale herinneringen veilig overzetten.
-- **Gegevens:** export, en account en gegevens verwijderen met bevestiging.
-- **Juridisch:** een privacyverklaring en voorwaarden, als concept gemarkeerd tot ze juridisch zijn gecontroleerd.
+  - lokale herinneringen veilig overzetten (de logica is voorbereid en getest, maar nog niet gekoppeld).
+- **Account verwijderen** met bevestiging, zodra er een account is.
+- **Juridisch:** de conceptteksten voor privacy en voorwaarden laten controleren.
 
 ## Fase 4: Testen en publiceren
 - Testen op verschillende toestellen, schermformaten en talen.

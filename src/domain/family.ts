@@ -17,3 +17,15 @@ export function hasMemories(data: AppData, memberId: string): boolean {
     data.highlights.some((h) => h.memberId === memberId)
   );
 }
+
+/**
+ * Once a year SameDay asks, in passing, whether the ages are still right
+ * (ages are estimates, not birth dates). Due a year after the family started
+ * or after the last check; "that's right" postpones it another year.
+ */
+export function ageCheckDue(family: Family | null | undefined, lastAgeCheck: string | undefined, today: string): boolean {
+  if (!family || activeMembers(family).length === 0) return false;
+  const since = lastAgeCheck ?? family.createdAt.slice(0, 10);
+  const next = `${Number(since.slice(0, 4)) + 1}${since.slice(4, 10)}`;
+  return today >= next;
+}

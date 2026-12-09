@@ -6,6 +6,7 @@ import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionF
 import { hasMemories } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { createRepository } from '@/services/repositories';
+import { syncReminders } from '@/services/reminders';
 import { createId } from '@/utils/random';
 import { ageOn, dateLocaleTag, todayISO } from '@/utils/date';
 
@@ -307,6 +308,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const t = useMemo(() => createTranslator(locale), [locale]);
   const dateLocale = dateLocaleTag(locale, country);
   const dismissError = useCallback(() => setError(null), []);
+  // Keep the local reminders in step with the settings (never asks for permission).
+  const { notifications, reminderTime } = data.settings;
+  const daysKey = data.settings.days.join(',');
+  const onboarded = data.onboarded;
+  useEffect(() => {
+    if (!ready) return;
+    void syncReminders({
+      enabled: notifications && onboarded,
+      days: daysKey ? daysKey.split(',').map(Number) : [],
+      time: reminderTime,
+      title: t('notifications.reminderTitle'),
+      body: t('notifications.reminderBody'),
+      channelName: t('notifications.channel'),
+    });
+  }, [ready, notifications, onboarded, reminderTime, daysKey, t]);
   const value = useMemo(
     () => ({ ready, data, locale, dateLocale, t, error, dismissError, actions }),
     [ready, data, locale, dateLocale, t, error, dismissError, actions],

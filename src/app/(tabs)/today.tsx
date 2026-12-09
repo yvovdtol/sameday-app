@@ -6,8 +6,9 @@ import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
-import { CATEGORY_ICONS } from '@/components/icons/semantic';
+import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
+import { activeMembers, ageCheckDue } from '@/domain/family';
 import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
@@ -25,7 +26,7 @@ import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { useCrossfade } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
+import { ageOn, daysBetween, formatDate, formatWeekday } from '@/utils/date';
 
 type GreetingKey = 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' | 'today.greetingNight';
 
@@ -83,6 +84,7 @@ export default function TodayScreen() {
   });
 
   const stats = useMemo(() => familyStats(data), [data]);
+  const ageCheck = ageCheckDue(family, data.settings.lastAgeCheck, today.today);
   const freshMilestone = useMemo(
     () => milestones(data).find((m) => m.date && daysBetween(m.date, today.today) <= 2),
     [data, today.today],
@@ -127,7 +129,7 @@ export default function TodayScreen() {
         <FadeIn index={1}>
           <View style={styles.holiday}>
             <SameDayIcon
-              name={special ? (special.kind === 'birthday' ? 'cake' : special.kind === 'vacation' ? 'backpack' : 'party') : (bannerHoliday!.icon as IconName)}
+              name={special ? SPECIAL_DAY_ICONS[special.kind] : (bannerHoliday!.icon as IconName)}
               size={22}
               variant="duo"
             />
@@ -272,6 +274,37 @@ export default function TodayScreen() {
         </Card>
       </FadeIn>
 
+      {/* Once a year: are the ages still right? Never blocks anything. */}
+      {ageCheck ? (
+        <FadeIn index={4}>
+          <Card tone="muted" style={{ gap: spacing.sm }}>
+            <AppText variant="bodyStrong">{t('ageCheck.title')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {activeMembers(family)
+                .map((m) => `${m.firstName} ${t('common.yearsShort', { age: ageOn(m.birthDate, today.today) })}`)
+                .join(' · ')}
+            </AppText>
+            <View style={styles.ageCheckActions}>
+              <Button
+                small
+                variant="secondary"
+                label={t('ageCheck.edit')}
+                onPress={() => {
+                  actions.updateSettings({ lastAgeCheck: today.today });
+                  router.push('/settings');
+                }}
+              />
+              <Button
+                small
+                icon="check"
+                label={t('ageCheck.ok')}
+                onPress={() => actions.updateSettings({ lastAgeCheck: today.today })}
+              />
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
+
       {/* A quiet footer: saved, moments shared, a fresh milestone. */}
       <FadeIn index={4} style={styles.footer}>
         {today.complete ? (
@@ -311,6 +344,7 @@ function specialLine(day: SpecialDay, members: { id: string; firstName: string }
 }
 
 const styles = StyleSheet.create({
+  ageCheckActions: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'flex-end' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
   sprig: { position: 'absolute', right: 6, bottom: -6, opacity: 0.9 },
   holiday: {

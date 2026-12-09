@@ -2,7 +2,7 @@
   "$comment": "Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).",
   "counts": {
     "colors": 25,
-    "icons": 181,
+    "icons": 212,
     "doodles": 9,
     "questions": 101,
     "categories": 16,

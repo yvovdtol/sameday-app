@@ -36,7 +36,15 @@
           "imageWidth": 160
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#5D6A4C",
+          "defaultChannel": "reminders"
+        }
+      ],
+      "expo-status-bar"
     ],
     "scheme": "sameday",
     "description": "Same table. Same question. A little older.",

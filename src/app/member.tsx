@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { AvatarPicker } from '@/components/AvatarPicker';
 import { AppText, Button, Card, Chip, ChipGroup, IconButton, Screen, Stepper, TextField } from '@/components/ui';
 import { Avatar } from '@/components/avatars/Avatar';
@@ -52,8 +52,19 @@ export default function MemberEditor() {
               label={t('member.remove')}
               variant="ghost"
               onPress={() => {
-                actions.removeMember(existing.id);
-                router.back();
+                const message = t('member.removeConfirm', { name: existing.firstName });
+                const remove = () => {
+                  actions.removeMember(existing.id);
+                  router.back();
+                };
+                if (Platform.OS === 'web') {
+                  if (globalThis.confirm?.(message) ?? true) remove();
+                  return;
+                }
+                Alert.alert(t('member.remove'), message, [
+                  { text: t('common.cancel'), style: 'cancel' },
+                  { text: t('member.remove'), style: 'destructive', onPress: remove },
+                ]);
               }}
             />
           ) : null}

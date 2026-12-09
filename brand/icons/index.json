@@ -1,6 +1,6 @@
 {
   "$comment": "Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).",
-  "count": 181,
+  "count": 212,
   "icons": [
     {
       "name": "today",
@@ -498,7 +498,7 @@
       "name": "apple",
       "group": "table",
       "tone": "rose",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "pancakes",
@@ -516,25 +516,25 @@
       "name": "pizza",
       "group": "table",
       "tone": "terracotta",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "carrot",
       "group": "table",
       "tone": "terracotta",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "cookie",
       "group": "table",
       "tone": "ochre",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "iceCream",
       "group": "table",
       "tone": "rose",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "glass",
@@ -546,13 +546,61 @@
       "name": "strawberry",
       "group": "table",
       "tone": "rose",
-      "avatar": false
+      "avatar": true
     },
     {
       "name": "pear",
       "group": "table",
       "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "banana",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "cherry",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "avocado",
+      "group": "table",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "donut",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "lemon",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "watermelon",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "croissant",
+      "group": "table",
+      "tone": "ochre",
       "avatar": false
+    },
+    {
+      "name": "broccoli",
+      "group": "table",
+      "tone": "sage",
+      "avatar": true
     },
     {
       "name": "leaf",
@@ -696,6 +744,36 @@
       "name": "whale",
       "group": "nature",
       "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "hedgehog",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "frog",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "ladybug",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "penguin",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "duck",
+      "group": "nature",
+      "tone": "ochre",
       "avatar": true
     },
     {
@@ -927,6 +1005,30 @@
       "avatar": true
     },
     {
+      "name": "drum",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "blocks",
+      "group": "play",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "crayon",
+      "group": "play",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "yoyo",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
       "name": "gift",
       "group": "occasions",
       "tone": "terracotta",
@@ -1085,6 +1187,90 @@
     {
       "name": "candleTable",
       "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "suitcase",
+      "group": "moments",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "rings",
+      "group": "moments",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "partyHat",
+      "group": "moments",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "calendarHeart",
+      "group": "moments",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "cloudCheck",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "download",
+      "group": "moments",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "bellOff",
+      "group": "moments",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "eyeOff",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "filter",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "link",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "userAway",
+      "group": "moments",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "door",
+      "group": "moments",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "photoAlbum",
+      "group": "moments",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "sunrise",
+      "group": "moments",
       "tone": "ochre",
       "avatar": false
     }

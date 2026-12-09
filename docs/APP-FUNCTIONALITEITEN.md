@@ -19,7 +19,8 @@
 | Talen | ✅ | 8 talen (nl, en, de, fr, es, it, pt, tr), inclusief alle vragen en vervolgvragen; enkelvoud en meervoud kloppen per taal |
 | Landen en feestdagen | ✅ | 33 landen, 21 feestdagen; het gezin kiest zelf zijn tradities (nooit afgeleid uit het land) |
 | Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
-| Opslag | ✅ | Lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
+| Opslag | ✅ | Alleen lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
+| Instellingen | ✅ | Inklapbare secties met een korte samenvatting per onderdeel |
 | Toegankelijkheid | ✅ | Respecteert "Beweging verminderen"; rustige overgangen; voldoende contrast voor tekst |
 
 ## Vandaag
@@ -35,9 +36,10 @@
 | Hoogtepunten van vandaag | ✅ | Los van de vraag, vrijwillig, één per gezinslid per dag |
 | Begroeting | ✅ | Hangt af van het tijdstip; het aantal gedeelde momenten staat onderaan |
 | Feestdagvragen | ✅ | Een passende vraag rond feestdagen die het gezin viert |
-| Bijzondere dagen (verjaardag, vakantie, jubileum, eigen dag) | 🟡 | Vragen en logica klaar; het scherm om dagen toe te voegen volgt |
+| Bijzondere dagen (verjaardag, vakantie, jubileum, eigen dag) | ✅ | Het gezin kiest zelf welke dagen bijzonder zijn en krijgt dan een passende vraag. Bij verjaardagen alleen dag en maand, geen geboortejaar |
+| Jaarlijkse leeftijdscheck | ✅ | Eén keer per jaar een rustige vraag of de leeftijden nog kloppen, met "Klopt" of "Aanpassen" |
 | Vraagdagen | ✅ | Kies de weekdagen; snelkeuzes elke dag / doordeweeks / 3× per week / weekend |
-| Herinneringsmeldingen | ⛔ | Tijd zichtbaar in instellingen, meldingen nog niet gebouwd |
+| Herinneringsmeldingen | 🟡 | Standaard uit. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
 
 ## Vragen
 
@@ -63,7 +65,8 @@
 | Mijn gezin | ✅ | Gezinsleden, "samen sinds", gedeelde momenten, antwoorden, hoogtepunten, favorieten, terugkerende vragen |
 | Mijlpalen | ✅ | Rustig gevierd (eerste moment, 10/25/50/100 momenten, half jaar, jaar, ...); geen streaks of punten |
 | Jullie jaar in woorden | ✅ | Jaaroverzicht onder Mijn gezin: momenten, antwoorden, hoogtepunten, favoriete herinneringen, wat er veranderde, mijlpalen en per gezinslid. Werkt ook als het gezin nog geen jaar meedoet |
-| Persoonlijke tekens (avatars) | ✅ | 50 eigen pictogrammen in 5 groepen plus "eigen letter", in 6 kleuren |
+| Persoonlijke tekens (avatars) | ✅ | 73 eigen pictogrammen in 6 groepen (onder meer dieren, eten, spelen) plus "eigen letter", in 6 kleuren |
+| Gezinsleden verwijderen | ✅ | Wie niet meer aan tafel zit, wordt gearchiveerd: antwoorden en hoogtepunten blijven bewaard. Terugzetten kan in Instellingen |
 
 ## Delen
 
@@ -77,7 +80,9 @@
 
 | Functie | Status | Toelichting |
 |--------|--------|-------------|
-| Account voor ouders, één gezinsaccount, sync, herstel op nieuwe telefoon | ⛔ | Fase 3; database-opzet met Row Level Security voorbereid (niet gecontroleerd) |
-| Export, account en gegevens verwijderen | ⛔ | Fase 3 |
-| Privacyverklaring en voorwaarden | ⛔ | Fase 3, concept, juridische controle nodig |
+| Account voor ouders, één gezinsaccount, sync, herstel op nieuwe telefoon | ⛔ | Database-opzet met Row Level Security en een veilige overzetfunctie (lokaal → cloud) zijn voorbereid, maar niet actief en niet gecontroleerd. Zie `docs/ARCHITECTURE.md → "Supabase activeren"` |
+| Exporteren | ✅ | Alles als bestand (JSON) of de herinneringen als leesbare tekst, via het deelmenu. Nog niet op een echt toestel getest |
+| Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist alles van dit toestel |
+| Account verwijderen | ⛔ | Volgt samen met het account |
+| Privacyverklaring en voorwaarden | 🟡 | Conceptteksten in de app, duidelijk gemarkeerd. ⛔ niet juridisch gecontroleerd |
 | Publicatie in App Store / Google Play | ⛔ | Fase 4 |

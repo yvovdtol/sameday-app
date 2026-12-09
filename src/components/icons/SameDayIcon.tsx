@@ -2,6 +2,7 @@ import { memo } from 'react';
 import Svg, { G, Path } from 'react-native-svg';
 import { colors } from '@/theme/tokens';
 import { interfaceGlyphs } from './glyphs/interface';
+import { momentGlyphs } from './glyphs/moments';
 import { moodGlyphs } from './glyphs/moods';
 import { natureGlyphs } from './glyphs/nature';
 import { occasionGlyphs } from './glyphs/occasions';
@@ -19,6 +20,7 @@ export const ICON_GROUPS = {
   nature: natureGlyphs,
   play: playGlyphs,
   occasions: occasionGlyphs,
+  moments: momentGlyphs,
 } as const;
 
 const GLYPHS = {
@@ -28,6 +30,7 @@ const GLYPHS = {
   ...natureGlyphs,
   ...playGlyphs,
   ...occasionGlyphs,
+  ...momentGlyphs,
 };
 
 export type IconName = keyof typeof GLYPHS;

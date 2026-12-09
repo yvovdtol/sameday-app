@@ -6,6 +6,22 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Fase 3: Techniek (instellingen, bijzondere dagen, gegevens)
+- **Wat:**
+  - 31 nieuwe pictogrammen (onder meer eten, extra dieren, speelgoed, koffer, ringen, kalender met hart, download, meldingen uit) en hertekende duim omhoog en omlaag. Alles staat in `brand/icons/`.
+  - 23 nieuwe persoonlijke tekens, waaronder een nieuwe groep "Eten" (73 in totaal).
+  - Bijzondere dagen: verjaardagen (alleen dag en maand), vakanties, jubilea en eigen dagen, elk met een passende vraag.
+  - Herinneringsmeldingen op vraagdagen: standaard uit, zonder namen of antwoorden, volledig uit te zetten.
+  - Instellingen met inklapbare secties; gearchiveerde gezinsleden terugzetten; jaarlijkse leeftijdscheck.
+  - Exporteren (bestand of tekst) en "Alle gegevens verwijderen" met een apart bevestigingsscherm.
+  - Conceptteksten voor privacyverklaring en voorwaarden, gemarkeerd als niet juridisch gecontroleerd.
+- **Gevolg voor social media:**
+  - De nieuwe pictogrammen mogen gebruikt worden.
+  - Bijzondere dagen, export en de inklapbare instellingen mogen genoemd worden.
+  - Herinneringsmeldingen staan als 🟡: noem ze niet als beschikbaar.
+  - Account, cloud en synchronisatie bestaan nog niet.
+  - Maak geen privacyclaims op basis van de conceptteksten.
+
 ## 2026-12-09 – Fase 2: Herinneringen
 - **Wat:**
   - "Een beetje ouder.": na een terugkerende vraag verschijnen de antwoorden van toen rustig één voor één naast die van nu. Daarvoor blijven ze verborgen.
