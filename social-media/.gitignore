@@ -7,3 +7,5 @@
 tmp/
 .cache/
 node_modules/
+# Ingebakken previewpagina (± 14 MB): lokaal genereren met generator/preview.mjs --embed.
+preview/sameday-preview.html

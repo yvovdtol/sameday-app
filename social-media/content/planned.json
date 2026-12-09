@@ -1,0 +1,552 @@
+{
+  "$comment": "Gegenereerd door generator/planner.mjs. Status auto-concept = automatisch voorstel, wacht op beoordeling; niets wordt gepubliceerd.",
+  "posts": [
+    {
+      "id": "A02",
+      "pillar": "tonights-question",
+      "format": "image",
+      "status": "auto-concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-change-world",
+          "label": "A question for the table"
+        }
+      ],
+      "caption": "Something to ask over dinner tonight.\n\nIf you could change one thing about the world, what would it be?\n\nThen keep talking: \"Who would you like to help with that?\"\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: If you could change one thing about the world, what would it be?"
+    },
+    {
+      "id": "A03",
+      "pillar": "question-set",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · Imagination",
+          "title": "Four questions about imagination",
+          "doodle": "EveningCloud"
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-invisible"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-invent"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-animal"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-time-travel"
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save the others for later."
+        }
+      ],
+      "caption": "Four questions about imagination for your table.\n\nPlayful what-if questions everyone can run with.\n\nYou do not need all four. Pick one, ask it, and give everyone time to answer.\n\nAsk it tonight and listen.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "Six slides with four questions about imagination, such as: What would you do if you were invisible for a day?"
+    },
+    {
+      "id": "A04",
+      "pillar": "tonights-question",
+      "format": "image",
+      "status": "auto-concept",
+      "accent": "terracotta",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-family-recipe",
+          "label": "A question for the table"
+        }
+      ],
+      "caption": "One question. Everyone gets a turn.\n\nWhich food really belongs to our family?\n\nThen keep talking: \"Who makes it best?\"\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: Which food really belongs to our family?"
+    },
+    {
+      "id": "A05",
+      "pillar": "question-set",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · Getting to know each other",
+          "title": "Four questions about getting to know each other",
+          "doodle": "LeafSprig"
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-dont-know-me"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-say-to-someone"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-special-family"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-good-at-other"
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save the others for later."
+        }
+      ],
+      "caption": "Four questions about getting to know each other for your table.\n\nDiscovering what you didn’t know about each other yet, and saying what you appreciate in one another.\n\nYou do not need all four. Pick one, ask it, and give everyone time to answer.\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "Six slides with four questions about getting to know each other, such as: What might the others at the table not know about you yet?"
+    },
+    {
+      "id": "A06",
+      "pillar": "play",
+      "format": "image",
+      "status": "auto-concept",
+      "slides": [
+        {
+          "type": "statement",
+          "questionId": "q-st-kindness",
+          "icons": [
+            "heart",
+            "idea"
+          ]
+        }
+      ],
+      "caption": "A small debate for your table tonight.\n\nStatement: being kind is more important than being clever. Agree or disagree?\n\nEveryone picks a side and gets one minute to explain why. Changing sides is allowed.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyGames",
+        "#ConversationStarters"
+      ],
+      "alt": "A card with a statement and two buttons, Agree and Disagree. Statement: being kind is more important than being clever. Agree or disagree?"
+    },
+    {
+      "id": "A07",
+      "pillar": "tonights-question",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-grateful-body",
+          "label": "A question for the table"
+        },
+        {
+          "type": "young",
+          "questionId": "q-grateful-body"
+        }
+      ],
+      "caption": "A question for tonight’s table.\n\nWhich part of your body would you like to thank today, and for what?\n\nFor the youngest at the table, swipe for the short version: \"What was your body good at today?\"\n\nThen keep talking: \"What could your body do today that you liked?\"\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#QuestionsForKids",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: Which part of your body would you like to thank today, and for what? A second slide shows the version for young children: What was your body good at today?"
+    },
+    {
+      "id": "A09",
+      "pillar": "tonights-question",
+      "format": "image",
+      "status": "auto-concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-grow-up",
+          "label": "A question for the table"
+        }
+      ],
+      "caption": "A question for tonight’s table.\n\nWhat do you want to be later, or what would you still like to learn?\n\nFor little ones, try: \"What do you want to be when you grow up?\"\n\nThen keep talking: \"Why does that seem so fun to you?\"\n\nSave this for a quiet evening.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: What do you want to be later, or what would you still like to learn?"
+    },
+    {
+      "id": "A10",
+      "pillar": "question-set",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "sky",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · The world",
+          "title": "Four questions about the world",
+          "doodle": "SparkleCluster"
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-nature-wonder"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-other-child"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-visit-country"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-help-world"
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save the others for later."
+        }
+      ],
+      "caption": "Four questions about the world for your table.\n\nBig and small questions about the world around us: nature, people and what you would do differently.\n\nYou do not need all four. Pick one, ask it, and give everyone time to answer.\n\nAsk it tonight and listen.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "Six slides with four questions about the world, such as: What do you find most beautiful in nature?"
+    },
+    {
+      "id": "A11",
+      "pillar": "tonights-question",
+      "format": "image",
+      "status": "auto-concept",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-joke",
+          "label": "A question for the table"
+        }
+      ],
+      "caption": "A question for tonight’s table.\n\nWhich joke can you tell?\n\nFor little ones, try: \"Tell us a joke!\"\n\nThen keep talking: \"Who did you learn it from?\"\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: Which joke can you tell?"
+    },
+    {
+      "id": "A12",
+      "pillar": "question-set",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "terracotta",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · Family",
+          "title": "Four questions about family",
+          "doodle": "EveningCloud"
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-family-strength"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-favorite-together"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-family-trait"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-learn-from"
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save the others for later."
+        }
+      ],
+      "caption": "Four questions about family for your table.\n\nWhat makes you special together.\n\nYou do not need all four. Pick one, ask it, and give everyone time to answer.\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "Six slides with four questions about family, such as: What are we good at together as a family?"
+    },
+    {
+      "id": "A13",
+      "pillar": "play",
+      "format": "image",
+      "status": "auto-concept",
+      "slides": [
+        {
+          "type": "statement",
+          "questionId": "q-st-homework",
+          "icons": [
+            "school",
+            "book"
+          ]
+        }
+      ],
+      "caption": "A small debate for your table tonight.\n\nStatement: homework should be banned. Agree or disagree?\n\nEveryone picks a side and gets one minute to explain why. Changing sides is allowed.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyGames",
+        "#ConversationStarters"
+      ],
+      "alt": "A card with a statement and two buttons, Agree and Disagree. Statement: homework should be banned. Agree or disagree?"
+    },
+    {
+      "id": "A14",
+      "pillar": "tonights-question",
+      "format": "carousel",
+      "status": "auto-concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-kindness",
+          "label": "A question for the table"
+        },
+        {
+          "type": "young",
+          "questionId": "q-kindness"
+        }
+      ],
+      "caption": "Tonight, try this one.\n\nWhat was the kindest thing someone did for you this week?\n\nFor the youngest at the table, swipe for the short version: \"Who was kind to you?\"\n\nThen keep talking: \"How did that make you feel?\"\n\nAsk it tonight and listen.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#QuestionsForKids",
+        "#FamilyTime"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: What was the kindest thing someone did for you this week? A second slide shows the version for young children: Who was kind to you?"
+    }
+  ],
+  "reels": [
+    {
+      "id": "A01",
+      "title": "Three questions: Favourites",
+      "pillar": "play",
+      "status": "auto-concept",
+      "transition": "slideleft",
+      "cover": 0,
+      "hook": "Three questions, one evening.",
+      "scenes": [
+        {
+          "type": "title",
+          "overline": "Favourites",
+          "text": "Three questions for tonight.",
+          "size": 42,
+          "doodle": "SparkleCluster",
+          "doodleScale": 1.4,
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-game",
+          "overline": "Question 1",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-spot-home",
+          "overline": "Question 2",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-hobby",
+          "overline": "Question 3",
+          "duration": 3.5
+        },
+        {
+          "type": "title",
+          "text": "Which one will you ask?",
+          "size": 44,
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
+      ],
+      "caption": "Three questions for your table, from the Favourites set.\n\nWhich game do you like playing most right now?\n\nWhat is your favourite spot at home?\n\nWhat could you spend a whole afternoon on without looking at the clock?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ]
+    },
+    {
+      "id": "A08",
+      "title": "Keep talking a little longer",
+      "pillar": "question-set",
+      "status": "auto-concept",
+      "transition": "fade",
+      "cover": 1,
+      "hook": "The first answer is rarely the whole story.",
+      "scenes": [
+        {
+          "type": "title",
+          "text": "The first answer is rarely the whole story.",
+          "size": 36,
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-fair",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-fair",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-fair",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
+      ],
+      "caption": "When did something feel unfair, and what did you do?\n\nThat is where it starts. Then: how did that feel? what would have been fairer?\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#QuestionsForKids",
+        "#FamilyTime"
+      ]
+    },
+    {
+      "id": "A15",
+      "title": "Three questions: Gratitude",
+      "pillar": "play",
+      "status": "auto-concept",
+      "transition": "slideleft",
+      "cover": 0,
+      "hook": "Three questions, one evening.",
+      "scenes": [
+        {
+          "type": "title",
+          "overline": "Gratitude",
+          "text": "Three questions for tonight.",
+          "size": 42,
+          "doodle": "SparkleCluster",
+          "doodleScale": 1.4,
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-grateful-home",
+          "overline": "Question 1",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-thank-someone",
+          "overline": "Question 2",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-grateful-person",
+          "overline": "Question 3",
+          "duration": 3.5
+        },
+        {
+          "type": "title",
+          "text": "Which one will you ask?",
+          "size": 44,
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
+      ],
+      "caption": "Three questions for your table, from the Gratitude set.\n\nWhat do you like best about our home?\n\nWho should you actually thank sometime?\n\nWho are you grateful for, and why?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ]
+    }
+  ]
+}

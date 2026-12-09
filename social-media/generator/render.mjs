@@ -3,7 +3,7 @@
 // Gebruik:  node social-media/generator/render.mjs [posts|stories|reels|profile|all] [--only P03,R1]
 // Lokaal en offline: er wordt niets gepubliceerd of verstuurd.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { brandFingerprint, question, SM_DIR } from './brand.mjs';
@@ -19,8 +19,12 @@ const onlyArg = process.argv.indexOf('--only');
 const only = onlyArg > -1 ? new Set(process.argv[onlyArg + 1].split(',')) : null;
 const want = (id) => !only || only.has(id);
 
-const posts = JSON.parse(readFileSync(join(SM_DIR, 'content/posts.json'), 'utf8')).posts;
-const reels = JSON.parse(readFileSync(join(SM_DIR, 'content/reels.json'), 'utf8')).reels;
+// Vaste content (posts.json, reels.json) en automatische concepten uit de planner (planned.json).
+const plannedFile = join(SM_DIR, 'content/planned.json');
+const planned = existsSync(plannedFile) ? JSON.parse(readFileSync(plannedFile, 'utf8')) : { posts: [], reels: [] };
+const posts = [...JSON.parse(readFileSync(join(SM_DIR, 'content/posts.json'), 'utf8')).posts, ...planned.posts];
+const reels = [...JSON.parse(readFileSync(join(SM_DIR, 'content/reels.json'), 'utf8')).reels, ...planned.reels];
+const isAuto = (x) => x.status === 'auto-concept';
 
 const problems = validateAll();
 if (problems.length) {
@@ -43,7 +47,7 @@ const manifest = { brand: brandFingerprint(), generated: new Date().toISOString(
 
 if (what === 'posts' || what === 'all') {
   for (const post of posts.filter((p) => want(p.id))) {
-    const dir = join(OUT, 'posts', post.id);
+    const dir = join(OUT, isAuto(post) ? 'planned' : 'posts', post.id);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const total = post.slides.length;
@@ -67,7 +71,7 @@ if (what === 'stories' || what === 'all') {
   for (const post of posts.filter((p) => want(p.id))) {
     const qid = post.slides.find((s) => s.questionId)?.questionId;
     if (!qid) continue;
-    const file = join(dir, `${post.id}-story.png`);
+    const file = join(isAuto(post) ? join(OUT, 'planned', post.id) : dir, `${post.id}-story.png`);
     await shot('story', storyCard({ label: 'A question for the table', text: question(qid).text.en, invite: 'Try it at your table tonight.' }), file);
     manifest.files.push(file.replace(SM_DIR + '/', ''));
     console.log(`story ${post.id}`);
@@ -76,7 +80,7 @@ if (what === 'stories' || what === 'all') {
 
 if (what === 'reels' || what === 'all') {
   for (const reel of reels.filter((r) => want(r.id))) {
-    const dir = join(OUT, 'reels', reel.id);
+    const dir = join(OUT, isAuto(reel) ? 'planned' : 'reels', reel.id);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(join(dir, 'frames'), { recursive: true });
     const frames = [];
@@ -125,7 +129,7 @@ if (what === 'reels' || what === 'all') {
 
 if (what === 'profile' || what === 'all') {
   const { profileHtml } = await import('./profile.mjs');
-  const html = profileHtml(posts);
+  const html = profileHtml(posts.filter((p) => !isAuto(p)));
   writeFileSync(join(SM_DIR, 'preview/profile.html'), html);
   const p = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 });
   await p.goto('file://' + join(SM_DIR, 'preview/profile.html'));

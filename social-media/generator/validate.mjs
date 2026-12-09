@@ -76,8 +76,10 @@ export function validateAll() {
   const problems = [];
   const posts = JSON.parse(readFileSync(join(SM_DIR, 'content/posts.json'), 'utf8')).posts;
   const reels = JSON.parse(readFileSync(join(SM_DIR, 'content/reels.json'), 'utf8')).reels;
-  for (const p of posts) checkPostLike(p, problems, 'post');
-  for (const r of reels) checkPostLike(r, problems, 'reel');
+  const plannedFile = join(SM_DIR, 'content/planned.json');
+  const planned = existsSync(plannedFile) ? JSON.parse(readFileSync(plannedFile, 'utf8')) : { posts: [], reels: [] };
+  for (const p of [...posts, ...planned.posts]) checkPostLike(p, problems, 'post');
+  for (const r of [...reels, ...planned.reels]) checkPostLike(r, problems, 'reel');
   for (const p of posts) if (p.holidayId && !library.holidays.some((h) => h.id === p.holidayId)) problems.push(`post ${p.id}: onbekende feestdag`);
   // Sjablonen bevatten geen eigen kleurcodes: alles via de tokens.
   for (const f of ['templates.mjs', 'profile.mjs', 'brand.mjs']) {
