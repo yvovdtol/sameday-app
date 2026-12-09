@@ -69,7 +69,11 @@ Alle details en bestanden staan in `brand/` (zie `brand/README.md`).
 - **Pictogrammen en doodles:**
   - een eigen, handgetekende set in één lijndikte, met één vlakke kleurvlek die iets verschoven is "gedrukt";
   - geen emoji en geen standaard iconenbibliotheek.
-- **Beeldmerk:** een ronde tafel van bovenaf, met vijf gekleurde stoelen en een zonsondergangboog. De **tafelscène** (`TableScene`) is de herkenbare merkillustratie.
+- **Logo:**
+  - het **familietafel-logo**: vier gezinsleden rond een ronde tafel met een hart in het midden, het woordmerk "SameDay" met een terracotta stip, en de slogan;
+  - het beeldmerk alleen is het herkenbare merkbeeld; er is geen aparte merkillustratie;
+  - gebruik uitsluitend de officiële bestanden uit `brand/logo/` (varianten en regels in `brand/README.md` → Logo);
+  - de oude tafelscène (`TableScene`, een ovale tafel met vijf stoelen) is vervallen en wordt niet meer gebruikt.
 - **Gevoel:** rustig, warm, premium, met ruimte en afgeronde vormen.
 
 ## Communicatie en social media

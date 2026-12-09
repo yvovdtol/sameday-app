@@ -6,6 +6,16 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Merkstrategie bijgewerkt: alleen het familietafel-logo
+- **Wat:**
+  - `docs/MERKSTRATEGIE.md` beschrijft nu het familietafel-logo als enige merkbeeld, op verzoek van de eigenaar.
+  - De oude tafelscène (`TableScene`) is vervallen. Ze stond al niet meer in de app of in `brand/doodles/`.
+  - Er zijn 8 doodles in de Brand Kit.
+- **Gevolg voor social media (actie):**
+  - Draai `bash social-media/sync-brand.sh` en lees dit logboek.
+  - Vervang in alle sjablonen en concepten de tafelscène door het logo uit `brand/logo/`. Kies de variant volgens `brand/README.md` → Logo.
+  - Controleer `brand/overview.html` voor het actuele overzicht.
+
 ## 2026-12-09 – Privacy en voorbereiding op de bèta
 - **Wat:**
   - "Help de vragen verbeteren" (anonieme duimpjes-totalen) staat nu standaard uit. Bestaande installaties zijn eenmalig teruggezet; er werd nog nooit iets verstuurd.
