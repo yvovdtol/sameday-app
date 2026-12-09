@@ -490,13 +490,13 @@ function calendar() {
 const sel = new Set();
 let filter = 'open';
 function issueUrl(cmds, title) {
-  return 'https://github.com/' + DATA.repo + '/issues/new?title=' + encodeURIComponent('Social review: ' + title) + '&body=' + encodeURIComponent(cmds + '\n\n<!-- Verwerkt door .github/workflows/social-review.yml. Alleen issues van de eigenaar tellen. -->');
+  return 'https://github.com/' + DATA.repo + '/issues/new?title=' + encodeURIComponent('Social review: ' + title) + '&body=' + encodeURIComponent(cmds + '\\n\\n<!-- Verwerkt door .github/workflows/social-review.yml. Alleen issues van de eigenaar tellen. -->');
 }
 function act(kind, ids) {
   let cmds = '';
   if (kind === 'approve') cmds = '/approve ' + ids.join(' ');
   if (kind === 'regenerate') cmds = '/regenerate ' + ids.join(' ');
-  if (kind === 'reject') { const why = prompt('Reden van afwijzen (optioneel, helpt de generator):', ''); if (why === null) return; cmds = ids.map((i) => '/reject ' + i + (why ? ' ' + why : '')).join('\n'); }
+  if (kind === 'reject') { const why = prompt('Reden van afwijzen (optioneel, helpt de generator):', ''); if (why === null) return; cmds = ids.map((i) => '/reject ' + i + (why ? ' ' + why : '')).join('\\n'); }
   if (kind === 'until') { const d = $('#untilDate').value; if (!d) return alert('Kies eerst een datum.'); cmds = '/approve until ' + d; }
   if (kind === 'stop') cmds = '/stop';
   if (kind === 'resume') cmds = '/resume';
@@ -520,7 +520,7 @@ function admin() {
   const rows = q.filter(F[filter]).sort((a, b) => a.date.localeCompare(b.date));
   $('#adminList').innerHTML = '<tr><th><input type="checkbox" id="selAll"></th><th></th><th>Datum</th><th>Item</th><th>Soort</th><th>Pijler</th><th>Onderwerp</th><th>Status</th></tr>' +
     rows.map((i) => { const x = byId[i.id] || {}; const img = x.type === 'reel' ? x.cover : x.slides?.[0];
-      return '<tr><td><input type="checkbox" data-sel="' + i.id + '"' + (sel.has(i.id) ? ' checked' : '') + '></td><td>' + (img ? '<img loading="lazy" src="' + img + '" alt="">' : '') + '</td><td>' + i.date + ' ' + esc(i.time || '') + '</td><td><a href="#" data-open="' + i.id + '">' + i.id + '</a></td><td>' + (i.kind === 'reel' ? 'Reel' : i.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (i.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[x.pillar] || x.pillar || '') + '</td><td>' + esc(x.title || (x.caption || '').split('\n')[0]) + '</td><td><span class="chip s-' + i.status + '">' + esc(STATUS[i.status] || i.status) + '</span>' + (i.last?.note && i.status === 'rejected' ? '<br><small>' + esc(i.last.note) + '</small>' : '') + '</td></tr>'; }).join('');
+      return '<tr><td><input type="checkbox" data-sel="' + i.id + '"' + (sel.has(i.id) ? ' checked' : '') + '></td><td>' + (img ? '<img loading="lazy" src="' + img + '" alt="">' : '') + '</td><td>' + i.date + ' ' + esc(i.time || '') + '</td><td><a href="#" data-open="' + i.id + '">' + i.id + '</a></td><td>' + (i.kind === 'reel' ? 'Reel' : i.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (i.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[x.pillar] || x.pillar || '') + '</td><td>' + esc(x.title || (x.caption || '').split('\\n')[0]) + '</td><td><span class="chip s-' + i.status + '">' + esc(STATUS[i.status] || i.status) + '</span>' + (i.last?.note && i.status === 'rejected' ? '<br><small>' + esc(i.last.note) + '</small>' : '') + '</td></tr>'; }).join('');
   $('#adminList').querySelectorAll('[data-sel]').forEach((c) => (c.onchange = () => { c.checked ? sel.add(c.dataset.sel) : sel.delete(c.dataset.sel); upd(); }));
   $('#selAll').onchange = (e) => { rows.forEach((i) => (e.target.checked ? sel.add(i.id) : sel.delete(i.id))); admin(); };
   const errs = q.filter((i) => i.status === 'failed' || (i.errors || []).length);
