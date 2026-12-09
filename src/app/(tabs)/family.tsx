@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
-import { HeartTrail, Squiggle, TableScene } from '@/components/icons/Doodles';
+import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { LogoMark } from '@/components/Logo';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { AppText, Card, Icon, PressableScale, Screen } from '@/components/ui';
 import { activeMembers } from '@/domain/family';
@@ -174,7 +175,7 @@ export default function FamilyScreen() {
       </FadeIn>
 
       <FadeIn index={6} style={styles.footer}>
-        <TableScene scale={0.7} />
+        <LogoMark size={56} />
         <AppText variant="body" color={colors.inkSoft} align="center">
           {t('family.story')}
         </AppText>

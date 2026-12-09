@@ -5,10 +5,10 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
-import { TableScene } from '@/components/icons/Doodles';
+import { LogoMark } from '@/components/Logo';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
-import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
+import { AppText, Card, Chip, Icon, NO_WEB_OUTLINE, PressableScale } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
   buildMemoryDays,
@@ -130,7 +130,7 @@ export default function MemoriesScreen() {
                 selectionColor={colors.terracotta}
                 accessibilityLabel={t('memories.search')}
                 returnKeyType="search"
-                style={styles.searchInput}
+                style={[styles.searchInput, NO_WEB_OUTLINE]}
               />
               {query ? (
                 <PressableScale onPress={() => setQuery('')} hitSlop={8} accessibilityLabel={t('memories.clearSearch')}>
@@ -280,7 +280,7 @@ export default function MemoriesScreen() {
         ItemSeparatorComponent={Separator}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <TableScene scale={0.9} />
+            <LogoMark size={72} />
             <AppText color={colors.inkMuted} align="center">
               {days.length === 0 ? t('memories.empty') : t('memories.noResults')}
             </AppText>
@@ -547,7 +547,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  searchInput: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.ink, paddingVertical: 0, outlineWidth: 0 },
+  searchInput: { flex: 1, fontFamily: fonts.body, fontSize: 16, color: colors.ink, paddingVertical: 0, },
   filterButton: {
     height: 46,
     minWidth: 46,

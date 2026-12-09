@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
@@ -13,6 +12,7 @@ import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { addDays, formatDate, todayISO } from '@/utils/date';
 import { createId } from '@/utils/random';
+import { goBack } from '@/utils/navigation';
 
 const KINDS: { kind: SpecialDayKind; icon: IconName }[] = [
   { kind: 'birthday', icon: 'cake' },
@@ -85,7 +85,7 @@ export default function SpecialDaysScreen() {
   return (
     <Screen>
       <View style={styles.topBar}>
-        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
       </View>
       <FadeIn index={0} style={{ gap: spacing.xs }}>
         <AppText variant="title">{t('specialDays.title')}</AppText>

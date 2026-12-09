@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   Switch,
@@ -7,6 +8,7 @@ import {
   View,
   type StyleProp,
   type TextInputProps,
+  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -16,6 +18,8 @@ import { colors, fonts, radii, shadows, spacing } from '@/theme/tokens';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
+/** Text fields show their own focus state; hide the browser's focus ring on the web. */
+export const NO_WEB_OUTLINE: TextStyle = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : {};
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -163,7 +167,7 @@ export function TextField({ label, style, multiline, ...rest }: TextFieldProps) 
         multiline={multiline}
         accessibilityLabel={label ?? rest.placeholder}
         {...rest}
-        style={[styles.input, multiline && styles.inputMultiline, style]}
+        style={[styles.input, multiline && styles.inputMultiline, NO_WEB_OUTLINE, style]}
       />
     </View>
   );

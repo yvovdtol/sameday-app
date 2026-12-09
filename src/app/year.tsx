@@ -1,9 +1,9 @@
-import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
-import { HeartTrail, Squiggle, TableScene } from '@/components/icons/Doodles';
+import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { LogoMark } from '@/components/Logo';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AppText, Card, Chip, IconButton, Screen } from '@/components/ui';
@@ -13,6 +13,7 @@ import type { FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { formatDate, todayISO } from '@/utils/date';
+import { goBack } from '@/utils/navigation';
 
 /** 11. "Jullie jaar in woorden": a calm look back on one year, also when it has only just begun. */
 export default function YearScreen() {
@@ -35,7 +36,7 @@ export default function YearScreen() {
   return (
     <Screen>
       <View style={styles.topBar}>
-        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
       </View>
 
       <FadeIn index={0} style={{ gap: spacing.xs }}>
@@ -61,7 +62,7 @@ export default function YearScreen() {
 
       {empty ? (
         <FadeIn index={1} style={styles.empty}>
-          <TableScene scale={0.9} />
+          <LogoMark size={72} />
           <AppText color={colors.inkMuted} align="center">
             {t('year.empty')}
           </AppText>

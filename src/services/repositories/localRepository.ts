@@ -3,6 +3,8 @@ import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types
 import type { SameDayRepository } from './types';
 
 const STORAGE_KEY = 'sameday:data:v1';
+/** Copy of stored data that could not be read (kept, never overwritten). */
+export const BACKUP_KEY = 'sameday:data:v1:unreadable';
 
 /**
  * Prototype repository: everything lives on the device.
@@ -16,14 +18,17 @@ export function createLocalRepository(): SameDayRepository {
     if (!raw) return null;
     try {
       return JSON.parse(raw) as AppData;
-    } catch {
-      return null;
+    } catch (err) {
+      // Never lose unreadable data: keep a copy aside (the first one wins) so it
+      // can be recovered later, then report the problem instead of acting empty.
+      if (!(await AsyncStorage.getItem(BACKUP_KEY))) await AsyncStorage.setItem(BACKUP_KEY, raw);
+      throw err;
     }
   }
 
   function update(mutate: (data: AppData) => AppData): Promise<void> {
     const next = queue.then(async () => {
-      const current = await read();
+      const current = await read().catch(() => null);
       if (!current) return;
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(mutate(current)));
     });

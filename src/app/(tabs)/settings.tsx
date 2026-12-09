@@ -31,10 +31,11 @@ import { clearFeedbackOutbox } from '@/services/feedback';
 import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
 import { colors, spacing } from '@/theme/tokens';
+import { formatTime } from '@/utils/date';
 
 /** 8. Settings – ages, question categories, language, frequency and culture. */
 export default function SettingsScreen() {
-  const { data, t, actions } = useApp();
+  const { data, t, actions, dateLocale } = useApp();
   const s = data.settings;
   const family = data.family!;
   const [familyName, setFamilyName] = useState(family.name);
@@ -148,7 +149,7 @@ export default function SettingsScreen() {
             icon="bell"
             title={t('settings.frequency')}
             summary={`${t('settings.daysHint', { count: s.days.length })} ${
-              s.notifications ? t('settings.reminderValue', { time: s.reminderTime }) : ''
+              s.notifications ? t('settings.reminderValue', { time: formatTime(s.reminderTime, dateLocale) }) : ''
             }`.trim()}
           >
             <QuestionDays />

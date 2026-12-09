@@ -105,3 +105,14 @@ export function formatWeekday(iso: string, tag: string): string {
 export function dayNumber(iso: string): number {
   return Math.floor(fromISODate(iso).getTime() / 86_400_000);
 }
+
+/** "18:00" → "18:00", "6:00 PM", … in the family's language and country. */
+export function formatTime(hhmm: string, tag: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  const d = new Date(2024, 0, 1, Number.isFinite(h) ? h : 18, Number.isFinite(m) ? m : 0);
+  try {
+    return new Intl.DateTimeFormat(tag, { hour: 'numeric', minute: '2-digit' }).format(d);
+  } catch {
+    return hhmm;
+  }
+}

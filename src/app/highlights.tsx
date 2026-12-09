@@ -1,14 +1,14 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { LeafSprig } from '@/components/icons/Doodles';
-import { AppText, Button, IconButton } from '@/components/ui';
+import { AppText, Button, IconButton, NO_WEB_OUTLINE } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { todayISO } from '@/utils/date';
+import { goBack } from '@/utils/navigation';
 
 /**
  * Highlights of today: a separate, optional moment, independent of the daily
@@ -28,7 +28,7 @@ export default function HighlightsScreen() {
 
   const save = () => {
     actions.saveHighlights(date, texts);
-    router.back();
+    goBack();
   };
 
   return (
@@ -43,7 +43,7 @@ export default function HighlightsScreen() {
           <AppText variant="heading" style={{ flex: 1 }}>
             {t('highlights.title')}
           </AppText>
-          <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />
+          <IconButton icon="close" label={t('common.cancel')} onPress={() => goBack()} />
         </View>
         <View style={styles.intro}>
           <AppText color={colors.inkSoft} style={{ flex: 1 }}>
@@ -68,7 +68,7 @@ export default function HighlightsScreen() {
               multiline
               scrollEnabled
               maxLength={500}
-              style={styles.input}
+              style={[styles.input, NO_WEB_OUTLINE]}
             />
           </FadeIn>
         ))}

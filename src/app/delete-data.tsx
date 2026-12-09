@@ -6,6 +6,7 @@ import { AppText, Button, Card, Icon, IconButton, Screen } from '@/components/ui
 import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
 import { colors, radii, spacing } from '@/theme/tokens';
+import { goBack } from '@/utils/navigation';
 
 /**
  * A separate confirmation screen for erasing everything: it says exactly what
@@ -34,7 +35,7 @@ export default function DeleteDataScreen() {
               router.replace('/');
             }}
           />
-          <Button variant="ghost" label={t('common.cancel')} onPress={() => router.back()} />
+          <Button variant="ghost" label={t('common.cancel')} onPress={() => goBack()} />
         </>
       }
     >
@@ -42,7 +43,7 @@ export default function DeleteDataScreen() {
         <AppText variant="heading" style={{ flex: 1 }}>
           {t('deleteData.title')}
         </AppText>
-        <IconButton icon="close" label={t('common.close')} onPress={() => router.back()} />
+        <IconButton icon="close" label={t('common.close')} onPress={() => goBack()} />
       </View>
       <FadeIn index={0} style={{ gap: spacing.md }}>
         <AppText color={colors.inkSoft}>{t('deleteData.body')}</AppText>

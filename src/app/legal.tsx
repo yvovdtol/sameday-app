@@ -1,10 +1,11 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { AppText, Card, IconButton, Screen } from '@/components/ui';
 import type { TranslationKey } from '@/i18n';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
+import { goBack } from '@/utils/navigation';
 
 const PRIVACY = ['p1', 'p2', 'p3', 'p4', 'p5'] as const;
 const TERMS = ['t1', 't2', 't3', 't4'] as const;
@@ -24,7 +25,7 @@ export default function LegalScreen() {
         <AppText variant="heading" style={{ flex: 1 }}>
           {t(terms ? 'settings.terms' : 'settings.privacyStatement')}
         </AppText>
-        <IconButton icon="close" label={t('common.close')} onPress={() => router.back()} />
+        <IconButton icon="close" label={t('common.close')} onPress={() => goBack()} />
       </View>
       <FadeIn index={0}>
         <Card tone="accent" style={{ gap: spacing.xs }}>

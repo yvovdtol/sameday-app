@@ -4,6 +4,7 @@ import { AppText, Button, Stepper, ToggleRow } from '@/components/ui';
 import { parseTime, reminderPermission, requestReminderPermission, type ReminderPermission } from '@/services/reminders';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
+import { formatTime } from '@/utils/date';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -12,7 +13,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * Permission is only asked when a parent switches it on.
  */
 export function ReminderSettings() {
-  const { data, t, actions } = useApp();
+  const { data, t, actions, dateLocale } = useApp();
   const s = data.settings;
   const [permission, setPermission] = useState<ReminderPermission | null>(null);
   const { hour, minute } = parseTime(s.reminderTime);
@@ -63,7 +64,7 @@ export function ReminderSettings() {
       {s.notifications && permission === 'granted' ? (
         <View style={{ gap: spacing.xs }}>
           <AppText variant="overline" color={colors.inkMuted}>
-            {t('settings.reminderTime')} · {pad(hour)}:{pad(minute)}
+            {t('settings.reminderTime')} · {formatTime(s.reminderTime, dateLocale)}
           </AppText>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
             <Stepper value={hour} onChange={(h) => setTime(h, minute)} min={0} max={23} format={pad} label={t('settings.reminderHour')} />

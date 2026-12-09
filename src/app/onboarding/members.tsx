@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { FadeIn } from '@/components/FadeIn';
-import { TableScene } from '@/components/icons/Doodles';
+import { LogoMark } from '@/components/Logo';
 import { fadeIn, motion } from '@/theme/motion';
 import { MemberRow } from '@/components/MemberRow';
 import { StepHeader } from '@/components/StepHeader';
@@ -36,7 +36,7 @@ export default function MembersStep() {
         <Card style={{ paddingVertical: spacing.sm }}>
           {members.length === 0 ? (
             <View style={{ alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md }}>
-              <TableScene scale={0.8} />
+              <LogoMark size={64} />
               <AppText color={colors.inkMuted}>{t('onboarding.membersEmpty')}</AppText>
             </View>
           ) : (

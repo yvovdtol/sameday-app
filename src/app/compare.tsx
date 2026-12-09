@@ -17,6 +17,7 @@ import { revealSubtitle } from '@/domain/reveal';
 import { fadeIn, useCrossfade, useReducedMotion } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { ageOn, formatDate } from '@/utils/date';
+import { goBack } from '@/utils/navigation';
 
 /** Reveal mode: a calm pause, then one earlier answer at a time. */
 const REVEAL_START = 900;
@@ -44,7 +45,7 @@ export default function CompareScreen() {
   if (!question) {
     return (
       <Screen>
-        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
       </Screen>
     );
   }
@@ -59,7 +60,7 @@ export default function CompareScreen() {
   return (
     <Screen>
       <View style={styles.topBar}>
-        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => router.back()} />
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
         <AppText variant="label" color={colors.inkMuted}>
           {t('compare.title')}
         </AppText>

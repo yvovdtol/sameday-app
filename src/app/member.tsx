@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { AvatarPicker } from '@/components/AvatarPicker';
@@ -10,6 +10,7 @@ import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { ageOn, birthDateFromAge } from '@/utils/date';
 import { createId } from '@/utils/random';
+import { goBack } from '@/utils/navigation';
 
 /** Add or edit a family member (modal). Used by onboarding and settings. */
 export default function MemberEditor() {
@@ -37,7 +38,7 @@ export default function MemberEditor() {
       ...(tone ? { avatarTone: tone } : null),
       role,
     });
-    router.back();
+    goBack();
   };
 
   return (
@@ -55,7 +56,7 @@ export default function MemberEditor() {
                 const message = t('member.removeConfirm', { name: existing.firstName });
                 const remove = () => {
                   actions.removeMember(existing.id);
-                  router.back();
+                  goBack();
                 };
                 if (Platform.OS === 'web') {
                   if (globalThis.confirm?.(message) ?? true) remove();
@@ -73,7 +74,7 @@ export default function MemberEditor() {
     >
       <View style={styles.header}>
         <AppText variant="heading">{existing ? t('member.editTitle') : t('member.newTitle')}</AppText>
-        <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />
+        <IconButton icon="close" label={t('common.cancel')} onPress={() => goBack()} />
       </View>
 
       <View style={styles.preview}>

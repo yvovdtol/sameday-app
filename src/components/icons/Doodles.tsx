@@ -3,7 +3,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
 import { colors } from '@/theme/tokens';
-import { circle, ellipse, flame, heart, line, sparkle, star } from './draw';
+import { circle, heart, line, sparkle, star } from './draw';
 import { ICON_STROKE, toneColor } from './SameDayIcon';
 import type { IconTone } from './types';
 
@@ -167,56 +167,6 @@ export function EveningCloud({ scale, color = colors.ink, tone = 'sky', style }:
   );
 }
 
-/**
- * The SameDay table scene: a round table seen from above with the family
- * around it, plates and a candle. The brand's signature illustration.
- */
-export function TableScene({ scale, color = colors.ink, style }: DoodleProps) {
-  const seats: { a: number; tone: IconTone }[] = [
-    { a: -90, tone: 'terracotta' },
-    { a: -18, tone: 'ochre' },
-    { a: 54, tone: 'sage' },
-    { a: 126, tone: 'sky' },
-    { a: 198, tone: 'rose' },
-  ];
-  const at = (deg: number, r: number): [number, number] => {
-    const a = (deg * Math.PI) / 180;
-    return [100 + r * Math.cos(a), 64 + r * 0.62 * Math.sin(a)];
-  };
-  const table = ellipse(100, 64, 58, 36, 0.02);
-  return (
-    <Doodle
-      w={200}
-      h={128}
-      scale={scale}
-      style={style}
-      spots={[
-        spot('ochre', table, 't'),
-        ...seats.map((s, i) => {
-          const [x, y] = at(s.a, 74);
-          return spot(s.tone, circle(x, y, 9), `s${i}`);
-        }),
-        spot('terracotta', flame(100, 60, 10), 'fl'),
-      ]}
-    >
-      {ink(color, table)}
-      {seats.map((s, i) => {
-        const [x, y] = at(s.a, 74);
-        const [px, py] = at(s.a, 40);
-        return (
-          <G key={i}>
-            {ink(color, circle(x, y, 9))}
-            {ink(color, ellipse(px, py, 7, 4.6))}
-            {ink(color, ellipse(px, py, 3.2, 2))}
-          </G>
-        );
-      })}
-      {ink(color, flame(100, 60, 10))}
-      {ink(color, line(94, 64, 106, 64, 0.1))}
-    </Doodle>
-  );
-}
-
 export const DOODLES = {
   Squiggle,
   SparkleCluster,
@@ -226,5 +176,4 @@ export const DOODLES = {
   StarScatter,
   Swirl,
   EveningCloud,
-  TableScene,
 };

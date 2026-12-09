@@ -11,6 +11,7 @@
 | Lint | `npx expo lint` | Hele app |
 | Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |
 | Brand Kit | `npm run brand:check` | `brand/` en `docs/content/` kloppen met de app |
+| End-to-end (web) | `npm run test:e2e` (met de webserver aan) | Onboarding, pictogrammen kiezen, beantwoorden en meteen doortypen bij een beurtwissel, duimpjes, hoogtepunten toevoegen en overslaan, herinneringen zoeken, gegevens na herladen, taalwissel, onleesbare opslag |
 | Native bundel | `npx expo export --platform ios --platform android` | De app bundelt voor iOS en Android |
 
 ## Handmatig in de browser getest (ontwikkelserver)
