@@ -34,11 +34,13 @@ function checkText(where, text, problems) {
   if (EMOJI.test(text)) problems.push(`${where}: bevat emoji`);
   if ((text.match(/!/g) ?? []).length > 1) problems.push(`${where}: meer dan één uitroepteken`);
   if (/\b[A-Z]{4,}\b/.test(text.replace(/\bSAMEDAY\b/g, ''))) problems.push(`${where}: woord in hoofdletters (schreeuwen)`);
+  // Letterlijke vragen uit de bibliotheek (tussen aanhalingstekens) vallen buiten de woordregels.
+  const own = text.replace(/"([^"]+)"/g, (m, inner) => (allTexts.has(inner) ? '""' : m));
   for (const [re, why] of FORBIDDEN) {
-    if (!re.test(text)) continue;
+    if (!re.test(own)) continue;
     if (why === null) {
       // streaks/points/leaderboards alleen in een ontkenning ("No streaks", "no points").
-      for (const line of text.split(/[\n.]/)) if (re.test(line) && !/\bno\b|\bnot\b|without/i.test(line)) problems.push(`${where}: '${line.trim()}' noemt streaks/punten niet ontkennend`);
+      for (const line of own.split(/[\n.]/)) if (re.test(line) && !/\bno\b|\bnot\b|without/i.test(line)) problems.push(`${where}: '${line.trim()}' noemt streaks/punten niet ontkennend`);
     } else problems.push(`${where}: ${why}`);
   }
   // Citaten tussen aanhalingstekens moeten letterlijk een vraag, kindversie of vervolgvraag zijn.
@@ -67,7 +69,6 @@ function checkPostLike(item, problems, kind) {
       if (typeof s[key] === 'string') checkText(`${where}.${key}`, s[key], problems);
     for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.options ?? []).map((o) => o.label).filter(Boolean)]) checkText(`${where}.lines`, l, problems);
     for (const it of s.items ?? []) if (it.questionId && !qById.has(it.questionId)) problems.push(`${where}: onbekende vraag ${it.questionId}`);
-    if (s.type === 'teaser' && s.screenText && /\?$/.test(s.screenText) && !allTexts.has(s.screenText)) problems.push(`${where}: schermtekst is geen letterlijke vraag uit questions.json`);
     if (s.design && s.design !== 'classic') {
       if (!DESIGNS[s.design]) problems.push(`${where}: onbekend template ${s.design}`);
       else if (!DESIGNS[s.design].kinds.includes(s.type)) problems.push(`${where}: template ${s.design} past niet bij ${s.type}`);

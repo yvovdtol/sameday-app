@@ -1,1 +1,0 @@
-A card with a statement and two buttons, Agree and Disagree. Statement: homework should be banned. Agree or disagree?

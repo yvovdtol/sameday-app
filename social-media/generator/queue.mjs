@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+// Wachtrij en goedkeuring: content/queue.json is de enige bron voor de status van elk item.
+// Statussen:
+//   pending     voorstel, wacht op beoordeling (standaard)
+//   approved    goedgekeurd door de eigenaar; mag gepubliceerd worden op/na de datum (als publiceren aan staat)
+//   rejected    afgewezen; concept wordt niet hergebruikt, de datum komt vrij
+//   regenerate  opnieuw maken; de planner vervangt het door een nieuw concept (status wordt 'replaced')
+//   replaced / expired   vervangen of verlopen (nooit goedgekeurd); alleen nog in de geschiedenis
+//   publishing  publicatie gestart (voorkomt dubbel publiceren bij een herhaalde run)
+//   published   gepubliceerd; mediaId en permalink staan in 'publish'
+//   failed      publicatie mislukt; fout in 'errors'; wordt niet automatisch opnieuw geprobeerd
+// Commando's (alleen van de eigenaar, via een GitHub-issue of lokaal):
+//   /approve P01 A261212 ...   /approve all            /approve until 2026-12-24
+//   /reject A261213 reden       /regenerate A261214     /stop  /resume  (noodstop voor publiceren)
+// Gebruik lokaal: node social-media/generator/queue.mjs "/approve P01 P02" [--by naam]
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SM_DIR } from './brand.mjs';
+
+const FILE = join(SM_DIR, 'content/queue.json');
+const CONTROL = join(SM_DIR, 'content/control.json');
+export const LIVE = new Set(['pending', 'approved', 'publishing', 'published', 'failed']);
+export const LOCKED = new Set(['approved', 'publishing', 'published']);
+const DECIDABLE = new Set(['pending', 'approved', 'failed']);
+
+export function loadQueue() {
+  const data = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { items: {} };
+  const q = {
+    items: data.items,
+    add(entry) {
+      const it = { status: 'pending', log: [], ...entry };
+      it.log.push({ at: new Date().toISOString(), by: 'planner', action: 'planned', note: it.date });
+      this.items[it.id] = it;
+      return it;
+    },
+    set(id, status, by, note = '') {
+      const it = this.items[id];
+      if (!it) throw new Error(`Onbekend item ${id}`);
+      it.status = status;
+      it.log.push({ at: new Date().toISOString(), by, action: status, ...(note ? { note } : {}) });
+      return it;
+    },
+  };
+  return q;
+}
+export function saveQueue(q) {
+  const items = Object.fromEntries(Object.entries(q.items).sort(([, a], [, b]) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)));
+  writeFileSync(FILE, JSON.stringify({ $comment: 'Status per item. Alleen wijzigen via generator/queue.mjs (of de review-workflow). Zie de uitleg bovenaan queue.mjs.', items }, null, 2) + '\n');
+}
+
+export function loadControl() {
+  return existsSync(CONTROL) ? JSON.parse(readFileSync(CONTROL, 'utf8')) : { stopped: false };
+}
+export function saveControl(c) {
+  writeFileSync(CONTROL, JSON.stringify(c, null, 2) + '\n');
+}
+
+/** Voert commando's uit (één per regel). Geeft een verslag terug; onbekende ids worden gemeld, niet geraden. */
+export function applyCommands(text, by) {
+  const q = loadQueue();
+  const control = loadControl();
+  const report = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    const m = line.match(/^\/(approve|reject|regenerate|stop|resume)\b\s*(.*)$/i);
+    if (!m) continue;
+    const cmd = m[1].toLowerCase();
+    const rest = m[2].trim();
+    if (cmd === 'stop' || cmd === 'resume') {
+      control.stopped = cmd === 'stop';
+      control.log = [...(control.log ?? []), { at: new Date().toISOString(), by, action: cmd, note: rest }];
+      report.push(cmd === 'stop' ? 'Noodstop AAN: er wordt niets gepubliceerd tot /resume.' : 'Noodstop UIT (publiceren gebeurt alleen als PUBLISHING_ENABLED ook aan staat).');
+      continue;
+    }
+    let ids;
+    let note = '';
+    if (cmd === 'approve' && /^all$/i.test(rest)) ids = Object.values(q.items).filter((i) => i.status === 'pending').map((i) => i.id);
+    else if (cmd === 'approve' && /^until\s+\d{4}-\d{2}-\d{2}$/i.test(rest)) {
+      const until = rest.split(/\s+/)[1];
+      ids = Object.values(q.items).filter((i) => i.status === 'pending' && i.date <= until).map((i) => i.id);
+    } else if (cmd === 'reject') {
+      const [id, ...why] = rest.split(/\s+/);
+      ids = [id];
+      note = why.join(' ');
+    } else ids = rest.split(/[\s,]+/).filter(Boolean);
+    for (const id of ids) {
+      const it = q.items[id];
+      if (!it) { report.push(`${id}: onbekend, niets gedaan`); continue; }
+      if (!DECIDABLE.has(it.status)) { report.push(`${id}: status is '${it.status}', niets gedaan`); continue; }
+      const status = { approve: 'approved', reject: 'rejected', regenerate: 'regenerate' }[cmd];
+      q.set(id, status, by, note);
+      if (status === 'approved') it.approvedBy = by;
+      report.push(`${id} (${it.date}): ${status}${note ? ` (${note})` : ''}`);
+    }
+  }
+  saveQueue(q);
+  saveControl(control);
+  return report;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const byIdx = process.argv.indexOf('--by');
+  const by = byIdx > -1 ? process.argv[byIdx + 1] : 'eigenaar (lokaal)';
+  const text = process.argv[2] === '-' ? readFileSync(0, 'utf8') : process.argv[2] ?? '';
+  const report = applyCommands(text, by);
+  console.log(report.length ? report.join('\n') : 'Geen commando’s gevonden.');
+}

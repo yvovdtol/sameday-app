@@ -1,7 +1,7 @@
 {
   "$comment": "Bijzondere momenten voor de planner (Engelstalig publiek, internationaal). 'questionId' komt uit docs/content/questions.json; 'theme' stuurt de caption. Religieuze feestdagen: alleen 'for everyone celebrating', nooit als iets wat iedereen viert. verify=true: datum hangt af van maan/regio en moet vóór gebruik gecontroleerd worden. Seizoenen: noordelijk halfrond, caption benoemt ook het zuiden.",
   "moments": [
-    { "date": "2026-12-21", "id": "solstice-dec", "name": "Shortest day (north), longest day (south)", "kind": "season", "questionId": "h-hanukkah", "stamp": "Longest night", "theme": "light in a dark season" },
+    { "date": "2026-12-21", "id": "solstice-dec", "name": "Shortest day (north), longest day (south)", "kind": "season", "questionId": "h-hanukkah", "stamp": "Solstice", "theme": "light in a dark season" },
     { "date": "2026-12-24", "id": "christmas-eve", "name": "Christmas Eve", "kind": "religious", "questionId": "h-christmas", "stamp": "Christmas", "theme": "for everyone celebrating Christmas" },
     { "date": "2026-12-31", "id": "nye", "name": "New Year's Eve", "kind": "secular", "questionId": "h-newyear", "stamp": "New Year", "theme": "looking back and ahead" },
     { "date": "2027-01-01", "id": "new-year", "name": "New Year's Day", "kind": "secular", "questionId": "q-best-year", "stamp": "Looking back", "theme": "the best moment of the past year" },

@@ -1,0 +1,700 @@
+{
+  "items": [
+    {
+      "id": "P01",
+      "date": "2026-12-10",
+      "pillar": "app",
+      "format": "carousel",
+      "look": {
+        "design": "coverArch",
+        "accent": null,
+        "bg": null,
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Hello, we are SameDay.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "R2",
+      "date": "2026-12-11",
+      "pillar": "interactive",
+      "format": "reel",
+      "look": null,
+      "questionIds": [
+        "q-fly-invisible",
+        "q-water-space",
+        "q-small-giant",
+        "q-sweet-salty",
+        "q-animals-languages"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Five dilemmas for dinner. Pause, pick a side, and then the most important part: ask why.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P02",
+      "date": "2026-12-12",
+      "pillar": "conversation",
+      "format": "image",
+      "look": {
+        "design": "giant",
+        "accent": null,
+        "bg": "ochreSoft",
+        "logo": "bl",
+        "deco": null
+      },
+      "questionIds": [
+        "q-small-thing"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Tonight's question is a small one, on purpose.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P04",
+      "date": "2026-12-13",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "coverGiant",
+        "accent": null,
+        "bg": "sageSoft",
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-weather",
+        "q-happy-place",
+        "q-brave",
+        "q-comfort",
+        "q-small-thing"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Some days are loud. These five questions make room for a quieter conversation.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P03",
+      "date": "2026-12-14",
+      "pillar": "interactive",
+      "format": "image",
+      "look": {
+        "design": "versus",
+        "accent": null,
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-fly-invisible"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "A classic for a reason.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P07",
+      "date": "2026-12-15",
+      "pillar": "app",
+      "format": "carousel",
+      "look": {
+        "design": "classic",
+        "accent": null,
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "What does an evening with SameDay look like?",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P05",
+      "date": "2026-12-16",
+      "pillar": "interactive",
+      "format": "image",
+      "look": {
+        "design": "meter",
+        "accent": null,
+        "bg": "surface",
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-st-dessert"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "A serious debate for your table tonight.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P06",
+      "date": "2026-12-17",
+      "pillar": "emotional",
+      "format": "image",
+      "look": {
+        "design": "classic",
+        "accent": null,
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Same table. Same question. A little older.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "R1",
+      "date": "2026-12-18",
+      "pillar": "emotional",
+      "format": "reel",
+      "look": null,
+      "questionIds": [
+        "q-friend"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Ask a question tonight. Ask it again next year.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P08",
+      "date": "2026-12-19",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "bubble",
+        "accent": "plum",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-superpower"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "One question, two sizes.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P10",
+      "date": "2026-12-20",
+      "pillar": "humor",
+      "format": "carousel",
+      "look": {
+        "design": "coverArch",
+        "accent": null,
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-silly-name",
+        "q-animal-sound",
+        "q-funniest-word",
+        "q-funny-talent"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Not every evening has to be serious. Laughing together is a memory too.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P11",
+      "date": "2026-12-21",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "arch",
+        "accent": "sky",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-perfect-day"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "The first answer is rarely the whole story.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "R3",
+      "date": "2026-12-22",
+      "pillar": "conversation",
+      "format": "reel",
+      "look": null,
+      "questionIds": [
+        "q-brave"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "When did you last feel really brave?",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P12",
+      "date": "2026-12-23",
+      "pillar": "emotional",
+      "format": "image",
+      "look": {
+        "design": "classic",
+        "accent": null,
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Family time is not a competition.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "A261224",
+      "date": "2026-12-24",
+      "pillar": "conversation",
+      "format": "moment-q",
+      "look": {
+        "design": "stamp",
+        "accent": "ochre",
+        "bg": "background",
+        "logo": "tl",
+        "deco": "SunCorner"
+      },
+      "questionIds": [
+        "h-christmas"
+      ],
+      "bankIds": [],
+      "hook": "Ask this one before dessert.",
+      "firstLine": "Christmas Eve.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.929Z"
+    },
+    {
+      "id": "A261225",
+      "date": "2026-12-25",
+      "pillar": "humor",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-talk-animals",
+        "q-animal",
+        "q-invisible"
+      ],
+      "bankIds": [],
+      "hook": "Your next three dinners, sorted.",
+      "firstLine": "Three questions for your table, from the Imagination set.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.929Z"
+    },
+    {
+      "id": "A261226",
+      "date": "2026-12-26",
+      "pillar": "humor",
+      "format": "funny",
+      "look": {
+        "design": "circle",
+        "accent": "sage",
+        "bg": "surface",
+        "logo": "bc",
+        "deco": "Swirl"
+      },
+      "questionIds": [
+        "q-joke"
+      ],
+      "bankIds": [],
+      "hook": "Put this one on the table tonight.",
+      "firstLine": "Put this one on the table tonight.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.929Z"
+    },
+    {
+      "id": "A261227",
+      "date": "2026-12-27",
+      "pillar": "conversation",
+      "format": "weekend",
+      "look": {
+        "design": "split",
+        "accent": "terracotta",
+        "bg": "terracottaSoft",
+        "logo": "tr",
+        "deco": null
+      },
+      "questionIds": [
+        "q-vacation-best"
+      ],
+      "bankIds": [],
+      "hook": "A question for a slow weekend breakfast.",
+      "firstLine": "A question for a slow weekend breakfast.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.931Z"
+    },
+    {
+      "id": "A261228",
+      "date": "2026-12-28",
+      "pillar": "emotional",
+      "format": "quote",
+      "look": {
+        "design": "quote",
+        "accent": "rose",
+        "bg": "roseSoft",
+        "logo": "br",
+        "deco": "Squiggle"
+      },
+      "questionIds": [],
+      "bankIds": [
+        "qt-07"
+      ],
+      "hook": "Something to keep in mind tonight.",
+      "firstLine": "Listening is the quietest way to say: you matter here.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.931Z"
+    },
+    {
+      "id": "A261229",
+      "date": "2026-12-29",
+      "pillar": "conversation",
+      "format": "keepTalking",
+      "look": null,
+      "questionIds": [
+        "q-one-rule"
+      ],
+      "bankIds": [],
+      "hook": "The first answer is rarely the whole story.",
+      "firstLine": "If you could make one rule for the whole world, what would it be?",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.932Z"
+    },
+    {
+      "id": "A261230",
+      "date": "2026-12-30",
+      "pillar": "humor",
+      "format": "pickOne",
+      "look": {
+        "design": "grid",
+        "accent": "plum",
+        "bg": "background",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "po-06"
+      ],
+      "hook": "If this sounds familiar, you are not alone.",
+      "firstLine": "If this sounds familiar, you are not alone.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.933Z"
+    },
+    {
+      "id": "P09",
+      "date": "2026-12-31",
+      "pillar": "conversation",
+      "format": "image",
+      "look": {
+        "design": "stamp",
+        "accent": null,
+        "bg": "ochreSoft",
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "h-newyear"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "For the last dinner of the year, or the first one of the next.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "A270101",
+      "date": "2027-01-01",
+      "pillar": "conversation",
+      "format": "moment-q",
+      "look": {
+        "design": "stamp",
+        "accent": "terracotta",
+        "bg": "terracottaSoft",
+        "logo": "bl",
+        "deco": "SparkleCluster"
+      },
+      "questionIds": [
+        "q-best-year"
+      ],
+      "bankIds": [],
+      "hook": "Something to ask over dinner tonight.",
+      "firstLine": "New Year's Day.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.933Z"
+    },
+    {
+      "id": "A270102",
+      "date": "2027-01-02",
+      "pillar": "emotional",
+      "format": "yearLater",
+      "look": {
+        "design": "yearLater",
+        "accent": "rose",
+        "bg": "background",
+        "logo": "bc",
+        "deco": null
+      },
+      "questionIds": [
+        "q-fav-story"
+      ],
+      "bankIds": [],
+      "hook": "A small note for the dinner table.",
+      "firstLine": "A small note for the dinner table.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.934Z"
+    },
+    {
+      "id": "A270103",
+      "date": "2027-01-03",
+      "pillar": "humor",
+      "format": "funny",
+      "look": {
+        "design": "sticky",
+        "accent": "ochre",
+        "bg": "background",
+        "logo": "tl",
+        "deco": "HeartTrail"
+      },
+      "questionIds": [
+        "q-craziest-family"
+      ],
+      "bankIds": [],
+      "hook": "A question that works at every age.",
+      "firstLine": "A question that works at every age.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.934Z"
+    },
+    {
+      "id": "A270104",
+      "date": "2027-01-04",
+      "pillar": "conversation",
+      "format": "moment-q",
+      "look": {
+        "design": "stamp",
+        "accent": "sky",
+        "bg": "skySoft",
+        "logo": "bl",
+        "deco": "StarScatter"
+      },
+      "questionIds": [
+        "q-learn-skill"
+      ],
+      "bankIds": [],
+      "hook": "A small question for a slow evening.",
+      "firstLine": "Family goals week.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.934Z"
+    },
+    {
+      "id": "A270105",
+      "date": "2027-01-05",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-fair",
+        "q-proud",
+        "q-kindness"
+      ],
+      "bankIds": [],
+      "hook": "Three questions, one evening.",
+      "firstLine": "Three questions for your table, from the Values set.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.935Z"
+    },
+    {
+      "id": "A270106",
+      "date": "2027-01-06",
+      "pillar": "interactive",
+      "format": "dilemma",
+      "look": {
+        "design": "versus",
+        "accent": "sage",
+        "bg": null,
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [
+        "q-past-future"
+      ],
+      "bankIds": [],
+      "hook": "Everyone plays. Nobody loses.",
+      "firstLine": "Everyone plays. Nobody loses.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.935Z"
+    },
+    {
+      "id": "A270107",
+      "date": "2027-01-07",
+      "pillar": "emotional",
+      "format": "quote",
+      "look": {
+        "design": "dark",
+        "accent": "plum",
+        "bg": "ink",
+        "logo": "br",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "qt-01"
+      ],
+      "hook": "A small thought for a busy week.",
+      "firstLine": "The dishes can wait. The story your child is telling cannot.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.935Z"
+    },
+    {
+      "id": "A270108",
+      "date": "2027-01-08",
+      "pillar": "conversation",
+      "format": "keepTalking",
+      "look": null,
+      "questionIds": [
+        "q-grateful-person"
+      ],
+      "bankIds": [],
+      "hook": "The first answer is rarely the whole story.",
+      "firstLine": "Who are you grateful for, and why?",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.936Z"
+    },
+    {
+      "id": "A270109",
+      "date": "2027-01-09",
+      "pillar": "humor",
+      "format": "pickOne",
+      "look": {
+        "design": "grid",
+        "accent": "terracotta",
+        "bg": "background",
+        "logo": "tr",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "po-03"
+      ],
+      "hook": "Recognise this?",
+      "firstLine": "Recognise this?",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.936Z"
+    },
+    {
+      "id": "A270110",
+      "date": "2027-01-10",
+      "pillar": "interactive",
+      "format": "statement",
+      "look": {
+        "design": "meter",
+        "accent": "ochre",
+        "bg": "background",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [
+        "q-st-homework"
+      ],
+      "bankIds": [],
+      "hook": "Try this at dinner and see what happens.",
+      "firstLine": "Try this at dinner and see what happens.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.937Z"
+    },
+    {
+      "id": "A270111",
+      "date": "2027-01-11",
+      "pillar": "emotional",
+      "format": "yearLater",
+      "look": {
+        "design": "yearLater",
+        "accent": "rose",
+        "bg": "background",
+        "logo": "bc",
+        "deco": null
+      },
+      "questionIds": [
+        "q-holiday-memory"
+      ],
+      "bankIds": [],
+      "hook": "Save this for a tired evening.",
+      "firstLine": "Save this for a tired evening.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.937Z"
+    },
+    {
+      "id": "A270112",
+      "date": "2027-01-12",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-dream-house",
+        "q-dream-trip",
+        "q-grow-up"
+      ],
+      "bankIds": [],
+      "hook": "Three questions for tonight.",
+      "firstLine": "Three questions for your table, from the Dreams set.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "A270113",
+      "date": "2027-01-13",
+      "pillar": "humor",
+      "format": "moment",
+      "look": {
+        "design": "checklist",
+        "accent": "sky",
+        "bg": "surface",
+        "logo": "tr",
+        "deco": "SunCorner"
+      },
+      "questionIds": [],
+      "bankIds": [
+        "mo-08"
+      ],
+      "hook": "Every family table, somewhere tonight.",
+      "firstLine": "Every family table, somewhere tonight.",
+      "status": "pending",
+      "createdAt": "2026-12-09T11:34:48.938Z"
+    }
+  ]
+}

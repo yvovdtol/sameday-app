@@ -1,0 +1,565 @@
+{
+  "$comment": "Status per item. Alleen wijzigen via generator/queue.mjs (of de review-workflow). Zie de uitleg bovenaan queue.mjs.",
+  "items": {
+    "P01": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-10"
+        }
+      ],
+      "id": "P01",
+      "date": "2026-12-10",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": false
+    },
+    "R2": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-11"
+        }
+      ],
+      "id": "R2",
+      "date": "2026-12-11",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "P02": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-12"
+        }
+      ],
+      "id": "P02",
+      "date": "2026-12-12",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "P04": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-13"
+        }
+      ],
+      "id": "P04",
+      "date": "2026-12-13",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": true
+    },
+    "P03": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-14"
+        }
+      ],
+      "id": "P03",
+      "date": "2026-12-14",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "P07": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-15"
+        }
+      ],
+      "id": "P07",
+      "date": "2026-12-15",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": false
+    },
+    "P05": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-16"
+        }
+      ],
+      "id": "P05",
+      "date": "2026-12-16",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "P06": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-17"
+        }
+      ],
+      "id": "P06",
+      "date": "2026-12-17",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "R1": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-18"
+        }
+      ],
+      "id": "R1",
+      "date": "2026-12-18",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "P08": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-19"
+        }
+      ],
+      "id": "P08",
+      "date": "2026-12-19",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": true
+    },
+    "P10": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-20"
+        }
+      ],
+      "id": "P10",
+      "date": "2026-12-20",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": true
+    },
+    "P11": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-21"
+        }
+      ],
+      "id": "P11",
+      "date": "2026-12-21",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "story": true
+    },
+    "R3": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-22"
+        }
+      ],
+      "id": "R3",
+      "date": "2026-12-22",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "P12": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-23"
+        }
+      ],
+      "id": "P12",
+      "date": "2026-12-23",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A261224": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.929Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-24"
+        }
+      ],
+      "id": "A261224",
+      "date": "2026-12-24",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A261225": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.929Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-25"
+        }
+      ],
+      "id": "A261225",
+      "date": "2026-12-25",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "A261226": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.929Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-26"
+        }
+      ],
+      "id": "A261226",
+      "date": "2026-12-26",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A261227": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.931Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-27"
+        }
+      ],
+      "id": "A261227",
+      "date": "2026-12-27",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A261228": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.931Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-28"
+        }
+      ],
+      "id": "A261228",
+      "date": "2026-12-28",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A261229": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.932Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-29"
+        }
+      ],
+      "id": "A261229",
+      "date": "2026-12-29",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "A261230": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.933Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-30"
+        }
+      ],
+      "id": "A261230",
+      "date": "2026-12-30",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "P09": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.927Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2026-12-31"
+        }
+      ],
+      "id": "P09",
+      "date": "2026-12-31",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270101": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.933Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-01"
+        }
+      ],
+      "id": "A270101",
+      "date": "2027-01-01",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270102": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.934Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-02"
+        }
+      ],
+      "id": "A270102",
+      "date": "2027-01-02",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A270103": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.934Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-03"
+        }
+      ],
+      "id": "A270103",
+      "date": "2027-01-03",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270104": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.934Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-04"
+        }
+      ],
+      "id": "A270104",
+      "date": "2027-01-04",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270105": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.935Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-05"
+        }
+      ],
+      "id": "A270105",
+      "date": "2027-01-05",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "A270106": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.935Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-06"
+        }
+      ],
+      "id": "A270106",
+      "date": "2027-01-06",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270107": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.935Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-07"
+        }
+      ],
+      "id": "A270107",
+      "date": "2027-01-07",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A270108": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.936Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-08"
+        }
+      ],
+      "id": "A270108",
+      "date": "2027-01-08",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "A270109": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.936Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-09"
+        }
+      ],
+      "id": "A270109",
+      "date": "2027-01-09",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A270110": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.937Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-10"
+        }
+      ],
+      "id": "A270110",
+      "date": "2027-01-10",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270111": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.937Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-11"
+        }
+      ],
+      "id": "A270111",
+      "date": "2027-01-11",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    },
+    "A270112": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.938Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-12"
+        }
+      ],
+      "id": "A270112",
+      "date": "2027-01-12",
+      "time": "15:00Z",
+      "kind": "reel",
+      "story": false
+    },
+    "A270113": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-09T11:34:48.938Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-13"
+        }
+      ],
+      "id": "A270113",
+      "date": "2027-01-13",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": false
+    }
+  }
+}

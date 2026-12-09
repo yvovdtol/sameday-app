@@ -76,12 +76,12 @@ function pickAvoiding(options, recent, rnd, window) {
  * @param recent   eerdere looks, oudste eerst (history + eerder in deze planrun)
  * @param hint     { accent } voorkeur vanuit de categorie (optioneel)
  */
-export function chooseLook(id, kind, recent, hint = {}) {
+export function chooseLook(id, kind, recent, hint = {}, force = null) {
   const rnd = seeded(id);
   const designs = Object.entries(DESIGNS).filter(([, d]) => d.kinds.includes(kind)).map(([k]) => k);
   if (!designs.length) return { design: 'classic', v: {} };
   const col = (k) => recent.map((r) => r[k]);
-  const design = pickAvoiding(designs, col('design'), rnd, Math.min(WINDOW.design, designs.length - 1));
+  const design = force ?? pickAvoiding(designs, col('design'), rnd, Math.min(WINDOW.design, designs.length - 1));
   const o = OPTIONS[design];
   const accentPool = hint.accent && !col('accent').slice(-WINDOW.accent).includes(hint.accent) ? [hint.accent] : ACCENTS;
   const accent = pickAvoiding(accentPool, col('accent'), rnd, WINDOW.accent);
