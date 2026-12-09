@@ -20,6 +20,7 @@
 | Landen en feestdagen | ✅ | 33 landen, 21 feestdagen; het gezin kiest zelf zijn tradities (nooit afgeleid uit het land) |
 | Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
 | Opslag | ✅ | Alleen lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
+| Versleutelde opslag op het toestel | 🟡 | Gebouwd en getest in unittests (iOS en Android; niet in de webvoorvertoning). ⛔ Nog niet op echte toestellen gecontroleerd en niet extern beoordeeld: niet als functie aanprijzen |
 | Instellingen | ✅ | Inklapbare secties met een korte samenvatting per onderdeel |
 | Toegankelijkheid | ✅ | Respecteert "Beweging verminderen"; rustige overgangen; voldoende contrast voor tekst |
 

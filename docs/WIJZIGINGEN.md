@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Versleutelde opslag op het toestel en databasetests
+- **Wat:**
+  - Op iOS en Android worden de gezinsgegevens op het toestel versleuteld opgeslagen, met een sleutel in de Keychain/Keystore. Bestaande gegevens worden bij de volgende opslag automatisch omgezet.
+  - Android maakt geen app-back-up meer van de gegevens (die zou zonder sleutel onleesbaar zijn). Vereist een nieuwe build.
+  - `npm run test:db` test alle databasemigraties en de scheiding tussen gezinnen op een lokale testdatabase met fictieve accounts.
+  - Niets verandert aan het uiterlijk of de schermen.
+- **Gevolg voor social media:**
+  - Geen. Noem de versleuteling **nog niet** in content: ze is nog niet op echte toestellen gecontroleerd (zie `docs/APP-FUNCTIONALITEITEN.md`).
+
 ## 2026-12-09 – Merkstrategie bijgewerkt: alleen het familietafel-logo
 - **Wat:**
   - `docs/MERKSTRATEGIE.md` beschrijft nu het familietafel-logo als enige merkbeeld, op verzoek van de eigenaar.
