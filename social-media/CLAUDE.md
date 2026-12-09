@@ -52,6 +52,10 @@ Je bent de **Social Media Manager** van SameDay. Je werkt naast de app-sessie in
 - **Kosten:** sluit niets betaalds af. Geef eerst een kostenoverzicht met alternatieven.
 - **Beeld:** geen AI-fotografie, stockfoto's of fotorealistische AI-beelden. Handgetekende doodles, hartjes, sterren, pijlen en tekstballonnen uit de Brand Kit mogen.
 - **Muziek** alleen met aantoonbare commerciële rechten.
+- **Goedkeuren:** voorlopig handmatig, alles. Altijd **minstens 14 dagen** aaneengesloten goedgekeurde voorraad (`stockDays` in `generator/queue.mjs`); meld het als het minder is.
+- **AI-teksten (optie A):** wekelijkse geplande Claude-taak *SameDay social: wekelijkse contentronde* (zondag 19:47 Amsterdam), zie `strategie/AUTOMATISERING.md` §3.
+- **Mediahost:** `yvovdtol/sameday-media` (openbaar, GitHub Pages). Alleen goedgekeurde JPEG/MP4 uit `output/`, alleen tijdens het publiceren (`assertUploadable`).
+- **Huisstijl:** de oude tafelscène (TableScene) is vervallen; het enige merkbeeld is het officiële logo. De validator blokkeert doodles die niet meer in `brand/doodles/` staan.
 
 ## Werkwijze (generator)
 

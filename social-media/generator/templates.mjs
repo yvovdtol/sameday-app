@@ -157,7 +157,7 @@ const slides = {
         ${doodle('Squiggle', 0.95)}
       </div>
       <div class="foot" style="align-items:flex-end">
-        <div style="transform-origin:left bottom">${doodle(s.doodle ?? 'TableScene', s.doodle === 'TableScene' || !s.doodle ? 1.2 : 2)}</div>
+        <div style="transform-origin:left bottom">${doodle(s.doodle ?? 'LeafSprig', 2)}</div>
         <span class="label" style="display:flex; align-items:center; gap:6px">Swipe ${icon('arrowRight', 22, 'line')}</span>
       </div>`,
     };
@@ -255,7 +255,7 @@ const slides = {
         <div style="margin:16px 0 6px">${doodle('Squiggle', 0.95)}</div>
         <div class="italic" style="font-size:28px; line-height:36px; color:var(--sd-color-terracotta)">${esc(s.closing)}</div>
       </div>
-      <div class="foot"><span></span>${doodle('TableScene', 0.7)}</div>`,
+      <div class="foot"><span></span>${doodle('HeartTrail', 0.9)}</div>`,
     };
   },
 };
@@ -274,7 +274,6 @@ export function storyCard({ label, text, invite }) {
       ${doodle('Squiggle', 0.8)}
     </div>
     <div style="display:flex; flex-direction:column; align-items:center; gap:8px">
-      ${doodle('TableScene', 0.8)}
       <div class="italic" style="font-size:15px; color:var(--sd-color-inkSoft)">${esc(tokens.slogan)}</div>
       ${doodle('HeartTrail', 0.5)}
       <div class="caption" style="color:var(--sd-color-inkSoft); text-align:center">${esc(invite)}</div>
@@ -317,7 +316,7 @@ const reelScenes = {
       ${shown.map((u) => `<div class="panel" style="padding:14px 16px; display:flex; gap:12px; align-items:center">${icon('chat', 26)}<div class="q" style="font-size:19px; line-height:24px">${esc(u)}</div></div>`).join('')}</div>`;
   },
   table: (s) => `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:22px; text-align:center">
-      ${doodle('TableScene', s.scale ?? 1.4)}
+      ${logo('mark-on-light', { width: Math.round(100 * (s.scale ?? 1.4)) })}
       ${s.text ? `<div class="q" style="font-size:${s.size ?? 32}px; line-height:${Math.round((s.size ?? 32) * 1.2)}px">${esc(s.text)}</div>` : ''}
       ${s.italic ? `<div class="italic" style="font-size:22px; line-height:28px; color:var(--sd-color-inkSoft)">${esc(s.italic)}</div>` : ''}</div>`,
   year: (s) => `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; text-align:center">

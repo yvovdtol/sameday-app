@@ -133,6 +133,14 @@ export function validateAll() {
     if (/sameday-mark\.svg|logoMark\(/.test(src)) problems.push(`generator/${f}: verwijst naar het oude beeldmerk`);
     for (const [, v] of src.matchAll(/logo\('([a-z-]+)'/g)) if (!existsSync(join(ROOT, 'brand/logo/svg', `sameday-${v}.svg`))) problems.push(`generator/${f}: logovariant '${v}' bestaat niet in brand/logo/svg/`);
   }
+  // Elke doodle die de generator bij naam gebruikt, moet nog in de Brand Kit staan (bijv. TableScene is verwijderd).
+  for (const f of ['templates.mjs', 'designs.mjs', 'reelfx.mjs', 'planner.mjs', 'variety.mjs']) {
+    const src = readFileSync(join(SM_DIR, 'generator', f), 'utf8').replace(/\/\/.*$/gm, '');
+    for (const [, n] of src.matchAll(/'([A-Z][A-Za-z]+)'/g)) {
+      if (existsSync(join(ROOT, 'brand/doodles', `${n}.svg`))) continue;
+      if (/^(TableScene|[A-Z][a-z]+(Scene|Cloud|Corner|Cluster|Scatter|Trail|Sprig))$/.test(n)) problems.push(`generator/${f}: doodle '${n}' staat niet (meer) in de Brand Kit`);
+    }
+  }
   // Downloadlinks pas als de app gepubliceerd is.
   const links = readFileSync(join(ROOT, 'src/config/links.ts'), 'utf8');
   if (!/null as string \| null/.test(links)) problems.push('src/config/links.ts is veranderd: controleer of er nu een downloadlink is en werk de regels bij');

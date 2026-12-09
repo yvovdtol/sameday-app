@@ -90,3 +90,22 @@ test('alleen commando’s, geen andere tekst; onbekende id wordt gemeld', () => 
   const rep = applyCommands('hallo\n/approve ZZZ\nrm -rf /', 'test');
   assert.deepEqual(rep, ['ZZZ: onbekend, niets gedaan']);
 });
+
+test('mediahost: alleen goedgekeurde items en alleen bestanden uit output/', async () => {
+  const { assertUploadable } = await import('../generator/publish.mjs');
+  const ok = join(SM, 'output/posts/P01/01-cover.jpg');
+  assert.throws(() => assertUploadable({ id: 'X', status: 'pending' }, ok), /niet goedgekeurd/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'rejected' }, ok), /niet goedgekeurd/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'content/queue.json')), /buiten output/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'output/../../.env')), /buiten output/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'output/manifest.json')), /JPEG of MP4/);
+  assert.doesNotThrow(() => assertUploadable({ id: 'X', status: 'approved' }, ok));
+});
+
+test('voorraadteller telt aaneengesloten goedgekeurde dagen', async () => {
+  const { stockDays } = await import('../generator/queue.mjs');
+  const it = (date, status) => ({ date, status });
+  const items = { a: it('2026-12-10', 'approved'), b: it('2026-12-11', 'approved'), c: it('2026-12-12', 'pending'), d: it('2026-12-13', 'approved') };
+  assert.equal(stockDays(items, '2026-12-10'), 2);
+  assert.equal(stockDays(items, '2026-12-09'), 0);
+});

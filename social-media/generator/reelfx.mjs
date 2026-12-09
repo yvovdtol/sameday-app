@@ -113,8 +113,9 @@ const SCENES = {
           <span style="line-height:0; flex:none">${icon('chat', 26)}</span><div class="fr" style="font-size:19px; line-height:24px">${isNew ? words(u, t + 0.45, { step: 0.05 }) : esc(u)}</div></div>`;
       }).join('')}`;
   },
-  table: (s, t) => `<div style="display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center">
-      <div style="line-height:0; ${anim('pop', 0.7, t + 0.1)}"><div style="${anim('bob', 3, t + 0.8, 'ease-in-out', 'infinite')}">${doodle('TableScene', s.scale ?? 1.4)}</div></div>
+  // Vroeger de ovale tafelillustratie (uit de Brand Kit verwijderd, 2026-12-09); nu het officiële beeldmerk.
+  table: (s, t, sc) => `<div style="display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center">
+      <div style="line-height:0; ${anim('pop', 0.7, t + 0.1)}"><div style="${anim('bob', 3, t + 0.8, 'ease-in-out', 'infinite')}">${logo(sc.dark ? 'mark-on-dark' : 'mark-on-light', { width: Math.round(96 * (s.scale ?? 1.4)) })}</div></div>
       ${s.text ? `<div class="fr" style="font-size:${s.size ?? 34}px; line-height:${Math.round((s.size ?? 34) * 1.2)}px">${words(s.text, t + 0.25)}</div>` : ''}
       ${s.italic ? `<div class="it in" style="font-size:22px; line-height:28px">${words(s.italic, t + 0.6, { step: 0.06 })}</div>` : ''}</div>`,
   year: (s, t) => `<div style="display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center">
@@ -175,7 +176,7 @@ export function reelPage(reel) {
     const enter = sc.entrance === 'none' ? '' : sc.entrance === 'cut' ? anim('in-fade', 0.01, sc.start, 'linear') : anim(`in-${sc.entrance}`, OVERLAP, sc.start, 'cubic-bezier(.65,0,.35,1)');
     const hide = next ? `, out-hide 0.01s linear ${(next.start + OVERLAP).toFixed(2)}s forwards` : '';
     const cornerPos = ['right:-10px; top:-10px', 'right:24px; bottom:40px', 'left:20px; bottom:36px'][i % 3];
-    const showLogo = s.type !== 'end' && !s.noLogo;
+    const showLogo = !['end', 'table'].includes(s.type) && !s.noLogo; // nooit twee logo's in één beeld
     return `<div class="sc${sc.dark ? ' dark' : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
       ${showLogo ? `<div class="lg">${logo(sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 32 })}</div>` : ''}
       ${s.type !== 'end' && s.type !== 'table' ? `<div class="rc" style="${cornerPos}; ${anim('draw', 0.9, t0 + 0.4, 'ease-out')}"><div style="${anim('spin', 2.5, t0, 'ease-in-out', 'infinite alternate')}">${doodle(sc.corner, 1.2)}</div></div>` : ''}

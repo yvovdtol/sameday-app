@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { category, CATEGORY_STYLE, library, SM_DIR } from './brand.mjs';
 import { chooseLook, loadHistory, lookOf, saveHistory } from './variety.mjs';
-import { loadQueue, saveQueue, LIVE, LOCKED } from './queue.mjs';
+import { loadQueue, saveQueue, LIVE, LOCKED, MIN_STOCK_DAYS, stockDays } from './queue.mjs';
 
 const read = (f) => JSON.parse(readFileSync(join(SM_DIR, 'content', f), 'utf8'));
 const readOpt = (f, d) => (existsSync(join(SM_DIR, 'content', f)) ? read(f) : d);
@@ -527,5 +527,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   saveQueue(queue);
   saveHistory(history);
   const total = Object.values(pillarCount).reduce((a, b) => a + b, 0);
+  const stock = stockDays(queue.items);
+  if (stock < MIN_STOCK_DAYS) console.warn(`LET OP: goedgekeurde voorraad ${stock} dag(en), minimum is ${MIN_STOCK_DAYS}. Beoordeel de openstaande items.`);
   console.log(`${calendar.length} dagen in de kalender (${calendar[0]?.date} t/m ${calendar.at(-1)?.date}); mix: ${Object.entries(pillarCount).map(([k, v]) => `${k} ${Math.round((100 * v) / total)}%`).join(', ')}`);
 }

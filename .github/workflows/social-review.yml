@@ -8,24 +8,26 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
-permissions:
-  contents: write
-  issues: write
+permissions: {} # standaard geen rechten; per job het minimum
 concurrency:
   group: social-queue
   cancel-in-progress: false
 jobs:
   review:
     if: >-
-      startsWith(github.event.issue.title, 'Social review') &&
+      startsWith(github.event.issue.title, 'Social review') && !github.event.issue.pull_request &&
       ((github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner) ||
        (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # alleen queue.json/control.json op social-media
+      issues: write # antwoorden en sluiten
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: social-media
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Commando's verwerken

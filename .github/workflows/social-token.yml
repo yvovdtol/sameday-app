@@ -1,17 +1,21 @@
 # SameDay Social Media – Instagram-token verlengen (een langlevend token is 60 dagen geldig).
-# Vernieuwt het token op de 1e en 15e van de maand en slaat het op als repo-geheim IG_ACCESS_TOKEN.
-# Nodig: geheim SECRETS_PAT (fine-grained token, alleen deze repository, recht "Secrets: Read and write").
+# Vernieuwt het token op de 1e en 15e van de maand en slaat het op als omgevingsgeheim IG_ACCESS_TOKEN (omgeving "instagram").
+# Nodig: omgevingsgeheim SECRETS_PAT in omgeving "instagram": fine-grained token, alleen deze repository,
+# rechten "Environments: Read and write" (omgevingsgeheimen) en verder niets, met een vervaldatum.
 # Het token wordt nooit gelogd.
 name: social-token
 on:
   schedule:
     - cron: '17 4 1,15 * *'
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {} # standaard geen rechten; per job het minimum
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main' # nooit met geheimen vanaf een andere branch
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {} # gebruikt alleen SECRETS_PAT, niet GITHUB_TOKEN
+    environment: instagram # geheimen alleen in deze omgeving; alleen vanaf main
     steps:
       - name: Token vernieuwen
         env:
@@ -23,5 +27,5 @@ jobs:
           new=$(printf '%s' "$resp" | jq -r '.access_token // empty')
           if [ -z "$new" ]; then echo "Vernieuwen mislukt: $(printf '%s' "$resp" | jq -c '.error // {}')"; exit 1; fi
           echo "::add-mask::$new"
-          printf '%s' "$new" | gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}"
+          printf '%s' "$new" | gh secret set IG_ACCESS_TOKEN --env instagram --repo "${{ github.repository }}"
           echo "Token vernieuwd; geldig tot ongeveer $(date -u -d "+$(printf '%s' "$resp" | jq -r '.expires_in') seconds" +%F)."

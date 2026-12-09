@@ -13,7 +13,7 @@
 // Gebruik: node social-media/generator/publish.mjs [--live] [--now 2026-12-10T15:10:00Z] [--only P01]
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SM_DIR } from './brand.mjs';
 import { loadControl, loadQueue, saveQueue } from './queue.mjs';
@@ -98,11 +98,23 @@ export function makeHost({ fetchImpl = fetch, base = process.env.MEDIA_BASE_URL,
   };
 }
 
+/**
+ * Poortwachter voor de openbare mediarepository: alleen goedgekeurde items,
+ * en alleen bestanden uit social-media/output/ of de tijdelijke JPEG-map.
+ */
+export function assertUploadable(item, file) {
+  if (!['approved', 'publishing'].includes(item.status)) throw new Error(`${item.id}: status ${item.status} – niet goedgekeurd, upload geweigerd`);
+  const abs = resolve(file);
+  if (![OUT, TMP].some((d) => abs.startsWith(resolve(d) + sep))) throw new Error(`${item.id}: ${file} valt buiten output/ – upload geweigerd`);
+  if (!/\.(jpe?g|mp4)$/i.test(abs)) throw new Error(`${item.id}: alleen JPEG of MP4 mag naar de mediahost`);
+}
+
 async function publishItem(item, { client, host, log }) {
   const m = mediaFor(item);
   const caption = readFileSync(m.caption, 'utf8').trim();
   const uploaded = [];
   const up = async (file) => {
+    assertUploadable(item, file);
     const name = `${item.id}-${file.split('/').pop()}`;
     uploaded.push(name);
     return host.put(file, name);

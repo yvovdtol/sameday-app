@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SM_DIR } from './brand.mjs';
 import { makeClient } from './publish.mjs';
-import { loadQueue } from './queue.mjs';
+import { loadQueue, MIN_STOCK_DAYS, stockDays } from './queue.mjs';
 
 const FILE = join(SM_DIR, 'content/insights.json');
 const SNAP = join(SM_DIR, 'content/insights-history.json');
@@ -86,6 +86,8 @@ export function report({ now = new Date() } = {}) {
   if (fmt.length > 1) tips.push(`Meer van '${fmt[0][0]}' (hoogste interactiescore ${fmt[0][2]}); '${fmt.at(-1)[0]}' scoorde het laagst. De planner kan de mix hierop bijstellen (CONFIG.mix/formats), binnen de huisstijl.`);
   if (reels.length && sum('reach') && reels.reduce((a, m) => a + (m.reach ?? 0), 0) / reels.length > sum('reach') / week.length) tips.push('Reels bereiken gemiddeld meer mensen dan posts: overweeg een derde Reel per week.');
   if (sum('saved') < sum('likes') / 20) tips.push('Weinig bewaringen: maak de oproep om te bewaren concreter ("Save this for Sunday dinner").');
+  const stock = stockDays(loadQueue().items, now.toISOString().slice(0, 10));
+  if (stock < MIN_STOCK_DAYS) tips.unshift(`ACTIE: goedgekeurde voorraad is ${stock} dag(en); minimum is ${MIN_STOCK_DAYS}. Beoordeel de openstaande items op de beheerpagina.`);
   if (!tips.length) tips.push('Nog te weinig gegevens voor een betrouwbare conclusie; na drie weken met cijfers worden de adviezen specifieker.');
   const md = `# Weekrapport Instagram ${y}-W${String(w).padStart(2, '0')}
 
@@ -103,6 +105,7 @@ Periode: ${from} t/m ${now.toISOString().slice(0, 10)} · bron: Instagram API (o
 | Reacties | ${sum('comments')} |
 | Bewaard | ${sum('saved')} |
 | Gedeeld | ${sum('shares')} |
+| Goedgekeurde voorraad | ${stock} dagen (minimum ${MIN_STOCK_DAYS}) |
 
 ## Beste posts
 

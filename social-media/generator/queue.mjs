@@ -108,3 +108,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const report = applyCommands(text, by);
   console.log(report.length ? report.join('\n') : 'Geen commando’s gevonden.');
 }
+
+/** Minimale voorraad goedgekeurde content (besluit eigenaar 9 december 2026). */
+export const MIN_STOCK_DAYS = 14;
+
+/**
+ * Aantal aaneengesloten kalenderdagen vanaf `today` (YYYY-MM-DD) waarvoor al
+ * goedgekeurde content klaarstaat. De eerste dag zonder goedgekeurd item stopt de telling.
+ */
+export function stockDays(items, today = new Date().toISOString().slice(0, 10)) {
+  const days = new Set(Object.values(items).filter((i) => ['approved', 'publishing'].includes(i.status)).map((i) => i.date));
+  let n = 0;
+  const d = new Date(`${today}T00:00:00Z`);
+  while (days.has(d.toISOString().slice(0, 10))) { n++; d.setUTCDate(d.getUTCDate() + 1); }
+  return n;
+}

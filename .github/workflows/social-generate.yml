@@ -6,21 +6,22 @@ on:
   schedule:
     - cron: '23 5 * * *'
   workflow_dispatch:
-permissions:
-  contents: write
+permissions: {} # standaard geen rechten; per job het minimum
 concurrency:
   group: social-queue
   cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # alleen commits op de branch social-media
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: social-media
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Gereedschap (lettertypen uit de Brand Kit, Chromium, ffmpeg)
@@ -30,7 +31,7 @@ jobs:
             v=$(node -p "require('./package.json').dependencies['@expo-google-fonts/$p'].replace(/^[^0-9]*/, '')")
             mkdir -p node_modules/@expo-google-fonts/$p && npm pack -q @expo-google-fonts/$p@$v && tar -xzf expo-google-fonts-$p-*.tgz -C node_modules/@expo-google-fonts/$p --strip-components=1 && rm expo-google-fonts-$p-*.tgz
           done
-          npm install -g playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          npm install -g playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null
       - name: Huisstijl ophalen (app-branch samenvoegen)
         run: |
           git config user.name "sameday-social-bot"

@@ -475,7 +475,7 @@ export const DESIGNS = {
           <div class="ov" style="margin-bottom:18px">${esc(s.overline)}</div>
           <div class="fr6" style="font-size:${s.title.length > 34 ? 58 : 68}px; line-height:${s.title.length > 34 ? 62 : 70}px; letter-spacing:-2px">${esc(s.title)}</div>
         </div>
-        ${decoAt(s.doodle ?? 'LeafSprig', 'left:44px; bottom:96px', s.doodle === 'TableScene' ? 1.1 : 2.4)}
+        ${decoAt(s.doodle ?? 'LeafSprig', 'left:44px; bottom:96px', 2.4)}
         <div class="abs" style="right:44px; bottom:40px; display:flex; align-items:center; gap:10px"><span class="in" style="font-weight:600">Swipe</span><span class="ring" style="width:44px; height:44px; ${fill('ink')}">${icon('arrowRight', 24, 'line').replace(INK_RE, 'var(--sd-color-onAccent)')}</span></div>`,
       };
     },
@@ -487,13 +487,14 @@ export const DESIGNS = {
     render(s, ctx, v) {
       return {
         style: fill('background'),
-        html: `${chrome(v, ctx, 'tl')}
+        // Zonder doodle staat het beeldmerk groot in de boog; dan geen tweede logo bovenin.
+        html: `${s.doodle ? chrome(v, ctx, 'tl') : pager(ctx)}
         <div class="abs" style="left:-40px; right:-40px; bottom:-200px; height:520px; border-radius:50%; ${fill(ctx.accent + 'Soft')}"></div>
         <div class="abs" style="top:120px; left:44px; right:44px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px">
           <div class="ov">${esc(s.overline)}</div>
           <div class="fr" style="font-size:50px; line-height:56px; letter-spacing:-1px">${esc(s.title)}</div>
         </div>
-        <div class="abs" style="left:0; right:0; bottom:120px; display:flex; justify-content:center; line-height:0">${doodle(s.doodle ?? 'TableScene', s.doodle && s.doodle !== 'TableScene' ? 2.2 : 1.3)}</div>
+        <div class="abs" style="left:0; right:0; bottom:120px; display:flex; justify-content:center; line-height:0">${s.doodle ? doodle(s.doodle, 2.2) : logo('mark-on-light', { width: 150 })}</div>
         <div class="abs in" style="left:0; right:0; bottom:44px; text-align:center; font-weight:600">Swipe for the questions</div>`,
       };
     },

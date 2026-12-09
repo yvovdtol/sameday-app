@@ -58,7 +58,15 @@ Uitgezocht in de documentatie van Claude Code (code.claude.com, december 2026). 
 
 - Een `claude setup-token`-token in GitHub Actions is technisch mogelijk, maar onbeheerd gebruik met een abonnement is in de voorwaarden niet uitdrukkelijk toegestaan. **Dat gebruik ik niet.**
 - **Mijn advies:** start met A (wekelijks, niet dagelijks, dus weinig verbruik) plus C als vangnet. Overweeg B pas als A te vaak wordt overgeslagen.
-- **Voorraad goedgekeurde content:** de beheerpagina toont hoeveel dagen vooruit goedgekeurd is. Streef naar minstens 14 dagen, dan maakt een overgeslagen Claude-run niets uit.
+
+**Besluit (9 december 2026): optie A.** Ingericht en gecontroleerd:
+
+- **Zelfstandig, zonder wekelijkse sessie van jou.** De geplande taak *SameDay social: wekelijkse contentronde* start elke **zondag om 19:47 (Amsterdam)** een nieuwe cloudsessie op je abonnement. Je hoeft Claude niet te openen. Je krijgt een pushmelding als de run klaar is.
+- **Wat de taak doet:** Brand Kit en `docs/WIJZIGINGEN.md` bijlezen; `bank.json` aanvullen tot minstens 6 ongebruikte teksten per groep; validator en tests; openstaande concepten kritisch beoordelen (zonder de wachtrij te wijzigen); goedgekeurde voorraad meten; rapport in `rapporten/<jaar>-W<week>-contentronde.md` en zo nodig verzoeken in `verzoeken/`. Commit op `social-media`.
+- **Wat de taak nooit doet:** publiceren, Instagram/Meta/Supabase/Expo aanroepen, statussen wijzigen, GitHub-instellingen aanpassen, geheimen gebruiken.
+- **Beheren:** de taak staat in Claude Code op het web onder geplande taken (routines). Daar kun je hem pauzeren, aanpassen of verwijderen.
+- **Beperkingen:** onderzoeksfase; telt mee in je gebruikslimiet; bij een volle limiet wordt de run overgeslagen. De runomgeving is `Default` (zonder geheimen). Mocht een push naar `social-media` geweigerd worden, dan pusht de taak naar een eigen branch en meldt dat; ik haal het dan binnen.
+- **Voorraad goedgekeurde content (besluit):** altijd **minstens 14 dagen** aaneengesloten goedgekeurd. De beheerpagina telt dat (rood omrand onder 14), de planner waarschuwt, het weekrapport zet het bovenaan als actie, en de wekelijkse contentronde meldt het. Zo maakt een overgeslagen Claude-run niets uit.
 
 ## 4. Voorraad en herhaling
 
@@ -122,12 +130,34 @@ De Meta-ontwikkelaarssite was vanuit deze omgeving niet bereikbaar. De feiten ko
 | Noodstop | Elk van deze drie werkt: `PUBLISHING_ENABLED` op `false`; een issue met `/stop`; in Actions de workflow `social-publish` uitschakelen. |
 | Dubbele publicatie | Status `publishing` en `containerId` worden vóór het publiceren opgeslagen. Na een afgebroken run zoekt de publisher eerst de post op Instagram op (zelfde caption). Eén workflow tegelijk (`concurrency`). `failed` wordt nooit automatisch herhaald. |
 | Mislukte publicatie | Status `failed` met de foutmelding in `queue.json`, zichtbaar op de beheerpagina. Opnieuw proberen: opnieuw goedkeuren (`/approve <id>`). |
-| Geheimen | Alleen als GitHub-geheimen: `IG_ACCESS_TOKEN`, `MEDIA_REPO_TOKEN`, `SECRETS_PAT`. Nooit in bestanden, logs of de chat. Het token wordt in logs gemaskeerd. |
+| Geheimen | Alleen als geheimen in de GitHub-omgeving `instagram` (zie §8a): `IG_ACCESS_TOKEN`, `MEDIA_REPO_TOKEN`, `SECRETS_PAT`. Alleen jobs op `main` kunnen ze lezen. Nooit in bestanden, logs of de chat. Het token wordt in logs gemaskeerd. |
 | Persoonlijke gegevens | Content bevat alleen bibliotheekvragen en algemene teksten; de validator blokkeert links en claims. Geen namen, antwoorden of foto's. |
-| Openbare media | Alleen goedgekeurde bestanden, en alleen tijdens het publiceren, in de openbare repository `sameday-media`. Ze worden direct daarna verwijderd. Tijdelijke bestanden (`tmp/`) worden opgeruimd. |
+| Openbare media | Alleen goedgekeurde bestanden, en alleen tijdens het publiceren, in de openbare repository `sameday-media`. `assertUploadable` in `publish.mjs` weigert elk item dat niet `approved`/`publishing` is, elk bestand buiten `social-media/output/` (of de tijdelijke JPEG-map) en alles behalve JPEG/MP4 (getest). Bestanden worden direct na publicatie verwijderd; een opruimworkflow in `sameday-media` verwijdert alles ouder dan 24 uur. `robots.txt` weert zoekmachines; alleen de ophalers van Meta mogen `/media/` lezen. |
 | Onbevoegde besluiten | `social-review` verwerkt alleen issues en reacties van de repository-eigenaar. |
 | Brand Kit veranderd | `social-generate` synchroniseert elke dag. Bij een nieuwe vingerafdruk wordt alles opnieuw gerenderd; goedgekeurde items die nog niet zijn gepubliceerd, kun je dan opnieuw bekijken. |
 | Nieuwe app-functies | De Social Media Manager leest `docs/WIJZIGINGEN.md` bij elke werksessie. De validator kent alleen ✅-functies. |
+
+## 8a. Controle van de workflows (9 december 2026, vóór samenvoegen met main)
+
+| Punt | Bevinding | Maatregel |
+|------|-----------|-----------|
+| Rechten | Stonden op workflowniveau | `permissions: {}` bovenaan; per job alleen wat nodig is (`contents: write` voor commits op `social-media`, `issues: write` alleen in `social-review`, niets in `social-token`) |
+| Acties van derden | Op versietag (`@v4`), die kan verschuiven | Vastgepind op commit-SHA (checkout v4.4.0, setup-node v4.4.0), ook in `sameday-media`. Playwright vastgepind op 1.63.0 |
+| Geheimen | Repogeheimen, leesbaar voor elke workflow | Jobs met geheimen (`social-publish`, `social-insights`, `social-token`) gebruiken de omgeving `instagram` en draaien alleen op `main` (`if: github.ref == 'refs/heads/main'`). Zet in de omgeving een regel *Deployment branches: main* |
+| Issuetekst | Wordt via `env` doorgegeven, nooit in een script geplakt; `queue.mjs` leest alleen bekende commando's | Ongewijzigd goed. Extra: reacties op pull requests worden genegeerd |
+| Wie mag besluiten | Alleen de eigenaar (`repository_owner`) | Ongewijzigd |
+| Tijdslimiet | Ontbrak bij drie workflows | Overal `timeout-minutes` |
+| Conflicten met de app-ontwikkelaar | Namen beginnen met `social-`; de bot pusht alleen naar `social-media`, nooit naar `main` of de app-branch; eigen concurrency-groep `social-queue`; pushes met `GITHUB_TOKEN` starten geen andere workflows; geen andere workflows in de repo | Geen conflict. Eén aandachtspunt: `social-generate` voegt de app-branch samen in `social-media` (`sync-brand.sh`). Dat raakt alleen de branch `social-media`, geen geheimen in die job |
+| Code met geheimen | `social-publish` draait code van de branch `social-media` met de geheimen | Alleen jij en de bot schrijven op die branch; de app-sessie wijzigt `social-media/` nooit. Bewust geaccepteerd; extra slot: uploads alleen via `assertUploadable` |
+
+### 8b. Tokens: zo beperkt mogelijk
+
+| Token | Voorstel | Alternatief |
+|-------|----------|-------------|
+| `MEDIA_REPO_TOKEN` | **Fine-grained token**: *Only select repositories* → alleen `sameday-media`; *Repository permissions* → **Contents: Read and write** (Metadata: Read gaat automatisch mee); vervaldatum 1 jaar. Kan niets in `sameday-app`. | GitHub App alleen op `sameday-media` (kortlevende tokens, meer werk om op te zetten). Een classic token is te breed: niet gebruiken. |
+| `SECRETS_PAT` | **Fine-grained token**: alleen `sameday-app`; **Environments: Read and write** (nodig voor omgevingsgeheimen ⚠ testen; werkt het niet, dan ook *Secrets: Read and write*); vervaldatum 1 jaar. Kan geen code of branches wijzigen. | **Zonder dit token:** je verlengt het Instagram-token zelf elke ± 50 dagen (2 minuten in Meta) en de workflow maakt tijdig een herinneringsissue. Veiliger, iets meer handwerk. |
+| `IG_ACCESS_TOKEN` | Instagram-token met alleen *basic*, *content_publish* en *insights* | – |
+| `GITHUB_TOKEN` | Automatisch, per job minimaal (zie §8a) | – |
 
 ## 9. Stappenplan voor jou
 
@@ -153,15 +183,15 @@ Plak tokens of wachtwoorden **nooit in de chat**: je zet ze zelf rechtstreeks in
    - Geplande workflows en issue-workflows draaien alleen vanaf de standaardbranch.
    - Wil je eerst alleen de workflows? Zeg het, dan zet ik ze op een aparte branch.
 2. **Mediarepository:**
-   - Maak een **openbare**, lege repository `sameday-media` aan. Ik mag dat op jouw verzoek ook doen.
-   - Zet GitHub Pages aan via *Settings → Pages → Deploy from branch → main*.
-3. **Geheimen en variabelen** in `yvovdtol/sameday-app` via *Settings → Secrets and variables → Actions*:
+   - `yvovdtol/sameday-media` is voorbereid. Ik kon hem alleen **privé** aanmaken: zet hem op openbaar via *Settings → General → Danger Zone → Change visibility → Public*.
+   - Zet GitHub Pages aan via *Settings → Pages → Deploy from a branch → main → / (root)*.
+3. **Omgeving `instagram`** in `yvovdtol/sameday-app` via *Settings → Environments → New environment*. Zet *Deployment branches and tags* op *Selected branches* → `main`. Zet de geheimen hieronder in **deze omgeving** (niet als repogeheim); de variabelen mogen op repo- of omgevingsniveau. Zie §8b voor de exacte tokenrechten:
 
    | Soort | Naam | Waarde |
    |-------|------|--------|
    | Secret | `IG_ACCESS_TOKEN` | het token uit B4 |
    | Secret | `MEDIA_REPO_TOKEN` | een fine-grained token met alleen *Contents: Read and write* op `sameday-media` |
-   | Secret | `SECRETS_PAT` | een fine-grained token met alleen *Secrets: Read and write* op `sameday-app`, voor het automatisch verlengen van het Instagram-token |
+   | Secret | `SECRETS_PAT` | een fine-grained token met alleen *Environments: Read and write* op `sameday-app`, voor het automatisch verlengen van het Instagram-token (§8b) |
    | Variabele | `PUBLISHING_ENABLED` | `false` |
    | Variabele | `MEDIA_REPO` | `yvovdtol/sameday-media` |
    | Variabele | `MEDIA_BASE_URL` | `https://yvovdtol.github.io/sameday-media` |
