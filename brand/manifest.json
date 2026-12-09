@@ -13,6 +13,7 @@
     "src/components/ui/AppText.tsx",
     "src/components/icons/",
     "src/components/Logo.tsx",
+    "src/components/logo/outlines.ts",
     "src/components/avatars/library.ts",
     "src/content/",
     "src/i18n/dictionaries/",

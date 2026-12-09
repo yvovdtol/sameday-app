@@ -5,6 +5,7 @@ import { Alert, Platform, StyleSheet, Switch, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { LanguageCountry } from '@/components/LanguageCountry';
+import { LogoMark } from '@/components/Logo';
 import { MemberRow } from '@/components/MemberRow';
 import {
   AppText,
@@ -192,7 +193,13 @@ export default function SettingsScreen() {
             })
           }
         />
-        <AppText variant="caption" color={colors.inkFaint} align="center" style={{ marginTop: spacing.sm }}>
+        <View style={styles.signOff} accessible accessibilityLabel={`SameDay. ${t('common.slogan')}`}>
+          <LogoMark size={36} />
+          <AppText variant="caption" color={colors.inkMuted} align="center">
+            {t('common.slogan')}
+          </AppText>
+        </View>
+        <AppText variant="caption" color={colors.inkFaint} align="center">
           {t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}
         </AppText>
       </FadeIn>
@@ -203,5 +210,6 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   section: { gap: spacing.sm },
   feedbackCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
+  signOff: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.xl },
   privacy: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', padding: spacing.lg },
 });

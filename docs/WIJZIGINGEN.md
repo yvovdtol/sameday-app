@@ -6,6 +6,16 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Nieuw logo
+- **Wat:**
+  - Het goedgekeurde logo is uitgewerkt: vier gezinsleden rond een tafel met een hart, het woordmerk "SameDay" met een terracotta stip, en de slogan.
+  - Varianten in `brand/logo/svg/` en `brand/logo/png/`: volledig, met naam, horizontaal en los beeldmerk. Elk in kleur (licht en donker, transparant en met achtergrond) en in één kleur.
+  - Ook: app-iconen voor iOS en Android, opstartscherm, favicon en Instagram-profielfoto.
+  - Nieuwe logokleuren (`logoColors` in `tokens.json` → `logo`). De overige huiskleuren blijven gelijk.
+  - In de app: welkomstscherm, deelkaart en onder aan Instellingen.
+  - Het oude beeldmerk (`brand/logo/sameday-mark.svg`) en de PNG-kopieën in `brand/logo/` zijn vervangen.
+- **Gevolg voor social media:** gebruik alleen nog het nieuwe logo. De regels staan in `brand/README.md` → Logo. Voor de profielfoto: `brand/logo/png/instagram-profile-light.png`.
+
 ## 2026-12-09 – Brand Kit en samenwerking opgezet
 - **Wat:**
   - Centrale Brand Kit in `brand/`, gegenereerd uit de app: tokens, typografie, 181 pictogrammen, 9 doodles, logo en app-iconen.
