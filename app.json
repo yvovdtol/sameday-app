@@ -35,7 +35,8 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "scheme": "sameday",
     "description": "Same table. Same question. A little older.",

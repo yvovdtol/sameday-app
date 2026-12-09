@@ -9,6 +9,7 @@ import { AppText, Button, Card, Icon, IconButton, Progress } from '@/components/
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { useApp } from '@/state/AppProvider';
 import { usePersistentDrafts } from '@/state/drafts';
 import { useToday } from '@/state/useToday';
@@ -274,6 +275,11 @@ export default function AnswerScreen() {
               <AppText color={colors.inkSoft} align="center" style={{ maxWidth: 300 }}>
                 {t('answer.savedBody')}
               </AppText>
+              {entry ? (
+                <View style={{ marginTop: spacing.lg }}>
+                  <QuestionFeedbackRow entryId={entry.id} />
+                </View>
+              ) : null}
             </View>
           ) : null}
         </Animated.View>

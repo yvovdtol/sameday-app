@@ -11,6 +11,8 @@ import { AppText, Card, Chip, Icon, PressableScale } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Entry, FamilyMember, Highlight } from '@/domain/types';
+import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
+import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
@@ -28,6 +30,7 @@ export default function MemoriesScreen() {
   const { data, t, locale, dateLocale } = useApp();
   const members = data.family?.members ?? [];
   const [filter, setFilter] = useState<string | null>(null);
+  const [sharing, setSharing] = useState<string | null>(null);
 
   const sorted = useMemo(
     () =>
@@ -125,6 +128,7 @@ export default function MemoriesScreen() {
   );
 
   return (
+    <>
     <SectionList
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{
@@ -157,9 +161,12 @@ export default function MemoriesScreen() {
           members={members}
           filter={filter}
           timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
+          onShare={setSharing}
         />
       )}
     />
+    <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
+    </>
   );
 }
 
@@ -168,11 +175,13 @@ function MemoryCard({
   members,
   filter,
   timesAsked,
+  onShare,
 }: {
   day: Day;
   members: FamilyMember[];
   filter: string | null;
   timesAsked: number;
+  onShare: (questionId: string) => void;
 }) {
   const { t, dateLocale } = useApp();
   const highlights = day.highlights.filter((h) => !filter || h.memberId === filter);
@@ -195,7 +204,7 @@ function MemoryCard({
         ) : null}
       </View>
       {day.entry && hasAnswers ? (
-        <EveningAnswers entry={day.entry} members={members} filter={filter} timesAsked={timesAsked} />
+        <EveningAnswers entry={day.entry} members={members} filter={filter} timesAsked={timesAsked} onShare={onShare} />
       ) : null}
       {highlights.length > 0 ? (
         <View style={[styles.highlights, hasAnswers && styles.highlightsAfter]}>
@@ -229,11 +238,13 @@ function EveningAnswers({
   members,
   filter,
   timesAsked,
+  onShare,
 }: {
   entry: Entry;
   members: FamilyMember[];
   filter: string | null;
   timesAsked: number;
+  onShare: (questionId: string) => void;
 }) {
   const { t, locale } = useApp();
   // Saved answers are never translated: mark evenings written in another language.
@@ -273,18 +284,32 @@ function EveningAnswers({
         })}
       </View>
 
-      {timesAsked > 1 ? (
-        <PressableScale
-          onPress={() => router.push({ pathname: '/compare', params: { questionId: entry.questionId } })}
-          style={styles.compareLink}
-          accessibilityLabel={t('memories.compare')}
-        >
-          <Icon name="compare" size={16} color={colors.terracotta} />
-          <AppText variant="label" color={colors.terracotta}>
-            {t('memories.askedTimes', { count: timesAsked })} · {t('memories.compare')}
-          </AppText>
-        </PressableScale>
-      ) : null}
+      <View style={styles.eveningFooter}>
+        {timesAsked > 1 ? (
+          <PressableScale
+            onPress={() => router.push({ pathname: '/compare', params: { questionId: entry.questionId } })}
+            style={styles.compareLink}
+            accessibilityLabel={t('memories.compare')}
+          >
+            <Icon name="compare" size={16} color={colors.terracotta} />
+            <AppText variant="label" color={colors.terracotta}>
+              {t('memories.askedTimes', { count: timesAsked })} · {t('memories.compare')}
+            </AppText>
+          </PressableScale>
+        ) : null}
+        <View style={styles.eveningActions}>
+          <QuestionFeedbackRow entryId={entry.id} compact />
+          <PressableScale
+            onPress={() => onShare(entry.questionId)}
+            hitSlop={6}
+            style={styles.shareSmall}
+            accessibilityRole="button"
+            accessibilityLabel={t('share.button')}
+          >
+            <Icon name="share" size={16} color={colors.inkFaint} />
+          </PressableScale>
+        </View>
+      </View>
     </>
   );
 }
@@ -300,6 +325,9 @@ const styles = StyleSheet.create({
   highlightsAfter: { borderTopWidth: 1, borderTopColor: colors.line, paddingTop: spacing.md },
   highlightsTitle: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   highlightRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  eveningFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' },
+  eveningActions: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: 'auto' },
+  shareSmall: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   compareLink: {
     flexDirection: 'row',
     alignItems: 'center',

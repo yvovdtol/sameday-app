@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform, StyleSheet, View } from 'react-native';
+import { Alert, Platform, StyleSheet, Switch, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { LanguageCountry } from '@/components/LanguageCountry';
@@ -22,6 +22,7 @@ import {
 } from '@/components/ui';
 import { toggle, TRADITIONS } from '@/domain/options';
 import { QuestionDays } from '@/components/QuestionDays';
+import { clearFeedbackOutbox } from '@/services/feedback';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -149,6 +150,25 @@ export default function SettingsScreen() {
             {t('settings.privacyBody')}
           </AppText>
         </Card>
+        <Card style={styles.feedbackCard}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <AppText variant="bodyStrong">{t('feedback.setting')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('feedback.settingBody')}
+            </AppText>
+          </View>
+          <Switch
+            value={s.shareFeedback !== false}
+            onValueChange={(v) => {
+              actions.updateSettings({ shareFeedback: v });
+              if (!v) void clearFeedbackOutbox();
+            }}
+            trackColor={{ false: colors.line, true: colors.sage }}
+            thumbColor={colors.surface}
+            ios_backgroundColor={colors.line}
+            accessibilityLabel={t('feedback.setting')}
+          />
+        </Card>
       </FadeIn>
 
       <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
@@ -182,5 +202,6 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.sm },
+  feedbackCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
   privacy: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', padding: spacing.lg },
 });

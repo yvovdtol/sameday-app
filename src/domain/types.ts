@@ -180,6 +180,8 @@ export interface Settings {
   resurfaceAfter: ResurfaceAfter;
   /** Daily reminder on question days; off by default until a parent switches it on. */
   notifications: boolean;
+  /** Send anonymous thumbs up/down totals per question (no personal data). */
+  shareFeedback?: boolean;
   /** Last time the family was asked whether the ages are still right (yyyy-mm-dd). */
   lastAgeCheck?: string;
   /** Catalog version the category choice was made with; new categories switch on once. */

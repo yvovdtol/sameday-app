@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
@@ -270,6 +271,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const entry = cur.entries.find((e) => e.id === entryId);
         if (!entry) return;
         const next: Entry = { ...entry };
+        // Anonymous totals per question only (see services/feedback.ts).
+        void queueFeedback(entry.questionId, feedbackDelta(entry.feedback, feedback), cur.settings.shareFeedback !== false);
         if (feedback) next.feedback = feedback;
         else delete next.feedback;
         commit({ ...cur, entries: cur.entries.map((e) => (e.id === entryId ? next : e)) });

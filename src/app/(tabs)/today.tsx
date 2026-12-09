@@ -20,6 +20,7 @@ import {
 } from '@/domain/questionEngine';
 import { familyStats, milestones } from '@/domain/stats';
 import type { SpecialDay } from '@/domain/types';
+import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { useCrossfade } from '@/theme/motion';
@@ -53,6 +54,7 @@ export default function TodayScreen() {
 
   // Questions already shown today, so "another question" never repeats one.
   const [tried, setTried] = useState<string[]>([]);
+  const [sharing, setSharing] = useState<string | null>(null);
   const suggested = useMemo(
     () => questionForDay(today.today, family, data.settings, data.entries, { specialDays: data.specialDays }).question,
     [today.today, family, data.settings, data.entries, data.specialDays],
@@ -144,11 +146,22 @@ export default function TodayScreen() {
               <AppText variant="overline" color={colors.inkMuted}>
                 {t('today.questionLabel')}
               </AppText>
-              <View style={styles.categoryPill}>
-                <SameDayIcon name={CATEGORY_ICONS[shownQuestion.category]} size={16} variant="duo" />
-                <AppText variant="caption" color={colors.inkSoft}>
-                  {t(`categories.${shownQuestion.category}`)}
-                </AppText>
+              <View style={styles.topRight}>
+                <View style={styles.categoryPill}>
+                  <SameDayIcon name={CATEGORY_ICONS[shownQuestion.category]} size={16} variant="duo" />
+                  <AppText variant="caption" color={colors.inkSoft}>
+                    {t(`categories.${shownQuestion.category}`)}
+                  </AppText>
+                </View>
+                <Pressable
+                  onPress={() => setSharing(shownQuestion.id)}
+                  hitSlop={8}
+                  style={styles.shareButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('share.button')}
+                >
+                  <Icon name="share" size={18} color={colors.inkMuted} />
+                </Pressable>
               </View>
             </View>
 
@@ -283,6 +296,7 @@ export default function TodayScreen() {
           </AppText>
         ) : null}
       </FadeIn>
+      <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
     </Screen>
   );
 }
@@ -311,6 +325,8 @@ const styles = StyleSheet.create({
   },
   questionCard: { gap: spacing.lg, paddingVertical: spacing.xxl },
   questionTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  shareButton: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', marginRight: -6 },
   categoryPill: {
     flexDirection: 'row',
     alignItems: 'center',

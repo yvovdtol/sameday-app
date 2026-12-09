@@ -3,6 +3,7 @@ import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/qu
 import { addDays, addYears, ageOn, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
 import { activeMembers } from './family';
+import { categoryWeight, familyPreferences, weightedPick } from './preferences';
 import type {
   AgeBand,
   Entry,
@@ -275,7 +276,13 @@ function rotationPick(
   const pickFrom = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
 
   const fresh = candidates.filter((q) => !last.has(q.id));
-  const due = candidates.filter((q) => last.has(q.id) && age(q) >= period).sort((a, b) => age(b) - age(a));
+  // Thumbs up/down only change the order: a question the family did not like
+  // waits behind the others, liked categories come a little more often.
+  const prefs = familyPreferences(entries);
+  const liked = (q: Question) => Math.sign(prefs.question.get(q.id) ?? 0);
+  const due = candidates
+    .filter((q) => last.has(q.id) && age(q) >= period)
+    .sort((a, b) => liked(b) - liked(a) || age(b) - age(a));
   // Yesterday's category is avoided when possible, for variety.
   const yesterday = [...entries].filter((e) => e.date < date).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
   const avoidCategory = yesterday ? QUESTIONS_BY_ID[yesterday.questionId]?.category : undefined;
@@ -288,7 +295,7 @@ function rotationPick(
   if (fresh.length > 0) {
     let cats = [...new Set(fresh.map((q) => q.category))];
     if (cats.length > 1 && avoidCategory) cats = cats.filter((c) => c !== avoidCategory);
-    const cat = pickFrom(cats);
+    const cat = weightedPick(cats, (c) => categoryWeight(prefs, c), rand());
     return { question: pickFrom(fresh.filter((q) => q.category === cat)), reason: 'rotation' };
   }
   // Everything was asked recently (a small selection): the longest-ago one.

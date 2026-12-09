@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
@@ -8,6 +9,7 @@ import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { colors, radii, spacing } from '@/theme/tokens';
@@ -16,6 +18,7 @@ import { ageOn, formatDate } from '@/utils/date';
 /** 7. Then and now – answers from now and a year ago side by side. */
 export default function CompareScreen() {
   const { questionId } = useLocalSearchParams<{ questionId: string }>();
+  const [sharing, setSharing] = useState<string | null>(null);
   const { data, t, locale, dateLocale } = useApp();
   const today = useToday();
   const members = data.family?.members ?? [];
@@ -50,8 +53,9 @@ export default function CompareScreen() {
         <AppText variant="label" color={colors.inkMuted}>
           {t('compare.title')}
         </AppText>
-        <View style={{ width: 44 }} />
+        <IconButton icon="share" label={t('share.button')} onPress={() => setSharing(question.id)} tone="clear" />
       </View>
+      <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
 
       <FadeIn index={0} style={{ gap: spacing.sm }}>
         <AppText variant="overline" color={colors.terracotta}>

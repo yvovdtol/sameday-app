@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: Settings = {
   days: [0, 1, 2, 3, 4, 5, 6],
   resurfaceAfter: 'year',
   notifications: false,
+  shareFeedback: true,
   catalogVersion: CATALOG_VERSION,
   categories: [...CATEGORIES],
   // Only general holidays by default: religious traditions are chosen by the

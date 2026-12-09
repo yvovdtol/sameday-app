@@ -46,6 +46,7 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     days,
     resurfaceAfter: rest.resurfaceAfter === 'halfYear' ? 'halfYear' : 'year',
     notifications: !!rest.notifications,
+    shareFeedback: rest.shareFeedback !== false,
     catalogVersion: CATALOG_VERSION,
   };
 
