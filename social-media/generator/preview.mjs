@@ -295,29 +295,29 @@ footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--sd-colo
     <div class="side card" style="padding:24px">
       <div class="over">Profielgegevens</div>
       <h3>@${PROFILE.handle}</h3>
-      <p>Voorstel, nog niet gecontroleerd op beschikbaarheid. De profielfoto is het officiële bestand <code>brand/logo/png/instagram-profile-light.png</code>.</p>
+      <p>Het account bestaat: instagram.com/sameday_app. De profielfoto is het officiële bestand <code>brand/logo/png/instagram-profile-light.png</code>.</p>
       <div class="over" style="margin-top:8px">Bio</div>
       <ul>${PROFILE.bio.map((l) => `<li>${l}</li>`).join('')}</ul>
       <p>Geen link in de bio zolang de app niet in de stores staat.</p>
       <div class="over">Rasterregel</div>
       <p>Feedposts zijn 4:5 (1080×1350). Het profielraster toont het midden in 3:4; alle belangrijke inhoud valt daarbinnen.</p>
       <div class="over">Status</div>
-      <p><span class="chip concept">concept</span> wacht op jouw goedkeuring · <span class="chip auto">auto-concept</span> automatisch voorgesteld door de planner</p>
+      <p>Beoordelen doe je bovenaan in <a href="#beheer">Beheer</a>. <span class="chip auto">auto</span> = automatisch voorgesteld door de planner.</p>
     </div>
   </div>
 </section>
-<section id="posts"><div class="over">12 feedposts</div><h2>Alle posts, op volledige grootte</h2>
+<section id="posts"><div class="over">Uitgewerkte feedposts</div><h2>Alle posts, op volledige grootte</h2>
   <p class="lead">Blader door carrousels met de pijlen, de stippen of de pijltjestoetsen. Onder elke post staan caption, hashtags en alt-tekst. "Open op 100%" toont de echte resolutie (1080×1350).</p>
   <div class="posts" id="postsList"></div></section>
-<section id="stories"><div class="over">8 Stories</div><h2>Stories (9:16)</h2>
-  <p class="lead">De vraag van de feedpost als Story, gebaseerd op de deelkaart van de app. Klik om ze af te spelen zoals op Instagram: tik links of rechts om te bladeren, Esc om te sluiten.</p>
+<section id="stories"><div class="over">Stories</div><h2>Stories (9:16)</h2>
+  <p class="lead">De vraag van de feedpost als Story, in wisselende composities. Stickers (poll, vraag) kunnen niet via de API; die voeg je zo nodig zelf toe. Klik om ze af te spelen zoals op Instagram: tik links of rechts om te bladeren, Esc om te sluiten.</p>
   <div class="stories" id="storiesList"></div></section>
-<section id="reels"><div class="over">3 Reels</div><h2>Reels, afspeelbaar</h2>
-  <p class="lead">Stille previews met de echte frames en overgangen. Muziek kies je bij publicatie uit de Instagram-audiobibliotheek. Klik op een scène om daarheen te springen.</p>
+<section id="reels"><div class="over">Reels</div><h2>Reels, afspeelbaar</h2>
+  <p class="lead">De echte geanimeerde video's (1080×1920, 30 fps) zoals ze gepubliceerd worden, zonder muziek. Muziek alleen met aantoonbare rechten, of handmatig in de Instagram-app. Klik op een scène om daarheen te springen.</p>
   <div class="reels-list" id="reelsList"></div></section>
-<section id="kalender"><div class="over">Contentkalender</div><h2>De komende 30 dagen</h2>
-  <p class="lead">Van de voorgestelde start tot 30 dagen verder, elke dag om 15:00 UTC (16:00 Amsterdam, 10:00 New York). De eerste 15 dagen zijn de uitgewerkte posts en Reels; de rest stelde de planner automatisch voor uit de vragenbibliotheek. Klik op een dag voor de details.</p>
-  <div class="legend"><span><span class="chip concept">concept</span> uitgewerkt, wacht op goedkeuring</span><span><span class="chip auto">auto-concept</span> automatisch gegenereerd</span><span><span class="chip isreel">Reel</span></span><span>Elke dag met een vraag ook een Story</span></div>
+<section id="kalender"><div class="over">Contentkalender</div><h2>De komende 35 dagen</h2>
+  <p class="lead">Vanaf morgen, elke dag om 15:00 UTC (16:00 Amsterdam, 10:00 New York). Eerst de uitgewerkte posts en Reels, daarna de automatische voorstellen van de planner (mix 40/20/20/15/5, Reels op dinsdag en vrijdag, feestdagen en seizoenen). Klik op een dag voor de details en om te beoordelen.</p>
+  <div class="legend"><span><span class="chip s-pending">wacht op besluit</span></span><span><span class="chip s-approved">goedgekeurd</span></span><span><span class="chip s-published">gepubliceerd</span></span><span><span class="chip isreel">Reel</span></span><span><span class="chip">+ Story</span> met Story</span></div>
   <div class="cal" id="cal"></div>
   <table class="list" id="calList"></table></section>
 </main>

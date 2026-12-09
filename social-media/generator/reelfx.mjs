@@ -19,7 +19,7 @@ export function reelCss() {
 .sc { position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column; }
 .sc .body { position:absolute; left:28px; right:44px; top:84px; bottom:150px; display:flex; flex-direction:column; justify-content:center; gap:16px; }
 .sc .lg { position:absolute; top:40px; left:28px; line-height:0; }
-.sc .corner { position:absolute; line-height:0; }
+.sc .rc { position:absolute; line-height:0; }
 .sc.dark { background:var(--sd-color-ink); }
 .sc.dark .fr, .sc.dark .fr6 { color:var(--sd-color-onAccent); }
 .sc.dark .in { color:var(--sd-color-line); }
@@ -178,7 +178,7 @@ export function reelPage(reel) {
     const showLogo = s.type !== 'end' && !s.noLogo;
     return `<div class="sc${sc.dark ? ' dark' : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
       ${showLogo ? `<div class="lg">${logo(sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 32 })}</div>` : ''}
-      ${s.type !== 'end' && s.type !== 'table' ? `<div class="corner" style="${cornerPos}; ${anim('draw', 0.9, t0 + 0.4, 'ease-out')}"><div style="${anim('spin', 2.5, t0, 'ease-in-out', 'infinite alternate')}">${doodle(sc.corner, 1.2)}</div></div>` : ''}
+      ${s.type !== 'end' && s.type !== 'table' ? `<div class="rc" style="${cornerPos}; ${anim('draw', 0.9, t0 + 0.4, 'ease-out')}"><div style="${anim('spin', 2.5, t0, 'ease-in-out', 'infinite alternate')}">${doodle(sc.corner, 1.2)}</div></div>` : ''}
       <div class="body">${render(s, t0, sc)}</div></div>`;
   });
   return { style: 'padding:0', cls: 'reel', html: layers.join('\n'), timeline: tl, duration: totalDuration(reel) };
