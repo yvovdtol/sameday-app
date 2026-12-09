@@ -10,15 +10,16 @@
  * src/content (questions, holidays) and the dictionaries. Never edit the
  * generated files by hand.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { colors, fonts, radii, shadows, spacing } from '@/theme/tokens';
+import { colors, fonts, logoColors, radii, shadows, spacing } from '@/theme/tokens';
 import { VARIANTS } from '@/components/ui/AppText';
 import { ICON_GROUPS, ICON_NAMES, ICON_STROKE, SameDayIcon, SPOT_TONES } from '@/components/icons/SameDayIcon';
 import * as Doodles from '@/components/icons/Doodles';
-import { LogoMark } from '@/components/Logo';
+import { LOGO_CLEAR_SPACE, LogoLockup, LogoMark } from '@/components/Logo';
 import { AVATAR_GROUPS } from '@/components/avatars/library';
 import { QUESTION_CATALOG, QUESTION_TEXTS } from '@/content/questions';
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
@@ -74,6 +75,15 @@ const tokens = {
   fonts: FONT_FILES,
   typography,
   icon: { grid: 24, stroke: ICON_STROKE, lineColor: colors.ink, spotOffset: { x: 0.7, y: 0.8 }, variants: ['line', 'duo'] },
+  logo: {
+    colors: logoColors,
+    wordmark: { family: 'Fraunces', weight: 700, tracking: '-0.018em', note: 'Omgezet naar paden; niet als tekst zetten.' },
+    slogan: { family: 'Inter', weight: 500, text: 'Same table. Same question. A little older.' },
+    dot: colors.terracotta,
+    clearSpace: 'de diameter van één hoofd (18% van de breedte van het beeldmerk)',
+    minimumSize: { markPx: 24, lockupWidthPx: 120, lockupWithSloganWidthPx: 200 },
+    files: 'brand/logo/manifest.json',
+  },
   shareCard: { width: 1080, height: 1920, ratio: '9:16', background: colors.background, ink: colors.ink, accent: colors.terracotta },
 };
 put('brand/tokens.json', json(tokens));
@@ -105,10 +115,78 @@ put('brand/icons/index.json', json({ $comment: HEADER, count: iconIndex.length, 
 // ---------------------------------------------------------------- doodles & logo
 const doodleNames = Object.keys(Doodles).filter((k) => /^[A-Z]/.test(k) && typeof (Doodles as any)[k] === 'function');
 for (const name of doodleNames) put(`brand/doodles/${name}.svg`, svg(h((Doodles as any)[name], {})));
-put('brand/logo/sameday-mark.svg', svg(h(LogoMark, { size: 512 })));
-for (const f of ['icon.png', 'splash-icon.png', 'android-icon-foreground.png', 'android-icon-background.png']) {
-  put(`brand/logo/${f}`, readFileSync(path.join(ROOT, 'assets', f)));
+
+// Logo: every variant as SVG (from src/components/Logo.tsx); the PNG files are
+// rendered from these SVGs by `npm run brand:png` (needs Chromium).
+const MONO = { dark: colors.ink, light: colors.surface };
+const SCHEMES = {
+  'on-light': { scheme: 'light', use: 'Kleur, transparant, voor lichte achtergronden' },
+  'on-light-bg': { scheme: 'light', background: logoColors.light.background, use: 'Kleur op crème achtergrond' },
+  'on-dark': { scheme: 'dark', use: 'Kleur, transparant, voor donkere achtergronden' },
+  'on-dark-bg': { scheme: 'dark', background: logoColors.dark.background, use: 'Kleur op donkere achtergrond' },
+  'mono-dark': { mono: MONO.dark, use: `Eén kleur (${MONO.dark}), transparant, voor lichte achtergronden` },
+  'mono-light': { mono: MONO.light, use: `Eén kleur (${MONO.light}), transparant, voor donkere achtergronden en foto's` },
+} as const;
+const LAYOUTS = {
+  full: { layout: 'stackedSlogan', png: 3000, use: 'Volledig logo met merknaam en slogan' },
+  name: { layout: 'stacked', png: 3000, use: 'Logo met merknaam, zonder slogan' },
+  horizontal: { layout: 'horizontal', png: 3000, use: 'Beeldmerk naast de merknaam, voor smalle plekken' },
+  mark: { layout: null, png: 2048, use: 'Los beeldmerk' },
+} as const;
+type LogoFile = { name: string; svg: string; use: string; png: { file: string; width: number; height: number }[] };
+const logoFiles: LogoFile[] = [];
+const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+const dims = (markup: string) => {
+  const [, w, hh] = /width="([\d.]+)" height="([\d.]+)"/.exec(markup)!;
+  return { w: Number(w), h: Number(hh) };
+};
+const addLogo = (name: string, el: any, use: string, pngs: { file: string; width: number }[]) => {
+  const markup = svg(el);
+  put(`brand/logo/svg/${name}.svg`, markup);
+  const { w, h: hh } = dims(markup);
+  logoFiles.push({
+    name,
+    svg: `brand/logo/svg/${name}.svg`,
+    use,
+    png: pngs.map((p) => ({ file: p.file, width: p.width, height: Math.round((p.width * hh) / w) })),
+  });
+};
+for (const [lname, l] of Object.entries(LAYOUTS)) {
+  for (const [sname, sc] of Object.entries(SCHEMES)) {
+    const name = `sameday-${lname}-${sname}`;
+    const props: any = { ...sc, clearSpace: 'background' in sc ? 1 : 0 };
+    delete props.use;
+    const el = l.layout ? h(LogoLockup, { ...props, layout: l.layout, width: 1200 }) : h(LogoMark, { ...props, size: 1024 });
+    addLogo(name, el, `${l.use} · ${sc.use}`, [{ file: `brand/logo/png/${name}.png`, width: l.png }]);
+  }
 }
+const L = logoColors.light;
+const icons: [string, any, string, { file: string; width: number }[]][] = [
+  ['app-icon-ios', h(LogoMark, { size: 1024, background: L.background, markScale: 0.74 }), 'App-icoon iOS (1024×1024, zonder transparantie; iOS rondt de hoeken zelf af)', [{ file: 'assets/icon.png', width: 1024 }]],
+  ['app-icon-android-foreground', h(LogoMark, { size: 1024, markScale: 0.6 }), 'Android adaptive icon, voorgrond (binnen de veilige zone van 66%)', [{ file: 'assets/android-icon-foreground.png', width: 1024 }]],
+  ['app-icon-android-background', h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: 1024, height: 1024, viewBox: '0 0 1024 1024' }, h('rect', { width: 1024, height: 1024, fill: L.background })), 'Android adaptive icon, achtergrond (crème)', [{ file: 'assets/android-icon-background.png', width: 1024 }]],
+  ['app-icon-android-monochrome', h(LogoMark, { size: 1024, mono: '#FFFFFF', markScale: 0.6 }), 'Android 13+ thema-icoon (één kleur)', [{ file: 'assets/android-icon-monochrome.png', width: 1024 }]],
+  ['splash-icon', h(LogoMark, { size: 1024, markScale: 0.96 }), 'Opstartscherm (op crème #F6EFE4)', [{ file: 'assets/splash-icon.png', width: 1024 }]],
+  ['favicon', h(LogoMark, { size: 64, markScale: 0.98 }), 'Favicon voor de webversie', [{ file: 'assets/favicon.png', width: 48 }, { file: 'brand/logo/png/favicon-192.png', width: 192 }]],
+  ['instagram-profile-light', h(LogoMark, { size: 1080, background: L.background, markScale: 0.7 }), 'Instagram-profielfoto (1080×1080; Instagram snijdt rond bij)', [{ file: 'brand/logo/png/instagram-profile-light.png', width: 1080 }]],
+  ['instagram-profile-dark', h(LogoMark, { size: 1080, scheme: 'dark', background: logoColors.dark.background, markScale: 0.7 }), 'Instagram-profielfoto, donkere variant', [{ file: 'brand/logo/png/instagram-profile-dark.png', width: 1080 }]],
+];
+for (const [name, el, use, pngs] of icons) {
+  // App icons also get a high-resolution copy in the Brand Kit.
+  const extra = pngs[0].file.startsWith('assets/') && name !== 'favicon' ? [{ file: `brand/logo/png/${name}.png`, width: 1024 }] : [];
+  addLogo(name, el, use, [...pngs, ...extra]);
+}
+const logoManifest = {
+  $comment: HEADER,
+  clearSpacePerMarkWidth: LOGO_CLEAR_SPACE / 592,
+  pngCommand: 'npm run brand:png',
+  variants: logoFiles.map((f) => ({ ...f, svgHash: sha(files.get(f.svg) as string) })),
+};
+put('brand/logo/manifest.json', json(logoManifest));
+// PNGs are rendered separately; check that they were made from the current SVGs.
+const RENDERED = 'brand/logo/png/rendered-from.json';
+const rendered = existsSync(path.join(ROOT, RENDERED)) ? JSON.parse(readFileSync(path.join(ROOT, RENDERED), 'utf8')) : {};
+const stalePngs = logoManifest.variants.filter((v) => rendered[v.name] !== v.svgHash).map((v) => v.name);
 
 // ---------------------------------------------------------------- overview sheet
 const cell = (label: string, inner: string, w = 76) =>
@@ -120,7 +198,9 @@ h1{font-family:var(--sd-font-display);font-weight:500;font-size:44px;margin:0}h2
 .row{display:flex;flex-wrap:wrap;gap:8px}figcaption{font-size:11px;color:var(--sd-color-inkMuted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 svg{max-width:100%;height:auto}</style>
 <h1>SameDay</h1><p style="font-family:var(--sd-font-display);font-style:italic">${tokens.slogan}</p>`;
-sheet += `<h2>Logo</h2><div class="row">${cell('sameday-mark', svg(h(LogoMark, { size: 96 })), 140)}</div>`;
+sheet += `<h2>Logo</h2><div class="row">${logoFiles
+  .map((f) => cell(f.name, `<img src="logo/svg/${f.name}.svg" style="max-width:180px;max-height:140px">`, 200))
+  .join('')}</div>`;
 sheet += `<h2>Kleuren</h2><div class="row">${Object.entries(colors)
   .map(([k, v]) => cell(`${k}<br>${v}`, `<div style="width:56px;height:40px;border-radius:10px;background:${v};border:1px solid ${colors.line}"></div>`, 96))
   .join('')}</div>`;
@@ -180,12 +260,15 @@ put(
   json({
     $comment: HEADER,
     counts: { colors: Object.keys(colors).length, icons: iconIndex.length, doodles: doodleNames.length, questions: questions.length, categories: categories.length, locales: LOCALES.length },
-    sources: ['src/theme/tokens.ts', 'src/components/ui/AppText.tsx', 'src/components/icons/', 'src/components/Logo.tsx', 'src/components/avatars/library.ts', 'src/content/', 'src/i18n/dictionaries/', 'assets/'],
+    sources: ['src/theme/tokens.ts', 'src/components/ui/AppText.tsx', 'src/components/icons/', 'src/components/Logo.tsx', 'src/components/logo/outlines.ts', 'src/components/avatars/library.ts', 'src/content/', 'src/i18n/dictionaries/', 'assets/'],
   }),
 );
 
 // ---------------------------------------------------------------- write or check
-const GENERATED_DIRS = ['brand/icons', 'brand/doodles', 'brand/logo'];
+const GENERATED_DIRS = ['brand/icons', 'brand/doodles', 'brand/logo/svg'];
+for (const old of ['brand/logo/sameday-mark.svg', 'brand/logo/icon.png', 'brand/logo/splash-icon.png', 'brand/logo/android-icon-foreground.png', 'brand/logo/android-icon-background.png']) {
+  if (existsSync(path.join(ROOT, old)) && !CHECK) rmSync(path.join(ROOT, old));
+}
 const stale: string[] = [];
 for (const [rel, content] of files) {
   const abs = path.join(ROOT, rel);
@@ -210,12 +293,17 @@ for (const dir of GENERATED_DIRS) {
     else rmSync(path.join(ROOT, rel));
   }
 }
+if (stalePngs.length) {
+  const msg = `Logo-PNG's horen niet bij de huidige SVG's (${stalePngs.join(', ')}). Draai: npm run brand:png`;
+  if (CHECK) stale.push(msg);
+  else console.warn(msg);
+}
 if (CHECK) {
   if (stale.length) {
     console.error(`Brand Kit is niet actueel (${stale.length} bestanden). Draai: npm run brand:build\n` + stale.slice(0, 20).join('\n'));
     process.exit(1);
   }
-  console.log(`Brand Kit actueel: ${iconIndex.length} pictogrammen, ${doodleNames.length} doodles, ${questions.length} vragen.`);
+  console.log(`Brand Kit actueel: ${logoFiles.length} logovarianten, ${iconIndex.length} pictogrammen, ${doodleNames.length} doodles, ${questions.length} vragen.`);
 } else {
-  console.log(`Brand Kit bijgewerkt: ${files.size} bestanden (${iconIndex.length} pictogrammen, ${doodleNames.length} doodles, ${questions.length} vragen).`);
+  console.log(`Brand Kit bijgewerkt: ${files.size} bestanden (${logoFiles.length} logovarianten, ${iconIndex.length} pictogrammen, ${doodleNames.length} doodles, ${questions.length} vragen).`);
 }

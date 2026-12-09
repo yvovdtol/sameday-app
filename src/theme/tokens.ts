@@ -39,6 +39,36 @@ export const colors = {
 
 export type ColorName = keyof typeof colors;
 
+/**
+ * Logo colours. The approved logo uses a warm olive family that sits next to
+ * the app's sage; the dot after "SameDay" is always the app's terracotta.
+ * Flat colours only – no gradients. See brand/README.md for the usage rules.
+ */
+export const logoColors = {
+  /** Colour logo on light backgrounds (cream, white). */
+  light: {
+    figure: '#5D6A4C', // the four family members
+    table: '#A3AD88', // table and the arms of the chairs
+    heart: '#FBEEDD',
+    wordmark: '#434C36',
+    dot: colors.terracotta,
+    slogan: '#626B51',
+    background: colors.background,
+  },
+  /** Colour logo on dark backgrounds (ink, deep olive, dark photos). */
+  dark: {
+    figure: '#C6CEAE',
+    table: '#8C9872',
+    heart: '#FBEEDD',
+    wordmark: colors.background,
+    dot: colors.terracotta,
+    slogan: '#CDD3BA',
+    background: '#2F3427',
+  },
+} as const;
+
+export type LogoScheme = keyof typeof logoColors;
+
 export const spacing = {
   xxs: 4,
   xs: 8,

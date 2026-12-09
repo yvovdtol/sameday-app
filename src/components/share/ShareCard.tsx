@@ -1,6 +1,6 @@
 import type { ComponentRef, Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { LogoMark } from '@/components/Logo';
+import { LogoMark, Wordmark } from '@/components/Logo';
 import { HeartTrail, Squiggle, SunCorner, TableScene } from '@/components/icons/Doodles';
 import { AppText } from '@/components/ui/AppText';
 import { colors, fonts } from '@/theme/tokens';
@@ -29,9 +29,7 @@ export function ShareCard({ texts, ref }: { texts: ShareCardTexts; ref?: Ref<Com
       <SunCorner scale={1.6} style={styles.sun} />
       <View style={styles.brand}>
         <LogoMark size={44} />
-        <AppText allowFontScaling={false} style={styles.wordmark}>
-          SameDay
-        </AppText>
+        <Wordmark size={26} />
       </View>
 
       <View style={styles.middle}>
@@ -76,7 +74,6 @@ const styles = StyleSheet.create({
   },
   sun: { position: 'absolute', top: 0, right: 0 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  wordmark: { fontFamily: fonts.display, fontSize: 24, color: colors.ink },
   middle: { gap: 16 },
   question: { fontFamily: fonts.display, color: colors.ink, letterSpacing: -0.3 },
   bottom: { alignItems: 'center', gap: 8 },
