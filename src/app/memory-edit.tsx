@@ -1,16 +1,17 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
-import { AppText, Button, Chip, Icon, IconButton, PressableScale } from '@/components/ui';
+import { AppText, Button, Chip, Icon, IconButton, NO_WEB_OUTLINE, PressableScale } from '@/components/ui';
 import { alternativeQuestion, questionForDay, questionText } from '@/domain/questionEngine';
 import type { Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addDays, ageOn, formatDate, todayISO } from '@/utils/date';
 import { createId } from '@/utils/random';
+import { goBack } from '@/utils/navigation';
 
 /** How far back a forgotten evening can be added. */
 const FORGOTTEN_DAYS = 30;
@@ -107,7 +108,7 @@ export default function MemoryEditScreen() {
     if (highlightChanged) {
       actions.saveHighlights(date, Object.fromEntries(family.members.map((m) => [m.id, highlightOf(m.id)])));
     }
-    router.back();
+    goBack();
   };
 
   return (
@@ -122,7 +123,7 @@ export default function MemoryEditScreen() {
           <AppText variant="heading" style={{ flex: 1 }}>
             {entry || params.date ? t('memoryEdit.title') : t('memoryEdit.addTitle')}
           </AppText>
-          <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />
+          <IconButton icon="close" label={t('common.cancel')} onPress={() => goBack()} />
         </View>
 
         {!params.date ? (
@@ -202,7 +203,7 @@ export default function MemoryEditScreen() {
                   multiline
                   scrollEnabled
                   maxLength={1000}
-                  style={styles.input}
+                  style={[styles.input, NO_WEB_OUTLINE]}
                 />
                 <TextInput
                   value={highlightOf(m.id)}
@@ -214,7 +215,7 @@ export default function MemoryEditScreen() {
                   multiline
                   scrollEnabled
                   maxLength={500}
-                  style={[styles.input, styles.highlightInput]}
+                  style={[styles.input, styles.highlightInput, NO_WEB_OUTLINE]}
                 />
               </FadeIn>
             ))}

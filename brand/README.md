@@ -15,7 +15,7 @@ De exacte huisstijl van de SameDay-app, rechtstreeks gegenereerd uit de broncode
 | `icons/line/<naam>.svg` | Elk pictogram als losse lijn (inktkleur), voor interface-gebruik |
 | `icons/duo/<naam>.svg` | Elk pictogram met kleurvlek, voor illustratief gebruik |
 | `icons/index.json` | Lijst van alle pictogrammen: naam, groep, kleur en of het ook een avatar is |
-| `doodles/<Naam>.svg` | Decoratieve doodles; `TableScene` is de merkillustratie |
+| `doodles/<Naam>.svg` | Decoratieve doodles. Het merkbeeld is uitsluitend het logo in `logo/` |
 | `logo/svg/<variant>.svg` | Het logo in alle varianten, schaalbaar (zie **Logo**) |
 | `logo/png/<variant>.png` | Dezelfde varianten als PNG in hoge resolutie (3000 px breed; beeldmerk 2048 px) |
 | `logo/manifest.json` | Lijst van alle logovarianten met hun gebruik en PNG-formaten |
@@ -159,7 +159,6 @@ Zo ziet de deelkaart in de app eruit (`src/components/share/ShareCard.tsx`):
   - de vraag in Fraunces Medium, 34 (26–30 bij lange vragen), regelhoogte 1,22;
   - daaronder de terracotta golflijn (`Squiggle`).
 - **Onder:**
-  - `TableScene`;
   - de slogan in Fraunces Italic 15;
   - `HeartTrail`;
   - een uitnodiging in Inter 13;

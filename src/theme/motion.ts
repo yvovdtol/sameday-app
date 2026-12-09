@@ -20,9 +20,9 @@ export const motion = {
   enter: 360,
   /** A fade out (slightly quicker, so swaps feel light). */
   exit: 180,
-  /** Total of a crossfade between two states (out + in ≈ 380 ms). */
-  swapOut: 160,
-  swapIn: 220,
+  /** Total of a crossfade between two states (out + in ≈ 480 ms). */
+  swapOut: 200,
+  swapIn: 280,
   /** Delay between items that appear together. */
   stagger: 50,
   /** Natural ease-in-out (like iOS' standard curve, a little softer). */

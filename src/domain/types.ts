@@ -182,6 +182,8 @@ export interface Settings {
   notifications: boolean;
   /** Send anonymous thumbs up/down totals per question (no personal data). */
   shareFeedback?: boolean;
+  /** Privacy defaults the settings were last migrated to (see src/data/migrate.ts). */
+  privacyVersion?: number;
   /** Last time the family was asked whether the ages are still right (yyyy-mm-dd). */
   lastAgeCheck?: string;
   /** Catalog version the category choice was made with; new categories switch on once. */

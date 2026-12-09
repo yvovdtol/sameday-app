@@ -26,11 +26,11 @@ Varianten:
 
 ```tsx
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
-import { TableScene, Squiggle } from '@/components/icons/Doodles';
+import { Squiggle } from '@/components/icons/Doodles';
 
 <SameDayIcon name="menorah" size={28} variant="duo" />
 <SameDayIcon name="chevronRight" size={18} color={colors.inkFaint} />   // line
-<TableScene scale={0.8} />
+<Squiggle width={96} />
 ```
 
 In de interface-componenten (`Button`, `ListRow`, `IconButton`) gebruik je `icon="…"`; die gebruiken dezelfde set.

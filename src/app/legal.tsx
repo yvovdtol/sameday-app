@@ -1,0 +1,52 @@
+import { useLocalSearchParams } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { FadeIn } from '@/components/FadeIn';
+import { AppText, Card, IconButton, Screen } from '@/components/ui';
+import type { TranslationKey } from '@/i18n';
+import { useApp } from '@/state/AppProvider';
+import { colors, spacing } from '@/theme/tokens';
+import { goBack } from '@/utils/navigation';
+
+const PRIVACY = ['p1', 'p2', 'p3', 'p4', 'p5'] as const;
+const TERMS = ['t1', 't2', 't3', 't4'] as const;
+
+/**
+ * Draft privacy statement and terms. Both are clearly marked as not yet
+ * legally reviewed; they describe only what the app does today.
+ */
+export default function LegalScreen() {
+  const { doc } = useLocalSearchParams<{ doc?: string }>();
+  const { t } = useApp();
+  const terms = doc === 'terms';
+  const sections = terms ? TERMS : PRIVACY;
+  return (
+    <Screen padTop={false} contentStyle={{ paddingTop: spacing.xl }}>
+      <View style={styles.header}>
+        <AppText variant="heading" style={{ flex: 1 }}>
+          {t(terms ? 'settings.terms' : 'settings.privacyStatement')}
+        </AppText>
+        <IconButton icon="close" label={t('common.close')} onPress={() => goBack()} />
+      </View>
+      <FadeIn index={0}>
+        <Card tone="accent" style={{ gap: spacing.xs }}>
+          <AppText variant="overline" color={colors.inkSoft}>
+            {t('settings.concept')}
+          </AppText>
+          <AppText variant="caption" color={colors.inkSoft}>
+            {t(terms ? 'legal.termsIntro' : 'legal.privacyIntro')}
+          </AppText>
+        </Card>
+      </FadeIn>
+      {sections.map((s, i) => (
+        <FadeIn key={s} index={i + 1} style={{ gap: spacing.xs }}>
+          <AppText variant="bodyStrong">{t(`legal.${s}Title` as TranslationKey)}</AppText>
+          <AppText color={colors.inkSoft}>{t(`legal.${s}Body` as TranslationKey)}</AppText>
+        </FadeIn>
+      ))}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+});

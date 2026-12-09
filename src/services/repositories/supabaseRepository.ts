@@ -27,14 +27,14 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         { data: highlights, error: e4 },
       ] = await Promise.all([
           supabase.from('families').select('id, name, created_at, settings, onboarded, meta').eq('id', familyId).single(),
-          supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role').eq('family_id', familyId),
+          supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role, archived').eq('family_id', familyId),
           supabase
             .from('entries')
-            .select('id, date, question_id, locale, speaking_order, answers(member_id, age_at_answer, answer)')
+            .select('id, date, question_id, locale, speaking_order, absent, feedback, answers(member_id, age_at_answer, answer, favorite)')
             .eq('family_id', familyId),
           supabase
             .from('highlights')
-            .select('date, member_id, text, age_at_highlight, locale')
+            .select('date, member_id, text, age_at_highlight, locale, favorite')
             .eq('family_id', familyId),
         ]);
       if (e1 || e2 || e3 || e4) throw e1 ?? e2 ?? e3 ?? e4;
@@ -55,6 +55,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
             avatar: m.avatar,
             ...(m.avatar_tone ? { avatarTone: m.avatar_tone } : null),
             role: m.role,
+            ...(m.archived ? { archived: true } : null),
           })),
         },
         entries: (entries ?? []).map((e) => ({
@@ -63,10 +64,13 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           questionId: e.question_id,
           ...(e.locale ? { locale: e.locale } : null),
           speakingOrder: e.speaking_order,
+          ...(e.absent?.length ? { absent: e.absent } : null),
+          ...(e.feedback ? { feedback: e.feedback } : null),
           answers: (e.answers ?? []).map((a) => ({
             memberId: a.member_id,
             ageAtAnswer: a.age_at_answer,
             answer: a.answer ?? undefined,
+            ...(a.favorite ? { favorite: true } : null),
           })),
         })),
         highlights: (highlights ?? []).map((h) => ({
@@ -75,6 +79,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           text: h.text,
           ...(h.age_at_highlight != null ? { ageAtHighlight: h.age_at_highlight } : null),
           ...(h.locale ? { locale: h.locale } : null),
+          ...(h.favorite ? { favorite: true } : null),
         })),
       };
     },
@@ -93,6 +98,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
       await Promise.all(
         days.map((d) => this.saveHighlights(data.family!.id, d, data.highlights.filter((h) => h.date === d))),
       );
+      await this.saveMeta(data.family.id, { specialDays: data.specialDays, questionOverrides: data.questionOverrides });
       await this.setOnboarded(data.onboarded);
     },
 
@@ -107,6 +113,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         avatar: m.avatar,
         avatar_tone: m.avatarTone ?? null,
         role: m.role,
+        archived: !!m.archived,
       }));
       const { error: e2 } = await supabase.from('members').upsert(rows);
       if (e2) throw e2;
@@ -130,6 +137,8 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         question_id: entry.questionId,
         locale: entry.locale ?? null,
         speaking_order: entry.speakingOrder,
+        absent: entry.absent ?? [],
+        feedback: entry.feedback ?? null,
       });
       if (e1) throw e1;
       const { error: e2 } = await supabase.from('answers').upsert(
@@ -140,6 +149,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           age_at_answer: a.ageAtAnswer,
           // The old `highlight` column is left untouched: highlights live in their own table.
           answer: a.answer ?? null,
+          favorite: !!a.favorite,
         })),
         { onConflict: 'entry_id,member_id' },
       );
@@ -156,6 +166,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           text: h.text,
           age_at_highlight: h.ageAtHighlight ?? null,
           locale: h.locale ?? null,
+          favorite: !!h.favorite,
         }));
       if (rows.length) {
         const { error } = await supabase.from('highlights').upsert(rows, { onConflict: 'family_id,member_id,date' });

@@ -1,4 +1,4 @@
-import type { QuestionCategory } from '@/domain/types';
+import type { QuestionCategory, SpecialDayKind } from '@/domain/types';
 import type { IconName } from './SameDayIcon';
 
 /** Pictogram per question category, used in pills, chips and memories. */
@@ -19,4 +19,12 @@ export const CATEGORY_ICONS: Record<QuestionCategory, IconName> = {
   statements: 'chat',
   holidays: 'gift',
   special: 'cake',
+};
+
+/** Pictogram per kind of family day. */
+export const SPECIAL_DAY_ICONS: Record<SpecialDayKind, IconName> = {
+  birthday: 'cake',
+  vacation: 'suitcase',
+  anniversary: 'rings',
+  custom: 'calendarHeart',
 };

@@ -1,7 +1,7 @@
 import type { ComponentRef, Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LogoMark, Wordmark } from '@/components/Logo';
-import { HeartTrail, Squiggle, SunCorner, TableScene } from '@/components/icons/Doodles';
+import { HeartTrail, Squiggle, SunCorner } from '@/components/icons/Doodles';
 import { AppText } from '@/components/ui/AppText';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -43,7 +43,6 @@ export function ShareCard({ texts, ref }: { texts: ShareCardTexts; ref?: Ref<Com
       </View>
 
       <View style={styles.bottom}>
-        <TableScene scale={0.8} />
         <AppText allowFontScaling={false} style={styles.slogan} align="center">
           {texts.slogan}
         </AppText>

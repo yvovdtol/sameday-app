@@ -6,6 +6,46 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-09 – Privacy en voorbereiding op de bèta
+- **Wat:**
+  - "Help de vragen verbeteren" (anonieme duimpjes-totalen) staat nu standaard uit. Bestaande installaties zijn eenmalig teruggezet; er werd nog nooit iets verstuurd.
+  - Engels is de standaardtaal; de toesteltaal wordt voorgesteld.
+  - Databasemigratie `0006` (concept): strengere scheiding tussen gezinnen en een functie om een account te verwijderen.
+  - Nieuw: `docs/PRIVACY-EN-JURIDISCH.md` (privacy- en juridische eisen per markt) en de bèta-voorbereiding in `docs/TESTPLAN.md`.
+  - Bijzondere momenten (feestdagthema's, verjaardagsfelicitatie, Nieuwjaar en voornemens, kwartaal- en jaarterugblik) staan gepland voor versie 1.1/1.2 in `docs/ROADMAP.md`.
+- **Gevolg voor social media:**
+  - Bijzondere momenten en feestdagthema's zijn **nog niet beschikbaar**.
+  - Maak geen privacyclaims buiten wat in `docs/PRIVACY-EN-JURIDISCH.md` als ✅ staat. Ook "veilig in de cloud" of "versleuteld" mag niet: er is nog geen cloud en de lokale opslag is niet versleuteld.
+
+## 2026-12-09 – Oude tafelillustratie vervangen door het logo
+- **Wat:**
+  - De oude tafelillustratie (`TableScene`: een ovale tafel met vijf stoelen) stond nog onder Herinneringen, Mijn gezin, de onboarding, het jaaroverzicht en op de deelkaart. Overal staat nu het officiële beeldmerk.
+  - `TableScene` is uit de app en uit de Brand Kit verwijderd (`brand/doodles/TableScene.svg` bestaat niet meer).
+  - De onderkant van de deelkaart toont nu de slogan en `HeartTrail`; het logo staat al bovenaan.
+  - Rustiger wisselen tussen gezinsleden: het antwoordveld blijft staan en alleen de naam vervaagt (480 ms in plaats van 380 ms).
+  - Tijden volgen nu taal en land (bijvoorbeeld 6:00 PM in de VS, 18:00 in Nederland).
+- **Gevolg voor social media:**
+  - Gebruik `TableScene` niet meer en vervang die in bestaande ontwerpen door het logo uit `brand/logo/`.
+  - `docs/MERKSTRATEGIE.md` noemt de tafelscène nog als merkillustratie. Dat document past de app-sessie alleen op verzoek van de eigenaar aan; volg tot die tijd `brand/README.md`.
+
+## 2026-12-09 – Fase 3: Techniek (instellingen, bijzondere dagen, gegevens)
+- **Wat:**
+  - 31 nieuwe pictogrammen (onder meer eten, extra dieren, speelgoed, koffer, ringen, kalender met hart, download, meldingen uit) en hertekende duim omhoog en omlaag. Alles staat in `brand/icons/`.
+  - 23 nieuwe persoonlijke tekens, waaronder een nieuwe groep "Eten" (73 in totaal).
+  - Bijzondere dagen: verjaardagen (alleen dag en maand), vakanties, jubilea en eigen dagen, elk met een passende vraag.
+  - Herinneringsmeldingen op vraagdagen: standaard uit, zonder namen of antwoorden, volledig uit te zetten.
+  - Instellingen met inklapbare secties; gearchiveerde gezinsleden terugzetten; jaarlijkse leeftijdscheck.
+  - Exporteren (bestand of tekst) en "Alle gegevens verwijderen" met een apart bevestigingsscherm.
+  - Conceptteksten voor privacyverklaring en voorwaarden, gemarkeerd als niet juridisch gecontroleerd.
+  - Kopjes in hoofdletters volgen nu de taal (Turks: "TARİH" in plaats van "TARIH").
+  - Testplan voor publicatie: `docs/TESTPLAN.md`.
+- **Gevolg voor social media:**
+  - De nieuwe pictogrammen mogen gebruikt worden.
+  - Bijzondere dagen, export en de inklapbare instellingen mogen genoemd worden.
+  - Herinneringsmeldingen staan als 🟡: noem ze niet als beschikbaar.
+  - Account, cloud en synchronisatie bestaan nog niet.
+  - Maak geen privacyclaims op basis van de conceptteksten.
+
 ## 2026-12-09 – Fase 2: Herinneringen
 - **Wat:**
   - "Een beetje ouder.": na een terugkerende vraag verschijnen de antwoorden van toen rustig één voor één naast die van nu. Daarvoor blijven ze verborgen.

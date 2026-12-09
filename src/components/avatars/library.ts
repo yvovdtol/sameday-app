@@ -10,10 +10,11 @@ import type { AvatarId, AvatarTone, FamilyMember } from '@/domain/types';
  * every dictionary (`avatarNames.<name>`).
  */
 export const AVATAR_GROUPS = {
-  animals: ['cat', 'dog', 'rabbit', 'fox', 'owl', 'bird', 'turtle', 'whale', 'fish', 'butterfly', 'bee', 'snail'],
+  animals: ['cat', 'dog', 'rabbit', 'fox', 'owl', 'bird', 'turtle', 'whale', 'fish', 'butterfly', 'bee', 'snail', 'hedgehog', 'frog', 'ladybug', 'penguin', 'duck'],
   nature: ['flower', 'sunflower', 'tulip', 'leaf', 'tree', 'sprout', 'mushroom', 'cactus', 'acorn', 'shell', 'mountain', 'waves'],
   sky: ['sun', 'moon', 'star', 'rainbow', 'cloud', 'snowflake', 'sparkle', 'sunCloud'],
-  play: ['ball', 'racket', 'bike', 'kite', 'guitar', 'music', 'palette', 'rocket', 'paperPlane', 'boat'],
+  food: ['apple', 'pear', 'strawberry', 'cherry', 'banana', 'lemon', 'watermelon', 'avocado', 'carrot', 'broccoli', 'donut', 'iceCream', 'cookie', 'pizza'],
+  play: ['ball', 'racket', 'bike', 'kite', 'guitar', 'music', 'palette', 'rocket', 'paperPlane', 'boat', 'drum', 'blocks', 'crayon', 'yoyo'],
   symbols: ['heart', 'crown', 'key', 'idea', 'feather', 'compass', 'puzzle', 'dice'],
 } as const satisfies Record<string, readonly IconName[]>;
 

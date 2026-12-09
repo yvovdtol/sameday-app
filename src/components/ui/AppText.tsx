@@ -38,12 +38,25 @@ export interface AppTextProps extends TextProps {
   align?: TextStyle['textAlign'];
 }
 
-export function AppText({ variant = 'body', color = colors.ink, align, style, ...rest }: AppTextProps) {
+/**
+ * Language of the interface, for capitals that follow the language's rules
+ * (Turkish: i → İ). Set by the AppProvider; `textTransform` alone would give
+ * "TARIH" instead of "TARİH".
+ */
+let upperLocale = 'en';
+export function setTextLocale(locale: string) {
+  upperLocale = locale;
+}
+
+export function AppText({ variant = 'body', color = colors.ink, align, style, children, ...rest }: AppTextProps) {
+  const upper = variant === 'overline' && typeof children === 'string';
   return (
     <Text
       maxFontSizeMultiplier={1.4}
       {...rest}
       style={[VARIANTS[variant], { color }, align ? { textAlign: align } : null, style]}
-    />
+    >
+      {upper ? children.toLocaleUpperCase(upperLocale) : children}
+    </Text>
   );
 }

@@ -5,7 +5,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
-import { AppText, Button, Card, Icon, IconButton, Progress } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import { revealSubtitle } from '@/domain/reveal';
@@ -19,6 +19,7 @@ import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { ageOn } from '@/utils/date';
 import { createId } from '@/utils/random';
+import { goBack } from '@/utils/navigation';
 
 type Stage = 'order' | 'turn' | 'done';
 
@@ -77,10 +78,13 @@ export default function AnswerScreen() {
 
   const shownStage = stageFade.shown;
   const shownMember = order.find((m) => m.id === personFade.shown) ?? null;
+  // The answer field always belongs to whoever's turn it is right now – never
+  // to the person still fading out – so nothing typed can land with the wrong person.
+  const activeMember = order.find((m) => m.id === activeId) ?? shownMember;
   const answeredCount = entry?.answers.length ?? 0;
   const isLast = answeredCount + 1 >= order.length;
 
-  const close = () => router.back();
+  const close = () => goBack();
   // A question the family answered before: the old answers stay hidden until
   // everyone has answered (or was skipped) tonight, then they are revealed.
   const returning = useMemo(
@@ -240,21 +244,22 @@ export default function AnswerScreen() {
                 </AppText>
               </Animated.View>
 
-              {/* One answer field for the whole evening: only its text fades. */}
-              <Animated.View style={personFade.style}>
+              {/* One answer field for the whole evening. It never fades or moves,
+                  so typing is never disturbed; only the speaker row above fades. */}
+              <View>
                 <TextInput
-                  value={drafts[shownMember.id] ?? ''}
-                  onChangeText={(v) => setDraft(shownMember.id, v)}
-                  placeholder={t('answer.answerPlaceholder', { name: shownMember.firstName })}
+                  value={drafts[activeMember!.id] ?? ''}
+                  onChangeText={(v) => setDraft(activeMember!.id, v)}
+                  placeholder={t('answer.answerPlaceholder', { name: activeMember!.firstName })}
                   placeholderTextColor={colors.inkFaint}
                   selectionColor={colors.terracotta}
                   accessibilityLabel={t('answer.answer')}
                   multiline
                   scrollEnabled
                   maxLength={1000}
-                  style={styles.input}
+                  style={[styles.input, NO_WEB_OUTLINE]}
                 />
-              </Animated.View>
+              </View>
 
               <Animated.View style={[personFade.style, { gap: spacing.sm }]}>
                 <TurnExtras

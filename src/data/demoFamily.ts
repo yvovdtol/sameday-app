@@ -1,4 +1,4 @@
-import { CATALOG_VERSION, CATEGORIES } from '@/domain/options';
+import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION } from '@/domain/options';
 import type { AppData, CountryCode, Entry, Family, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
 
@@ -9,12 +9,15 @@ import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/ut
  */
 
 export const DEFAULT_SETTINGS: Settings = {
-  locale: 'nl',
+  // English is the default and fallback; the device language is suggested on first start.
+  locale: 'en',
   frequency: 'daily',
   days: [0, 1, 2, 3, 4, 5, 6],
   resurfaceAfter: 'year',
   notifications: false,
-  shareFeedback: true,
+  // Privacy by default: nothing is shared until a parent switches it on.
+  shareFeedback: false,
+  privacyVersion: PRIVACY_VERSION,
   catalogVersion: CATALOG_VERSION,
   categories: [...CATEGORIES],
   // Only general holidays by default: religious traditions are chosen by the

@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
@@ -8,6 +7,7 @@ import { COUNTRY_CODES } from '@/content/countries';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { goBack } from '@/utils/navigation';
 
 /** Strip accents so "turkiye" finds "Türkiye" and "belgie" finds "België". */
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -31,14 +31,14 @@ export default function CountryPicker() {
     // Only the country changes: traditions stay exactly as the family chose them
     // (religious preferences are never derived from a country).
     actions.updateSettings({ country: code });
-    router.back();
+    goBack();
   };
 
   return (
     <View style={[styles.screen, { paddingBottom: insets.bottom }]}>
       <View style={styles.header}>
         <AppText variant="heading">{t('settings.country')}</AppText>
-        <IconButton icon="close" label={t('common.close')} onPress={() => router.back()} />
+        <IconButton icon="close" label={t('common.close')} onPress={() => goBack()} />
       </View>
       <View style={{ paddingHorizontal: spacing.xl, gap: spacing.sm }}>
         <AppText variant="caption" color={colors.inkMuted}>

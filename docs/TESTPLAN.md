@@ -1,0 +1,92 @@
+# Testplan en controle vóór publicatie
+
+> Wat er automatisch getest wordt, en wat een mens nog moet controleren voordat SameDay in de App Store en Google Play komt. Stand: 9 december 2026.
+
+## Automatisch (bij elke push)
+
+| Controle | Commando | Wat het dekt |
+|----------|----------|--------------|
+| Unittests | `npm test` | Opslag (ook onleesbare gegevens), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), snelheid bij 7.300 antwoorden |
+| Typen | `npx tsc --noEmit` | Hele app |
+| Lint | `npx expo lint` | Hele app |
+| Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |
+| Brand Kit | `npm run brand:check` | `brand/` en `docs/content/` kloppen met de app |
+| End-to-end (web) | `npm run test:e2e` (met de webserver aan) | Onboarding, pictogrammen kiezen, beantwoorden en meteen doortypen bij een beurtwissel, duimpjes, hoogtepunten toevoegen en overslaan, herinneringen zoeken, gegevens na herladen, taalwissel, onleesbare opslag |
+| Native bundel | `npx expo export --platform ios --platform android` | De app bundelt voor iOS en Android |
+
+## Handmatig in de browser getest (ontwikkelserver)
+
+Bijzondere dagen, archiveren en terugzetten, leeftijdscheck, inklapbare instellingen, export (JSON en tekst), alle gegevens verwijderen, privacy- en voorwaardenschermen, herinneringen (zoeken, filters, hartjes, aanpassen, vergeten avond), jaaroverzicht en "Een beetje ouder." Steekproef van de nieuwe schermen in Duits, Frans en Turks.
+
+## Nog te doen op echte toestellen
+
+Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go, en daarna een development build.
+
+- [ ] **Meldingen (iOS en Android):**
+  - toestemming vragen;
+  - melding op de gekozen tijd en alleen op vraagdagen;
+  - uitzetten stopt alle meldingen;
+  - tijdzone wisselen en zomer- of wintertijd;
+  - Android 13+ en exacte alarmen.
+- [ ] **Export:** het deelmenu opent, het bestand opslaan in Bestanden of Drive werkt, en de tekst is leesbaar.
+- [ ] **Deelkaart (9:16):** in Instagram Stories en WhatsApp-status.
+- [ ] **Schermen:** kleine (iPhone SE) en grote telefoons, Android met knoppen- en gebarennavigatie, en grote tekst (toegankelijkheid).
+- [ ] **"Beweging verminderen"** aan: geen animaties bij "Een beetje ouder." en de overgangen.
+- [ ] **Alle 8 talen:**
+  - door een moedertaalspreker nalezen (toon: warm, eenvoudig, geen druk);
+  - lange woorden in knoppen en tabbalk, bijvoorbeeld "Einstellungen" in de tabbalk wordt afgekapt.
+
+## Nog te bouwen of te controleren vóór publicatie
+
+- [ ] **Account en cloud:**
+  - inloggen voor ouders;
+  - synchronisatie met een offline wachtrij;
+  - herstel op een nieuw toestel;
+  - `migrateLocalToCloud` koppelen en testen op een staging-project;
+  - account verwijderen.
+- [ ] **Supabase:**
+  - migraties `0001`–`0005` op staging uitvoeren;
+  - RLS testen met twee gezinnen: het ene gezin mag het andere nooit zien;
+  - controleren dat één gezinslid met herinneringen niet te verwijderen is, en het hele gezin wel.
+- [ ] **Juridisch:**
+  - privacyverklaring en voorwaarden laten controleren (AVG, gegevens van kinderen);
+  - verantwoordelijke en contactgegevens invullen;
+  - het "Concept"-label pas daarna weghalen.
+- [ ] **Anonieme vraagstatistiek:**
+  - misbruik- en juridische controle;
+  - pas daarna aanzetten.
+- [ ] **Store:**
+  - privacy-labels (App Store) en het Data safety-formulier (Google Play) invullen op basis van wat de app dan echt doet;
+  - leeftijdsclassificatie;
+  - screenshots zonder echte gezinsgegevens.
+- [ ] **Downloadlink:** pas na publicatie in `src/config/links.ts`.
+- [ ] **Ontwikkeltest:** controleren dat `EXPO_PUBLIC_DEV_TOOLS` niet in de productiebuild staat, zodat de tijdreis-kaart niet in de publieke app zit.
+
+## Wat Expo Go niet (volledig) kan testen
+
+De preview draait in Expo Go. Daarin zitten alleen de standaardmodules van Expo, met het icoon en de instellingen van Expo Go zelf. Een eigen app-build (`eas build --profile preview`) is nodig voor:
+
+| Onderdeel | In Expo Go | Waarom een eigen build |
+|-----------|------------|------------------------|
+| App-icoon, naam, opstartscherm | Toont Expo Go | Alleen in een eigen build zie je het SameDay-icoon en -opstartscherm |
+| Meldingen | Lokale meldingen werken | Eigen meldingskleur en -kanaal (`app.json`), en het gedrag na het herstarten van de telefoon, zijn alleen echt te testen in een eigen build. Pushmeldingen werken niet in Expo Go (Android) |
+| Links naar de app (`sameday://`) | Niet betrouwbaar | Het eigen schema bestaat alleen in een eigen build |
+| Inloggen met Apple/Google (later) | Niet mogelijk | Vereist een eigen build en bundle-ID |
+| Opslag van sessietokens in de Keychain | Werkt, maar in de ruimte van Expo Go | Echte isolatie alleen in een eigen build |
+| Gegevensbehoud | Gedeeld met Expo Go; verwijderen van Expo Go wist alles | Een eigen build heeft eigen opslag |
+| Prestaties | Ontwikkelmodus, trager | Productiebuild is representatief |
+
+## Bèta met testgezinnen (voorbereiding)
+
+1. **Vóór de bèta:**
+   - de controlelijst hierboven;
+   - de databasecontrole in `docs/PRIVACY-EN-JURIDISCH.md`;
+   - de conceptteksten juridisch laten nakijken. Een bèta met echte gezinsgegevens valt ook onder de AVG.
+2. **Builds:**
+   - `eas build --profile preview --platform all` maakt een interne build (`preview`-kanaal);
+   - iOS via TestFlight vraagt een Apple Developer-account (€ 99/jaar), Android via interne tests in Google Play (eenmalig $ 25).
+3. **Testgezinnen:**
+   - 5–10 gezinnen met verschillende samenstellingen, leeftijden en talen;
+   - een korte uitleg, een feedbackkanaal (bijvoorbeeld een formulier) en de afspraak dat het een testversie is.
+4. **Ontwikkeltest uit:** de bèta- en productiebuilds zonder `EXPO_PUBLIC_DEV_TOOLS`.
+5. **Updates:** kleine fixes via `eas update` op het kanaal van de build; nieuwe native modules vragen een nieuwe build.
