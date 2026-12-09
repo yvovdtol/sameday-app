@@ -85,6 +85,13 @@ export function validateAll() {
     if (HEX.test(src.replace(/rgba\(\$\{r\}, \$\{g\}, \$\{b\}/g, ''))) problems.push(`generator/${f}: bevat een eigen kleurcode; gebruik var(--sd-color-*)`);
     if (/font-family:(?!\s*var\(--sd-font)/.test(src.replace(/font-family: '\$\{f\.family\}'/g, ''))) problems.push(`generator/${f}: eigen lettertype; gebruik var(--sd-font-*)`);
   }
+  // Logo: alleen de officiële bestanden uit brand/logo/svg en brand/logo/png; nooit het woordmerk zelf zetten.
+  for (const f of ['templates.mjs', 'profile.mjs']) {
+    const src = readFileSync(join(SM_DIR, 'generator', f), 'utf8');
+    if (/>\s*SameDay\.?\s*</.test(src) || /class="wordmark"/.test(src)) problems.push(`generator/${f}: woordmerk als tekst gezet; gebruik logo() met een bestand uit brand/logo/svg/`);
+    if (/sameday-mark\.svg|logoMark\(/.test(src)) problems.push(`generator/${f}: verwijst naar het oude beeldmerk`);
+    for (const [, v] of src.matchAll(/logo\('([a-z-]+)'/g)) if (!existsSync(join(ROOT, 'brand/logo/svg', `sameday-${v}.svg`))) problems.push(`generator/${f}: logovariant '${v}' bestaat niet in brand/logo/svg/`);
+  }
   // Downloadlinks pas als de app gepubliceerd is.
   const links = readFileSync(join(ROOT, 'src/config/links.ts'), 'utf8');
   if (!/null as string \| null/.test(links)) problems.push('src/config/links.ts is veranderd: controleer of er nu een downloadlink is en werk de regels bij');

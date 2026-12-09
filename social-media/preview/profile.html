@@ -61,8 +61,9 @@ body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-bo
 .top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
 .handle { font-weight: 600; font-size: 19px; letter-spacing: -0.2px; }
 .head { display: flex; align-items: center; gap: 22px; padding: 10px 16px 4px; }
-.avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--sd-color-background); display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 2px var(--sd-color-surface), 0 0 0 4px var(--sd-color-terracotta); flex: none; }
+.avatar { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--sd-color-background);
+  flex: none; }
+.avatar img { width: 100%; height: 100%; display: block; }
 .stats { display: flex; flex: 1; justify-content: space-around; text-align: center; }
 .stats b { display: block; font-weight: 600; font-size: 17px; }
 .stats span { font-size: 13px; color: var(--sd-color-inkSoft); }
@@ -91,8 +92,7 @@ body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-bo
 <div class="note">Preview in SameDay style. Not the real Instagram interface. Nothing is published.</div>
 <div class="top"><span class="handle">samedayquestion</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></g><path d="M7.4 12C7.4 12.77 6.77 13.4 6 13.4C5.23 13.4 4.6 12.77 4.6 12C4.6 11.23 5.23 10.6 6 10.6C6.77 10.6 7.4 11.23 7.4 12Z" fill="#2C2622"></path><path d="M13.4 12C13.4 12.77 12.77 13.4 12 13.4C11.23 13.4 10.6 12.77 10.6 12C10.6 11.23 11.23 10.6 12 10.6C12.77 10.6 13.4 11.23 13.4 12Z" fill="#2C2622"></path><path d="M19.4 12C19.4 12.77 18.77 13.4 18 13.4C17.23 13.4 16.6 12.77 16.6 12C16.6 11.23 17.23 10.6 18 10.6C18.77 10.6 19.4 11.23 19.4 12Z" fill="#2C2622"></path></svg>
 </div>
-<div class="head"><div class="avatar"><svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFFBF5"></circle><circle cx="50" cy="50" r="22" fill="#EFE5D6"></circle><path d="M36 54 A14 14 0 0 1 64 54" stroke="#C47A5A" stroke-width="4" stroke-linecap="round" fill="none"></path><path d="M32 59 H68" stroke="#5B514A" stroke-width="2.5" stroke-linecap="round"></path><circle cx="50" cy="16" r="6" fill="#C47A5A"></circle><circle cx="82.33592155403522" cy="39.49342219125179" r="6" fill="#D4A24C"></circle><circle cx="69.98469857794409" cy="77.5065778087482" r="6" fill="#7F9A7A"></circle><circle cx="30.015301422055916" cy="77.5065778087482" r="6" fill="#7D9AB2"></circle><circle cx="17.664078445964776" cy="39.493422191251796" r="6" fill="#D49A93"></circle></svg>
-</div>
+<div class="head"><div class="avatar"><img src="../../brand/logo/png/instagram-profile-light.png" alt="SameDay profile picture"></div>
   <div class="stats"><div><b>15</b><span>posts</span></div><div><b>0</b><span>followers</span></div><div><b>0</b><span>following</span></div></div></div>
 <div class="bio"><div class="name">SameDay</div><div class="cat">Family app · in development</div>
   <div>A question for your dinner table, every day.</div><div>Small conversations. Big memories.</div><div class="slogan">Same table. Same question. A little older.</div></div>

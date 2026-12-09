@@ -18,7 +18,7 @@ export const iconIndex = readJson(join(BRAND, 'icons/index.json'));
 /** Vingerafdruk van de gebruikte Brand Kit, om verouderde output te herkennen. */
 export function brandFingerprint() {
   const h = createHash('sha256');
-  for (const f of ['brand/tokens.json', 'brand/icons/index.json', 'brand/logo/sameday-mark.svg', 'docs/content/questions.json']) {
+  for (const f of ['brand/tokens.json', 'brand/icons/index.json', 'brand/logo/manifest.json', 'docs/content/questions.json']) {
     h.update(readFileSync(join(ROOT, f)));
   }
   return h.digest('hex').slice(0, 16);
@@ -64,8 +64,29 @@ export function doodle(name, scale = 1) {
   return sized(svg, +w * scale, +h * scale);
 }
 
-export function logoMark(size) {
-  return sized(loadSvg(join(BRAND, 'logo/sameday-mark.svg')), size, size);
+/**
+ * Het officiële logo, altijd als bestand uit brand/logo/svg/ (nooit zelf het woordmerk zetten).
+ * vorm: full | name | horizontal | mark; kleur: on-light (standaard) | on-dark | mono-dark | mono-light | ...-bg.
+ * Geef width óf height; de verhouding blijft altijd behouden (niet uitrekken).
+ */
+export const LOGO_MIN = tokens.logo.minimumSize;
+export function logo(variant, { width, height }) {
+  const svg = loadSvg(join(BRAND, 'logo/svg', `sameday-${variant}.svg`));
+  const [, w, h] = svg.match(/width="([\d.]+)"\s+height="([\d.]+)"/);
+  const ratio = +w / +h;
+  const W = width ?? height * ratio;
+  const H = height ?? width / ratio;
+  const form = variant.split('-')[0];
+  const min = form === 'mark' ? LOGO_MIN.markPx : form === 'full' ? LOGO_MIN.lockupWithSloganWidthPx : LOGO_MIN.lockupWidthPx;
+  if (W < min) throw new Error(`Logo ${variant} te klein (${Math.round(W)} px, minimaal ${min}); zie brand/README.md → Logo`);
+  return sized(svg, +W.toFixed(2), +H.toFixed(2));
+}
+
+/** Pad naar een logo-PNG uit de Brand Kit (bijv. de Instagram-profielfoto). */
+export function logoPng(name) {
+  const p = join(BRAND, 'logo/png', `${name}.png`);
+  if (!existsSync(p)) throw new Error(`Niet in de Brand Kit: brand/logo/png/${name}.png`);
+  return p;
 }
 
 // ---- Vragen ---------------------------------------------------------------

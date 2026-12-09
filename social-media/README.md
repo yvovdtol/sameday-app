@@ -2,7 +2,7 @@
 
 Deze map is van de **Social Media Manager**: de contentgenerator en het Instagram-werk van SameDay, volledig in de huisstijl van de app. Werkafspraken: `../CLAUDE.md` en `./CLAUDE.md`.
 
-> **Status (9 december 2026):** fase 0 klaar. Strategie, 12 posts, 3 Reels, profielpreview en generator staan klaar **ter beoordeling**. Er is niets gepubliceerd of ingepland.
+> **Status (9 december 2026):** fase 0 klaar, met het goedgekeurde logo. Strategie, 12 posts, 3 Reels, profielpreview en generator staan klaar **ter beoordeling**. Er is niets gepubliceerd of ingepland.
 
 ## Snel bekijken
 
@@ -11,6 +11,7 @@ Deze map is van de **Social Media Manager**: de contentgenerator en het Instagra
 | Instagram-strategie | `strategie/INSTAGRAM-STRATEGIE.md` |
 | Voorstel automatisering | `strategie/AUTOMATISERING.md` |
 | Profielpreview | `preview/profile.png` (of open `preview/profile.html` in een browser) |
+| Profielfoto (officieel logo) | `../brand/logo/png/instagram-profile-light.png` |
 | 12 posts (beelden, caption, alt-tekst) | `output/posts/P01` … `P12` |
 | Stories (9:16) | `output/stories/` |
 | 3 Reels (storyboard + stille mp4-preview) | `output/reels/R1` … `R3`, uitleg in `content/REELS.md` |

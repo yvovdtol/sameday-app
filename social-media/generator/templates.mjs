@@ -1,7 +1,7 @@
 // HTML-sjablonen voor feedposts (4:5), Stories en Reel-frames (9:16).
 // Regels: kleuren alleen via var(--sd-color-*), lettertypen alleen Fraunces/Inter uit de Brand Kit,
-// beeld alleen via icon()/doodle()/logoMark(). 'validate' controleert dat hier geen kleurcodes staan.
-import { brandCss, category, CATEGORY_STYLE, doodle, icon, logoMark, question, tokens } from './brand.mjs';
+// beeld alleen via icon()/doodle()/logo(). Het logo komt altijd als bestand uit brand/logo/svg/; het woordmerk wordt nooit zelf gezet. 'validate' controleert dat hier geen kleurcodes staan.
+import { brandCss, category, CATEGORY_STYLE, doodle, icon, logo, question, tokens } from './brand.mjs';
 
 export const FORMATS = {
   feed: { width: 540, height: 675, scale: 2 }, // 1080×1350
@@ -27,7 +27,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 .feed { width: ${FORMATS.feed.width}px; height: ${FORMATS.feed.height}px; padding: 40px 44px 40px; }
 .story { width: ${FORMATS.story.width}px; height: ${FORMATS.story.height}px; padding: 84px 32px 84px; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
-.wordmark { font-family: var(--sd-font-display); font-weight: 500; font-size: 22px; letter-spacing: -0.2px; }
 .pager { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--sd-color-inkMuted); letter-spacing: 0.5px; }
 .overline { font-weight: 600; font-size: ${t.overline.fontSize + 1}px; line-height: ${t.overline.lineHeight + 2}px;
   letter-spacing: ${t.overline.letterSpacing}px; text-transform: uppercase; color: var(--sd-color-terracotta); }
@@ -48,7 +47,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 // ---- Bouwstenen ------------------------------------------------------------
 
 const brandRow = (pager) =>
-  `<div class="brand">${logoMark(40)}<span class="wordmark">SameDay</span>${pager ? `<span class="pager">${pager}</span>` : ''}</div>`;
+  `<div class="brand">${logo('horizontal-on-light', { height: 36 })}${pager ? `<span class="pager">${pager}</span>` : ''}</div>`;
 
 const bg = (name) => `background: var(--sd-color-${name});`;
 
@@ -136,14 +135,14 @@ const slides = {
     };
   },
 
-  slogan(s, ctx) {
+  slogan() {
+    // Het volledige logo (beeldmerk, naam en slogan) als merkpost; geen tweede logo in de kop.
     return {
-      html: `${brandRow(ctx.pager)}
-      <div class="middle center" style="gap:26px">
-        ${doodle('TableScene', 1.85)}
-        <div class="italic" style="font-size:38px; line-height:46px; letter-spacing:-0.4px">${esc(tokens.slogan).replace('. ', '.<br>').replace('. A', '.<br>A')}</div>
+      html: `<div class="middle center" style="gap:34px">
+        ${logo('full-on-light', { width: 330 })}
         ${doodle('HeartTrail', 0.8)}
-      </div>`,
+      </div>
+      <div class="foot" style="justify-content:center"><span class="caption">One question at the table. Every evening.</span></div>`,
     };
   },
 
@@ -200,7 +199,7 @@ const slides = {
       style: bg(ctx.accent + 'Soft'),
       html: `${brandRow(ctx.pager)}
       <div class="middle center" style="gap:22px">
-        ${logoMark(96)}
+        ${logo('mark-on-light', { width: 96 })}
         <div class="q" style="font-size:42px; line-height:48px">${esc(s.title)}</div>
         <div class="body" style="max-width:400px">${esc(s.body)}</div>
         ${doodle('HeartTrail', 0.7)}
@@ -267,7 +266,7 @@ export function storyCard({ label, text, invite }) {
   return {
     style: '',
     html: `<div class="corner">${doodle('SunCorner', 1.6)}</div>
-    <div class="brand">${logoMark(44)}<span class="wordmark" style="font-size:24px">SameDay</span></div>
+    <div class="brand">${logo('horizontal-on-light', { height: 44 })}</div>
     <div style="display:flex; flex-direction:column; gap:16px">
       <div class="overline">${esc(label)}</div>
       <div class="q" style="font-size:${size}px; line-height:${Math.round(size * 1.22)}px; letter-spacing:-0.3px">${esc(text)}</div>
@@ -326,9 +325,7 @@ const reelScenes = {
       ${s.text ? `<div class="italic" style="font-size:22px; color:var(--sd-color-inkSoft)">${esc(s.text)}</div>` : ''}
       ${doodle(s.doodle ?? 'HeartTrail', 0.7)}</div>`,
   end: () => `<div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:20px; text-align:center">
-      ${logoMark(110)}
-      <div class="wordmark" style="font-size:36px">SameDay</div>
-      <div class="italic" style="font-size:20px; line-height:27px; color:var(--sd-color-inkSoft)">${esc(tokens.slogan)}</div>
+      ${logo('full-on-light', { width: 232 })}
       ${doodle('HeartTrail', 0.6)}
       <div class="caption" style="color:var(--sd-color-inkSoft)">Follow for a question a day.</div></div>`,
 };
@@ -339,7 +336,7 @@ export function reelFrame(scene) {
   return {
     style: scene.background ? bg(scene.background) : '',
     html: `<div class="corner">${doodle('SunCorner', 1.6)}</div>
-      <div class="brand">${logoMark(36)}<span class="wordmark" style="font-size:20px">SameDay</span></div>
+      <div class="brand">${logo('horizontal-on-light', { height: 34 })}</div>
       ${render(scene)}`,
   };
 }

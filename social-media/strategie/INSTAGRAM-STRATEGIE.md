@@ -1,7 +1,7 @@
 # Instagram-strategie SameDay
 
 > Werkdocument van de Social Media Manager. Bouwt voort op `docs/MERKSTRATEGIE.md`; bij verschil gaat dat document voor.
-> Stand: 9 december 2026. Status: **voorstel, ter goedkeuring door de eigenaar.**
+> Stand: 9 december 2026 (bijgewerkt voor het goedgekeurde logo). Status: **voorstel, ter goedkeuring door de eigenaar.**
 
 ## 1. Doel
 
@@ -69,7 +69,12 @@ Taal: Engels, in de **Britse spelling van de app** (*favourite, humour, neighbou
 - **Vraag** altijd in Fraunces Medium; **overline** in Inter SemiBold hoofdletters, terracotta; **slogan** in Fraunces Italic.
 - **Per post één accentkleur**, afgeleid van de categorie (zie `generator/brand.mjs`). Zo krijgt het raster een rustig ritme van zes kleuren.
 - **Formaat:** feed 4:5 (1080×1350). Belangrijke inhoud binnen de middelste 3:4 (1080×1440 bijgesneden tot 1012×1350), zodat het profielraster niets afknipt. Stories en Reels 9:16 (1080×1920), met 250 px vrij boven en onder voor de interface.
-- **Logo** klein linksboven (beeldmerk + woordmerk), zoals op de deelkaart van de app.
+- **Logo: uitsluitend het officiële, goedgekeurde logo** uit `brand/logo/` (sinds 9 december 2026). Regels: `brand/README.md` → Logo.
+  - Kop van posts, Stories en Reels: `sameday-horizontal-on-light` (beeldmerk naast de naam), linksboven.
+  - Merkpost en eindschermen: `sameday-full-on-light` (met slogan), minstens 200 px breed.
+  - Klein of als de naam al in beeld staat: `sameday-mark-on-light`.
+  - Profielfoto: `brand/logo/png/instagram-profile-light.png` (1080×1080). Donkere variant alleen op verzoek.
+  - Nooit het woordmerk zelf zetten, niet herkleuren, uitrekken of omranden, geen schaduw. De generator laadt alleen deze bestanden en weigert de rest.
 
 ## 7. Toon in captions
 

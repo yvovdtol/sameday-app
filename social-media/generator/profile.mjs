@@ -1,8 +1,8 @@
 // Visuele preview van het Instagram-profiel (mock-up in de huisstijl, geen echte Instagram-interface).
 // Volgorde komt uit content/schedule.json: nieuwste post linksboven, zoals op Instagram.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { brandCss, icon, logoMark, SM_DIR, tokens } from './brand.mjs';
+import { join, relative } from 'node:path';
+import { brandCss, icon, logoPng, SM_DIR, tokens } from './brand.mjs';
 
 export const PROFILE = {
   handle: 'samedayquestion',
@@ -49,8 +49,9 @@ body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-bo
 .top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
 .handle { font-weight: 600; font-size: 19px; letter-spacing: -0.2px; }
 .head { display: flex; align-items: center; gap: 22px; padding: 10px 16px 4px; }
-.avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--sd-color-background); display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 2px var(--sd-color-surface), 0 0 0 4px var(--sd-color-terracotta); flex: none; }
+.avatar { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--sd-color-background);
+  flex: none; }
+.avatar img { width: 100%; height: 100%; display: block; }
 .stats { display: flex; flex: 1; justify-content: space-around; text-align: center; }
 .stats b { display: block; font-weight: 600; font-size: 17px; }
 .stats span { font-size: 13px; color: var(--sd-color-inkSoft); }
@@ -78,7 +79,7 @@ body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-bo
 </style></head><body><main class="phone">
 <div class="note">Preview in SameDay style. Not the real Instagram interface. Nothing is published.</div>
 <div class="top"><span class="handle">${PROFILE.handle}</span>${icon('more', 24, 'line')}</div>
-<div class="head"><div class="avatar">${logoMark(70)}</div>
+<div class="head"><div class="avatar"><img src="${relative(join(SM_DIR, 'preview'), logoPng('instagram-profile-light'))}" alt="SameDay profile picture"></div>
   <div class="stats"><div><b>${tiles.length}</b><span>posts</span></div><div><b>0</b><span>followers</span></div><div><b>0</b><span>following</span></div></div></div>
 <div class="bio"><div class="name">${PROFILE.name}</div><div class="cat">${PROFILE.category}</div>
   <div>${PROFILE.bio[0]}</div><div>${PROFILE.bio[1]}</div><div class="slogan">${PROFILE.bio[2]}</div></div>
