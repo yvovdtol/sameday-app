@@ -1,0 +1,21 @@
+{
+  "$comment": "Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).",
+  "counts": {
+    "colors": 25,
+    "icons": 181,
+    "doodles": 9,
+    "questions": 101,
+    "categories": 16,
+    "locales": 8
+  },
+  "sources": [
+    "src/theme/tokens.ts",
+    "src/components/ui/AppText.tsx",
+    "src/components/icons/",
+    "src/components/Logo.tsx",
+    "src/components/avatars/library.ts",
+    "src/content/",
+    "src/i18n/dictionaries/",
+    "assets/"
+  ]
+}

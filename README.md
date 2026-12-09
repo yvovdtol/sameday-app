@@ -6,6 +6,15 @@ SameDay helpt gezinnen om elke avond aan tafel een betekenisvol gesprek te voere
 
 Dit is **bouwfase 1**: een interactief prototype voor iOS en Android (React Native + Expo + TypeScript). Het prototype draait volledig op het toestel, met een fictief voorbeeldgezin. De koppeling met Supabase is al voorbereid.
 
+
+**Documentatie:**
+- Merkstrategie: `docs/MERKSTRATEGIE.md`
+- Functies: `docs/APP-FUNCTIONALITEITEN.md`
+- Toekomstige ontwikkelingen: `docs/ROADMAP.md`
+- Vragenbibliotheek: `docs/VRAGENBIBLIOTHEEK.md`
+- Brand Kit: `brand/README.md`
+- Werkafspraken tussen de app-sessie en de Social Media Manager: `CLAUDE.md`
+
 ---
 
 ## Snel testen op je telefoon (zonder computer-installatie)

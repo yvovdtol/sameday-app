@@ -13,7 +13,7 @@ export type TextVariant =
   | 'overline'
   | 'quote';
 
-const VARIANTS: Record<TextVariant, TextStyle> = {
+export const VARIANTS: Record<TextVariant, TextStyle> = {
   display: { fontFamily: fonts.display, fontSize: 44, lineHeight: 50, letterSpacing: -0.8 },
   title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 37, letterSpacing: -0.4 },
   heading: { fontFamily: fonts.display, fontSize: 21, lineHeight: 27, letterSpacing: -0.2 },

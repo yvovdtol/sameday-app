@@ -1,0 +1,55 @@
+/* Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build). */
+:root {
+  --sd-color-background: #F6EFE4;
+  --sd-color-backgroundDeep: #EFE5D6;
+  --sd-color-surface: #FFFBF5;
+  --sd-color-surfaceMuted: #FAF4EB;
+  --sd-color-line: #E7DCCC;
+  --sd-color-lineStrong: #D8CAB6;
+  --sd-color-ink: #2C2622;
+  --sd-color-inkSoft: #5B514A;
+  --sd-color-inkMuted: #74695F;
+  --sd-color-inkFaint: #9A8E82;
+  --sd-color-onAccent: #FFFBF5;
+  --sd-color-terracotta: #C47A5A;
+  --sd-color-terracottaSoft: #F1DDD2;
+  --sd-color-sage: #7F9A7A;
+  --sd-color-sageSoft: #DFE8DA;
+  --sd-color-ochre: #D4A24C;
+  --sd-color-ochreSoft: #F5E6C6;
+  --sd-color-sky: #7D9AB2;
+  --sd-color-skySoft: #DCE6EE;
+  --sd-color-rose: #D49A93;
+  --sd-color-roseSoft: #F4E0DC;
+  --sd-color-plum: #8E7393;
+  --sd-color-plumSoft: #E8DEEA;
+  --sd-color-danger: #B5584A;
+  --sd-color-overlay: rgba(44, 38, 34, 0.35);
+  --sd-spot-terracotta: #d59e85;
+  --sd-spot-ochre: #e1bd7f;
+  --sd-spot-sage: #a5b79f;
+  --sd-spot-sky: #a9bbc9;
+  --sd-spot-rose: #ddada7;
+  --sd-spot-plum: #b4a1b4;
+  --sd-space-xxs: 4px;
+  --sd-space-xs: 8px;
+  --sd-space-sm: 12px;
+  --sd-space-md: 16px;
+  --sd-space-lg: 20px;
+  --sd-space-xl: 24px;
+  --sd-space-xxl: 32px;
+  --sd-space-xxxl: 48px;
+  --sd-radius-sm: 10px;
+  --sd-radius-md: 16px;
+  --sd-radius-lg: 22px;
+  --sd-radius-xl: 28px;
+  --sd-radius-pill: 999px;
+  --sd-font-display: 'Fraunces', Georgia, serif;
+  --sd-font-body: 'Inter', system-ui, sans-serif;
+}
+@font-face { font-family: 'Fraunces'; font-weight: 500; font-style: normal; src: url('../node_modules/@expo-google-fonts/fraunces/500Medium/Fraunces_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Fraunces'; font-weight: 400; font-style: italic; src: url('../node_modules/@expo-google-fonts/fraunces/400Regular_Italic/Fraunces_400Regular_Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-style: normal; src: url('../node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf') format('truetype'); }

@@ -1,0 +1,15 @@
+{
+  "$comment": "Wie werkt waar. Eén plek voor de branchnamen; social-media/sync-brand.sh leest dit bestand. Pas aan als een sessie een nieuwe branch krijgt.",
+  "integrationBranch": "main",
+  "sessions": {
+    "app": {
+      "branch": "ccr-035127c7-43u20f",
+      "owns": ["src/", "assets/", "app.json", "eas.json", "package.json", "package-lock.json", "scripts/", "supabase/", "brand/", "docs/", "CLAUDE.md", "AGENTS.md", "README.md", "collaboration.json"]
+    },
+    "socialMedia": {
+      "branch": "social-media",
+      "owns": ["social-media/"],
+      "readsOnly": ["brand/", "docs/", "CLAUDE.md", "collaboration.json"]
+    }
+  }
+}

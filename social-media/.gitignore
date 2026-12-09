@@ -1,0 +1,9 @@
+# Lokale geheimen horen hier nooit (en nergens in de repository).
+.env
+.env.*
+*.key
+*.pem
+# Tussenresultaten van de generator: alleen bewust gekozen content committen.
+tmp/
+.cache/
+node_modules/

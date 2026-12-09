@@ -1,6 +1,6 @@
 # SameDay-pictogrammen en doodles
 
-SameDay heeft een eigen pictogrammenset: **179 pictogrammen** en **9 doodles**, allemaal als herbruikbare SVG-componenten (`react-native-svg`). We gebruiken geen emoji en geen externe iconenbibliotheek.
+SameDay heeft een eigen pictogrammenset: **181 pictogrammen** en **9 doodles**, allemaal als herbruikbare SVG-componenten (`react-native-svg`). We gebruiken geen emoji en geen externe iconenbibliotheek. Alle pictogrammen en doodles staan ook als losse SVG-bestanden in de Brand Kit (`brand/`, zie `brand/README.md`); draai na een wijziging `npm run brand:build`.
 
 ## Persoonlijke tekens (avatars)
 
@@ -39,7 +39,7 @@ In de interface-componenten (`Button`, `ListRow`, `IconButton`) gebruik je `icon
 
 | Groep | Bestand | Aantal |
 |-------|---------|--------|
-| Interface | `src/components/icons/glyphs/interface.ts` | 48 |
+| Interface | `src/components/icons/glyphs/interface.ts` | 50 |
 | Weer en gevoel | `glyphs/moods.ts` | 24 |
 | Aan tafel | `glyphs/table.ts` | 18 |
 | Natuur en dieren | `glyphs/nature.ts` | 24 |
