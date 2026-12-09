@@ -80,7 +80,7 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
   - Kop van posts, Stories en Reels: `sameday-horizontal-on-light` (beeldmerk naast de naam), linksboven.
   - Merkpost en eindschermen: `sameday-full-on-light` (met slogan), minstens 200 px breed.
   - Klein of als de naam al in beeld staat: `sameday-mark-on-light`.
-  - Profielfoto: `brand/logo/png/instagram-profile-light.png` (1080×1080). Donkere variant alleen op verzoek.
+  - Profielfoto: `output/profile/instagram-profile-name-light.png` (1080×1080): het officiële logo met naam (`sameday-name-on-light`) op crème. Keuze van de eigenaar.
   - Nooit het woordmerk zelf zetten, niet herkleuren, uitrekken of omranden, geen schaduw. De generator laadt alleen deze bestanden en weigert de rest.
 
 ## 7. Toon in captions

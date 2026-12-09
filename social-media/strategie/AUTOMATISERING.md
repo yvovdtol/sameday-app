@@ -164,7 +164,7 @@ De Meta-ontwikkelaarssite was vanuit deze omgeving niet bereikbaar. De feiten ko
 Plak tokens of wachtwoorden **nooit in de chat**: je zet ze zelf rechtstreeks in Meta of GitHub. Ik roep geen van deze diensten zelf aan.
 
 **A. Instagram (@sameday_app, ± 10 minuten, in de Instagram-app)**
-1. Profielfoto: `brand/logo/png/instagram-profile-light.png`. Naam `SameDay`, bio zoals op de beheerpagina, geen link.
+1. Profielfoto: `output/profile/instagram-profile-name-light.png` (logo met naam). Naam `SameDay`, bio zoals op de beheerpagina, geen link.
 2. Zet tweestapsverificatie aan: *Instellingen → Accountcentrum → Wachtwoord en beveiliging*.
 3. Zet het account om naar **professioneel**: *Instellingen → Accounttype en tools*.
    - Kies **Bedrijf**, met een categorie als "App-pagina".

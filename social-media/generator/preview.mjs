@@ -108,7 +108,7 @@ function collect() {
     reels: reels.map((r) => reelItem(r, false)),
     planned: [...planned.posts.map((p) => postItem(p, true)), ...planned.reels.map((r) => reelItem(r, true))],
     calendar,
-    profile: { ...PROFILE, avatar: EMBED ? media(logoPng('instagram-profile-light'), { width: 320 }) : relative(PREVIEW, logoPng('instagram-profile-light')) },
+    profile: { ...PROFILE, avatar: EMBED ? media(join(SM_DIR, 'output/profile/instagram-profile-name-light.png'), { width: 320 }) : relative(PREVIEW, join(SM_DIR, 'output/profile/instagram-profile-name-light.png')) },
   };
 }
 
@@ -295,7 +295,7 @@ footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--sd-colo
     <div class="side card" style="padding:24px">
       <div class="over">Profielgegevens</div>
       <h3>@${PROFILE.handle}</h3>
-      <p>Het account bestaat: instagram.com/sameday_app. De profielfoto is het officiële bestand <code>brand/logo/png/instagram-profile-light.png</code>.</p>
+      <p>Het account bestaat: instagram.com/sameday_app. De profielfoto is het officiële logo met naam (<code>sameday-name-on-light</code>) op crème: <code>output/profile/instagram-profile-name-light.png</code>.</p>
       <div class="over" style="margin-top:8px">Bio</div>
       <ul>${PROFILE.bio.map((l) => `<li>${l}</li>`).join('')}</ul>
       <p>Geen link in de bio zolang de app niet in de stores staat.</p>

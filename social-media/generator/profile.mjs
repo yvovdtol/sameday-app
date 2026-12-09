@@ -79,7 +79,7 @@ body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-bo
 </style></head><body><main class="phone">
 <div class="note">Preview in SameDay style. Not the real Instagram interface. Nothing is published.</div>
 <div class="top"><span class="handle">${PROFILE.handle}</span>${icon('more', 24, 'line')}</div>
-<div class="head"><div class="avatar"><img src="${relative(join(SM_DIR, 'preview'), logoPng('instagram-profile-light'))}" alt="SameDay profile picture"></div>
+<div class="head"><div class="avatar"><img src="${relative(join(SM_DIR, 'preview'), join(SM_DIR, 'output/profile/instagram-profile-name-light.png'))}" alt="SameDay profile picture"></div>
   <div class="stats"><div><b>${tiles.length}</b><span>posts</span></div><div><b>0</b><span>followers</span></div><div><b>0</b><span>following</span></div></div></div>
 <div class="bio"><div class="name">${PROFILE.name}</div><div class="cat">${PROFILE.category}</div>
   <div>${PROFILE.bio[0]}</div><div>${PROFILE.bio[1]}</div><div class="slogan">${PROFILE.bio[2]}</div></div>
