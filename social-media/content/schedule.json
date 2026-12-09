@@ -1,0 +1,96 @@
+{
+  "$comment": "Voorstel lanceringsplanning (15 dagen: 12 posts + 3 Reels). Niets wordt ingepland of gepubliceerd zonder uitdrukkelijke toestemming van de eigenaar. Tijd in UTC (15:00Z = 16:00 Amsterdam, 10:00 New York). 'story': dezelfde vraag als 9:16-Story op die dag.",
+  "timezone": "UTC",
+  "items": [
+    {
+      "date": "2026-12-17",
+      "time": "15:00Z",
+      "id": "P01",
+      "story": false
+    },
+    {
+      "date": "2026-12-18",
+      "time": "15:00Z",
+      "id": "R2",
+      "story": false
+    },
+    {
+      "date": "2026-12-19",
+      "time": "15:00Z",
+      "id": "P02",
+      "story": true
+    },
+    {
+      "date": "2026-12-20",
+      "time": "15:00Z",
+      "id": "P04",
+      "story": true
+    },
+    {
+      "date": "2026-12-21",
+      "time": "15:00Z",
+      "id": "P03",
+      "story": true
+    },
+    {
+      "date": "2026-12-22",
+      "time": "15:00Z",
+      "id": "P07",
+      "story": false
+    },
+    {
+      "date": "2026-12-23",
+      "time": "15:00Z",
+      "id": "P05",
+      "story": true
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:00Z",
+      "id": "P06",
+      "story": false
+    },
+    {
+      "date": "2026-12-25",
+      "time": "15:00Z",
+      "id": "R1",
+      "story": false
+    },
+    {
+      "date": "2026-12-26",
+      "time": "15:00Z",
+      "id": "P08",
+      "story": true
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:00Z",
+      "id": "P10",
+      "story": true
+    },
+    {
+      "date": "2026-12-28",
+      "time": "15:00Z",
+      "id": "P11",
+      "story": true
+    },
+    {
+      "date": "2026-12-29",
+      "time": "15:00Z",
+      "id": "R3",
+      "story": false
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:00Z",
+      "id": "P12",
+      "story": false
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:00Z",
+      "id": "P09",
+      "story": true
+    }
+  ]
+}
