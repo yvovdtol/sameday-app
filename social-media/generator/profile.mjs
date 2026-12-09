@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { brandCss, icon, logoPng, SM_DIR, tokens } from './brand.mjs';
 
 export const PROFILE = {
-  handle: 'samedayquestion',
+  handle: 'sameday_app',
   name: 'SameDay',
   category: 'Family app · in development',
   bio: ['A question for your dinner table, every day.', 'Small conversations. Big memories.', tokens.slogan],

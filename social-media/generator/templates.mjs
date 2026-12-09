@@ -2,15 +2,16 @@
 // Regels: kleuren alleen via var(--sd-color-*), lettertypen alleen Fraunces/Inter uit de Brand Kit,
 // beeld alleen via icon()/doodle()/logo(). Het logo komt altijd als bestand uit brand/logo/svg/; het woordmerk wordt nooit zelf gezet. 'validate' controleert dat hier geen kleurcodes staan.
 import { brandCss, category, CATEGORY_STYLE, doodle, icon, logo, question, tokens } from './brand.mjs';
+import { designCss, DESIGNS } from './designs.mjs';
 
 export const FORMATS = {
   feed: { width: 540, height: 675, scale: 2 }, // 1080×1350
   story: { width: 360, height: 640, scale: 3 }, // 1080×1920, zelfde ontwerpmaat als de deelkaart van de app
 };
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function shadow(name) {
+export function shadow(name) {
   const s = tokens.shadows[name];
   const hex = s.shadowColor.replace('#', '');
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -46,29 +47,29 @@ body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; 
 
 // ---- Bouwstenen ------------------------------------------------------------
 
-const brandRow = (pager) =>
+export const brandRow = (pager) =>
   `<div class="brand">${logo('horizontal-on-light', { height: 36 })}${pager ? `<span class="pager">${pager}</span>` : ''}</div>`;
 
-const bg = (name) => `background: var(--sd-color-${name});`;
+export const bg = (name) => `background: var(--sd-color-${name});`;
 
-function qSize(text, sizes = [46, 40, 34, 29]) {
+export function qSize(text, sizes = [46, 40, 34, 29]) {
   const n = text.length;
   return n <= 45 ? sizes[0] : n <= 75 ? sizes[1] : n <= 105 ? sizes[2] : sizes[3];
 }
 
-function qText(text, sizes) {
+export function qText(text, sizes) {
   const size = qSize(text, sizes);
   return `<div class="q" style="font-size:${size}px; line-height:${Math.round(size * 1.18)}px">${esc(text)}</div>`;
 }
 
-function categoryChip(catId) {
+export function categoryChip(catId) {
   const cat = category(catId);
   const style = CATEGORY_STYLE[catId];
   return `<span class="chip"><span class="blob" style="width:34px;height:34px;${bg(style.accent + 'Soft')}">${icon(style.icon, 24)}</span>
     <span class="label">${esc(cat.name.en)}</span></span>`;
 }
 
-function iconBlob(name, accent, size = 96) {
+export function iconBlob(name, accent, size = 96) {
   return `<span class="blob" style="width:${size}px;height:${size}px;${bg(accent + 'Soft')}">${icon(name, Math.round(size * 0.62))}</span>`;
 }
 
@@ -344,12 +345,19 @@ export function reelFrame(scene) {
 // ---- Pagina ----------------------------------------------------------------
 
 export function feedSlide(slide, ctx) {
+  // Een gekozen template uit designs.mjs; zonder 'design' (of 'classic') de oorspronkelijke compositie.
+  if (slide.design && slide.design !== 'classic') {
+    const d = DESIGNS[slide.design];
+    if (!d) throw new Error(`Onbekend template: ${slide.design}`);
+    if (!d.kinds.includes(slide.type)) throw new Error(`Template ${slide.design} past niet bij slidetype ${slide.type}`);
+    return d.render(slide, ctx, slide.v ?? {});
+  }
   const render = slides[slide.type];
   if (!render) throw new Error(`Onbekend slidetype: ${slide.type}`);
   return render(slide, ctx);
 }
 
 export function page({ format, style = '', html }) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${brandCss()}${BASE_CSS}</style></head>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${brandCss()}${BASE_CSS}${designCss()}</style></head>
 <body><div class="card ${format}" style="${style}">${html}</div></body></html>`;
 }

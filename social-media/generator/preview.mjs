@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, relative } from 'node:path';
 import { icon, library, logo, logoPng, ROOT, SM_DIR, tokens } from './brand.mjs';
 import { PROFILE } from './profile.mjs';
+import { totalDuration } from './reelfx.mjs';
 
 const EMBED = process.argv.includes('--embed');
 const OUT = join(SM_DIR, 'output');
@@ -79,9 +80,9 @@ function collect() {
       id: r.id, type: 'reel', auto, title: r.title, pillar: r.pillar, status: r.status, date: when.get(r.id),
       hook: r.hook, idea: r.idea ?? null, audio: r.audio ?? null,
       cover: media(frames[r.cover ?? 0], { width: 540 }),
-      video: media(join(dir, `${r.id}-preview.mp4`)),
+      video: media(join(dir, `${r.id}.mp4`)),
       scenes: r.scenes.map((s, i) => ({ thumb: media(frames[i], { width: 270 }), duration: s.duration, type: s.type })),
-      duration: r.scenes.reduce((a, s) => a + s.duration, 0) - 0.5 * (r.scenes.length - 1),
+      duration: totalDuration(r),
       caption: r.caption, hashtags: r.hashtags,
     };
   };

@@ -4,68 +4,252 @@
     {
       "id": "R1",
       "title": "Same question, a year later",
-      "pillar": "sameday-way",
+      "pillar": "emotional",
       "status": "concept",
       "hook": "Same table.",
       "idea": "De kern van SameDay in 20 seconden: dezelfde vraag komt een jaar later terug. Puur typografisch, zonder mensen of antwoorden, met de tafelscène als rode draad.",
       "audio": "Rustige, warme instrumentale muziek (piano of akoestische gitaar), zacht. Geen trending meme-geluid. Optioneel: één zachte 'tik' bij de jaarwissel.",
       "transition": "fade",
       "scenes": [
-        { "type": "table", "text": "Same table.", "scale": 1.6, "duration": 2.5 },
-        { "type": "question", "questionId": "q-friend", "overline": "Same question.", "duration": 3.5 },
-        { "type": "year", "year": "2026", "overline": "This year", "text": "Everyone answers in their own way.", "duration": 3 },
-        { "type": "year", "year": "2027", "overline": "Next year", "text": "The question comes back.", "doodle": "SparkleCluster", "duration": 3 },
-        { "type": "question", "questionId": "q-friend", "overline": "A little older.", "background": "terracottaSoft", "duration": 3.5 },
-        { "type": "table", "italic": "Same table. Same question. A little older.", "scale": 1.3, "duration": 3 },
-        { "type": "end", "duration": 2.5 }
+        {
+          "type": "table",
+          "text": "Same table.",
+          "scale": 1.6,
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-friend",
+          "overline": "Same question.",
+          "duration": 3.5
+        },
+        {
+          "type": "year",
+          "year": "2026",
+          "overline": "This year",
+          "text": "Everyone answers in their own way.",
+          "duration": 3
+        },
+        {
+          "type": "year",
+          "year": "2027",
+          "overline": "Next year",
+          "text": "The question comes back.",
+          "doodle": "SparkleCluster",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-friend",
+          "overline": "A little older.",
+          "background": "terracottaSoft",
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "italic": "Same table. Same question. A little older.",
+          "scale": 1.3,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
       ],
       "caption": "Ask a question tonight. Ask it again next year.\n\nWhat makes someone a good friend?\n\nThe question stays the same. The answers grow up. That is the idea behind SameDay.",
-      "hashtags": ["#SameDayQuestion", "#FamilyMemories", "#FamilyDinner", "#ConversationStarters"],
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
       "cover": 1
     },
     {
       "id": "R2",
       "title": "Would you rather: dinner edition",
-      "pillar": "play",
+      "pillar": "interactive",
       "status": "concept",
       "hook": "Pause and pick a side.",
       "idea": "Snel, speels, interactief: vijf dilemma's uit de bibliotheek, elk vier seconden. Kijkers pauzeren en kiezen; reacties stromen vanzelf. Herhaalbaar als serie (elke vrijdag een nieuwe set).",
       "audio": "Licht, speels instrumentaal met een duidelijke beat per dilemma. Een zachte 'pop' bij elke nieuwe kaart.",
       "transition": "slideleft",
       "scenes": [
-        { "type": "title", "overline": "Dinner edition", "text": "Would you rather…", "size": 46, "doodle": "SparkleCluster", "doodleScale": 1.4, "duration": 2.5 },
-        { "type": "dilemma", "questionId": "q-fly-invisible", "options": [ { "label": "Fly", "icon": "bird", "accent": "sky" }, { "label": "Be invisible", "icon": "eye", "accent": "plum" } ], "timer": "Pause and pick a side", "duration": 4 },
-        { "type": "dilemma", "questionId": "q-water-space", "options": [ { "label": "Under water", "icon": "whale", "accent": "sky" }, { "label": "In space", "icon": "rocket", "accent": "terracotta" } ], "duration": 4 },
-        { "type": "dilemma", "questionId": "q-small-giant", "options": [ { "label": "Small as a mouse", "icon": "acorn", "accent": "ochre" }, { "label": "Big as a giant", "icon": "mountain", "accent": "sage" } ], "duration": 4 },
-        { "type": "dilemma", "questionId": "q-sweet-salty", "options": [ { "label": "Only sweet", "icon": "cake", "accent": "rose" }, { "label": "Only savoury", "icon": "pizza", "accent": "ochre" } ], "duration": 4 },
-        { "type": "dilemma", "questionId": "q-animals-languages", "options": [ { "label": "Talk to animals", "icon": "fox", "accent": "terracotta" }, { "label": "Every language", "icon": "globe", "accent": "sky" } ], "duration": 4 },
-        { "type": "title", "text": "Now ask why.", "size": 50, "doodle": "Squiggle", "duration": 2.5 },
-        { "type": "end", "duration": 2.5 }
+        {
+          "type": "title",
+          "overline": "Dinner edition",
+          "text": "Would you rather…",
+          "size": 46,
+          "doodle": "SparkleCluster",
+          "doodleScale": 1.4,
+          "duration": 2.5
+        },
+        {
+          "type": "dilemma",
+          "questionId": "q-fly-invisible",
+          "options": [
+            {
+              "label": "Fly",
+              "icon": "bird",
+              "accent": "sky"
+            },
+            {
+              "label": "Be invisible",
+              "icon": "eye",
+              "accent": "plum"
+            }
+          ],
+          "timer": "Pause and pick a side",
+          "duration": 4
+        },
+        {
+          "type": "dilemma",
+          "questionId": "q-water-space",
+          "options": [
+            {
+              "label": "Under water",
+              "icon": "whale",
+              "accent": "sky"
+            },
+            {
+              "label": "In space",
+              "icon": "rocket",
+              "accent": "terracotta"
+            }
+          ],
+          "duration": 4
+        },
+        {
+          "type": "dilemma",
+          "questionId": "q-small-giant",
+          "options": [
+            {
+              "label": "Small as a mouse",
+              "icon": "acorn",
+              "accent": "ochre"
+            },
+            {
+              "label": "Big as a giant",
+              "icon": "mountain",
+              "accent": "sage"
+            }
+          ],
+          "duration": 4
+        },
+        {
+          "type": "dilemma",
+          "questionId": "q-sweet-salty",
+          "options": [
+            {
+              "label": "Only sweet",
+              "icon": "cake",
+              "accent": "rose"
+            },
+            {
+              "label": "Only savoury",
+              "icon": "pizza",
+              "accent": "ochre"
+            }
+          ],
+          "duration": 4
+        },
+        {
+          "type": "dilemma",
+          "questionId": "q-animals-languages",
+          "options": [
+            {
+              "label": "Talk to animals",
+              "icon": "fox",
+              "accent": "terracotta"
+            },
+            {
+              "label": "Every language",
+              "icon": "globe",
+              "accent": "sky"
+            }
+          ],
+          "duration": 4
+        },
+        {
+          "type": "title",
+          "text": "Now ask why.",
+          "size": 50,
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
       ],
       "caption": "Five dilemmas for dinner. Pause, pick a side, and then the most important part: ask why.\n\nWhich one started the biggest debate at your table?",
-      "hashtags": ["#SameDayQuestion", "#WouldYouRather", "#FamilyGames", "#DinnerTableTalk"],
+      "hashtags": [
+        "#SameDayQuestion",
+        "#WouldYouRather",
+        "#FamilyGames",
+        "#DinnerTableTalk"
+      ],
       "cover": 0
     },
     {
       "id": "R3",
       "title": "Keep talking a little longer",
-      "pillar": "question-set",
+      "pillar": "conversation",
       "status": "concept",
       "hook": "The first answer is rarely the whole story.",
       "idea": "Laat zien hoe een vraag uitgroeit tot een gesprek: één vraag, daarna verschijnen de vervolgvragen één voor één. Rustig tempo, veel lucht.",
       "audio": "Zachte, ingetogen instrumentale muziek. Optioneel een rustige voice-over die de vragen voorleest (door de eigenaar ingesproken, geen AI-stem zonder vermelding).",
       "transition": "fade",
       "scenes": [
-        { "type": "title", "text": "The first answer is rarely the whole story.", "size": 36, "doodle": "Squiggle", "duration": 3 },
-        { "type": "question", "questionId": "q-brave", "duration": 3.5 },
-        { "type": "followup", "questionId": "q-brave", "count": 1, "duration": 2.5 },
-        { "type": "followup", "questionId": "q-brave", "count": 2, "duration": 2.5 },
-        { "type": "followup", "questionId": "q-brave", "count": 3, "duration": 3.5 },
-        { "type": "table", "text": "Small conversations. Big memories.", "size": 28, "scale": 1.2, "duration": 3 },
-        { "type": "end", "duration": 2.5 }
+        {
+          "type": "title",
+          "text": "The first answer is rarely the whole story.",
+          "size": 36,
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-brave",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-brave",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-brave",
+          "count": 2,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-brave",
+          "count": 3,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 2.5
+        }
       ],
       "caption": "When did you last feel really brave?\n\nThat is where it starts. Then: how did your body feel? What helped you do it anyway? What would you like to dare next?\n\nSmall conversations. Big memories. Try it at your table tonight.",
-      "hashtags": ["#SameDayQuestion", "#ConversationStarters", "#QuestionsForKids", "#FamilyTime"],
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#QuestionsForKids",
+        "#FamilyTime"
+      ],
       "cover": 1
     }
   ]

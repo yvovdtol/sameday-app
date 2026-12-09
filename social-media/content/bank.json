@@ -1,0 +1,47 @@
+{
+  "$comment": "Voorraad eigen, originele SameDay-teksten (Engels) voor formats die niet uit de vragenbibliotheek komen. Regels: geen citaten van bekende personen, geen gezinsgegevens, geen claims, geen emoji, hooguit één uitroepteken. 'used' wordt door de planner bijgehouden in history.json; een item wordt niet herhaald. De dagelijkse Claude-taak vult deze voorraad aan.",
+  "quotes": [
+    { "id": "qt-01", "text": "The dishes can wait. The story your child is telling cannot." },
+    { "id": "qt-02", "text": "Small talk at the table is never small. It is how children learn they are worth listening to." },
+    { "id": "qt-03", "text": "One day you will miss the noise at this table. Ask a question while it is still loud." },
+    { "id": "qt-04", "text": "A good question is a little door. You never know which room is behind it." },
+    { "id": "qt-05", "text": "You do not need a perfect evening. You need one honest question and a bit of time." },
+    { "id": "qt-06", "text": "Children grow up one dinner at a time." },
+    { "id": "qt-07", "text": "Listening is the quietest way to say: you matter here." },
+    { "id": "qt-08", "text": "Ask the same question next year. That is how you notice how much has changed." },
+    { "id": "qt-09", "text": "The best part of the meal is usually not on the plate." },
+    { "id": "qt-10", "text": "Some evenings the answer is one word. That is fine. Tomorrow there is a new question." }
+  ],
+  "moments": [
+    { "id": "mo-01", "title": "Dinner with kids, a summary:", "lines": ["Someone needs a different fork.", "Someone is not hungry.", "Someone is suddenly very hungry.", "And somehow, the best talk of the day."] },
+    { "id": "mo-02", "title": "Asking “How was school?”", "lines": ["“Fine.”", "“Good.”", "“I don’t remember.”", "Ask something better, and get a twenty-minute story."] },
+    { "id": "mo-03", "title": "The bedtime question effect:", "lines": ["Lights off.", "Teeth brushed.", "Pyjamas on.", "Now they want to talk about the meaning of life."] },
+    { "id": "mo-04", "title": "Things said at our table this week:", "lines": ["“Is a hot dog a sandwich?”", "“Do fish get thirsty?”", "“Why is it called a building if it is already built?”", "Honestly, all very good questions."] },
+    { "id": "mo-05", "title": "Family dinner, expectation vs reality:", "lines": ["Expectation: calm, deep conversation.", "Reality: a spilled drink in minute two.", "Also reality: a laugh nobody planned.", "We’ll take it."] },
+    { "id": "mo-06", "title": "How a simple question goes:", "lines": ["You ask one question.", "Your youngest answers with a song.", "Your oldest says it is a silly question.", "Then talks about it for ten minutes."] },
+    { "id": "mo-07", "title": "Signs your family needs a new dinner question:", "lines": ["Everyone is reading the cereal box.", "The dog gets more attention than the food.", "Someone asks about the weather. Again.", "Good news: we have one for tonight."] },
+    { "id": "mo-08", "title": "Every family has one:", "lines": ["The one who answers first.", "The one who needs to think.", "The one who changes the question.", "Make room for all of them."] }
+  ],
+  "challenges": [
+    { "id": "ch-01", "title": "No “fine”, no “good”", "rules": ["Ask everyone: how was your day?", "Nobody may answer “fine” or “good”.", "Use a word nobody expects."], "footer": "Who found the best word?" },
+    { "id": "ch-02", "title": "Three words only", "rules": ["Describe your day in exactly three words.", "The others guess what happened.", "Then tell the real story."], "footer": "Which three words won tonight?" },
+    { "id": "ch-03", "title": "The question swap", "rules": ["Everyone writes down one question.", "Swap the papers.", "Ask the question you got to someone else."], "footer": "Who asked the best one?" },
+    { "id": "ch-04", "title": "Thank you round", "rules": ["Go around the table once.", "Thank the person on your left for something small.", "No repeats allowed."], "footer": "A small round with a big effect." },
+    { "id": "ch-05", "title": "Grown-ups go first", "rules": ["Tonight the grown-ups answer first.", "The kids may ask one follow-up question.", "No dodging allowed."], "footer": "What did the kids ask you?" },
+    { "id": "ch-06", "title": "Phone-free first five", "rules": ["The first five minutes of dinner, phones stay away.", "One question on the table.", "After five minutes, decide together: keep going?"], "footer": "Most families keep going." }
+  ],
+  "pickOne": [
+    { "id": "po-01", "title": "Which dinner would you pick tonight?", "options": [ { "label": "Pancakes", "icon": "pancakes" }, { "label": "Soup", "icon": "soup" }, { "label": "Pizza", "icon": "pizza" }, { "label": "Something new", "icon": "sparkle" } ], "footer": "Ask everyone at the table to choose, and why." },
+    { "id": "po-02", "title": "Where would your family go for a day?", "options": [ { "label": "The mountains", "icon": "mountain" }, { "label": "The sea", "icon": "waves" }, { "label": "A forest", "icon": "tree" }, { "label": "A big city", "icon": "map" } ], "footer": "Everyone picks one. Then plan it together." },
+    { "id": "po-03", "title": "Which pet would suit your family?", "options": [ { "label": "A dog", "icon": "dog" }, { "label": "A cat", "icon": "cat" }, { "label": "A fish", "icon": "fish" }, { "label": "A snail", "icon": "snail" } ], "footer": "Bonus question: what would you name it?" },
+    { "id": "po-04", "title": "The perfect rainy afternoon:", "options": [ { "label": "A board game", "icon": "dice" }, { "label": "A good book", "icon": "book" }, { "label": "Baking", "icon": "cake" }, { "label": "Building a tent", "icon": "tent" } ], "footer": "Which one wins at your table?" },
+    { "id": "po-05", "title": "Which superpower for one day?", "options": [ { "label": "Flying", "icon": "bird" }, { "label": "Talking to animals", "icon": "fox" }, { "label": "Time travel", "icon": "hourglass" }, { "label": "Invisibility", "icon": "eye" } ], "footer": "And what would you do first?" },
+    { "id": "po-06", "title": "Your family as a band. You play:", "options": [ { "label": "Guitar", "icon": "guitar" }, { "label": "Singing", "icon": "music" }, { "label": "Drums, obviously", "icon": "ball" }, { "label": "The manager", "icon": "crown" } ], "footer": "Who plays what at your table?" }
+  ],
+  "teasers": [
+    { "id": "te-01", "feature": "A little older.", "screenLabel": "A little older", "screenText": "What makes someone a good friend?", "title": "A little older.", "body": "When a question comes back, everyone answers again first. Then the old answers appear, one by one." },
+    { "id": "te-02", "feature": "Speaking order", "screenLabel": "Tonight", "screenText": "Who starts tonight?", "title": "Someone else starts.", "body": "In SameDay the speaking order changes every evening, so the quiet ones get the first word too." },
+    { "id": "te-03", "feature": "Your year in words", "screenLabel": "Your year", "screenText": "A year of small conversations.", "title": "Your year in words.", "body": "A look back at the moments, answers and highlights you shared together this year." },
+    { "id": "te-04", "feature": "Questions for little ones", "screenLabel": "For little ones", "screenText": "Which superpower do you want?", "title": "Every question has a smaller size.", "body": "Each question has a simpler version for young children, so everyone at the table can join in." }
+  ]
+}

@@ -7,7 +7,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { brandFingerprint, question, SM_DIR } from './brand.mjs';
-import { feedSlide, FORMATS, page, reelFrame, storyCard } from './templates.mjs';
+import { feedSlide, FORMATS, page } from './templates.mjs';
+import { FPS, reelCss, reelPage, settledAt, storyFor } from './reelfx.mjs';
 import { validateAll } from './validate.mjs';
 
 // Playwright via require: dan werkt ook de vooraf geïnstalleerde (globale) versie.
@@ -68,11 +69,21 @@ if (what === 'posts' || what === 'all') {
 if (what === 'stories' || what === 'all') {
   const dir = join(OUT, 'stories');
   mkdirSync(dir, { recursive: true });
-  for (const post of posts.filter((p) => want(p.id))) {
-    const qid = post.slides.find((s) => s.questionId)?.questionId;
-    if (!qid) continue;
+  for (const [idx, post] of posts.entries()) {
+    if (!want(post.id)) continue;
+    const st = storyFor(post, idx);
+    if (!st) continue;
     const file = join(isAuto(post) ? join(OUT, 'planned', post.id) : dir, `${post.id}-story.png`);
-    await shot('story', storyCard({ label: 'A question for the table', text: question(qid).text.en, invite: 'Try it at your table tonight.' }), file);
+    mkdirSync(join(file, '..'), { recursive: true });
+    const rp = reelPage(st.reel);
+    const f = FORMATS.story;
+    const sp = (pages.storyfx ??= await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale }));
+    await sp.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
+    await sp.evaluate(() => document.fonts.ready);
+    await sp.evaluate((ms) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }), 3500);
+    await sp.locator('.card').screenshot({ path: file });
+    // Handmatige stap: interactieve stickers kunnen niet via de API (zie strategie/AUTOMATISERING.md).
+    writeFileSync(file.replace(/\.png$/, '.txt'), `${st.manual.text}\n`);
     manifest.files.push(file.replace(SM_DIR + '/', ''));
     console.log(`story ${post.id}`);
   }
@@ -83,12 +94,32 @@ if (what === 'reels' || what === 'all') {
     const dir = join(OUT, isAuto(reel) ? 'planned' : 'reels', reel.id);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(join(dir, 'frames'), { recursive: true });
+    // Geanimeerde Reel: één pagina, animaties stilgezet en beeld voor beeld gefotografeerd.
+    const rp = reelPage(reel);
+    const f = FORMATS.story;
+    const rpage = await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale });
+    await rpage.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
+    await rpage.evaluate(() => document.fonts.ready);
+    await rpage.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
+    const seek = (t) => rpage.evaluate((ms) => document.getAnimations().forEach((a) => (a.currentTime = ms)), t * 1000);
+    const card = rpage.locator('.card');
     const frames = [];
     for (const [i, scene] of reel.scenes.entries()) {
       const file = join(dir, 'frames', `${String(i + 1).padStart(2, '0')}-${scene.type}.png`);
-      await shot('story', reelFrame(scene), file);
+      await seek(settledAt(rp.timeline, i));
+      await card.screenshot({ path: file });
       frames.push({ file, duration: scene.duration });
     }
+    const seq = join(dir, '.seq');
+    if (!process.argv.includes('--no-video')) {
+      mkdirSync(seq, { recursive: true });
+      const n = Math.ceil(rp.duration * FPS);
+      for (let k = 0; k < n; k++) {
+        await seek(k / FPS);
+        await card.screenshot({ path: join(seq, `${String(k).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
+      }
+    }
+    await rpage.close();
     // Storyboard: alle frames naast elkaar, voor snelle beoordeling.
     const board = join(dir, 'storyboard.png');
     const sb = await browser.newPage({ viewport: { width: 200 * frames.length + 24 * (frames.length + 1), height: 420 }, deviceScaleFactor: 2 });
@@ -101,25 +132,17 @@ if (what === 'reels' || what === 'all') {
     await sb.locator('.card').screenshot({ path: board });
     await sb.close();
     // Stille previewvideo met rustige overgangen (ffmpeg xfade).
-    const mp4 = join(dir, `${reel.id}-preview.mp4`);
-    try {
-      const fade = 0.5;
-      const args = ['-y'];
-      frames.forEach((f) => args.push('-loop', '1', '-t', String(f.duration), '-i', f.file));
-      let chain = '';
-      let prev = '[0:v]';
-      let offset = 0;
-      for (let i = 1; i < frames.length; i++) {
-        offset += frames[i - 1].duration - fade;
-        const out = i === frames.length - 1 ? '[v]' : `[x${i}]`;
-        chain += `${prev}[${i}:v]xfade=transition=${reel.transition ?? 'fade'}:duration=${fade}:offset=${offset.toFixed(2)}${out};`;
-        prev = out;
+    // mp4 (H.264 + stil AAC-spoor, 1080×1920, 30 fps): zelfde bestand voor preview en publicatie.
+    const mp4 = join(dir, `${reel.id}.mp4`);
+    if (existsSync(seq)) {
+      try {
+        execFileSync('ffmpeg', ['-y', '-framerate', String(FPS), '-i', join(seq, '%05d.jpg'), '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
+          '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', mp4], { stdio: 'ignore' });
+        manifest.files.push(mp4.replace(SM_DIR + '/', ''));
+      } catch {
+        console.warn(`  (geen mp4 voor ${reel.id}: ffmpeg niet beschikbaar of mislukt)`);
       }
-      args.push('-filter_complex', chain.replace(/;$/, ''), '-map', '[v]', '-r', '30', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '24', '-movflags', '+faststart', mp4);
-      execFileSync('ffmpeg', args, { stdio: 'ignore' });
-      manifest.files.push(mp4.replace(SM_DIR + '/', ''));
-    } catch {
-      console.warn(`  (geen mp4 voor ${reel.id}: ffmpeg niet beschikbaar of mislukt)`);
+      rmSync(seq, { recursive: true, force: true });
     }
     writeFileSync(join(dir, 'caption.txt'), `${reel.caption}\n\n${reel.hashtags.join(' ')}\n`);
     manifest.files.push(board.replace(SM_DIR + '/', ''));

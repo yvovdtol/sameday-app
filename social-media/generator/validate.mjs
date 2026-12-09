@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { library, ROOT, SM_DIR } from './brand.mjs';
+import { DESIGNS } from './designs.mjs';
 
 const EMOJI = /\p{Extended_Pictographic}/u;
 const HEX = /#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d/;
@@ -14,7 +15,8 @@ const FORBIDDEN = [
   [/link in (the )?bio/i, 'link in bio (er is nog geen link)'],
   [/app ?store|google play|available now|out now/i, 'beschikbaarheidsclaim'],
   [/https?:\/\/|www\./i, 'link'],
-  [/year in words|photo ?album|reminder|notification|\bsync|cloud|\baccount|\bsearch\b|\bexport/i, 'functie uit ROADMAP'],
+  // 'year in words' en 'search' zijn sinds 2026-12 ✅ (docs/APP-FUNCTIONALITEITEN.md) en dus toegestaan.
+  [/photo ?album|memory album|reminder|notification|\bsync|cloud|\baccount|\bexport|printed cards|conversation cards|\bwebsite\b/i, 'functie uit ROADMAP of nog niet aangekondigd'],
   [/\bprivate\b|privacy|secure|\bsafe\b|encrypt|gdpr|no data|your data/i, 'privacy- of veiligheidsclaim'],
   [/best app|happiest|guarantee|scientifically|proven/i, 'onbewezen claim'],
   [/\bstreak|\bpoints?\b|leaderboard/i, null], // toegestaan, maar alleen ontkennend (zie onder)
@@ -61,8 +63,15 @@ function checkPostLike(item, problems, kind) {
     if (s.type === 'young' && !qById.get(s.questionId)?.young?.en) problems.push(`${where}: vraag heeft geen kindversie`);
     if (s.type === 'statement' && qById.get(s.questionId)?.category !== 'statements') problems.push(`${where}: geen stelling`);
     if (s.type === 'dilemma' && qById.get(s.questionId)?.category !== 'dilemmas') problems.push(`${where}: geen dilemma`);
-    for (const key of ['title', 'body', 'overline', 'text', 'closing', 'italic', 'label']) if (typeof s[key] === 'string') checkText(`${where}.${key}`, s[key], problems);
-    for (const l of s.lines ?? []) checkText(`${where}.lines`, l, problems);
+    for (const key of ['title', 'body', 'overline', 'text', 'closing', 'italic', 'label', 'by', 'footer', 'screenLabel', 'screenText', 'stamp', 'stampTop', 'hook', 'cta'])
+      if (typeof s[key] === 'string') checkText(`${where}.${key}`, s[key], problems);
+    for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.options ?? []).map((o) => o.label).filter(Boolean)]) checkText(`${where}.lines`, l, problems);
+    for (const it of s.items ?? []) if (it.questionId && !qById.has(it.questionId)) problems.push(`${where}: onbekende vraag ${it.questionId}`);
+    if (s.type === 'teaser' && s.screenText && /\?$/.test(s.screenText) && !allTexts.has(s.screenText)) problems.push(`${where}: schermtekst is geen letterlijke vraag uit questions.json`);
+    if (s.design && s.design !== 'classic') {
+      if (!DESIGNS[s.design]) problems.push(`${where}: onbekend template ${s.design}`);
+      else if (!DESIGNS[s.design].kinds.includes(s.type)) problems.push(`${where}: template ${s.design} past niet bij ${s.type}`);
+    }
     const icons = [s.icon, ...(s.icons ?? []), ...(s.options ?? []).map((o) => o.icon)].filter(Boolean);
     for (const n of icons) if (!existsSync(join(ROOT, 'brand/icons/duo', `${n}.svg`))) problems.push(`${where}: pictogram '${n}' staat niet in de Brand Kit`);
     if (s.doodle && !existsSync(join(ROOT, 'brand/doodles', `${s.doodle}.svg`))) problems.push(`${where}: doodle '${s.doodle}' staat niet in de Brand Kit`);
@@ -80,15 +89,44 @@ export function validateAll() {
   const planned = existsSync(plannedFile) ? JSON.parse(readFileSync(plannedFile, 'utf8')) : { posts: [], reels: [] };
   for (const p of [...posts, ...planned.posts]) checkPostLike(p, problems, 'post');
   for (const r of [...reels, ...planned.reels]) checkPostLike(r, problems, 'reel');
+  // Contentvoorraad (citaten, momenten, uitdagingen, keuzes, teasers): dezelfde tekstregels.
+  const bankFile = join(SM_DIR, 'content/bank.json');
+  if (existsSync(bankFile)) {
+    const bank = JSON.parse(readFileSync(bankFile, 'utf8'));
+    const seen = new Set();
+    for (const [group, list] of Object.entries(bank)) {
+      if (!Array.isArray(list)) continue;
+      for (const e of list) {
+        if (seen.has(e.id)) problems.push(`bank ${e.id}: dubbele id`);
+        seen.add(e.id);
+        for (const [k, val] of Object.entries(e)) {
+          if (typeof val === 'string' && !['id', 'icon', 'accent', 'pillar'].includes(k)) checkText(`bank ${e.id}.${k}`, val, problems);
+          if (Array.isArray(val)) for (const x of val) {
+            if (typeof x === 'string') checkText(`bank ${e.id}.${k}`, x, problems);
+            else if (x?.label) checkText(`bank ${e.id}.${k}`, x.label, problems);
+            if (x?.icon && !existsSync(join(ROOT, 'brand/icons/duo', `${x.icon}.svg`))) problems.push(`bank ${e.id}: pictogram '${x.icon}' ontbreekt`);
+            if (x?.questionId && !qById.has(x.questionId)) problems.push(`bank ${e.id}: onbekende vraag ${x.questionId}`);
+          }
+        }
+        if (e.icon && !existsSync(join(ROOT, 'brand/icons/duo', `${e.icon}.svg`))) problems.push(`bank ${e.id}: pictogram '${e.icon}' ontbreekt`);
+        if (e.questionId && !qById.has(e.questionId)) problems.push(`bank ${e.id}: onbekende vraag ${e.questionId}`);
+      }
+    }
+  }
+  const momentsFile = join(SM_DIR, 'content/moments.json');
+  if (existsSync(momentsFile)) for (const m of JSON.parse(readFileSync(momentsFile, 'utf8')).moments ?? []) {
+    if (m.questionId && !qById.has(m.questionId)) problems.push(`moment ${m.id}: onbekende vraag ${m.questionId}`);
+    for (const k of ['name', 'stamp', 'theme']) if (typeof m[k] === 'string') checkText(`moment ${m.id}.${k}`, m[k], problems);
+  }
   for (const p of posts) if (p.holidayId && !library.holidays.some((h) => h.id === p.holidayId)) problems.push(`post ${p.id}: onbekende feestdag`);
   // Sjablonen bevatten geen eigen kleurcodes: alles via de tokens.
-  for (const f of ['templates.mjs', 'profile.mjs', 'brand.mjs']) {
+  for (const f of ['templates.mjs', 'designs.mjs', 'reelfx.mjs', 'profile.mjs', 'brand.mjs'].filter((f) => existsSync(join(SM_DIR, 'generator', f)))) {
     const src = readFileSync(join(SM_DIR, 'generator', f), 'utf8').replace(/\/\/.*$/gm, '');
     if (HEX.test(src.replace(/rgba\(\$\{r\}, \$\{g\}, \$\{b\}/g, ''))) problems.push(`generator/${f}: bevat een eigen kleurcode; gebruik var(--sd-color-*)`);
     if (/font-family:(?!\s*var\(--sd-font)/.test(src.replace(/font-family: '\$\{f\.family\}'/g, ''))) problems.push(`generator/${f}: eigen lettertype; gebruik var(--sd-font-*)`);
   }
   // Logo: alleen de officiële bestanden uit brand/logo/svg en brand/logo/png; nooit het woordmerk zelf zetten.
-  for (const f of ['templates.mjs', 'profile.mjs']) {
+  for (const f of ['templates.mjs', 'designs.mjs', 'reelfx.mjs', 'profile.mjs'].filter((f) => existsSync(join(SM_DIR, 'generator', f)))) {
     const src = readFileSync(join(SM_DIR, 'generator', f), 'utf8');
     if (/>\s*SameDay\.?\s*</.test(src) || /class="wordmark"/.test(src)) problems.push(`generator/${f}: woordmerk als tekst gezet; gebruik logo() met een bestand uit brand/logo/svg/`);
     if (/sameday-mark\.svg|logoMark\(/.test(src)) problems.push(`generator/${f}: verwijst naar het oude beeldmerk`);
