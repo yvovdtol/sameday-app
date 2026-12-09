@@ -1,11 +1,13 @@
 # Instagram-strategie SameDay
 
 > Werkdocument van de Social Media Manager. Bouwt voort op `docs/MERKSTRATEGIE.md`; bij verschil gaat dat document voor.
-> Stand: 9 december 2026 (bijgewerkt voor het goedgekeurde logo). Status: **voorstel, ter goedkeuring door de eigenaar.**
+> Stand: 9 december 2026. Status: **vastgesteld door de eigenaar** (besluiten in §12); mix en tijden worden bijgestuurd op de weekrapporten.
+> Account: **@sameday_app** (https://www.instagram.com/sameday_app/). Slogan: *Same table. Same question. A little older.*
 
 ## 1. Doel
 
-- **Een internationaal, Engelstalig Instagram-account** dat elke dag één rustige, mooie post deelt.
+- **Een waardevol gezinsaccount dat toevallig een app heeft:** internationaal, in eenvoudig en natuurlijk Engels, elke dag één post.
+- **Start:** zodra de koppeling werkt en de eerste content is goedgekeurd. Er is geen vaste lanceringsdatum.
 - **Waarde vóór de app:** elke post is bruikbaar aan tafel, ook voor wie SameDay (nog) niet heeft. De app is nog niet gepubliceerd; het account bouwt nu alvast een publiek op.
 - **Later**, als er een downloadlink is (`src/config/links.ts`), wordt het account ook een instroomkanaal voor de app.
 
@@ -31,43 +33,48 @@
 
 Taal: Engels, in de **Britse spelling van de app** (*favourite, humour, neighbours*), zodat vragen letterlijk overeenkomen met `docs/content/questions.json`. Zie open punt 1.
 
-## 4. Contentpijlers
+## 4. Contentpijlers en mix
 
-| # | Pijler | Aandeel | Wat | Formaat |
-|---|--------|---------|-----|---------|
-| 1 | **Tonight's question** | 35% | Eén vraag uit de bibliotheek, groot en rustig | Enkele afbeelding 4:5, Story 9:16 |
-| 2 | **Play at the table** | 20% | Dilemma's ("Would you rather"), stellingen, humor | Afbeelding, Reel |
-| 3 | **Question sets** | 20% | Carrousel met 4–6 vragen rond een thema (rustige avond, kleine kinderen, reizen) | Carrousel 4:5 |
-| 4 | **The SameDay way** | 15% | Hoe het werkt, waarden, "dezelfde vraag, een jaar later" | Carrousel, Reel |
-| 5 | **Moments in the year** | 10% | Feestdagen en seizoenen, inclusief, zonder geloof te veronderstellen | Afbeelding, Story |
+De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is een richtlijn, die na de eerste weken bijgestuurd wordt op bewaren en delen.
 
-**Regels per pijler:**
-- Pijler 1–3 gebruiken altijd een vraag letterlijk uit `questions.json`. De generator controleert dit.
-- Pijler 4 noemt alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Niets uit `docs/ROADMAP.md`. Nooit "download", "available now" of "link in bio" zolang er geen downloadlink is.
-- Pijler 5 gebruikt `holidays` uit `questions.json`. Religieuze feestdagen worden benoemd voor wie ze viert ("For everyone celebrating Hanukkah this week"), nooit als iets wat "we allemaal" vieren. Seculiere momenten (nieuwjaar, seizoenen) hebben voorrang.
+| Pijler | Aandeel | Formats |
+|--------|---------|---------|
+| **Gespreksvragen** (`conversation`) | 40% | Vraag van de dag · vragenset (carrousel) · vraag met kindversie · gespreksstarters per leeftijd · weekendvraag · seizoens- en feestdagvraag · "Same question, one year later" · Reels met drie vragen of vervolgvragen |
+| **Gezinshumor** (`humor`) | 20% | Herkenbare momenten (checklist) · grappige vragen · "pick one" |
+| **Betekenisvol** (`emotional`) | 20% | Eigen citaten (geen citaten van bekende personen) · diepe vraag "after the plates are cleared" · één jaar later · Reel "same question, a year later" |
+| **Interactief** (`interactive`) | 15% | Stellingen · dilemma's (would you rather) · tafeluitdagingen · keuzes |
+| **App** (`app`) | 5% | Teasers van ✅-functies, altijd "in development" |
 
-## 5. Weekritme (dagelijks)
+**Regels:**
+- **Vragen** komen altijd letterlijk uit `docs/content/questions.json`. De validator controleert dat.
+- **Eigen teksten** (citaten, momenten, uitdagingen, keuzes, teasers) staan in `content/bank.json` en volgen dezelfde regels. Elke tekst wordt één keer gebruikt.
+- **App-functies:** alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Niets uit `docs/ROADMAP.md`. Nooit "download", "available now" of "link in bio".
+- **Feestdagen en seizoenen** (`content/moments.json`): religieuze en culturele feestdagen benoemen we voor wie ze viert ("For everyone celebrating …, and anyone who wants to join in"). Seizoenen benoemen we neutraal, met beide halfronden in gedachten. Data met ⚠ (`verify`) controleren voor gebruik.
+- **Deelname:** uitnodigen zonder te dwingen.
+  - Wel: "Tell us below what your table said", "Send this to the person you have dinner with", "Save it for dinner".
+  - Nooit: "comment YES", "tag 3 friends", of vragen naar namen, leeftijden, foto's of andere herkenbare details van kinderen.
+- **Geen herhaling** van vragen, captions, citaten of concepten. De geschiedenis staat in `content/history.json`.
 
-| Dag | Pijler | Voorbeeld |
-|-----|--------|-----------|
-| Maandag | Tonight's question | Een rustige vraag om de week mee te beginnen |
-| Dinsdag | Question set | Carrousel "5 questions for…" |
-| Woensdag | Play at the table | Dilemma of stelling |
-| Donderdag | The SameDay way | Hoe het werkt / waarde / slogan |
-| Vrijdag | Play at the table (Reel) | Rapid-fire dilemma's |
-| Zaterdag | Tonight's question | Weekendvraag (dromen, herinneringen) |
-| Zondag | Question set of Moments in the year | Terugblik-vraag, feestdag als die er is |
+## 5. Ritme
 
-- **Stories:** dagelijks de vraag van de feedpost als 9:16-deelkaart, met een poll- of vraagsticker. Stories met een poll vragen géén antwoorden van kinderen op; alleen "Did you try it?" / "Yes / Saving it".
-- **Reels:** 2 per week (vrijdag + één wisselend). Reels zijn het groeikanaal; feedposts zijn het archief dat mensen opslaan.
-- **Tijdstip:** de vraag moet er zijn vóór het avondeten. Voor een internationaal publiek: 15:00 UTC (Londen 15:00, Amsterdam 16:00, New York 10:00). Na 4 weken bijstellen op basis van analyse.
+- **Elke dag één feedpost** om 15:00 UTC (Londen 15:00, Amsterdam 16:00, New York 10:00). Na vier weken bijstellen op het weekrapport.
+- **Reels op dinsdag en vrijdag.** Reels zijn het groeikanaal; feedposts zijn het archief dat mensen bewaren.
+- **Stories** bij elke vraag-, stelling- en dilemmapost: dezelfde vraag in 9:16, in wisselende composities.
+  - Een poll-, slider- of vraagsticker kan niet via de API. De handmatige stap staat in `<id>-story.txt`.
+  - Stickers vragen nooit naar antwoorden van kinderen.
+- **Weekend:** een weekendvraag of een lichter format.
+- **Bijzondere momenten** gaan voor op het ritme.
 
 ## 6. Visuele regels (vertaling van de Brand Kit)
 
 - **Alleen** kleuren en lettertypen uit `brand/tokens.css`; pictogrammen, doodles en logo uit `brand/`. Geen emoji, geen stockfoto's, geen gradients, geen 3D.
-- **Ondergrond:** standaard crème (`background`). Hooguit 1 op de 3 posts een `…Soft`-accentvlak, zodat het raster rustig blijft.
-- **Vraag** altijd in Fraunces Medium; **overline** in Inter SemiBold hoofdletters, terracotta; **slogan** in Fraunces Italic.
-- **Per post één accentkleur**, afgeleid van de categorie (zie `generator/brand.mjs`). Zo krijgt het raster een rustig ritme van zes kleuren.
+- **Afwisseling:** 22 templates in `generator/designs.mjs`, elk met een eigen compositie: grote typografie, tekstballon, plakbriefje, boog, cirkel, gesplitst vlak, donker vlak, kaartenstapel, versus, meter, citaat, checklist, regels, leeftijden, een jaar later, telefoon, keuzeraster, stempel, twee covers, genummerde lijst en eindkaart.
+  - `generator/variety.mjs` kiest per post het template, de achtergrond (crème, wit, `…Soft` of inkt), de accentkleur, de logopositie (vijf posities) en de doodle.
+  - Die keuze houdt rekening met de geschiedenis: het template komt niet terug binnen 4 posts en de accentkleur niet binnen 2. Achtergrond en logopositie zijn nooit gelijk aan die van de vorige post.
+  - **Niet** standaard "logo linksboven, tekst in het midden, doodle eronder".
+- **Vraag** in Fraunces (Medium of SemiBold, ook Italic voor citaten); **overline** in Inter SemiBold hoofdletters; Inter voor lopende tekst.
+- **Vormen:** alleen eenvoudige vlakken in huiskleuren (cirkel, boog, blob, kaart, tape). Daarnaast de doodles, pictogrammen, hartjes, sterren en pijlen uit de Brand Kit. Geen foto's, geen AI-beelden, geen gradients.
+- **Reels:** geanimeerde typografie (woord voor woord, pop, vegen, tekenen), wisselende overgangen en achtergronden, een sterke openingszin, een eindscherm met oproep, en een veilige zone voor de interface.
 - **Formaat:** feed 4:5 (1080×1350). Belangrijke inhoud binnen de middelste 3:4 (1080×1440 bijgesneden tot 1012×1350), zodat het profielraster niets afknipt. Stories en Reels 9:16 (1080×1920), met 250 px vrij boven en onder voor de interface.
 - **Logo: uitsluitend het officiële, goedgekeurde logo** uit `brand/logo/` (sinds 9 december 2026). Regels: `brand/README.md` → Logo.
   - Kop van posts, Stories en Reels: `sameday-horizontal-on-light` (beeldmerk naast de naam), linksboven.
@@ -114,18 +121,38 @@ Likes zijn een bijzaak. We sturen niet op volume maar op *bewaren en delen*.
 
 ## 11. Fasering
 
-| Fase | Wanneer | Wat |
-|------|---------|-----|
-| 0 — Fundament | nu | Strategie, 12 posts, 3 Reels, profielpreview, generator (lokaal), automatiseringsvoorstel |
-| 1 — Handmatig live | na akkoord eigenaar | Account aanmaken door de eigenaar; eerste 12 posts handmatig plaatsen; 4 weken leren |
-| 2 — Halfautomatisch | na fase 1 | Generator maakt wekelijks een batch; eigenaar keurt goed; inplannen via Meta |
-| 3 — Automatisch met goedkeuring | na fase 2 | Publicatie via de Instagram Graph API, alleen na expliciete goedkeuring per batch; wekelijkse analyse |
-| 4 — App live | bij publicatie app | Downloadlink, launch-campagne, link in bio |
+Zie `strategie/AUTOMATISERING.md` §10 voor de technische fasen 1–7.
 
-## 12. Open punten voor de eigenaar
+## 12. Besluiten van de eigenaar (9 december 2026)
 
-1. **Spelling:** Britse spelling (zoals de app) of Amerikaanse? Een overstap vraagt een aanpassing van de Engelse vragen in de app (app-sessie).
-2. **Accountnaam:** voorstel `@samedayquestion` of `@sameday.table`. Niet gecontroleerd op beschikbaarheid of merkrechten (geen contact met externe diensten zonder toestemming).
-3. **Bio-tekst:** zie `preview/profile.html`. Zonder link, tot de app gepubliceerd is.
-4. **Moderatie:** mag de Social Media Manager reacties voorbereiden, of doet de eigenaar dit zelf?
-5. **Automatische publicatie:** zie `strategie/AUTOMATISERING.md` voor de keuzes over accounts, geheimen en goedkeuring.
+1. **Account:** @sameday_app bestaat. Start zodra de koppeling werkt en de eerste content is goedgekeurd.
+2. **Taal:** eenvoudig, natuurlijk Engels voor een internationaal publiek van ouders. We houden de spelling van de app aan (Brits), zodat vragen letterlijk overeenkomen.
+3. **Logo:** alleen het officiële logo met de gezinstafel uit `brand/logo/`.
+4. **Koppeling:** de Instagram API with Instagram Login, zonder abonnementen.
+5. **Goedkeuring:** eerst handmatig, met bulkgoedkeuring. Later eventueel een vetovenster van 48 uur, of volledig automatisch.
+6. **Publiceren** staat uit (`PUBLISHING_ENABLED` niet `true`) tot de eigenaar het uitdrukkelijk aanzet.
+7. **Workflows** en review-issues: de Social Media Manager mag `.github/workflows/social-*.yml` maken en review-issues aanmaken.
+8. **Muziek:** alleen met aantoonbare commerciële rechten. Anders zonder muziek, of handmatig in de app.
+9. **Kosten:** niets betaalds zonder toestemming; eerst een kostenoverzicht (zie AUTOMATISERING §3).
+
+## 13. Publiek opbouwen vóór de lancering van de app
+
+- **Eerst waarde:** elke post moet bruikbaar zijn aan tafel, ook zonder app. Dat is de reden om te volgen.
+- **Bewaren en delen** zijn de groeimotor. Elke post krijgt een concrete reden om hem te bewaren ("Save it for Sunday dinner") of door te sturen ("Send this to the person you have dinner with").
+- **Reels** twee keer per week voor bereik buiten de volgers. Een sterke openingszin in de eerste seconde.
+- **Series** die terugkomen, zodat mensen weten wat ze kunnen verwachten:
+  - een weekendvraag;
+  - "Same question, one year later";
+  - een tafeluitdaging.
+- **Reageren:** elke reactie verdient een warm antwoord. De eigenaar beslist of de Social Media Manager antwoorden mag voorbereiden.
+- **Samenwerken (later, met toestemming):** delen door leerkrachten, opvang en gezinsaccounts. Geen betaalde promotie, giveaways of gekochte volgers.
+- **Wachtlijst:** pas als er een website of formulier is (nog niet), zonder persoonsgegevens te verzamelen via Instagram.
+- **Meetpunten:** bewaren per bereik, delen per bereik, kijkduur van Reels, groei van volgers.
+
+## 14. Later (nog niet bouwen, geen beloftes of datums)
+
+- **Lancering van de app:** downloadlink, link in bio en een lanceringsreeks. Pas als `src/config/links.ts` een link bevat.
+- **Testgezinnen** werven.
+- **Fysieke gesprekskaarten** en **jaarlijkse herinneringsalbums**: dit zijn ROADMAP-onderwerpen. De validator blokkeert ze tot ze ✅ zijn.
+- **Website.**
+- **Hergebruik:** de generator (templates, variatie, planner, wachtrij) is zo opgezet dat hij later ook voor deze kanalen te gebruiken is.

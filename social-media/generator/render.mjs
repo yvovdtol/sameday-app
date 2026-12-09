@@ -18,7 +18,15 @@ const OUT = join(SM_DIR, 'output');
 const what = process.argv[2] ?? 'all';
 const onlyArg = process.argv.indexOf('--only');
 const only = onlyArg > -1 ? new Set(process.argv[onlyArg + 1].split(',')) : null;
-const want = (id) => !only || only.has(id);
+// --missing: alleen items zonder uitvoer (dagelijkse run). Is de Brand Kit veranderd, dan alles opnieuw.
+const prevManifest = existsSync(join(OUT, 'manifest.json')) ? JSON.parse(readFileSync(join(OUT, 'manifest.json'), 'utf8')) : null;
+const missingOnly = process.argv.includes('--missing') && prevManifest?.brand === brandFingerprint();
+const hasOutput = (id) => {
+  const reel = id.startsWith('R') || reels.some((r) => r.id === id);
+  const dir = join(OUT, /^[PR]\d+$/.test(id) ? (reel ? 'reels' : 'posts') : 'planned', id);
+  return existsSync(join(dir, reel ? `${id}.mp4` : 'caption.txt'));
+};
+const want = (id) => (!only || only.has(id)) && (!missingOnly || !hasOutput(id));
 
 // Vaste content (posts.json, reels.json) en automatische concepten uit de planner (planned.json).
 const plannedFile = join(SM_DIR, 'content/planned.json');
@@ -44,7 +52,7 @@ async function shot(format, content, file) {
   await p.locator('.card').screenshot({ path: file });
 }
 
-const manifest = { brand: brandFingerprint(), generated: new Date().toISOString(), files: [] };
+const manifest = { brand: brandFingerprint(), generated: new Date().toISOString(), files: missingOnly ? [...(prevManifest.files ?? [])] : [] };
 
 if (what === 'posts' || what === 'all') {
   for (const post of posts.filter((p) => want(p.id))) {
@@ -162,4 +170,5 @@ if (what === 'profile' || what === 'all') {
 }
 
 await browser.close();
+manifest.files = [...new Set(manifest.files)].filter((f) => existsSync(join(SM_DIR, f)));
 if (what === 'all') writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

@@ -1,0 +1,54 @@
+# SameDay Social Media – beoordeling via GitHub-issues (eigendom: Social Media Manager, zie social-media/CLAUDE.md).
+# De beheerpagina opent een vooraf ingevuld issue met commando's (/approve, /reject, /regenerate, /stop, /resume).
+# Alleen issues en reacties van de repository-eigenaar worden verwerkt. De issuetekst wordt nooit als code
+# uitgevoerd: queue.mjs leest alleen regels die met een bekend commando beginnen.
+name: social-review
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+jobs:
+  review:
+    if: >-
+      startsWith(github.event.issue.title, 'Social review') &&
+      ((github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner) ||
+       (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: social-media
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Commando's verwerken
+        env:
+          BODY: ${{ github.event_name == 'issue_comment' && github.event.comment.body || github.event.issue.body }}
+          ACTOR: ${{ github.actor }}
+        run: printf '%s' "$BODY" | node social-media/generator/queue.mjs - --by "$ACTOR" | tee /tmp/report.txt
+      - name: Vastleggen op de branch social-media
+        run: |
+          git config user.name "sameday-social-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social-media/content/queue.json social-media/content/control.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Social review #${{ github.event.issue.number }}: besluiten verwerkt"
+          for i in 1 2 3 4; do git pull --rebase origin social-media && git push origin HEAD:social-media && break; sleep $((i * 5)); done
+      - name: Antwoord in het issue en sluiten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Verwerkt:"; echo; echo '```'; cat /tmp/report.txt; echo '```'; echo
+            echo "Afgewezen of opnieuw te maken items worden bij de volgende run van **social-generate** vervangen."
+            echo "Goedgekeurde items worden alleen gepubliceerd als PUBLISHING_ENABLED op true staat en de noodstop uit staat."
+          } > /tmp/comment.md
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" -F body=@/tmp/comment.md >/dev/null
+          gh api -X PATCH "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}" -f state=closed >/dev/null

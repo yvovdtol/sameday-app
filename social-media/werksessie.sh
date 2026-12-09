@@ -10,6 +10,9 @@ if [ "$BRANCH" != "social-media" ]; then
   exit 1
 fi
 
+# Besluiten en publicaties van de workflows (bot-commits) eerst binnenhalen.
+git fetch -q origin social-media && git merge --no-edit -q FETCH_HEAD || echo "Kon origin/social-media niet samenvoegen; los dat eerst op." >&2
+
 bash social-media/sync-brand.sh
 
 echo
@@ -28,4 +31,14 @@ const old = JSON.parse(readFileSync(m, 'utf8')).brand;
 console.log(old === brandFingerprint()
   ? 'Beelden zijn gemaakt met de actuele Brand Kit.'
   : 'Brand Kit of vragen zijn veranderd sinds de laatste render: draai node social-media/generator/render.mjs all');
+"
+
+node --input-type=module -e "
+import { readFileSync, existsSync } from 'node:fs';
+const q = 'social-media/content/queue.json';
+if (!existsSync(q)) process.exit(0);
+const items = Object.values(JSON.parse(readFileSync(q, 'utf8')).items);
+const n = (s) => items.filter((i) => i.status === s).length;
+const today = new Date().toISOString().slice(0, 10);
+console.log('Wachtrij: ' + n('pending') + ' open, ' + n('approved') + ' goedgekeurd (' + items.filter((i) => i.status === 'approved' && i.date >= today).length + ' dagen vooruit), ' + n('published') + ' gepubliceerd, ' + n('failed') + ' mislukt.');
 "

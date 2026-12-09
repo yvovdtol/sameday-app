@@ -16,6 +16,14 @@ const OUT = join(SM_DIR, 'output');
 const PREVIEW = join(SM_DIR, 'preview');
 const CACHE = join(SM_DIR, '.cache/preview');
 const read = (f) => JSON.parse(readFileSync(join(SM_DIR, 'content', f), 'utf8'));
+// GitHub-repository voor de goedkeuringsissues (uit de git-remote; alleen owner/naam).
+const REPO = (() => {
+  try {
+    return execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: SM_DIR, encoding: 'utf8' }).match(/github\.com[/:]([^/]+\/[^/.\s]+)/)[1];
+  } catch {
+    return 'yvovdtol/sameday-app';
+  }
+})();
 
 // ---- Media ------------------------------------------------------------------
 
@@ -87,7 +95,15 @@ function collect() {
     };
   };
 
+  const queue = existsSync(join(SM_DIR, 'content/queue.json')) ? read('queue.json').items : {};
+  const status = (id) => queue[id]?.status ?? 'pending';
+  const fix = (x) => Object.assign(x, { status: status(x.id), date: queue[x.id]?.date ?? x.date, errors: queue[x.id]?.errors ?? [], publish: queue[x.id]?.publish ?? null });
   return {
+    repo: REPO,
+    queue: Object.values(queue).map(({ log, ...rest }) => ({ ...rest, last: log?.at(-1) ?? null })),
+    control: existsSync(join(SM_DIR, 'content/control.json')) ? read('control.json') : { stopped: false },
+    insights: existsSync(join(SM_DIR, 'content/insights.json')) ? read('insights.json') : null,
+    fix,
     posts: posts.map((p) => postItem(p, false)),
     reels: reels.map((r) => reelItem(r, false)),
     planned: [...planned.posts.map((p) => postItem(p, true)), ...planned.reels.map((r) => reelItem(r, true))],
@@ -222,16 +238,55 @@ table.list th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:v
 .modal{position:fixed;inset:0;z-index:50;background:rgba(44,38,34,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
 .modal.open{display:flex}
 .modal .card{width:min(560px,100%);padding:18px;display:flex;flex-direction:column;gap:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stats .st{background:var(--sd-color-surface);border-radius:14px;padding:10px 16px;min-width:110px;box-shadow:inset 0 0 0 1px var(--sd-color-line)}
+.stats .st b{display:block;font-family:var(--sd-font-display);font-size:26px;font-weight:500}
+.stats .st span{font-size:12.5px;color:var(--sd-color-inkMuted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:62px;z-index:5;background:var(--sd-color-background);padding:10px 0}
+.btn{border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;background:var(--sd-color-surface);box-shadow:inset 0 0 0 1px var(--sd-color-lineStrong)}
+.btn.primary{background:var(--sd-color-ink);color:var(--sd-color-onAccent);box-shadow:none}
+.btn.danger{color:var(--sd-color-danger)}
+.btn:disabled{opacity:.45;cursor:default}
+.sep{width:1px;height:24px;background:var(--sd-color-line)}
+.sel{font-size:13px;color:var(--sd-color-inkSoft);display:flex;gap:6px;align-items:center}
+.sel input{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--sd-color-line);background:var(--sd-color-surface)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.filters button{border-radius:999px;padding:4px 12px;font-size:13px;box-shadow:inset 0 0 0 1px var(--sd-color-line)}
+.filters button.on{background:var(--sd-color-ink);color:var(--sd-color-onAccent)}
+table.admin td:first-child{width:28px}
+table.admin img{width:44px;height:55px;object-fit:cover;border-radius:6px;display:block}
+.s-pending{background:var(--sd-color-ochreSoft)}.s-approved{background:var(--sd-color-sageSoft)}.s-published{background:var(--sd-color-skySoft)}
+.s-rejected,.s-failed{background:var(--sd-color-roseSoft)}.s-replaced,.s-expired{background:var(--sd-color-surfaceMuted)}.s-publishing{background:var(--sd-color-plumSoft)}
+.err{background:var(--sd-color-roseSoft);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14px}
 footer{max-width:1180px;margin:0 auto;padding:30px 20px 60px;color:var(--sd-color-inkMuted);font-size:13px;border-top:1px solid var(--sd-color-line)}
 @media (max-width:980px){.profile-wrap{grid-template-columns:1fr}.phone{width:100%;max-width:430px}.posts{grid-template-columns:1fr}.cal{grid-template-columns:repeat(2,1fr)}.dow,.day.empty{display:none}}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
 </style></head><body>
 <header class="top"><div class="bar">
   <span class="lockup">${logo('horizontal-on-light', { height: 34 })}</span>
-  <nav id="nav"><a href="#profiel">Profiel</a><a href="#posts">Posts</a><a href="#stories">Stories</a><a href="#reels">Reels</a><a href="#kalender">Kalender</a></nav>
-  <span class="badge-np">Preview · niets gepubliceerd</span>
+  <nav id="nav"><a href="#beheer">Beheer</a><a href="#profiel">Profiel</a><a href="#posts">Posts</a><a href="#stories">Stories</a><a href="#reels">Reels</a><a href="#kalender">Kalender</a></nav>
+  <span class="badge-np" id="pubBadge">Preview · niets gepubliceerd</span>
 </div></header>
 <main>
+<section id="beheer">
+  <div class="over">Beheer</div><h2>Beoordelen en goedkeuren</h2>
+  <p class="lead">Vink items aan en kies een actie. Je browser opent een vooraf ingevuld GitHub-issue; na <b>Submit new issue</b> verwerkt de workflow je besluit (alleen issues van de eigenaar tellen). Afgewezen of opnieuw te maken items vervangt de planner bij de volgende run. Goedgekeurde items worden pas gepubliceerd als publiceren aan staat (<code>PUBLISHING_ENABLED</code>) en de noodstop uit staat.</p>
+  <div class="stats" id="adminStats"></div>
+  <div class="actions" id="adminActions">
+    <button class="btn primary" data-act="approve">Goedkeuren</button>
+    <button class="btn" data-act="reject">Afwijzen…</button>
+    <button class="btn" data-act="regenerate">Opnieuw maken</button>
+    <span class="sep"></span>
+    <label class="sel">Alle open items t/m <input type="date" id="untilDate"></label><button class="btn" data-act="until">Goedkeuren t/m datum</button>
+    <span class="sep"></span>
+    <button class="btn danger" data-act="stop">Noodstop</button><button class="btn" data-act="resume">Noodstop opheffen</button>
+  </div>
+  <div class="filters" id="adminFilters"></div>
+  <table class="list admin" id="adminList"></table>
+  <div id="adminErrors"></div>
+  <h3 style="margin-top:28px">Statistieken</h3>
+  <div id="adminInsights"></div>
+</section>
 <section id="profiel">
   <div class="over">Instagram-profiel</div><h2>Zo ziet het profiel eruit</h2>
   <p class="lead">Een nagebouwde profielweergave in de SameDay-huisstijl (geen echte Instagram-interface). Tik op een tegel om de post te openen, of op een hoogtepunt voor de Stories. Nieuwste post linksboven, volgens de voorgestelde planning.</p>
@@ -275,7 +330,8 @@ const HL = ${JSON.stringify(hl)};
 const IC = ${JSON.stringify(icons)};
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PILLAR = { 'tonights-question': "Tonight's question", 'play': 'Play at the table', 'question-set': 'Question set', 'sameday-way': 'The SameDay way', 'moments': 'Moments in the year' };
+const PILLAR = { conversation: 'Gespreksvraag', humor: 'Gezinshumor', emotional: 'Betekenisvol', interactive: 'Interactief', app: 'App' };
+const STATUS = { pending: 'wacht op besluit', approved: 'goedgekeurd', publishing: 'bezig met publiceren', published: 'gepubliceerd', failed: 'mislukt', rejected: 'afgewezen', regenerate: 'wordt opnieuw gemaakt', replaced: 'vervangen', expired: 'verlopen' };
 const all = [...DATA.posts, ...DATA.reels, ...DATA.planned];
 const byId = Object.fromEntries(all.map((x) => [x.id, x]));
 const fmtDate = (d) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
@@ -305,7 +361,8 @@ function carousel(slides, ratio = '') {
 
 function meta(x) {
   return '<span class="chip">' + esc(PILLAR[x.pillar] || x.pillar) + '</span>' + (x.type === 'reel' ? '<span class="chip isreel">Reel</span>' : '<span class="chip">' + (x.slides.length > 1 ? 'Carrousel · ' + x.slides.length + ' slides' : 'Afbeelding') + '</span>') +
-    '<span class="chip ' + (x.auto ? 'auto' : 'concept') + '">' + esc(x.status) + '</span>' + (x.date ? '<span class="chip">' + fmtDate(x.date) + '</span>' : '');
+    '<span class="chip s-' + x.status + '">' + esc(STATUS[x.status] || x.status) + '</span>' + (x.auto ? '<span class="chip auto">auto</span>' : '') + (x.date ? '<span class="chip">' + fmtDate(x.date) + '</span>' : '') +
+    (x.publish?.permalink ? '<a class="chip" href="' + esc(x.publish.permalink) + '" target="_blank" rel="noopener">bekijk op Instagram</a>' : '');
 }
 
 function captionBlock(x) {
@@ -392,6 +449,10 @@ function openItem(id) {
   const x = byId[id]; if (!x) return;
   const body = $('#modalBody'); body.innerHTML = '';
   body.append(x.type === 'reel' ? reelCard(x, true) : postCard(x, true));
+  const acts = document.createElement('div'); acts.className = 'actions'; acts.style.position = 'static';
+  acts.innerHTML = '<button class="btn primary" data-one="approve">Goedkeuren</button><button class="btn" data-one="reject">Afwijzen…</button><button class="btn" data-one="regenerate">Opnieuw maken</button>';
+  acts.querySelectorAll('[data-one]').forEach((b) => (b.onclick = () => act(b.dataset.one, [id])));
+  body.prepend(acts);
   if (x.story) { const s = document.createElement('details'); s.innerHTML = '<summary>Story van deze dag</summary><img src="' + x.story + '" style="width:220px;border-radius:12px;margin-top:8px" alt="">'; body.append(s); }
   $('#modal').classList.add('open');
 }
@@ -418,12 +479,61 @@ function calendar() {
   for (const d of days) {
     const x = byId[d.id];
     const img = x.type === 'reel' ? x.cover : x.slides[0];
-    h += '<button class="day' + (d.source === 'auto' ? ' auto' : '') + '" data-open="' + d.id + '"><span class="d"><span>' + fmtDate(d.date) + '</span><span>' + d.id + '</span></span><img loading="lazy" src="' + img + '" alt=""><span class="t">' + esc(d.title) + '</span><span>' + (d.kind === 'reel' ? '<span class="chip isreel">Reel</span>' : '') + '<span class="chip ' + (d.source === 'auto' ? 'auto' : 'concept') + '">' + (d.source === 'auto' ? 'auto' : 'concept') + '</span>' + (d.story ? '<span class="chip">+ Story</span>' : '') + '</span></button>';
+    h += '<button class="day' + (d.source === 'auto' ? ' auto' : '') + '" data-open="' + d.id + '"><span class="d"><span>' + fmtDate(d.date) + '</span><span>' + d.id + '</span></span><img loading="lazy" src="' + img + '" alt=""><span class="t">' + esc(d.title) + '</span><span>' + (d.kind === 'reel' ? '<span class="chip isreel">Reel</span>' : '') + '<span class="chip s-' + x.status + '">' + esc(STATUS[x.status] || x.status) + '</span>' + (d.story ? '<span class="chip">+ Story</span>' : '') + '</span></button>';
   }
   $('#cal').innerHTML = h;
   $('#calList').innerHTML = '<tr><th>Datum</th><th>Item</th><th>Soort</th><th>Pijler</th><th>Onderwerp</th><th>Status</th></tr>' +
-    days.map((d) => '<tr><td>' + d.date + '</td><td><a href="#" data-open="' + d.id + '">' + d.id + '</a></td><td>' + (d.kind === 'reel' ? 'Reel' : d.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (d.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[d.pillar] || d.pillar) + '</td><td>' + esc(d.title) + '</td><td>' + esc(d.status) + '</td></tr>').join('');
+    days.map((d) => '<tr><td>' + d.date + '</td><td><a href="#" data-open="' + d.id + '">' + d.id + '</a></td><td>' + (d.kind === 'reel' ? 'Reel' : d.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (d.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[d.pillar] || d.pillar) + '</td><td>' + esc(d.title) + '</td><td>' + esc(STATUS[byId[d.id].status] || '') + '</td></tr>').join('');
 }
+
+// Beheer
+const sel = new Set();
+let filter = 'open';
+function issueUrl(cmds, title) {
+  return 'https://github.com/' + DATA.repo + '/issues/new?title=' + encodeURIComponent('Social review: ' + title) + '&body=' + encodeURIComponent(cmds + '\n\n<!-- Verwerkt door .github/workflows/social-review.yml. Alleen issues van de eigenaar tellen. -->');
+}
+function act(kind, ids) {
+  let cmds = '';
+  if (kind === 'approve') cmds = '/approve ' + ids.join(' ');
+  if (kind === 'regenerate') cmds = '/regenerate ' + ids.join(' ');
+  if (kind === 'reject') { const why = prompt('Reden van afwijzen (optioneel, helpt de generator):', ''); if (why === null) return; cmds = ids.map((i) => '/reject ' + i + (why ? ' ' + why : '')).join('\n'); }
+  if (kind === 'until') { const d = $('#untilDate').value; if (!d) return alert('Kies eerst een datum.'); cmds = '/approve until ' + d; }
+  if (kind === 'stop') cmds = '/stop';
+  if (kind === 'resume') cmds = '/resume';
+  if (!cmds) return;
+  const title = kind === 'until' ? 'alles t/m ' + $('#untilDate').value : kind === 'stop' || kind === 'resume' ? kind : kind + ' ' + ids.length + ' item(s)';
+  window.open(issueUrl(cmds, title), '_blank', 'noopener');
+}
+function admin() {
+  const q = DATA.queue;
+  const count = (s) => q.filter((i) => i.status === s).length;
+  const today = new Date().toISOString().slice(0, 10);
+  const approvedAhead = q.filter((i) => i.status === 'approved' && i.date >= today).length;
+  $('#adminStats').innerHTML = [['pending', 'wachten op besluit'], ['approved', 'goedgekeurd'], ['published', 'gepubliceerd'], ['rejected', 'afgewezen'], ['failed', 'mislukt']]
+    .map(([s, l]) => '<div class="st"><b>' + count(s) + '</b><span>' + l + '</span></div>').join('') +
+    '<div class="st"><b>' + approvedAhead + '</b><span>dagen goedgekeurde voorraad</span></div>' +
+    '<div class="st"><b>' + (DATA.control.stopped ? 'AAN' : 'uit') + '</b><span>noodstop</span></div>';
+  const F = { open: (i) => i.status === 'pending', approved: (i) => i.status === 'approved', published: (i) => i.status === 'published', problems: (i) => ['failed', 'rejected'].includes(i.status), all: () => true };
+  const L = { open: 'Open', approved: 'Goedgekeurd', published: 'Gepubliceerd', problems: 'Afgewezen / mislukt', all: 'Alles' };
+  $('#adminFilters').innerHTML = Object.keys(F).map((k) => '<button data-f="' + k + '" class="' + (k === filter ? 'on' : '') + '">' + L[k] + '</button>').join('');
+  $('#adminFilters').querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { filter = b.dataset.f; admin(); }));
+  const rows = q.filter(F[filter]).sort((a, b) => a.date.localeCompare(b.date));
+  $('#adminList').innerHTML = '<tr><th><input type="checkbox" id="selAll"></th><th></th><th>Datum</th><th>Item</th><th>Soort</th><th>Pijler</th><th>Onderwerp</th><th>Status</th></tr>' +
+    rows.map((i) => { const x = byId[i.id] || {}; const img = x.type === 'reel' ? x.cover : x.slides?.[0];
+      return '<tr><td><input type="checkbox" data-sel="' + i.id + '"' + (sel.has(i.id) ? ' checked' : '') + '></td><td>' + (img ? '<img loading="lazy" src="' + img + '" alt="">' : '') + '</td><td>' + i.date + ' ' + esc(i.time || '') + '</td><td><a href="#" data-open="' + i.id + '">' + i.id + '</a></td><td>' + (i.kind === 'reel' ? 'Reel' : i.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (i.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[x.pillar] || x.pillar || '') + '</td><td>' + esc(x.title || (x.caption || '').split('\n')[0]) + '</td><td><span class="chip s-' + i.status + '">' + esc(STATUS[i.status] || i.status) + '</span>' + (i.last?.note && i.status === 'rejected' ? '<br><small>' + esc(i.last.note) + '</small>' : '') + '</td></tr>'; }).join('');
+  $('#adminList').querySelectorAll('[data-sel]').forEach((c) => (c.onchange = () => { c.checked ? sel.add(c.dataset.sel) : sel.delete(c.dataset.sel); upd(); }));
+  $('#selAll').onchange = (e) => { rows.forEach((i) => (e.target.checked ? sel.add(i.id) : sel.delete(i.id))); admin(); };
+  const errs = q.filter((i) => i.status === 'failed' || (i.errors || []).length);
+  $('#adminErrors').innerHTML = errs.length ? errs.map((i) => '<div class="err"><b>' + i.id + ' (' + i.date + ')</b>: ' + esc((i.errors || []).map((e) => e.at + ' ' + e.message).join(' · ') || 'mislukt') + '</div>').join('') : '';
+  const ins = DATA.insights;
+  $('#adminInsights').innerHTML = ins ? '<div class="stats">' + Object.entries(ins.account || {}).map(([k, v]) => '<div class="st"><b>' + esc(v) + '</b><span>' + esc(k) + '</span></div>').join('') + '</div><p class="lead">Bijgewerkt: ' + esc(ins.updated) + '. Volledig weekrapport: <code>social-media/rapporten/</code>.</p>'
+    : '<p class="lead">Nog geen statistieken: die verschijnen hier zodra de Instagram-koppeling actief is en de workflow <code>social-insights</code> heeft gedraaid.</p>';
+  upd();
+}
+function upd() { document.querySelectorAll('[data-act=approve],[data-act=reject],[data-act=regenerate]').forEach((b) => (b.disabled = !sel.size)); $('[data-act=approve]').textContent = 'Goedkeuren' + (sel.size ? ' (' + sel.size + ')' : ''); }
+document.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => act(b.dataset.act, [...sel])));
+if (DATA.control.stopped) $('#pubBadge').textContent = 'Noodstop actief';
+admin();
 
 // Opbouw
 phone();
@@ -440,6 +550,8 @@ document.querySelectorAll('main section').forEach((s) => io.observe(s));
 }
 
 const data = collect();
+for (const x of [...data.posts, ...data.reels, ...data.planned]) data.fix(x);
+delete data.fix;
 const file = join(PREVIEW, EMBED ? 'sameday-preview.html' : 'index.html');
 writeFileSync(file, html(data));
 console.log(`${relative(SM_DIR, file)}: ${data.posts.length} posts, ${data.posts.filter((p) => p.story).length} stories, ${data.reels.length} reels, ${data.calendar.length} kalenderdagen, ${(readFileSync(file).length / 1048576).toFixed(1)} MB`);

@@ -1,0 +1,92 @@
+// Test van de publicatielogica zonder netwerk: nep-API en nep-hosting.
+// node --test 'social-media/tests/*.test.mjs'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { copyFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SM = join(fileURLToPath(import.meta.url), '../..');
+const dir = mkdtempSync(join(tmpdir(), 'smq-'));
+copyFileSync(join(SM, 'content/queue.json'), join(dir, 'queue.json'));
+process.env.SM_STATE_DIR = dir;
+const { applyCommands, loadQueue } = await import('../generator/queue.mjs');
+const { run } = await import('../generator/publish.mjs');
+
+function fakes({ failOn = null } = {}) {
+  const calls = [];
+  let n = 0;
+  const client = {
+    calls,
+    async call(method, path, params = {}) {
+      calls.push([method, path, params]);
+      if (failOn && path.includes(failOn)) throw new Error('nep-fout');
+      if (path === '/me/content_publishing_limit') return { data: [{ quota_usage: 0, config: { quota_total: 50 } }] };
+      if (path === '/me/media' && method === 'GET') return { data: [] };
+      if (path === '/me/media') return { id: `c${++n}` };
+      if (path === '/me/media_publish') return { id: `m${++n}` };
+      if (method === 'GET') return { permalink: `https://instagram.example/p/${n}`, timestamp: '2026-12-10T15:00:00Z' };
+      return {};
+    },
+    async waitReady() {},
+  };
+  const host = { put: async (f, name) => `https://media.example/${name}`, remove: async () => {} };
+  return { client, host };
+}
+const P01 = () => loadQueue().items.P01;
+
+test('droge run zonder PUBLISHING_ENABLED: niets verstuurd', async () => {
+  applyCommands('/approve P01', 'test');
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: {}, client, host, log: () => {} });
+  assert.equal(r.dryRun, true);
+  assert.equal(client.calls.length, 0);
+  assert.equal(P01().status, 'approved');
+});
+
+test('noodstop blokkeert publiceren', async () => {
+  applyCommands('/stop', 'test');
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.equal(r.dryRun, true);
+  assert.equal(client.calls.length, 0);
+  applyCommands('/resume', 'test');
+});
+
+test('niet goedgekeurd of nog niet aan de beurt: niets', async () => {
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T14:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.deepEqual(r.published, []);
+  assert.equal(client.calls.length, 0);
+});
+
+test('carrousel publiceren, en een tweede run publiceert niet opnieuw', async () => {
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.deepEqual(r.published, ['P01']);
+  assert.equal(P01().status, 'published');
+  assert.ok(P01().publish.permalink);
+  assert.ok(client.calls.some(([, , p]) => p.media_type === 'CAROUSEL'));
+  const again = fakes();
+  const r2 = await run({ live: true, now: new Date('2026-12-10T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, ...again, log: () => {} });
+  assert.deepEqual(r2.published, []);
+  assert.equal(again.client.calls.filter(([m, p]) => p === '/me/media_publish').length, 0);
+});
+
+test('fout wordt vastgelegd als failed en niet automatisch herhaald', async () => {
+  applyCommands('/approve R2', 'test');
+  const { client, host } = fakes({ failOn: 'media_publish' });
+  await run({ live: true, now: new Date('2026-12-11T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  const r2 = loadQueue().items.R2;
+  assert.equal(r2.status, 'failed');
+  assert.match(r2.errors.at(-1).message, /nep-fout/);
+  const again = fakes();
+  await run({ live: true, now: new Date('2026-12-11T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, ...again, log: () => {} });
+  assert.equal(again.client.calls.length, 0);
+});
+
+test('alleen commando’s, geen andere tekst; onbekende id wordt gemeld', () => {
+  const rep = applyCommands('hallo\n/approve ZZZ\nrm -rf /', 'test');
+  assert.deepEqual(rep, ['ZZZ: onbekend, niets gedaan']);
+});

@@ -1,7 +1,7 @@
 # Drie Reel-concepten
 
-> Data en scènes: `content/reels.json`. Storyboards en stille previewvideo's: `output/reels/R*/`.
-> Status: **concept**, ter goedkeuring. Muziek kiest de eigenaar bij publicatie uit de Instagram-audiobibliotheek (licentie van Instagram, geen losse muziekbestanden in de repository).
+> Data en scènes: `content/reels.json` (uitgewerkt) en `content/planned.json` (automatisch). Video's: `output/reels/R*/R*.mp4` en `output/planned/A*/`.
+> Status in `content/queue.json`. Muziek: alleen met aantoonbare commerciële rechten; zie `strategie/AUTOMATISERING.md` §7.
 
 Alle drie zijn **puur typografisch en met de Brand Kit gemaakt**: geen mensen, geen kinderen in beeld, geen antwoorden. Daardoor zijn ze 100% in huisstijl, onbeperkt te herhalen en zonder privacyvragen.
 
@@ -50,6 +50,14 @@ Alle drie zijn **puur typografisch en met de Brand Kit gemaakt**: geen mensen, g
 
 ## Productie
 
-- `node social-media/generator/render.mjs reels` maakt per Reel: losse frames (1080×1920), een storyboard en een stille mp4-preview met overgangen.
-- **Volgende stap (fase 2):** echte animatie (woorden die verschijnen, stoelen die rond de tafel oplichten) door de HTML-sjablonen met CSS-animaties op te nemen met Playwright en met ffmpeg muziekvrij te exporteren. Muziek blijft een keuze bij publicatie.
-- **Veilige zones:** bovenaan en onderaan 250 px vrij voor de Instagram-interface; de tekst staat in het midden.
+- `node social-media/generator/render.mjs reels` maakt per Reel een **geanimeerde mp4**: 1080×1920, 30 fps, H.264 met een stil AAC-spoor. Daarnaast losse kernframes en een storyboard.
+- **Hoe:** `generator/reelfx.mjs` zet alle scènes op één HTML-pagina met CSS-animaties. Playwright zet de animaties stil en fotografeert ze beeld voor beeld; ffmpeg codeert het resultaat.
+- **Animaties:** tekst woord voor woord, pop, stempel, tekenen (doodles), van links en rechts invliegen, een aftelbalk bij dilemma's en een zacht deinende tafel.
+- **Overgangen** wisselen per scène: vervagen, omhoog schuiven, opzij schuiven, vegen, zoom en cirkel. Doorlopende vervolgvragen hebben een harde overgang.
+- **Achtergronden** wisselen per scène uit de huiskleuren.
+- **Opbouw:**
+  - openingszin direct in beeld (eerste seconde);
+  - de kern;
+  - een eindscherm met het volledige logo, een oproep ("Follow for a question a day.") en "Save this one for dinner."
+- **Veilige zone:** de tekst blijft binnen 84 px van de bovenkant, 150 px van de onderkant en 44 px van de rechterkant (logische maten, 360×640). Daarbuiten zit de Instagram-interface.
+- **Scènetypes:** `hook`, `title`, `question` (lay-outs `plain`, `card`, `center` en `low`), `dilemma`, `followup`, `table`, `year` en `end`.

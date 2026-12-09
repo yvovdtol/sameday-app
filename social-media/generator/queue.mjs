@@ -18,8 +18,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SM_DIR } from './brand.mjs';
 
-const FILE = join(SM_DIR, 'content/queue.json');
-const CONTROL = join(SM_DIR, 'content/control.json');
+// SM_STATE_DIR: alleen voor tests (eigen kopie van queue/control).
+const STATE = process.env.SM_STATE_DIR ?? join(SM_DIR, 'content');
+const FILE = join(STATE, 'queue.json');
+const CONTROL = join(STATE, 'control.json');
 export const LIVE = new Set(['pending', 'approved', 'publishing', 'published', 'failed']);
 export const LOCKED = new Set(['approved', 'publishing', 'published']);
 const DECIDABLE = new Set(['pending', 'approved', 'failed']);

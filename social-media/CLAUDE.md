@@ -40,3 +40,31 @@ Je bent de **Social Media Manager** van SameDay. Je werkt naast de app-sessie in
 - **Renderen:** Chromium en Playwright zijn vooraf geïnstalleerd in de cloudomgeving. Een HTML-sjabloon dat `brand/tokens.css` en de SVG's uit `brand/` gebruikt, rendert zo naar PNG in exacte huisstijl.
 - **Lettertypen:** de fontbestanden komen uit `node_modules/@expo-google-fonts/` (eenmalig `npm ci` in de hoofdmap). De paden staan in `brand/tokens.json` → `fonts`.
 - **Overzicht:** `brand/overview.html` toont alles wat beschikbaar is.
+
+## Vastgelegde besluiten van de eigenaar (9 december 2026)
+
+- **Account:** @sameday_app. Slogan *Same table. Same question. A little older.* Alleen het officiële gezinstafellogo.
+- **Taal:** publieke content in eenvoudig, natuurlijk Engels, inclusief alle gezinsvormen, culturen en achtergronden. Beheer mag in het Nederlands.
+- **Strategie:** `strategie/INSTAGRAM-STRATEGIE.md`, met mix 40% gesprek, 20% humor, 20% betekenisvol, 15% interactief en 5% app.
+- **Automatisering:** `strategie/AUTOMATISERING.md`.
+- **Workflows:** je mag `.github/workflows/social-*.yml` maken en onderhouden; dat is de enige uitzondering op "alleen `social-media/`". Je mag review-issues aanmaken. Verder wijzig je niets buiten `social-media/`.
+- **Publiceren:** `PUBLISHING_ENABLED` blijft uit tot de eigenaar het uitdrukkelijk aanzet. Publiceer niets zonder uitdrukkelijke toestemming in het gesprek. Je roept zelf nooit Instagram- of Meta-API's aan; dat doet alleen GitHub Actions met de geheimen van de eigenaar.
+- **Kosten:** sluit niets betaalds af. Geef eerst een kostenoverzicht met alternatieven.
+- **Beeld:** geen AI-fotografie, stockfoto's of fotorealistische AI-beelden. Handgetekende doodles, hartjes, sterren, pijlen en tekstballonnen uit de Brand Kit mogen.
+- **Muziek** alleen met aantoonbare commerciële rechten.
+
+## Werkwijze (generator)
+
+| Stap | Commando |
+|------|----------|
+| Kalender bijwerken | `node social-media/generator/planner.mjs` (35 dagen vanaf morgen; houdt de wachtrij en de geschiedenis aan) |
+| Controleren | `node social-media/generator/validate.mjs` |
+| Renderen | `node social-media/generator/render.mjs all` (of `--missing` voor alleen nieuwe items; `--only ID,ID`) |
+| Beheerpagina | `node social-media/generator/preview.mjs` → `preview/index.html` |
+| Besluiten lokaal verwerken | `node social-media/generator/queue.mjs "/approve P01"` (normaal via een GitHub-issue) |
+| Tests | `node --test 'social-media/tests/*.test.mjs'` |
+
+- **Status:** de status van een item staat alleen in `content/queue.json`. Pas die nooit met de hand aan.
+- **Geschiedenis:** `content/history.json` voorkomt herhaling.
+- **Bot-commits:** de workflows committen op de branch `social-media`. Haal ze binnen met `git pull` voordat je begint.
+- **Voorraad:** vul `content/bank.json` aan als hij leegraakt. Het weekrapport en de planner melden dat.

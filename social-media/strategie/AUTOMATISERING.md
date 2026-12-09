@@ -1,185 +1,200 @@
-# Voorstel: volledig geautomatiseerde contentworkflow
+# Automatisering: van idee tot gepubliceerde post
 
-> Status: **voorstel, ter goedkeuring**. Er is niets gekoppeld aan Instagram of Meta, en er wordt niets gepubliceerd.
-> Stand: 9 december 2026. Gebaseerd op de officiële documentatie van Meta (bronnen onderaan). Meta past limieten en namen geregeld aan: de punten met *(controleren)* verifieer ik tijdens de bouw opnieuw in de live documentatie.
+> Stand: 9 december 2026. Dit document beschrijft wat gebouwd is, wat nog getest moet worden (⚠) en wat jij moet doen.
+> **Publiceren staat uit** (`PUBLISHING_ENABLED` is niet `true`). Er wordt niets gepubliceerd zonder jouw uitdrukkelijke toestemming.
 
 ## 1. Samenvatting
 
-- **Koppeling:** de officiële **Instagram API with Instagram Login** (Business Login for Instagram). Gratis, werkt zonder Facebook-pagina, en voor je eigen account is **geen App Review** nodig (Standard Access).
-- **Kosten:** **geen extra maandabonnement.** De Meta-API is gratis. Inplannen en publiceren gebeuren met GitHub Actions binnen het gratis tegoed, en het genereren met een geplande Claude-taak binnen je bestaande Claude-abonnement.
-- **Workflow:**
-  1. Elke dag maakt het systeem automatisch nieuwe content voor over drie dagen.
-  2. Het controleert die content.
-  3. Jij krijgt een melding met de preview.
-  4. Zonder bezwaar wordt de post op het geplande tijdstip gepubliceerd.
-- **Veiligheid:** de goedkeuring kan in twee standen:
-  - **handmatig:** niets gaat live zonder jouw "approve";
-  - **automatisch met vetovenster:** de post gaat live tenzij jij binnen 48 uur bezwaar maakt.
-  - We beginnen met de handmatige stand. Een noodstop zet alles direct uit.
+| Stap | Wat | Waar | Status |
+|------|-----|------|--------|
+| 1. Genereren | Kalender ≥ 35 dagen vooruit, mix 40/20/20/15/5, bijzondere momenten, geen herhaling | `generator/planner.mjs`, workflow `social-generate` (dagelijks 05:23 UTC) | ✅ gebouwd, lokaal getest |
+| 2. Brand Kit | Sync met de app-branch vóór elke run; vingerafdruk veranderd → alles opnieuw renderen | `sync-brand.sh`, `render.mjs --missing` | ✅ |
+| 3. Controles | Spelling- en toonregels, emoji, claims, ROADMAP-functies, letterlijke vragen, hashtags, logo, kleuren, variatie | `generator/validate.mjs`, `variety.mjs` | ✅ |
+| 4. Renderen | Posts, carrousels, Stories (9:16) en geanimeerde Reels (mp4, 30 fps) | `generator/render.mjs`, `reelfx.mjs` | ✅ |
+| 5. Teksten | Caption, hashtags (1–5), alt-tekst per item | planner | ✅ |
+| 6. Beoordelen | Beheerpagina: goedkeuren, afwijzen, opnieuw maken, ook in bulk; via een GitHub-issue | `preview/index.html`, workflow `social-review` | ✅ gebouwd, ⚠ werkt pas na samenvoegen in `main` |
+| 7. Publiceren | Alleen goedgekeurd, op datum en tijd, zonder dubbele posts, met noodstop | `generator/publish.mjs`, workflow `social-publish` (15:07 UTC) | ✅ gebouwd, getest met nep-API; ⚠ echte test nodig |
+| 8. Resultaat | Media-ID, link, fouten per item | `content/queue.json` | ✅ |
+| 9. Statistieken | Volgers en per post de officiële metrics | `generator/insights.mjs collect`, workflow `social-insights` | ✅ gebouwd, ⚠ metricnamen testen |
+| 10. Weekrapport | Groei, bereik, bewaren, delen, Reels, beste formats en tijden, verbeterpunten | `insights.mjs report` → `rapporten/` | ✅ gebouwd |
 
-## 2. Welke Instagram-koppeling?
-
-| Optie | Kosten | Wat je nodig hebt | Geschikt? |
-|-------|--------|-------------------|-----------|
-| **Instagram API with Instagram Login** | Gratis | Professioneel Instagram-account (Business of Creator) en een Meta-app. Geen Facebook-pagina. | **Ja, aanbevolen.** Publiceren (foto, carrousel, Reel, Story), inzichten en reacties. Kan geen advertenties of tags. |
-| Instagram API with Facebook Login | Gratis | Daarnaast een Facebook-pagina die aan het Instagram-account gekoppeld is | Kan, maar is onnodig ingewikkeld voor ons |
-| Meta Business Suite (handmatig inplannen) | Gratis | Alleen een account | Goed als tijdelijke stap, maar niet automatisch |
-| Externe planners (Buffer, Later e.d.) | Maandabonnement | Extra account bij een derde partij | Nee: kost geld en zet data bij een derde |
-| Instagram Basic Display API | – | – | Bestaat niet meer (gestopt december 2024) |
-
-**Wat de aanbevolen API kan, en wat dat voor SameDay betekent:**
-
-| Onderdeel | Feit volgens Meta | Gevolg voor ons |
-|-----------|-------------------|-----------------|
-| Host en rechten | `graph.instagram.com`, rechten `instagram_business_basic`, `instagram_business_content_publish`, en voor analyse `instagram_business_manage_insights` | Precies wat we nodig hebben; geen rechten voor berichten of advertenties aanvragen |
-| Toegang | Standard Access volstaat als de app alleen je eigen account bedient; geen App Review of bedrijfsverificatie nodig | Geen wachttijd bij Meta |
-| Publicatielimiet | 50 posts per 24 uur volgens de referentie, 100 volgens de gids; een carrousel telt als één *(controleren)* | Wij publiceren 1–2 per dag: ruim binnen de limiet. De publisher vraagt de limiet vooraf op (`content_publishing_limit`) |
-| Beeldformaat | Alleen **JPEG**, maximaal 8 MB, verhouding tussen 4:5 en 1,91:1 | Onze posts zijn 1080×1350 (4:5): past. De generator exporteert JPEG naast PNG |
-| Carrousel | Maximaal 10 items; alle slides worden bijgesneden naar de verhouding van de eerste | Onze carrousels hebben 2–7 slides, allemaal 4:5 |
-| Media-URL | Media moeten op een **openbare URL** staan; Instagram haalt ze zelf op | Zie hoofdstuk 4: tijdelijke, gratis hosting |
-| Stories | Publiceren kan (`media_type=STORIES`), maar **zonder stickers** (geen poll, link of locatie) | Stories gaan automatisch; een poll voeg je zo nodig zelf toe in de app |
-| Reels | Publiceren kan (`media_type=REELS`, `video_url`). De muziekbibliotheek van Instagram is via de API niet beschikbaar *(controleren)* | Kies per Reel: automatisch met rechtenvrije muziek die we zelf toevoegen, of zelf plaatsen met muziek uit de app |
-| Inplannen | De API publiceert direct; inplannen doe je zelf | GitHub Actions publiceert op het geplande tijdstip |
-| Toegangstoken | Long-lived token, 60 dagen geldig, te verlengen met `refresh_access_token` (na 24 uur, vóór het verloopt) | Een wekelijkse taak verlengt het token automatisch |
-| Inzichten | Per post o.a. `views`, `reach`, `saved`, `shares`, `likes`, `comments`, `total_interactions`. `impressions` en `plays` zijn afgeschaft; Story-cijfers zijn maar 24 uur beschikbaar | We meten wat de strategie belangrijk vindt: bewaren en delen per bereik. Story-cijfers halen we binnen 24 uur op |
-
-## 3. De workflow, dag voor dag
+## 2. Wie doet wat
 
 ```
- 06:00 UTC  GENEREREN   (geplande Claude-taak, binnen je Claude-abonnement)
-            ├─ werksessie.sh: Brand Kit en documentatie synchroniseren met de app-branch
-            ├─ planner.mjs: kiest de content voor D+3 (weekritme, geen herhaling, feestdagen)
-            ├─ schrijft originele captions in de toon van de merkstrategie
-            ├─ render.mjs: beelden (PNG + JPEG), Stories, Reels (mp4)
-            └─ commit op branch social-media, status "pending-review"
-
- 06:15 UTC  CONTROLEREN  (automatisch, zelfde taak)
-            ├─ validate.mjs: merk-, inhouds- en claimregels (blokkeert bij fouten)
-            ├─ tweede, onafhankelijke controle van tekst en beeld door Claude met een checklist
-            │   (toon, geen gezinsgegevens, alleen ✅-functies, geen claims, beeld leesbaar)
-            └─ bij twijfel: status "needs-human", nooit automatisch door
-
- 06:30 UTC  MELDEN
-            └─ één GitHub-issue per dag ("Review 2026-12-20") met beelden, caption en hashtags;
-               je krijgt een melding in de GitHub-app op je telefoon
-
- overdag    GOEDKEUREN   (jij, in de GitHub-app, één reactie)
-            ├─ /approve          → status "approved"
-            ├─ /reject <reden>   → status "rejected", de planner kiest iets anders
-            └─ /edit <tekst>     → nieuwe caption, opnieuw gecontroleerd
-            Stand "vetovenster": zonder reactie binnen 48 uur wordt het item vanzelf "approved"
-
- 15:00 UTC  PUBLICEREN   (GitHub Actions, gratis tegoed)
-            ├─ alleen items met status "approved" en de datum van vandaag
-            ├─ JPEG/mp4 tijdelijk op een openbare URL zetten
-            ├─ container maken → wachten tot hij klaar is → media_publish
-            ├─ media-id en tijd terugschrijven, status "published"
-            └─ tijdelijke bestanden weer verwijderen
-
- dagelijks  METEN
-            ├─ inzichten van de afgelopen posts ophalen → analytics/<maand>.json
-            └─ maandag: weekrapport + voorstel om pijlers en tijdstip bij te sturen
+            ┌───────────── jij (eigenaar) ─────────────┐
+            │ beheerpagina → GitHub-issue met /approve │
+            └──────────────────────┬───────────────────┘
+                                   ▼
+social-generate (dagelijks) → social-review (bij elk issue) → social-publish (15:07 UTC) → social-insights (dagelijks, rapport op maandag)
+   plannen, renderen              status in queue.json          alleen 'approved' +           cijfers in insights.json
+   (geen AI, geen publicatie)                                    PUBLISHING_ENABLED +          rapporten/JJJJ-Www.md
+                                                                 noodstop uit
+Claude (Social Media Manager): nieuwe teksten voor de voorraad, beoordeling van concepten, strategie, verzoeken.
 ```
 
-## 4. Techniek, zonder abonnementskosten
+- **De Social Media Manager-sessie** roept zelf nooit Instagram, Meta, Supabase of Expo aan en kent geen geheimen.
+- **Alleen GitHub Actions** praat met Instagram, met de geheimen die jij in GitHub zet.
+- Alle bestanden van de workflows staan in `.github/workflows/social-*.yml` (eigendom van de Social Media Manager, zie verzoek `verzoeken/2026-12-09-workflows.md`).
 
-| Onderdeel | Keuze | Kosten |
-|-----------|-------|--------|
-| Content maken en controleren | Geplande Claude Code-taak (dagelijks), werkt in deze repository op branch `social-media` | Binnen je bestaande Claude-abonnement |
-| Inplannen en publiceren | GitHub Actions-workflow met een tijdschema, in jouw repository | Gratis tegoed (± 150 van de 2.000 minuten per maand) |
-| Openbare media-URL | Een aparte, **openbare** GitHub-repository `sameday-media` met alleen het bestand dat op dat moment gepubliceerd wordt, en dat daarna weer wordt verwijderd | Gratis |
-| Goedkeuren | GitHub-issues en reacties (ook in de mobiele GitHub-app) | Gratis |
-| Geheimen | GitHub Actions-secrets: `IG_ACCESS_TOKEN`, `IG_USER_ID`. Alleen jij beheert ze | Gratis |
-| Noodstop | Repository-variabele `PUBLISHING_ENABLED` (standaard `false`) | – |
+## 3. Claude en automatische generatie: wat kan met je abonnement?
 
-**Waarom geen Supabase of eigen server:** de database van de app blijft gescheiden van marketing (privacy), en een server kost geld en onderhoud.
+Uitgezocht in de documentatie van Claude Code (code.claude.com, december 2026). Vier onderdelen apart:
 
-**Alternatief voor de media-URL:** een gratis bucket bij Cloudflare R2 (10 GB gratis). Dat vraagt een extra account; de openbare GitHub-repository niet.
+| Onderdeel | Heeft het AI nodig? | Hoe het nu draait | Kosten |
+|-----------|--------------------|-------------------|--------|
+| Genereren van posts uit de vragenbibliotheek en de voorraad | Nee: regelgebaseerd | GitHub Actions, dagelijks | Gratis (binnen de gratis Actions-minuten) |
+| Renderen (beeld, video) | Nee | GitHub Actions | Gratis |
+| Publiceren | Nee | GitHub Actions | Gratis |
+| Analyseren en weekrapport | Nee (vaste regels) | GitHub Actions | Gratis |
+| **Nieuwe teksten bedenken** (citaten, momenten, uitdagingen, keuzes, teasers), concepten kritisch beoordelen, strategie bijsturen | **Ja** | Claude | zie hieronder |
 
-## 5. Veiligheidsregels in het ontwerp
+**Opties voor het AI-deel:**
 
-1. **Geen publicatie zonder status `approved`.** Dat wordt gezet door jouw `/approve`, of in de stand "vetovenster" door het verlopen van 48 uur zonder bezwaar. De publisher controleert ook `approvedBy`.
-2. **Alleen jouw GitHub-account** kan goedkeuren; reacties van anderen worden genegeerd.
-3. **Noodstop:** `PUBLISHING_ENABLED=false` stopt alle publicaties direct, zonder codewijziging.
-4. **Dubbele controle:** eerst de vaste regels (`validate.mjs`), daarna een onafhankelijke inhoudelijke controle. Twijfel betekent nooit automatisch publiceren.
-5. **Geheimen** staan alleen in GitHub Actions. Ze staan nooit in de repository of in de chat, en nooit in de omgeving van de Social Media Manager.
-6. **Geen persoonlijke gegevens:** inzichten worden alleen als cijfers per post opgeslagen. Namen of reacties van volgers bewaren we niet.
-7. **Limieten:** maximaal 2 publicaties per dag; de publisher vraagt de limiet van Meta vooraf op.
-8. **Herleidbaar:** van elke publicatie staan media-id, tijdstip en goedkeurder in `content/`.
+| Optie | Hoe | Kosten | Beperkingen |
+|-------|-----|--------|-------------|
+| **A. Geplande Claude-taak op je abonnement** (aanbevolen om mee te starten) | Een *scheduled task / routine* in Claude Code op het web (claude.ai/code, of `/schedule`). Draait in de cloud, ook als je Claude niet opent. Bijvoorbeeld wekelijks: voorraad aanvullen, concepten nalopen, verzoeken schrijven. | Geen extra kosten; telt mee in je gewone gebruikslimiet van Pro/Max | Onderzoeksfase (*research preview*); minimaal elk uur; staat je limiet vol, dan wordt de run overgeslagen (of gaat hij van extra tegoed af als je dat hebt aangezet). Kan blijven hangen op een toestemmingsvraag. |
+| **B. Anthropic API-sleutel** | Een kleine stap in GitHub Actions roept de API aan | Ongeveer **$1 per maand** (Sonnet, ± 30 korte runs; met Batch ± $0,60). Minimale aankoop $5 tegoed | Apart betaalaccount op console.anthropic.com; sleutel als GitHub-geheim. **Niet zonder jouw toestemming.** |
+| C. Geen AI | Alleen de regelgebaseerde generator | Gratis | De voorraad eigen teksten raakt op (zie §4); daarna alleen vragenposts |
 
-## 6. Stappenplan voor jou: Instagram en Meta instellen
+- Een `claude setup-token`-token in GitHub Actions is technisch mogelijk, maar onbeheerd gebruik met een abonnement is in de voorwaarden niet uitdrukkelijk toegestaan. **Dat gebruik ik niet.**
+- **Mijn advies:** start met A (wekelijks, niet dagelijks, dus weinig verbruik) plus C als vangnet. Overweeg B pas als A te vaak wordt overgeslagen.
+- **Voorraad goedgekeurde content:** de beheerpagina toont hoeveel dagen vooruit goedgekeurd is. Streef naar minstens 14 dagen, dan maakt een overgeslagen Claude-run niets uit.
 
-Doe dit pas nadat je dit voorstel hebt goedgekeurd. Plak tokens of wachtwoorden **nooit in de chat**; je zet ze zelf rechtstreeks in GitHub.
+## 4. Voorraad en herhaling
 
-**A. Instagram-account (± 15 minuten, in de Instagram-app)**
-1. Maak een nieuw account aan met de gekozen naam, bijvoorbeeld `samedayquestion` (eerst controleren of die vrij is).
-2. Profielfoto: `brand/logo/png/instagram-profile-light.png`.
-3. Naam `SameDay`, bio zoals in de preview, geen link.
-4. Zet tweestapsverificatie aan: *Instellingen → Accountcentrum → Wachtwoord en beveiliging → Tweestapsverificatie*.
-5. Zet het account om naar een professioneel account: *Instellingen → Accounttype en tools → Overstappen naar professioneel account*.
-   - Kies **Bedrijf**. Creator kan ook, maar Bedrijf geeft de meeste inzichten.
-   - Kies een categorie zoals "App-pagina" of "Product/dienst".
-   - Koppelen aan een Facebook-pagina is **niet** nodig.
+- **Vragen:** 101 in de bibliotheek. De planner gebruikt er ± 25 per maand. Over ± 3 maanden zijn ze op; daarna dien ik via `verzoeken/` een verzoek in voor nieuwe vragen. Herhaling als format ("Same question, one year later") blijft daarna mogelijk.
+- **Eigen teksten** (`content/bank.json`): 10 citaten, 8 momenten, 6 uitdagingen, 6 keuzes, 4 app-teasers. Genoeg voor ± 6 weken; aanvullen met optie A.
+- **Geschiedenis** (`content/history.json`): elk gegenereerd item met vragen, teksten, hook, uiterlijk en status.
+  - Gebruikte vragen en teksten komen niet terug.
+  - Afgewezen en vervangen concepten worden nooit hergebruikt.
+  - Alleen verlopen voorstellen (nooit beoordeeld) komen terug in de voorraad.
 
-**B. Meta-ontwikkelaarsaccount en app (± 20 minuten, op developers.facebook.com)**
-1. Log in op developers.facebook.com en registreer je als ontwikkelaar (eenmalig: telefoonnummer en e-mail bevestigen).
-2. Ga naar *Mijn apps → App maken*:
-   - kies het gebruiksdoel voor Instagram, iets als "Berichten en content beheren op Instagram" (de naam verandert soms);
-   - noem de app `SameDay Publisher`;
-   - vraagt Meta om een bedrijfsportfolio, maak er dan een aan op naam van SameDay.
-3. Open in de app *Instagram → API-instellingen met Instagram-login* en kies bij "Toegangstokens genereren" **Account toevoegen**. Log in met het SameDay-Instagramaccount en sta de gevraagde rechten toe:
-   - basis;
-   - content publiceren;
-   - inzichten.
-4. Wordt het account niet geaccepteerd? Voeg het toe als **Instagram-tester**:
-   - in Meta: *App-rollen → Rollen → Instagram-testers*;
-   - accepteer de uitnodiging in Instagram via *Instellingen → Websitemachtigingen / Apps en websites → Uitnodigingen voor testers*.
-5. Laat de app in **ontwikkelmodus**. Voor je eigen account is geen App Review nodig. Vraagt Meta toch om de app live te zetten, dan is een privacybeleid-URL nodig: vraag het mij en ik bereid een voorstel voor (juridische controle door jou).
-6. Noteer de **Instagram-gebruikers-ID** die bij het account staat. Die is niet geheim.
+## 5. Goedkeuren
 
-**C. GitHub (± 10 minuten)**
-1. Maak een **openbare** repository `sameday-media` aan, leeg, voor tijdelijke media. Ik kan dat ook doen als je erom vraagt.
-2. Ga in `yvovdtol/sameday-app` naar *Settings → Secrets and variables → Actions*:
-   - **secret** `IG_ACCESS_TOKEN`: het token uit stap B3, rechtstreeks uit Meta geplakt;
-   - **secret** `IG_USER_ID`: de ID uit stap B6;
-   - **secret** `MEDIA_REPO_TOKEN`: een fine-grained token met alleen schrijfrechten op `sameday-media`;
-   - **variabele** `PUBLISHING_ENABLED` = `false`;
-   - **variabele** `APPROVAL_MODE` = `manual` (later eventueel `veto-48h`).
-3. Installeer de GitHub-app op je telefoon en zet meldingen aan voor deze repository.
+- **Nu:** handmatig, met bulk. Op de beheerpagina vink je items aan en kies je *Goedkeuren*, *Afwijzen…* of *Opnieuw maken*.
+  - Er opent een vooraf ingevuld GitHub-issue. Na *Submit new issue* verwerkt `social-review` het besluit en sluit het issue.
+  - Ook mogelijk: *Goedkeuren t/m datum* (`/approve until 2026-12-31`).
+- **Commando's:** `/approve P01 A261224`, `/approve all`, `/approve until JJJJ-MM-DD`, `/reject A261226 reden`, `/regenerate A261228`, `/stop`, `/resume`.
+- **Alleen jij:** issues of reacties van anderen worden genegeerd. De tekst wordt nooit als code uitgevoerd.
+- **Later** (alleen op jouw verzoek): een vetovenster van 48 uur (`APPROVAL_MODE=veto-48h`), of volledig automatisch. Pas na minstens vier weken zonder afgewezen items.
 
-**D. Zeggen dat het klaar is.** Daarna bouw en test ik:
-1. eerst in **droogmodus**: alles behalve de echte publicatie;
-2. dan één testpost die jij vooraf goedkeurt;
-3. pas daarna zet jij `PUBLISHING_ENABLED` op `true`.
+## 6. Instagram API: wat geverifieerd is en wat nog getest moet worden
 
-## 7. Wat ik bouw, en in welke volgorde
+De Meta-ontwikkelaarssite was vanuit deze omgeving niet bereikbaar. De feiten komen uit zoekresultaten van de officiële documentatie. Alles met ⚠ test ik in de droge run en de testpublicatie (fase 5).
 
-| Fase | Inhoud | Afhankelijk van |
-|------|--------|-----------------|
-| **1. Nu klaar** | Planner (30 dagen), generator, validatie, interactieve previewpagina | – |
-| **2. Dagelijkse generatie** | Geplande Claude-taak: synchroniseren, plannen, captions schrijven, renderen, controleren, review-issue maken; JPEG-export | Jouw akkoord op dit voorstel |
-| **3. Publiceren** | Publisher en tokenvernieuwing in GitHub Actions, droogmodus, testpost | Stappen A–C hierboven; workflowbestanden in `.github/workflows/` (buiten mijn map: via een verzoek aan de app-sessie of door jou) |
-| **4. Meten en bijsturen** | Dagelijkse inzichten, weekrapport, planner leert van bewaren en delen per pijler | Fase 3 |
-| **5. Vetovenster** | Automatisch publiceren zonder reactie na 48 uur | Na minstens 4 weken zonder afgekeurde items, en alleen op jouw verzoek |
+| Onderdeel | Volgens Meta | Status |
+|-----------|--------------|--------|
+| Koppeling | Instagram API with Instagram Login, host `graph.instagram.com`, geen Facebook-pagina nodig | bevestigd in meerdere bronnen |
+| Account | Professioneel account (Bedrijf of Creator) | bevestigd |
+| Rechten | `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights` | bevestigd |
+| Toegang | Standard Access voor je eigen account, geen App Review nodig | bevestigd; ⚠ Meta kan om een privacybeleid-URL vragen |
+| Posts | `POST /me/media` (image_url) → `POST /me/media_publish` | bevestigd |
+| Afbeeldingen | Alleen JPEG, ≤ 8 MB, 4:5 tot 1,91:1. De publisher zet PNG om naar JPEG. | bevestigd |
+| Alt-tekst | `alt_text` bij afbeeldingen | ⚠ testen (relatief nieuw) |
+| Carrousel | ≤ 10 items, `is_carousel_item`, daarna `media_type=CAROUSEL` | bevestigd |
+| Stories | `media_type=STORIES`, **geen stickers** (poll, vraag, slider) via de API | bevestigd; handmatige stap staat in `<id>-story.txt` |
+| Reels | `media_type=REELS`, `video_url`, MP4 H.264 + AAC. Onze Reels zijn 15–25 s, 1080×1920, 30 fps. | ⚠ `share_to_feed` en coverkeuze testen |
+| Muziek | De muziekbibliotheek van Instagram is via de API niet beschikbaar | ⚠ waarschijnlijk; zie §7 |
+| Inplannen | De API publiceert direct; het tijdstip regelt de workflow | bevestigd |
+| Limiet | 50 per 24 uur (referentie) of 100 (gids). De publisher vraagt `content_publishing_limit` op. | ⚠ verschil in bronnen |
+| Status container | `status_code`: FINISHED, IN_PROGRESS, ERROR, EXPIRED | bevestigd |
+| Token | Long-lived, 60 dagen; verlengen met `refresh_access_token` (`grant_type=ig_refresh_token`) als het minstens 24 uur oud is | bevestigd; workflow `social-token` op de 1e en 15e |
+| Inzichten | `views`, `reach`, `likes`, `comments`, `saved`, `shares`, `total_interactions`, Reels ook `ig_reels_avg_watch_time`. `impressions` en `plays` zijn vervallen. | ⚠ namen testen; onbekende metrics worden overgeslagen en gemeld |
+| Story-cijfers | Alleen 24 uur beschikbaar | bevestigd; nog niet opgehaald (fase 7) |
+| API-versie | `v23.0` (instelbaar via `IG_API_VERSION`) | ⚠ bij eerste test controleren |
 
-## 8. Beslissingen voor jou
+## 7. Reels en muziek
 
-1. Akkoord met de **Instagram API with Instagram Login** en deze opzet zonder abonnementen?
-2. Goedkeuring: starten met **handmatig** (`/approve`) en later eventueel het **vetovenster**?
-3. **Reels:** automatisch met rechtenvrije muziek, of zelf plaatsen met muziek uit de Instagram-app (aanbevolen voor bereik)?
-4. Mag de Social Media Manager review-issues aanmaken in de repository?
-5. `CLAUDE.md` zegt nu dat de Social Media Manager geen social-media-API's aanroept. In dit ontwerp blijft dat zo: alleen GitHub Actions met jouw geheimen praat met Meta. Akkoord?
+- **Opbouw van een Reel:**
+  - Sterke openingszin in de eerste seconde, tekst die woord voor woord binnenkomt, wisselende overgangen (vegen, schuiven, cirkel, zoom).
+  - Een eindscherm met logo en een oproep.
+  - Alles binnen de veilige zone: 84 px boven, 150 px onder en 44 px rechts (logisch, 360×640).
+- **Muziek:** de video's hebben een stil geluidsspoor. Muziek uit de Instagram-bibliotheek kan alleen via de Instagram-app. Twee keuzes per Reel:
+  1. **Automatisch zonder muziek** (of later met een eigen nummer waarvan we aantoonbaar de commerciële rechten hebben, bijvoorbeeld zelf gemaakt of met een licentie waar commercieel gebruik op social media expliciet in staat; licentiebewijs in `content/muziek/`).
+  2. **Handmatig:** de workflow publiceert de Reel niet. Jij plaatst hem in de app met muziek uit de Instagram-bibliotheek: download de mp4 van de beheerpagina en kies muziek. Let op: voor bedrijfsaccounts is die bibliotheek beperkt tot rechtenvrije nummers.
+- Voorlopig staan alle Reels op keuze 1. Markeer een Reel met `"manual": true` in `reels.json` als je hem zelf wilt plaatsen.
+
+## 8. Veiligheid
+
+| Risico | Maatregel |
+|--------|-----------|
+| Per ongeluk publiceren | Drie sloten: `PUBLISHING_ENABLED=true` (repovariabele), status `approved`, noodstop uit. Handmatig starten is standaard een droge run. |
+| Noodstop | Elk van deze drie werkt: `PUBLISHING_ENABLED` op `false`; een issue met `/stop`; in Actions de workflow `social-publish` uitschakelen. |
+| Dubbele publicatie | Status `publishing` en `containerId` worden vóór het publiceren opgeslagen. Na een afgebroken run zoekt de publisher eerst de post op Instagram op (zelfde caption). Eén workflow tegelijk (`concurrency`). `failed` wordt nooit automatisch herhaald. |
+| Mislukte publicatie | Status `failed` met de foutmelding in `queue.json`, zichtbaar op de beheerpagina. Opnieuw proberen: opnieuw goedkeuren (`/approve <id>`). |
+| Geheimen | Alleen als GitHub-geheimen: `IG_ACCESS_TOKEN`, `MEDIA_REPO_TOKEN`, `SECRETS_PAT`. Nooit in bestanden, logs of de chat. Het token wordt in logs gemaskeerd. |
+| Persoonlijke gegevens | Content bevat alleen bibliotheekvragen en algemene teksten; de validator blokkeert links en claims. Geen namen, antwoorden of foto's. |
+| Openbare media | Alleen goedgekeurde bestanden, en alleen tijdens het publiceren, in de openbare repository `sameday-media`. Ze worden direct daarna verwijderd. Tijdelijke bestanden (`tmp/`) worden opgeruimd. |
+| Onbevoegde besluiten | `social-review` verwerkt alleen issues en reacties van de repository-eigenaar. |
+| Brand Kit veranderd | `social-generate` synchroniseert elke dag. Bij een nieuwe vingerafdruk wordt alles opnieuw gerenderd; goedgekeurde items die nog niet zijn gepubliceerd, kun je dan opnieuw bekijken. |
+| Nieuwe app-functies | De Social Media Manager leest `docs/WIJZIGINGEN.md` bij elke werksessie. De validator kent alleen ✅-functies. |
+
+## 9. Stappenplan voor jou
+
+Plak tokens of wachtwoorden **nooit in de chat**: je zet ze zelf rechtstreeks in Meta of GitHub. Ik roep geen van deze diensten zelf aan.
+
+**A. Instagram (@sameday_app, ± 10 minuten, in de Instagram-app)**
+1. Profielfoto: `brand/logo/png/instagram-profile-light.png`. Naam `SameDay`, bio zoals op de beheerpagina, geen link.
+2. Zet tweestapsverificatie aan: *Instellingen → Accountcentrum → Wachtwoord en beveiliging*.
+3. Zet het account om naar **professioneel**: *Instellingen → Accounttype en tools*.
+   - Kies **Bedrijf**, met een categorie als "App-pagina".
+   - Een Facebook-pagina is niet nodig.
+
+**B. Meta-app (± 20 minuten, op developers.facebook.com)**
+1. Registreer je als ontwikkelaar en kies *Mijn apps → App maken*, met het gebruiksdoel voor Instagram (berichten en content beheren). Naam: `SameDay Publisher`.
+2. Ga naar *Instagram → API-instellingen met Instagram-login → Account toevoegen*.
+   - Log in met @sameday_app en sta deze rechten toe: basis, content publiceren en inzichten.
+   - Lukt dat niet? Voeg het account toe als **Instagram-tester** (*App-rollen*) en accepteer de uitnodiging in Instagram.
+3. Laat de app in **ontwikkelmodus**. App Review is niet nodig voor je eigen account.
+4. Genereer het **toegangstoken** en kopieer het rechtstreeks naar GitHub (stap C3). Niet in de chat.
+
+**C. GitHub (± 15 minuten)**
+1. **Workflows activeren:** maak een pull request van `social-media` naar `main` en voeg die samen.
+   - Geplande workflows en issue-workflows draaien alleen vanaf de standaardbranch.
+   - Wil je eerst alleen de workflows? Zeg het, dan zet ik ze op een aparte branch.
+2. **Mediarepository:**
+   - Maak een **openbare**, lege repository `sameday-media` aan. Ik mag dat op jouw verzoek ook doen.
+   - Zet GitHub Pages aan via *Settings → Pages → Deploy from branch → main*.
+3. **Geheimen en variabelen** in `yvovdtol/sameday-app` via *Settings → Secrets and variables → Actions*:
+
+   | Soort | Naam | Waarde |
+   |-------|------|--------|
+   | Secret | `IG_ACCESS_TOKEN` | het token uit B4 |
+   | Secret | `MEDIA_REPO_TOKEN` | een fine-grained token met alleen *Contents: Read and write* op `sameday-media` |
+   | Secret | `SECRETS_PAT` | een fine-grained token met alleen *Secrets: Read and write* op `sameday-app`, voor het automatisch verlengen van het Instagram-token |
+   | Variabele | `PUBLISHING_ENABLED` | `false` |
+   | Variabele | `MEDIA_REPO` | `yvovdtol/sameday-media` |
+   | Variabele | `MEDIA_BASE_URL` | `https://yvovdtol.github.io/sameday-media` |
+
+4. Zet in de GitHub-app op je telefoon meldingen aan voor deze repository.
+
+**D. Testen (fase 5, alleen met jouw toestemming in het gesprek)**
+1. Start in *Actions* handmatig `social-publish` zonder het vinkje *live*. Dat is een droge run: in het logboek staat wat er gepubliceerd zou worden.
+2. Jij keurt één testpost goed en zet `PUBLISHING_ENABLED` tijdelijk op `true`. Daarna start je `social-publish` met *live* aangevinkt. We controleren samen het resultaat en de ⚠-punten uit §6.
+3. Zet `PUBLISHING_ENABLED` terug op `false` tot je besluit om automatisch publiceren aan te zetten (fase 6).
+
+## 10. Fasen
+
+| Fase | Inhoud | Status |
+|------|--------|--------|
+| 1 | Visuele variatie: 22 templates, variatiemotor, geanimeerde Reels, Story-varianten | ✅ klaar |
+| 2 | Planner met mix, momenten en geschiedenis; wachtrij; beheerpagina met bulkgoedkeuring; review-workflow | ✅ klaar (workflow actief na samenvoegen) |
+| 3 | Publisher, tokenvernieuwing, statistieken, weekrapport; getest met nep-API | ✅ klaar; ⚠-punten open |
+| 4 | Instellingen bij Instagram, Meta en GitHub | **wacht op jou** (§9) |
+| 5 | Gecontroleerde testpublicatie | wacht op fase 4 en jouw toestemming |
+| 6 | Automatisch publiceren aanzetten (`PUBLISHING_ENABLED=true`) | jouw besluit |
+| 7 | Statistieken en optimalisatie (mix en tijden bijsturen op weekrapporten) | na de eerste weken |
 
 ## Bronnen
 
 - [Instagram Platform – overzicht](https://developers.facebook.com/documentation/instagram-platform/overview)
 - [Instagram API with Instagram Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login.md)
-- [Business Login for Instagram](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login)
-- [App Review voor de Instagram API](https://developers.facebook.com/documentation/instagram-platform/app-review)
 - [Content Publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
-- [IG User Media (parameters, formaten)](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)
+- [IG User Media](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)
 - [IG User Content Publishing Limit](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit)
-- [Stories publiceren via de Content Publishing API](https://developers.facebook.com/blog/post/2023/05/16/introducing-stories-publishing-to-the-content-publishing-api-on-instagram/)
+- [Stories via de Content Publishing API](https://developers.facebook.com/blog/post/2023/05/16/introducing-stories-publishing-to-the-content-publishing-api-on-instagram/)
 - [Refresh Access Token](https://developers.facebook.com/documentation/instagram-platform/reference/refresh_access_token)
 - [Instagram Media Insights](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights)
 - [Changelog Instagram Platform](https://developers.facebook.com/documentation/instagram-platform/changelog)
+- [Claude Code: scheduled tasks / routines](https://code.claude.com/docs/en/claude-code-on-the-web) en [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+- [Anthropic API-prijzen](https://www.anthropic.com/pricing)
