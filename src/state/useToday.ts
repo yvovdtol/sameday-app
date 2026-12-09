@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { activeMembers } from '@/domain/family';
 import {
   activeHoliday,
   isQuestionDay,
@@ -17,31 +18,37 @@ export function useToday() {
   const family = data.family;
 
   return useMemo(() => {
-    const members = family?.members ?? [];
-    const daily = questionForDay(today, family, data.settings, data.entries);
+    const members = activeMembers(family);
+    const daily = questionForDay(today, family, data.settings, data.entries, {
+      overrides: data.questionOverrides,
+      specialDays: data.specialDays,
+    });
     const entry = data.entries.find((e) => e.date === today);
+    const all = family?.members ?? [];
     const order = entry
       ? entry.speakingOrder
-          .map((id) => members.find((m) => m.id === id))
+          .map((id) => all.find((m) => m.id === id))
           .filter((m): m is NonNullable<typeof m> => !!m)
-      : speakingOrder(members, today);
+      : speakingOrder(members, today, 0, data.entries);
     const holiday = activeHoliday(today, data.settings);
     const upcoming = upcomingHolidays(today, data.settings).filter((u) => u.holiday.id !== holiday?.id);
     // Skipped turns are stored as empty answers, so length counts completed turns.
     const answeredCount = entry?.answers.length ?? 0;
+    const turns = entry ? entry.speakingOrder.length : members.length;
     return {
       today,
       daily,
       // Once tonight's entry exists, its question is the source of truth.
       questionId: entry?.questionId ?? daily.question.id,
       entry,
+      members,
       order,
       holiday,
       upcoming: upcoming[0],
-      isQuestionDay: isQuestionDay(today, data.settings.frequency),
-      nextQuestionDay: nextQuestionDay(today, data.settings.frequency),
-      complete: !!entry && answeredCount >= members.length && members.length > 0,
+      isQuestionDay: isQuestionDay(today, data.settings.days),
+      nextQuestionDay: nextQuestionDay(today, data.settings.days),
+      complete: !!entry && turns > 0 && answeredCount >= turns,
       started: !!entry,
     };
-  }, [today, family, data.settings, data.entries]);
+  }, [today, family, data.settings, data.entries, data.questionOverrides, data.specialDays]);
 }

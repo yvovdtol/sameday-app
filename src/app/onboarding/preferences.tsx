@@ -3,7 +3,8 @@ import { FadeIn } from '@/components/FadeIn';
 import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Chip, ChipGroup, Screen } from '@/components/ui';
 import { LanguageCountry } from '@/components/LanguageCountry';
-import { FREQUENCIES, toggle, TRADITIONS } from '@/domain/options';
+import { toggle, TRADITIONS } from '@/domain/options';
+import { QuestionDays } from '@/components/QuestionDays';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -64,11 +65,7 @@ export default function PreferencesStep() {
           <AppText variant="overline" color={colors.inkMuted}>
             {t('onboarding.frequencyTitle')}
           </AppText>
-          <ChipGroup>
-            {FREQUENCIES.map((f) => (
-              <Chip key={f} label={t(`frequency.${f}`)} selected={s.frequency === f} onPress={() => actions.updateSettings({ frequency: f })} />
-            ))}
-          </ChipGroup>
+          <QuestionDays />
         </Card>
       </FadeIn>
     </Screen>

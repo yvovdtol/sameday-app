@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { AppText, Divider, IconButton, TextField } from '@/components/ui';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { COUNTRY_CODES, countryInfo } from '@/content/countries';
+import { COUNTRY_CODES } from '@/content/countries';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,10 +28,9 @@ export default function CountryPicker() {
   }, [t, locale, query]);
 
   const choose = (code: string) => {
-    const traditionsBefore = data.settings.traditions;
-    // Suggest the new country's traditions without removing the family's own choices.
-    const traditions = [...new Set([...traditionsBefore, ...countryInfo(code).traditions])];
-    actions.updateSettings({ country: code, traditions });
+    // Only the country changes: traditions stay exactly as the family chose them
+    // (religious preferences are never derived from a country).
+    actions.updateSettings({ country: code });
     router.back();
   };
 

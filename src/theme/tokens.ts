@@ -15,8 +15,8 @@ export const colors = {
   // Text
   ink: '#2C2622',
   inkSoft: '#5B514A',
-  inkMuted: '#8C8178',
-  inkFaint: '#B3A89D',
+  inkMuted: '#74695F', // ≥ 4.5:1 on cream
+  inkFaint: '#9A8E82', // placeholders and quiet details
   onAccent: '#FFFBF5',
 
   // Natural accents

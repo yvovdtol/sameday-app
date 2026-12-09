@@ -1,21 +1,36 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
-import { AppText, Button, Card, Icon, PressableScale, Screen } from '@/components/ui';
-import { hasYoungWording, holidayNamePath, questionText, youngestAge } from '@/domain/questionEngine';
+import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
+import { QUESTIONS_BY_ID } from '@/content/questions';
+import {
+  alternativeQuestion,
+  hasYoungWording,
+  holidayNamePath,
+  questionForDay,
+  questionText,
+  youngestAge,
+} from '@/domain/questionEngine';
+import { familyStats, milestones } from '@/domain/stats';
+import type { SpecialDay } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
-import { QUESTIONS_BY_ID } from '@/content/questions';
+import { useCrossfade } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
 
-function greetingKey(): 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' {
+type GreetingKey = 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' | 'today.greetingNight';
+
+function greetingKey(): GreetingKey {
   const h = new Date().getHours();
+  if (h < 5) return 'today.greetingNight';
   if (h < 12) return 'today.greetingMorning';
   if (h < 18) return 'today.greetingAfternoon';
   return 'today.greetingEvening';
@@ -23,7 +38,7 @@ function greetingKey(): 'today.greetingMorning' | 'today.greetingAfternoon' | 't
 
 /** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
-  const { data, t, locale, dateLocale } = useApp();
+  const { data, t, locale, dateLocale, actions } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
@@ -32,6 +47,25 @@ export default function TodayScreen() {
   const youngWording = hasYoungWording(question, locale, family, data.settings)
     ? questionText(question, locale, youngestAge(family), true)
     : null;
+  // Only the question block fades when another question is chosen.
+  const questionFade = useCrossfade(question.id);
+  const shownQuestion = QUESTIONS_BY_ID[questionFade.shown] ?? question;
+
+  // Questions already shown today, so "another question" never repeats one.
+  const [tried, setTried] = useState<string[]>([]);
+  const suggested = useMemo(
+    () => questionForDay(today.today, family, data.settings, data.entries, { specialDays: data.specialDays }).question,
+    [today.today, family, data.settings, data.entries, data.specialDays],
+  );
+  const chosen = !!data.questionOverrides[today.today] && !today.started;
+
+  const otherQuestion = () => {
+    const seen = [...new Set([...tried, suggested.id, question.id])];
+    const alt = alternativeQuestion(today.today, family, data.settings, data.entries, seen);
+    if (!alt) return;
+    setTried([...seen, alt.id]);
+    actions.chooseQuestion(today.today, alt.id);
+  };
 
   const primaryLabel = today.complete
     ? t('today.viewToday')
@@ -46,14 +80,30 @@ export default function TodayScreen() {
     return h ? [{ member, text: h.text }] : [];
   });
 
+  const stats = useMemo(() => familyStats(data), [data]);
+  const freshMilestone = useMemo(
+    () => milestones(data).find((m) => m.date && daysBetween(m.date, today.today) <= 2),
+    [data, today.today],
+  );
+
+  const special = today.daily.specialDay;
   const bannerHoliday = today.holiday ?? today.upcoming?.holiday;
-  const holidayLine = today.holiday
-    ? t('today.holidayToday', { name: t.dynamic(holidayNamePath(today.holiday)) })
-    : today.upcoming
-      ? today.upcoming.inDays === 1
-        ? t('today.upcomingTomorrow', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)) })
-        : t('today.upcoming', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)), days: today.upcoming.inDays })
-      : null;
+  const holidayLine = special
+    ? specialLine(special, family.members, t)
+    : today.holiday
+      ? t('today.holidayToday', { name: t.dynamic(holidayNamePath(today.holiday)) })
+      : today.upcoming
+        ? today.upcoming.inDays === 1
+          ? t('today.upcomingTomorrow', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)) })
+          : t('today.upcoming', { name: t.dynamic(holidayNamePath(today.upcoming.holiday)), days: today.upcoming.inDays })
+        : null;
+
+  // A returning question: old answers stay hidden until everyone has answered again.
+  const returningLine = previous
+    ? today.daily.reason === 'anniversary'
+      ? t('today.anniversary')
+      : t('today.returning', { date: formatDate(previous.date, dateLocale) })
+    : null;
 
   return (
     <Screen>
@@ -63,7 +113,7 @@ export default function TodayScreen() {
           <AppText variant="overline" color={colors.terracotta}>
             {formatWeekday(today.today, dateLocale)}
           </AppText>
-          <AvatarStack members={family.members} size={30} />
+          <AvatarStack members={today.members} size={30} />
         </View>
         <AppText variant="title">
           {t(greetingKey())},{'\n'}
@@ -74,7 +124,11 @@ export default function TodayScreen() {
       {holidayLine ? (
         <FadeIn index={1}>
           <View style={styles.holiday}>
-            {bannerHoliday ? <SameDayIcon name={bannerHoliday.icon as IconName} size={22} variant="duo" /> : null}
+            <SameDayIcon
+              name={special ? (special.kind === 'birthday' ? 'cake' : special.kind === 'vacation' ? 'backpack' : 'party') : (bannerHoliday!.icon as IconName)}
+              size={22}
+              variant="duo"
+            />
             <AppText variant="label" color={colors.inkSoft}>
               {holidayLine}
             </AppText>
@@ -82,53 +136,42 @@ export default function TodayScreen() {
         </FadeIn>
       ) : null}
 
-      {/* Question of the day */}
+      {/* Question of the day: the heart of SameDay */}
       <FadeIn index={2}>
         <Card style={styles.questionCard}>
-          <View style={styles.questionTop}>
-            <AppText variant="overline" color={colors.inkMuted}>
-              {t('today.questionLabel')}
-            </AppText>
-            <View style={styles.categoryPill}>
-              <SameDayIcon name={CATEGORY_ICONS[question.category]} size={16} variant="duo" />
-              <AppText variant="caption" color={colors.inkSoft}>
-                {t(`categories.${question.category}`)}
+          <Animated.View style={[{ gap: spacing.lg }, questionFade.style]}>
+            <View style={styles.questionTop}>
+              <AppText variant="overline" color={colors.inkMuted}>
+                {t('today.questionLabel')}
               </AppText>
-            </View>
-          </View>
-
-          <AppText variant="question">{questionText(question, locale)}</AppText>
-
-          {youngWording ? (
-            <View style={styles.youngRow}>
-              <SameDayIcon name="sparkle" size={15} variant="duo" />
-              <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
-                {youngWording}
-              </AppText>
-            </View>
-          ) : null}
-
-          {previous ? (
-            <PressableScale
-              onPress={() => router.push({ pathname: '/compare', params: { questionId: question.id } })}
-              style={styles.anniversary}
-              accessibilityLabel={t('today.compare')}
-            >
-              <SameDayIcon name="yearLoop" size={30} variant="duo" />
-              <View style={{ flex: 1 }}>
-                <AppText variant="label">
-                  {today.daily.reason === 'anniversary'
-                    ? t('today.anniversary')
-                    : today.daily.reason === 'resurfaced'
-                      ? t('today.resurfaced', { months: Math.max(6, Math.round(daysBetween(previous.date, today.today) / 30.4)) })
-                      : t('today.askedBefore', { date: formatDate(previous.date, dateLocale) })}
-                </AppText>
-                <AppText variant="caption" color={colors.terracotta}>
-                  {t('today.compare')} →
+              <View style={styles.categoryPill}>
+                <SameDayIcon name={CATEGORY_ICONS[shownQuestion.category]} size={16} variant="duo" />
+                <AppText variant="caption" color={colors.inkSoft}>
+                  {t(`categories.${shownQuestion.category}`)}
                 </AppText>
               </View>
-            </PressableScale>
-          ) : null}
+            </View>
+
+            <AppText variant="question">{questionText(shownQuestion, locale)}</AppText>
+
+            {youngWording && shownQuestion.id === question.id ? (
+              <View style={styles.youngRow}>
+                <SameDayIcon name="sparkle" size={15} variant="duo" />
+                <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
+                  {youngWording}
+                </AppText>
+              </View>
+            ) : null}
+
+            {returningLine && !today.complete ? (
+              <View style={styles.returning}>
+                <SameDayIcon name="yearLoop" size={28} variant="duo" />
+                <AppText variant="label" style={{ flex: 1 }}>
+                  {returningLine}
+                </AppText>
+              </View>
+            ) : null}
+          </Animated.View>
 
           {first && !today.complete ? (
             <View style={styles.firstRow}>
@@ -151,10 +194,34 @@ export default function TodayScreen() {
             variant={today.complete ? 'secondary' : 'primary'}
             onPress={() =>
               today.complete
-                ? router.push({ pathname: '/compare', params: { questionId: question.id } })
+                ? router.push({ pathname: '/compare', params: { questionId: question.id, reveal: '1' } })
                 : router.push('/answer')
             }
           />
+
+          {/* Subtle: another question, only before the conversation starts. */}
+          {!today.started ? (
+            <View style={styles.quietRow}>
+              <Pressable onPress={otherQuestion} hitSlop={8} accessibilityRole="button" style={styles.quietLink}>
+                <Icon name="shuffle" size={15} color={colors.inkMuted} />
+                <AppText variant="caption" color={colors.inkMuted}>
+                  {t('today.otherQuestion')}
+                </AppText>
+              </Pressable>
+              {chosen ? (
+                <Pressable
+                  onPress={() => actions.chooseQuestion(today.today, null)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  style={styles.quietLink}
+                >
+                  <AppText variant="caption" color={colors.inkMuted}>
+                    {t('today.backToQuestion')}
+                  </AppText>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
         </Card>
       </FadeIn>
 
@@ -179,7 +246,7 @@ export default function TodayScreen() {
               ))}
             </View>
           ) : (
-            <AppText variant="caption" color={colors.inkMuted}>
+            <AppText variant="caption" color={colors.inkSoft}>
               {t('today.highlightOptional')}
             </AppText>
           )}
@@ -192,18 +259,41 @@ export default function TodayScreen() {
         </Card>
       </FadeIn>
 
-      {today.complete ? (
-        <FadeIn index={4}>
+      {/* A quiet footer: saved, moments shared, a fresh milestone. */}
+      <FadeIn index={4} style={styles.footer}>
+        {today.complete ? (
           <View style={styles.saved}>
             <Icon name="check" size={16} color={colors.sage} strokeWidth={2.4} />
             <AppText variant="label" color={colors.inkMuted}>
               {t('today.answeredToday')}
             </AppText>
           </View>
-        </FadeIn>
-      ) : null}
+        ) : null}
+        {freshMilestone ? (
+          <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
+            <SameDayIcon name="sparkles" size={16} variant="duo" />
+            <AppText variant="label" color={colors.inkSoft}>
+              {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
+            </AppText>
+          </Pressable>
+        ) : null}
+        {stats.moments > 0 ? (
+          <AppText variant="caption" color={colors.inkMuted} align="center">
+            {t('today.momentsShared', { count: stats.moments })}
+          </AppText>
+        ) : null}
+      </FadeIn>
     </Screen>
   );
+}
+
+/** Banner text for a family day. */
+function specialLine(day: SpecialDay, members: { id: string; firstName: string }[], t: ReturnType<typeof useApp>['t']) {
+  if (day.kind === 'birthday') {
+    const name = members.find((m) => m.id === day.memberId)?.firstName ?? day.title;
+    return t('today.birthday', { name });
+  }
+  return t('today.specialToday', { name: day.title || t.dynamic(`specialDays.${day.kind}`) });
 }
 
 const styles = StyleSheet.create({
@@ -233,7 +323,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   youngRow: { flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: -spacing.xs },
-  anniversary: {
+  returning: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
@@ -242,7 +332,10 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   firstRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  quietRow: { flexDirection: 'row', justifyContent: 'center', gap: spacing.lg, marginTop: -spacing.xs },
+  quietLink: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4 },
   highlightRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   highlightAction: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.xs },
+  footer: { alignItems: 'center', gap: spacing.xs },
   saved: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
 });

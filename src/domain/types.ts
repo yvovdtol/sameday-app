@@ -36,12 +36,21 @@ export type MemberRole = 'parent' | 'child';
 export interface FamilyMember {
   id: string;
   firstName: string;
-  /** ISO date (yyyy-mm-dd). Derived from the age given during onboarding. */
+  /**
+   * Reference date (yyyy-mm-dd) estimated from the age a parent entered, so
+   * ages grow along. It is not a real birthday; real birthdays are optional
+   * family days (SpecialDay 'birthday').
+   */
   birthDate: string;
   avatar: AvatarId;
   /** Optional colour choice; defaults to the pictogram's own tone. */
   avatarTone?: AvatarTone;
   role: MemberRole;
+  /**
+   * Members who left the table are archived, never deleted: their earlier
+   * answers stay in the memories.
+   */
+  archived?: boolean;
 }
 
 export interface Family {
@@ -60,7 +69,14 @@ export type QuestionCategory =
   | 'values'
   | 'memories'
   | 'future'
-  | 'holidays';
+  | 'humor'
+  | 'dilemmas'
+  | 'favorites'
+  | 'knowing'
+  | 'world'
+  | 'statements'
+  | 'holidays'
+  | 'special';
 
 /** Age bands used to pick and phrase questions. */
 export type AgeBand = 'young' | 'kid' | 'teen' | 'adult';
@@ -76,7 +92,7 @@ export interface Question {
   category: QuestionCategory;
   /** Youngest age for which the question works at the table. */
   minAge: number;
-  /** True for questions that are only asked around a holiday. */
+  /** True for questions that are only asked around a holiday or family day. */
   holiday?: boolean;
   /**
    * Optional "keep talking" questions: the youngest age for each follow-up,
@@ -130,11 +146,44 @@ export interface Holiday {
   icon: string;
 }
 
-export type Frequency = 'daily' | 'weekdays' | 'threePerWeek' | 'weekends';
+/** Quick choices for the question days; 'custom' when days were picked by hand. */
+export type Frequency = 'daily' | 'weekdays' | 'threePerWeek' | 'weekends' | 'custom';
+
+/** How long before an answered question comes back. */
+export type ResurfaceAfter = 'halfYear' | 'year';
+
+/** Personal family days with their own question. */
+export type SpecialDayKind = 'birthday' | 'vacation' | 'anniversary' | 'custom';
+
+export interface SpecialDay {
+  id: string;
+  kind: SpecialDayKind;
+  /** Shown as written; for birthdays the member's name is used. */
+  title: string;
+  /** Yearly date MM-DD (birthday, anniversary, custom), or the first day of a vacation (yyyy-mm-dd). */
+  date: string;
+  /** Last day of a vacation (yyyy-mm-dd). */
+  until?: string;
+  memberId?: string;
+}
+
+/** Optional thumbs up/down after an evening. Only question id + value are ever shared. */
+export type QuestionFeedback = 'up' | 'down';
 
 export interface Settings {
   locale: Locale;
+  /** Last quick choice; `days` is the source of truth. */
   frequency: Frequency;
+  /** Question days, 0 = Sunday … 6 = Saturday. */
+  days: number[];
+  /** Answered questions return after this period (default: a year). */
+  resurfaceAfter: ResurfaceAfter;
+  /** Daily reminder on question days; off by default until a parent switches it on. */
+  notifications: boolean;
+  /** Last time the family was asked whether the ages are still right (yyyy-mm-dd). */
+  lastAgeCheck?: string;
+  /** Catalog version the category choice was made with; new categories switch on once. */
+  catalogVersion?: number;
   categories: QuestionCategory[];
   traditions: Tradition[];
   /** Country for holidays and date formats; chosen separately from the language. */
@@ -149,6 +198,8 @@ export interface Answer {
   /** Age of the member at the moment of answering. */
   ageAtAnswer: number;
   answer?: string;
+  /** Marked with a heart in the memories. */
+  favorite?: boolean;
   /**
    * @deprecated Highlights used to be part of an answer. They now live in
    * AppData.highlights; migrateData moves old values over once.
@@ -168,6 +219,8 @@ export interface Highlight {
   ageAtHighlight?: number;
   /** Language it was written in; shown as written, never translated. */
   locale?: Locale;
+  /** Marked with a heart in the memories. */
+  favorite?: boolean;
 }
 
 /** One evening at the table. */
@@ -183,6 +236,10 @@ export interface Entry {
   locale?: Locale;
   speakingOrder: string[];
   answers: Answer[];
+  /** Members who were not at the table that evening (they get no turn). */
+  absent?: string[];
+  /** Optional thumbs up/down for the question. */
+  feedback?: QuestionFeedback;
 }
 
 export interface AppData {
@@ -192,4 +249,8 @@ export interface AppData {
   entries: Entry[];
   /** Highlights of the day, separate from the question's answers. */
   highlights: Highlight[];
+  /** Birthdays, vacations, anniversaries and other family days. */
+  specialDays: SpecialDay[];
+  /** A different question chosen for a day: date → question id. */
+  questionOverrides: Record<string, string>;
 }

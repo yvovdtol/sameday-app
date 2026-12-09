@@ -50,6 +50,7 @@ export function createLocalRepository(): SameDayRepository {
         ...d,
         highlights: [...(d.highlights ?? []).filter((h) => h.date !== date), ...highlights],
       })),
+    saveMeta: (_familyId: string, meta) => update((d) => ({ ...d, ...meta })),
     setOnboarded: (onboarded: boolean) => update((d) => ({ ...d, onboarded })),
     async clear() {
       await queue;

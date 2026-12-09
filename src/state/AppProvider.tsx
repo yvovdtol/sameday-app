@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
-import type { AppData, Entry, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
+import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
+import { hasMemories } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { createRepository } from '@/services/repositories';
 import { createId } from '@/utils/random';
@@ -30,6 +31,18 @@ interface AppContextValue {
     saveEntry(entry: Entry): void;
     /** Save the highlights of one day: memberId → text (empty removes it). */
     saveHighlights(date: string, texts: Record<string, string>): void;
+    /** Pick another question for a day (null: back to the suggested one). */
+    chooseQuestion(date: string, questionId: string | null): void;
+    /** Heart an answer (entryId + memberId) or a highlight (date + memberId). */
+    toggleFavorite(target: { entryId: string; memberId: string } | { date: string; memberId: string }): void;
+    /** Change or add a member's answer in an earlier evening (age at that date is kept). */
+    setAnswer(entryId: string, memberId: string, text: string): void;
+    /** Add an evening afterwards (forgotten answers), never replacing an existing one. */
+    addEntry(entry: Entry): void;
+    setFeedback(entryId: string, feedback: QuestionFeedback | undefined): void;
+    saveSpecialDays(days: SpecialDay[]): void;
+    /** Bring an archived member back to the table. */
+    restoreMember(id: string): void;
     resetAll(): void;
   };
 }
@@ -129,7 +142,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
       removeMember(id) {
         const cur = dataRef.current;
         if (!cur.family) return;
-        const family = { ...cur.family, members: cur.family.members.filter((m) => m.id !== id) };
+        // Members with memories are archived, never deleted: their answers and
+        // highlights stay readable. Members without any memories are removed.
+        const members = hasMemories(cur, id)
+          ? cur.family.members.map((m) => (m.id === id ? { ...m, archived: true } : m))
+          : cur.family.members.filter((m) => m.id !== id);
+        const family = { ...cur.family, members };
+        commit({ ...cur, family });
+        persist(repo.saveFamily(family));
+      },
+      restoreMember(id) {
+        const cur = dataRef.current;
+        if (!cur.family) return;
+        const members = cur.family.members.map((m) => {
+          if (m.id !== id) return m;
+          const { archived: _archived, ...rest } = m;
+          return rest;
+        });
+        const family = { ...cur.family, members };
         commit({ ...cur, family });
         persist(repo.saveFamily(family));
       },
@@ -174,6 +204,81 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const highlights = [...cur.highlights.filter((h) => h.date !== date), ...day];
         commit({ ...cur, highlights });
         persist(repo.saveHighlights(cur.family.id, date, day));
+      },
+      chooseQuestion(date, questionId) {
+        const cur = dataRef.current;
+        const questionOverrides = { ...cur.questionOverrides };
+        if (questionId) questionOverrides[date] = questionId;
+        else delete questionOverrides[date];
+        // Keep only recent choices: older days are answered (or passed) already.
+        for (const d of Object.keys(questionOverrides)) if (d < date) delete questionOverrides[d];
+        const next = { ...cur, questionOverrides };
+        commit(next);
+        if (cur.family) persist(repo.saveMeta(cur.family.id, { specialDays: next.specialDays, questionOverrides }));
+      },
+      toggleFavorite(target) {
+        const cur = dataRef.current;
+        if (!cur.family) return;
+        if ('entryId' in target) {
+          const entry = cur.entries.find((e) => e.id === target.entryId);
+          if (!entry) return;
+          const answers = entry.answers.map((a) => (a.memberId === target.memberId ? { ...a, favorite: !a.favorite } : a));
+          const next: Entry = { ...entry, answers };
+          commit({ ...cur, entries: cur.entries.map((e) => (e.id === entry.id ? next : e)) });
+          persist(repo.saveEntry(cur.family.id, next));
+        } else {
+          const highlights = cur.highlights.map((h) =>
+            h.date === target.date && h.memberId === target.memberId ? { ...h, favorite: !h.favorite } : h,
+          );
+          commit({ ...cur, highlights });
+          persist(
+            repo.saveHighlights(cur.family.id, target.date, highlights.filter((h) => h.date === target.date)),
+          );
+        }
+      },
+      setAnswer(entryId, memberId, text) {
+        const cur = dataRef.current;
+        if (!cur.family) return;
+        const entry = cur.entries.find((e) => e.id === entryId);
+        const member = cur.family.members.find((m) => m.id === memberId);
+        if (!entry || !member) return;
+        const existing = entry.answers.find((a) => a.memberId === memberId);
+        // The age at the time of the evening never changes, even when edited later.
+        const answer: Answer = {
+          ...(existing ?? { memberId, ageAtAnswer: ageOn(member.birthDate, entry.date) }),
+          answer: text.trim() || undefined,
+        };
+        const speakingOrder = entry.speakingOrder.includes(memberId) ? entry.speakingOrder : [...entry.speakingOrder, memberId];
+        const next: Entry = {
+          ...entry,
+          speakingOrder,
+          answers: existing ? entry.answers.map((a) => (a.memberId === memberId ? answer : a)) : [...entry.answers, answer],
+        };
+        commit({ ...cur, entries: cur.entries.map((e) => (e.id === entryId ? next : e)) });
+        persist(repo.saveEntry(cur.family.id, next));
+      },
+      addEntry(entry) {
+        const cur = dataRef.current;
+        if (!cur.family || cur.entries.some((e) => e.id === entry.id || e.date === entry.date)) return;
+        const stamped: Entry = { ...entry, locale: entry.locale ?? cur.settings.locale };
+        commit({ ...cur, entries: [...cur.entries, stamped] });
+        persist(repo.saveEntry(cur.family.id, stamped));
+      },
+      setFeedback(entryId, feedback) {
+        const cur = dataRef.current;
+        if (!cur.family) return;
+        const entry = cur.entries.find((e) => e.id === entryId);
+        if (!entry) return;
+        const next: Entry = { ...entry };
+        if (feedback) next.feedback = feedback;
+        else delete next.feedback;
+        commit({ ...cur, entries: cur.entries.map((e) => (e.id === entryId ? next : e)) });
+        persist(repo.saveEntry(cur.family.id, next));
+      },
+      saveSpecialDays(specialDays) {
+        const cur = dataRef.current;
+        commit({ ...cur, specialDays });
+        if (cur.family) persist(repo.saveMeta(cur.family.id, { specialDays, questionOverrides: cur.questionOverrides }));
       },
       resetAll() {
         const { locale, country, traditions } = dataRef.current.settings;

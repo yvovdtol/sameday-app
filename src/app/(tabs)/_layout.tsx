@@ -6,7 +6,7 @@ import { AppText, Icon, PressableScale, type IconName } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
 import { colors, shadows, spacing } from '@/theme/tokens';
 
-const ICONS: Record<string, IconName> = { today: 'today', memories: 'book', settings: 'sliders' };
+const ICONS: Record<string, IconName> = { today: 'today', memories: 'book', family: 'family', settings: 'sliders' };
 
 export default function TabsLayout() {
   const { data, t } = useApp();
@@ -19,6 +19,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="today" options={{ title: t('tabs.today') }} />
       <Tabs.Screen name="memories" options={{ title: t('tabs.memories') }} />
+      <Tabs.Screen name="family" options={{ title: t('tabs.family') }} />
       <Tabs.Screen name="settings" options={{ title: t('tabs.settings') }} />
     </Tabs>
   );
@@ -78,5 +79,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  itemActive: { backgroundColor: colors.ink, flex: 1.6 },
+  itemActive: { backgroundColor: colors.ink, flex: 2.2, paddingHorizontal: 10 },
 });

@@ -46,7 +46,12 @@ function flatten(tree: Tree, prefix = ''): Map<string, string> {
   }
   return out;
 }
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+// Plural blocks count as their variable: `{count, plural, one {…} other {…}}` → {count}.
+const flatPlurals = (s: string) => s.replace(/\{(\w+), plural,(?:[^{}]|\{[^{}]*\})*\}/g, '{$1}');
+const placeholders = (s: string) =>
+  [...new Set([...flatPlurals(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort().join(',');
+// Plural messages must have an `other` form.
+const badPlural = (s: string) => s.includes(', plural,') && !/other\s*\{/.test(s);
 
 // 1. Dictionaries
 const source = flatten(nl);
@@ -57,6 +62,7 @@ for (const [code, dict] of Object.entries(dictionaries)) {
     if (other === undefined) problems.push(`[${code}] missing key ${key}`);
     else if (!other.trim()) problems.push(`[${code}] empty text for ${key}`);
     else if (placeholders(other) !== placeholders(text)) problems.push(`[${code}] placeholders differ in ${key}`);
+    else if (badPlural(other)) problems.push(`[${code}] plural without "other" in ${key}`);
   }
   for (const key of flat.keys()) if (!source.has(key)) problems.push(`[${code}] unknown key ${key}`);
   for (const h of HOLIDAY_NAME_KEYS) if (!flat.has(`holidays.${h}`)) problems.push(`[${code}] no name for holiday ${h}`);
@@ -88,7 +94,7 @@ for (const [code, texts] of Object.entries(questions)) {
 }
 
 const perCategory = new Map<string, number>();
-for (const q of QUESTION_CATALOG) if (!q.holiday) perCategory.set(q.category, (perCategory.get(q.category) ?? 0) + 1);
+for (const q of QUESTION_CATALOG) if (!q.holiday && q.category !== 'special') perCategory.set(q.category, (perCategory.get(q.category) ?? 0) + 1);
 for (const [cat, n] of perCategory) if (n < 5) problems.push(`category ${cat} has only ${n} questions (want ≥ 5)`);
 
 if (problems.length) {

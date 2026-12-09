@@ -10,7 +10,9 @@ import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
+import { usePersistentDrafts } from '@/state/drafts';
 import { useToday } from '@/state/useToday';
+import { activeMembers } from '@/domain/family';
 import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { ageOn } from '@/utils/date';
@@ -35,7 +37,8 @@ export default function AnswerScreen() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, actions } = useApp();
   const today = useToday();
-  const members = useMemo(() => data.family?.members ?? [], [data.family]);
+  const everyone = useMemo(() => data.family?.members ?? [], [data.family]);
+  const members = useMemo(() => activeMembers(data.family), [data.family]);
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
 
   const [round, setRound] = useState(0);
@@ -44,11 +47,15 @@ export default function AnswerScreen() {
   const order: FamilyMember[] = useMemo(() => {
     if (entry) {
       return entry.speakingOrder
-        .map((id) => members.find((m) => m.id === id))
+        .map((id) => everyone.find((m) => m.id === id))
         .filter((m): m is FamilyMember => !!m);
     }
-    return speakingOrder(members, today.today, round);
-  }, [entry, members, today.today, round]);
+    return speakingOrder(members, today.today, round, data.entries);
+  }, [entry, everyone, members, today.today, round, data.entries]);
+
+  // Who is not at the table tonight (chosen before the conversation starts).
+  const [absent, setAbsent] = useState<string[]>([]);
+  const present = useMemo(() => order.filter((m) => !absent.includes(m.id)), [order, absent]);
 
   const [stage, setStage] = useState<Stage>(() => {
     if (!today.entry) return 'order';
@@ -57,8 +64,8 @@ export default function AnswerScreen() {
   const [activeId, setActiveId] = useState<string | null>(() =>
     today.entry ? (order.find((m) => isOpen(m, today.entry))?.id ?? null) : null,
   );
-  // Drafts per person, so the single answer field never loses text.
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // Drafts per person, kept on the device until saved, so nothing gets lost.
+  const { drafts, setDraft, clearDraft } = usePersistentDrafts(`answers:${today.today}`);
   const [talkOpen, setTalkOpen] = useState(false);
 
   // Crossfades: the stage below the question, and the person within a turn.
@@ -80,12 +87,13 @@ export default function AnswerScreen() {
       questionId: question.id,
       // The language of this evening's answers; they are never translated later.
       locale,
-      speakingOrder: order.map((m) => m.id),
+      speakingOrder: present.map((m) => m.id),
       answers: [],
+      ...(absent.length ? { absent } : null),
     };
     setEntry(created);
     actions.saveEntry(created);
-    setActiveId(order[0]?.id ?? null);
+    setActiveId(created.speakingOrder[0] ?? null);
     setStage('turn');
   };
 
@@ -102,6 +110,7 @@ export default function AnswerScreen() {
     const next: Entry = { ...entry, answers: [...entry.answers.filter((x) => x.memberId !== member.id), a] };
     setEntry(next);
     actions.saveEntry(next);
+    clearDraft(member.id);
     const from = order.indexOf(member);
     const following = order.find((m, i) => i > from && isOpen(m, next)) ?? order.find((m) => isOpen(m, next));
     if (following) {
@@ -176,23 +185,40 @@ export default function AnswerScreen() {
                 ) : null}
               </View>
               <Animated.View style={[orderFade.style, { gap: spacing.md }]}>
-                {orderFade.shown.map((m, i) => (
-                  <View key={m.id} style={styles.orderRow}>
-                    <View style={[styles.orderNumber, i === 0 && { backgroundColor: colors.ink }]}>
-                      <AppText variant="label" color={i === 0 ? colors.onAccent : colors.inkSoft}>
-                        {i + 1}
+                {orderFade.shown.map((m) => {
+                  const away = absent.includes(m.id);
+                  const place = present.findIndex((p) => p.id === m.id);
+                  return (
+                    <Pressable
+                      key={m.id}
+                      disabled={!!entry}
+                      onPress={() => setAbsent((a) => (a.includes(m.id) ? a.filter((x) => x !== m.id) : [...a, m.id]))}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: !away }}
+                      accessibilityLabel={m.firstName}
+                      style={[styles.orderRow, away && { opacity: 0.45 }]}
+                    >
+                      <View style={[styles.orderNumber, place === 0 && { backgroundColor: colors.ink }]}>
+                        <AppText variant="label" color={place === 0 ? colors.onAccent : colors.inkSoft}>
+                          {away ? '–' : place + 1}
+                        </AppText>
+                      </View>
+                      <Avatar member={m} size={40} />
+                      <AppText variant="bodyStrong" style={{ flex: 1 }}>
+                        {m.firstName}
                       </AppText>
-                    </View>
-                    <Avatar member={m} size={40} />
-                    <AppText variant="bodyStrong" style={{ flex: 1 }}>
-                      {m.firstName}
-                    </AppText>
-                    <AppText variant="caption" color={colors.inkMuted}>
-                      {t('common.yearsShort', { age: ageOn(m.birthDate) })}
-                    </AppText>
-                  </View>
-                ))}
+                      <AppText variant="caption" color={colors.inkMuted}>
+                        {away ? t('answer.absent') : t('common.yearsShort', { age: ageOn(m.birthDate) })}
+                      </AppText>
+                    </Pressable>
+                  );
+                })}
               </Animated.View>
+              {!entry && order.length > 1 ? (
+                <AppText variant="caption" color={colors.inkMuted}>
+                  {present.length === 0 ? t('answer.allAbsent') : t('answer.absentHint')}
+                </AppText>
+              ) : null}
             </Card>
           ) : null}
 
@@ -210,7 +236,7 @@ export default function AnswerScreen() {
               <Animated.View style={personFade.style}>
                 <TextInput
                   value={drafts[shownMember.id] ?? ''}
-                  onChangeText={(v) => setDrafts((d) => ({ ...d, [shownMember.id]: v }))}
+                  onChangeText={(v) => setDraft(shownMember.id, v)}
                   placeholder={t('answer.answerPlaceholder', { name: shownMember.firstName })}
                   placeholderTextColor={colors.inkFaint}
                   selectionColor={colors.terracotta}
@@ -256,7 +282,7 @@ export default function AnswerScreen() {
       {/* Footer: always in the same place, just above the keyboard when it is open. */}
       <Animated.View style={[styles.footer, { paddingBottom: insets.bottom + spacing.sm }, stageFade.style]}>
         {shownStage === 'order' ? (
-          <Button label={t('today.start')} icon="arrowRight" onPress={begin} disabled={order.length === 0} />
+          <Button label={t('today.start')} icon="arrowRight" onPress={begin} disabled={present.length === 0} />
         ) : null}
         {shownStage === 'turn' ? (
           <View style={styles.footerRow}>

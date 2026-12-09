@@ -20,7 +20,8 @@ import {
   TextField,
   ToggleRow,
 } from '@/components/ui';
-import { FREQUENCIES, toggle, TRADITIONS } from '@/domain/options';
+import { toggle, TRADITIONS } from '@/domain/options';
+import { QuestionDays } from '@/components/QuestionDays';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -113,16 +114,7 @@ export default function SettingsScreen() {
       <FadeIn index={4} style={styles.section}>
         <SectionTitle>{t('settings.frequency')}</SectionTitle>
         <Card style={{ gap: spacing.md }}>
-          <ChipGroup>
-            {FREQUENCIES.map((f) => (
-              <Chip
-                key={f}
-                label={t(`frequency.${f}`)}
-                selected={s.frequency === f}
-                onPress={() => actions.updateSettings({ frequency: f })}
-              />
-            ))}
-          </ChipGroup>
+          <QuestionDays />
           <Divider />
           <ListRow icon="bell" title={t('settings.reminder')} value={t('settings.reminderValue', { time: s.reminderTime })} />
         </Card>

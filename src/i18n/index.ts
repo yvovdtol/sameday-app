@@ -36,13 +36,40 @@ function lookup(dict: Dictionary, key: string): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
+const PLURAL = /\{(\w+), plural,((?:\s*(?:=\d+|zero|one|two|few|many|other)\s*\{[^{}]*\})+)\s*\}/g;
+const PLURAL_FORM = /(=\d+|zero|one|two|few|many|other)\s*\{([^{}]*)\}/g;
+
+/**
+ * Small ICU-style plural support, so every language gets correct singular and
+ * plural forms: `{count, plural, one {# avond} other {# avonden}}`. `#` is the
+ * number; `=0 {…}` matches an exact value.
+ */
+export function formatPlurals(text: string, params: TranslateParams, locale: Locale): string {
+  if (!text.includes(', plural,')) return text;
+  let rules: Intl.PluralRules | null = null;
+  try {
+    rules = new Intl.PluralRules(locale);
+  } catch {
+    rules = null;
+  }
+  return text.replace(PLURAL, (whole, name: string, body: string) => {
+    const n = Number(params[name]);
+    if (Number.isNaN(n)) return whole;
+    const forms = new Map<string, string>();
+    for (const m of body.matchAll(PLURAL_FORM)) forms.set(m[1], m[2]);
+    const category = rules ? rules.select(n) : n === 1 ? 'one' : 'other';
+    const form = forms.get(`=${n}`) ?? forms.get(category) ?? forms.get('other') ?? '';
+    return form.replace(/#/g, String(n));
+  });
+}
+
 /** Translator for a language. Missing keys fall back to English, then to the key itself. */
 export function createTranslator(locale: Locale): Translate {
   const dict = dictionaries[locale] ?? dictionaries[FALLBACK_LOCALE];
   const translate = (key: string, params?: TranslateParams) => {
     const text = lookup(dict, key) ?? lookup(dictionaries[FALLBACK_LOCALE], key) ?? key;
     if (!params) return text;
-    return text.replace(/\{(\w+)\}/g, (_, name: string) =>
+    return formatPlurals(text, params, locale).replace(/\{(\w+)\}/g, (_, name: string) =>
       params[name] !== undefined ? String(params[name]) : `{${name}}`,
     );
   };

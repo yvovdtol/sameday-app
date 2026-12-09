@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types';
+import type { AppData, Entry, Family, Highlight, Settings, SpecialDay } from '@/domain/types';
 import type { SameDayRepository } from './types';
 
 /**
@@ -26,7 +26,7 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         { data: entries, error: e3 },
         { data: highlights, error: e4 },
       ] = await Promise.all([
-          supabase.from('families').select('id, name, created_at, settings, onboarded').eq('id', familyId).single(),
+          supabase.from('families').select('id, name, created_at, settings, onboarded, meta').eq('id', familyId).single(),
           supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role').eq('family_id', familyId),
           supabase
             .from('entries')
@@ -38,7 +38,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
             .eq('family_id', familyId),
         ]);
       if (e1 || e2 || e3 || e4) throw e1 ?? e2 ?? e3 ?? e4;
+      const meta = (fam.meta ?? {}) as { specialDays?: AppData['specialDays']; questionOverrides?: AppData['questionOverrides'] };
       return {
+        specialDays: meta.specialDays ?? [],
+        questionOverrides: meta.questionOverrides ?? {},
         onboarded: fam.onboarded,
         settings: fam.settings as Settings,
         family: {
@@ -161,6 +164,11 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
       const keep = rows.map((r) => r.member_id);
       const del = supabase.from('highlights').delete().eq('family_id', familyId).eq('date', date);
       const { error } = await (keep.length ? del.not('member_id', 'in', `(${keep.join(',')})`) : del);
+      if (error) throw error;
+    },
+
+    async saveMeta(familyId: string, meta: { specialDays: SpecialDay[]; questionOverrides: Record<string, string> }) {
+      const { error } = await supabase.from('families').update({ meta }).eq('id', familyId);
       if (error) throw error;
     },
 

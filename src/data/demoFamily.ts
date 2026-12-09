@@ -1,4 +1,4 @@
-import { countryInfo } from '@/content/countries';
+import { CATALOG_VERSION, CATEGORIES } from '@/domain/options';
 import type { AppData, CountryCode, Entry, Family, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
 
@@ -11,18 +11,14 @@ import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/ut
 export const DEFAULT_SETTINGS: Settings = {
   locale: 'nl',
   frequency: 'daily',
-  categories: [
-    'gratitude',
-    'feelings',
-    'dreams',
-    'family',
-    'imagination',
-    'values',
-    'memories',
-    'future',
-    'holidays',
-  ],
-  traditions: ['secular', 'christian'],
+  days: [0, 1, 2, 3, 4, 5, 6],
+  resurfaceAfter: 'year',
+  notifications: false,
+  catalogVersion: CATALOG_VERSION,
+  categories: [...CATEGORIES],
+  // Only general holidays by default: religious traditions are chosen by the
+  // family itself, never derived from the country.
+  traditions: ['secular'],
   country: 'NL',
   ageAdaptive: true,
   reminderTime: '18:00',
@@ -273,19 +269,24 @@ export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | '
     settings: { ...DEFAULT_SETTINGS, locale, country: settings.country, traditions: settings.traditions },
     entries,
     highlights,
+    specialDays: [],
+    questionOverrides: {},
   };
 }
 
 /**
  * Fresh, empty data. On first start `locale` and `country` come from the
- * device settings, and the country suggests which traditions to switch on.
+ * device settings. Religious traditions are never derived from the country:
+ * the family chooses them itself.
  */
 export function createEmptyData(locale: Locale, country: CountryCode, traditions?: Settings['traditions']): AppData {
   return {
     onboarded: false,
     family: null,
-    settings: { ...DEFAULT_SETTINGS, locale, country, traditions: traditions ?? countryInfo(country).traditions },
+    settings: { ...DEFAULT_SETTINGS, locale, country, traditions: traditions ?? DEFAULT_SETTINGS.traditions },
     entries: [],
     highlights: [],
+    specialDays: [],
+    questionOverrides: {},
   };
 }

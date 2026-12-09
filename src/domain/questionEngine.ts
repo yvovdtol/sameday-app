@@ -2,17 +2,20 @@ import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
 import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/questions';
 import { addDays, addYears, ageOn, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
+import { activeMembers } from './family';
 import type {
   AgeBand,
   Entry,
   Family,
   FamilyMember,
-  Frequency,
   Holiday,
   Locale,
   Question,
   QuestionCategory,
+  ResurfaceAfter,
   Settings,
+  SpecialDay,
+  SpecialDayKind,
 } from './types';
 
 export function ageBand(age: number): AgeBand {
@@ -23,8 +26,9 @@ export function ageBand(age: number): AgeBand {
 }
 
 export function youngestAge(family: Family | null, on?: string): number {
-  if (!family || family.members.length === 0) return 18;
-  return Math.min(...family.members.map((m) => ageOn(m.birthDate, on)));
+  const members = activeMembers(family);
+  if (members.length === 0) return 18;
+  return Math.min(...members.map((m) => ageOn(m.birthDate, on)));
 }
 
 /**
@@ -137,30 +141,90 @@ export function upcomingHolidays(date: string, settings: Settings, windowDays = 
 }
 
 // ---------------------------------------------------------------------------
+// Family days (birthdays, vacations, anniversaries, own days)
+// ---------------------------------------------------------------------------
+
+/** Catalog question per kind of family day; vacations alternate between two. */
+export const SPECIAL_QUESTIONS: Record<SpecialDayKind, string[]> = {
+  birthday: ['q-birthday'],
+  vacation: ['q-vacation-best', 'q-vacation-new'],
+  anniversary: ['q-anniversary'],
+  custom: ['q-special-day'],
+};
+
+/** The yearly date of a MM-DD day in a year (29 February falls on the 28th in other years). */
+function yearlyDate(mmdd: string, year: number): string {
+  const [m, d] = mmdd.split('-').map(Number);
+  const last = new Date(year, m, 0).getDate();
+  return `${year}-${String(m).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`;
+}
+
+/** Is a family day on `date`? Vacations count every day between start and end. */
+export function isSpecialDayOn(day: SpecialDay, date: string): boolean {
+  if (day.kind === 'vacation') return date >= day.date && date <= (day.until ?? day.date);
+  const mmdd = day.date.length === 10 ? day.date.slice(5) : day.date;
+  return yearlyDate(mmdd, fromISODate(date).getFullYear()) === date;
+}
+
+/** Family days on `date` that still belong to the family (archived members' birthdays are skipped). */
+export function specialDaysOn(date: string, days: SpecialDay[], family: Family | null): SpecialDay[] {
+  return days.filter(
+    (d) =>
+      isSpecialDayOn(d, date) &&
+      (!d.memberId || family?.members.some((m) => m.id === d.memberId && !m.archived)),
+  );
+}
+
+/** Next date (from `date`) on which a family day falls, for the overview in the settings. */
+export function nextSpecialDate(day: SpecialDay, date: string): string | null {
+  if (day.kind === 'vacation') return (day.until ?? day.date) >= date ? (day.date > date ? day.date : date) : null;
+  const mmdd = day.date.length === 10 ? day.date.slice(5) : day.date;
+  const year = fromISODate(date).getFullYear();
+  const thisYear = yearlyDate(mmdd, year);
+  return thisYear >= date ? thisYear : yearlyDate(mmdd, year + 1);
+}
+
+// ---------------------------------------------------------------------------
 // Question of the day
 // ---------------------------------------------------------------------------
 
-/** A question may come back after about six months … */
-export const RESURFACE_MIN_DAYS = 182;
-/** … and gets priority once a year has passed. */
-export const RESURFACE_MAX_DAYS = 365;
+/** An answered question comes back after this many days (a year by default). */
+export const RESURFACE_DAYS: Record<ResurfaceAfter, number> = { halfYear: 182, year: 365 };
 
-export type QuestionReason = 'holiday' | 'anniversary' | 'resurfaced' | 'rotation';
+/**
+ * Why tonight's question was picked:
+ * - chosen: the family picked another question for today
+ * - special / holiday: a family day or holiday
+ * - anniversary: asked exactly one (or more) years ago today
+ * - returning: answered before, and the chosen period (6 or 12 months) has passed
+ * - rotation: a question the family has not had yet
+ */
+export type QuestionReason = 'chosen' | 'special' | 'holiday' | 'anniversary' | 'returning' | 'rotation';
 
 export interface DailyQuestion {
   question: Question;
   reason: QuestionReason;
   holiday?: Holiday;
-  /** The earlier entry this question resurfaces from, if any. */
+  specialDay?: SpecialDay;
+  /** The most recent earlier entry with this question, if any. */
   previous?: Entry;
 }
 
-/** Regular (non-holiday) questions that fit the family's settings and ages. */
+export interface DayContext {
+  /** Questions picked by hand: date → question id. */
+  overrides?: Record<string, string>;
+  /** Family days. */
+  specialDays?: SpecialDay[];
+}
+
+const isDayQuestion = (q: Question) => !!q.holiday;
+
+/** Regular questions that fit the family's categories and ages. */
 export function eligibleQuestions(family: Family | null, settings: Settings, date: string): Question[] {
   const minAge = youngestAge(family, date);
   return QUESTION_CATALOG.filter(
     (q) =>
-      !q.holiday &&
+      !isDayQuestion(q) &&
       settings.categories.includes(q.category) &&
       // Thanks to the young wording, a question only needs to suit the youngest member.
       (!settings.ageAdaptive || q.minAge <= Math.max(minAge, 3)),
@@ -178,64 +242,121 @@ function lastAskedMap(entries: Entry[], date: string): Map<string, string> {
   return map;
 }
 
-export function questionForDay(
+interface Pick {
+  question: Question;
+  reason: 'returning' | 'rotation';
+}
+
+/**
+ * The rotation: new questions, mixed with answered questions whose period has
+ * passed. A question never comes back before that period unless every
+ * suitable question has been asked. New questions are picked category first,
+ * so serious, light and playful evenings alternate.
+ */
+function rotationPick(
   date: string,
   family: Family | null,
   settings: Settings,
   entries: Entry[],
-): DailyQuestion {
-  // 1. A holiday the family celebrates wins (if holiday questions are on).
-  const holiday = activeHoliday(date, settings);
-  if (holiday) {
-    const q = QUESTIONS_BY_ID[holiday.questionId];
-    if (q) return { question: q, reason: 'holiday', holiday, previous: latestEntryFor(q.id, entries, date) };
-  }
-
-  // 2. The SameDay ritual: the question asked one (or more) years ago today returns,
-  //    as long as its category is still switched on. Ids are language independent,
-  //    so this works even when the family has switched language since.
-  for (let years = 1; years <= 10; years++) {
-    const past = entries.find((e) => e.date === addYears(date, -years));
-    const q = past && QUESTIONS_BY_ID[past.questionId];
-    if (past && q && !q.holiday && settings.categories.includes(q.category)) {
-      return { question: q, reason: 'anniversary', previous: past };
-    }
-  }
-
-  // 3. Rotation: new questions, mixed with questions asked 6–12 months ago.
+  exclude: Set<string>,
+  salt = 0,
+): Pick | null {
   const pool = eligibleQuestions(family, settings, date);
-  const candidates = pool.length > 0 ? pool : QUESTION_CATALOG.filter((q) => !q.holiday);
+  const base = pool.length > 0 ? pool : QUESTION_CATALOG.filter((q) => !isDayQuestion(q));
+  const candidates = base.filter((q) => !exclude.has(q.id));
+  if (candidates.length === 0) return null;
+  const period = RESURFACE_DAYS[settings.resurfaceAfter ?? 'year'];
   const last = lastAskedMap(entries, date);
   const age = (q: Question) => {
     const d = last.get(q.id);
     return d ? daysBetween(d, date) : Infinity;
   };
-  const rand = seededRandom(dayNumber(date) * 7919);
-  const pick = (list: Question[]) => list[Math.floor(rand() * list.length)];
+  const rand = seededRandom(dayNumber(date) * 7919 + salt * 104729);
+  const pickFrom = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
 
   const fresh = candidates.filter((q) => !last.has(q.id));
-  const due = candidates.filter((q) => last.has(q.id) && age(q) >= RESURFACE_MIN_DAYS);
-  const overdue = due.filter((q) => age(q) >= RESURFACE_MAX_DAYS);
-  const roll = rand();
+  const due = candidates.filter((q) => last.has(q.id) && age(q) >= period).sort((a, b) => age(b) - age(a));
+  // Yesterday's category is avoided when possible, for variety.
+  const yesterday = [...entries].filter((e) => e.date < date).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  const avoidCategory = yesterday ? QUESTIONS_BY_ID[yesterday.questionId]?.category : undefined;
 
-  let question: Question;
-  let reason: QuestionReason;
-  if (overdue.length > 0 && (fresh.length === 0 || roll < 0.7)) {
-    question = pick(overdue);
-    reason = 'resurfaced';
-  } else if (due.length > 0 && (fresh.length === 0 || roll < 0.3)) {
-    question = pick(due);
-    reason = 'resurfaced';
-  } else if (fresh.length > 0) {
-    question = pick(fresh);
-    reason = 'rotation';
-  } else {
-    // Everything was asked recently (small selection): take the longest-ago one.
-    const oldest = Math.max(...candidates.map(age));
-    question = pick(candidates.filter((q) => age(q) === oldest));
-    reason = 'rotation';
+  const roll = rand();
+  if (due.length > 0 && (fresh.length === 0 || roll < 0.35)) {
+    // The longest-waiting questions come back first.
+    return { question: pickFrom(due.slice(0, 3)), reason: 'returning' };
   }
-  return { question, reason, previous: latestEntryFor(question.id, entries, date) };
+  if (fresh.length > 0) {
+    let cats = [...new Set(fresh.map((q) => q.category))];
+    if (cats.length > 1 && avoidCategory) cats = cats.filter((c) => c !== avoidCategory);
+    const cat = pickFrom(cats);
+    return { question: pickFrom(fresh.filter((q) => q.category === cat)), reason: 'rotation' };
+  }
+  // Everything was asked recently (a small selection): the longest-ago one.
+  const oldest = Math.max(...candidates.map(age));
+  return { question: pickFrom(candidates.filter((q) => age(q) === oldest)), reason: 'rotation' };
+}
+
+export function questionForDay(
+  date: string,
+  family: Family | null,
+  settings: Settings,
+  entries: Entry[],
+  context: DayContext = {},
+): DailyQuestion {
+  const previousOf = (q: Question) => latestEntryFor(q.id, entries, date);
+
+  // 0. A question the family picked for today.
+  const chosen = context.overrides?.[date] && QUESTIONS_BY_ID[context.overrides[date]];
+  if (chosen) return { question: chosen, reason: 'chosen', previous: previousOf(chosen) };
+
+  // 1. A family day: birthday, vacation, anniversary or an own day.
+  if (settings.categories.includes('special')) {
+    const day = specialDaysOn(date, context.specialDays ?? [], family)[0];
+    if (day) {
+      const ids = SPECIAL_QUESTIONS[day.kind];
+      const q = QUESTIONS_BY_ID[ids[day.kind === 'vacation' ? daysBetween(day.date, date) % ids.length : 0]];
+      if (q) return { question: q, reason: 'special', specialDay: day, previous: previousOf(q) };
+    }
+  }
+
+  // 2. A holiday the family celebrates (if holiday questions are on).
+  const holiday = activeHoliday(date, settings);
+  if (holiday) {
+    const q = QUESTIONS_BY_ID[holiday.questionId];
+    if (q) return { question: q, reason: 'holiday', holiday, previous: previousOf(q) };
+  }
+
+  // 3. The SameDay ritual: the question of exactly one (or more) years ago returns,
+  //    as long as its category is still on. Ids are language independent, so
+  //    this works even after a language switch, and age variants are the same question.
+  const last = lastAskedMap(entries, date);
+  const period = RESURFACE_DAYS[settings.resurfaceAfter ?? 'year'];
+  for (let years = 1; years <= 10; years++) {
+    const past = entries.find((e) => e.date === addYears(date, -years));
+    const q = past && QUESTIONS_BY_ID[past.questionId];
+    const lastAsked = q && last.get(q.id);
+    if (past && q && !isDayQuestion(q) && settings.categories.includes(q.category) && lastAsked && daysBetween(lastAsked, date) >= period) {
+      return { question: q, reason: 'anniversary', previous: past };
+    }
+  }
+
+  // 4. Rotation with returning questions.
+  const pick = rotationPick(date, family, settings, entries, new Set())!;
+  return { question: pick.question, reason: pick.reason, previous: previousOf(pick.question) };
+}
+
+/**
+ * Another question for today, when the family would rather talk about
+ * something else. `tried` lists the ids already shown today.
+ */
+export function alternativeQuestion(
+  date: string,
+  family: Family | null,
+  settings: Settings,
+  entries: Entry[],
+  tried: string[],
+): Question | null {
+  return rotationPick(date, family, settings, entries, new Set(tried), tried.length)?.question ?? null;
 }
 
 /**
@@ -283,41 +404,48 @@ export function entriesForQuestion(questionId: string, entries: Entry[]): Entry[
 // ---------------------------------------------------------------------------
 
 /**
- * A different speaking order every day: deterministic per date so the whole
- * family sees the same order, with `round` to reshuffle on request.
- * Nobody starts two days in a row when it can be avoided.
+ * A different speaking order every question day: deterministic per date so
+ * the whole family sees the same order, with `round` to reshuffle on request.
+ * Whoever started the previous conversation (`lastFirst`) does not start
+ * again, and over time everybody gets a turn to begin.
  */
-export function speakingOrder(members: FamilyMember[], date: string, round = 0): FamilyMember[] {
+export function speakingOrder(
+  members: FamilyMember[],
+  date: string,
+  round = 0,
+  entries: Entry[] = [],
+): FamilyMember[] {
   if (members.length <= 1) return members;
   const sorted = [...members].sort((a, b) => a.id.localeCompare(b.id));
   const order = shuffle(sorted, seededRandom(dayNumber(date) * 31 + round * 101));
-  if (round === 0) {
-    const yesterdayFirst = shuffle(sorted, seededRandom(dayNumber(addDays(date, -1)) * 31))[0];
-    if (order[0].id === yesterdayFirst.id) order.push(order.shift()!);
-  }
-  return order;
+  if (round > 0) return order;
+  // Who started the most recent conversations (newest first)?
+  const earlier = entries
+    .filter((e) => e.date < date && e.speakingOrder.length > 0)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .map((e) => e.speakingOrder[0]);
+  if (earlier.length === 0) return order;
+  // Prefer whoever has waited longest to begin.
+  const waited = (id: string) => {
+    const i = earlier.indexOf(id);
+    return i === -1 ? Infinity : i;
+  };
+  const best = Math.max(...order.map((m) => waited(m.id)));
+  const first = order.find((m) => waited(m.id) === best)!;
+  return [first, ...order.filter((m) => m.id !== first.id)];
 }
 
 // ---------------------------------------------------------------------------
-// Frequency
+// Question days
 // ---------------------------------------------------------------------------
 
-export function isQuestionDay(date: string, frequency: Frequency): boolean {
-  const dow = fromISODate(date).getDay(); // 0 = Sunday
-  switch (frequency) {
-    case 'daily':
-      return true;
-    case 'weekdays':
-      return dow >= 1 && dow <= 5;
-    case 'threePerWeek':
-      return dow === 1 || dow === 3 || dow === 5;
-    case 'weekends':
-      return dow === 0 || dow === 5 || dow === 6;
-  }
+/** Is `date` one of the family's question days (0 = Sunday … 6 = Saturday)? */
+export function isQuestionDay(date: string, days: number[]): boolean {
+  return days.length === 0 || days.includes(fromISODate(date).getDay());
 }
 
-export function nextQuestionDay(date: string, frequency: Frequency): string {
+export function nextQuestionDay(date: string, days: number[]): string {
   let d = addDays(date, 1);
-  for (let i = 0; i < 7 && !isQuestionDay(d, frequency); i++) d = addDays(d, 1);
+  for (let i = 0; i < 7 && !isQuestionDay(d, days); i++) d = addDays(d, 1);
   return d;
 }

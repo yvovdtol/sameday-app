@@ -1,6 +1,6 @@
 import { isKnownCountry } from '@/content/countries';
-import { CATEGORIES, TRADITIONS } from '@/domain/options';
-import type { AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings } from '@/domain/types';
+import { CATALOG_VERSION, CATEGORIES, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, TRADITIONS } from '@/domain/options';
+import type { AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
 import { DEFAULT_SETTINGS } from './demoFamily';
 
@@ -17,6 +17,8 @@ type LegacySettings = Partial<Settings> & { region?: string };
  * - entries keep their text exactly as written; `locale` stays unknown for old ones
  * - v1.1 highlights stored inside answers move to `highlights` (one per member
  *   per day; an existing separate highlight is never overwritten)
+ * - v1.2 question days (`days`) follow the old frequency; the new categories
+ *   (humour, dilemmas, …) are switched on once; nothing else changes
  */
 export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const before = JSON.stringify(raw);
@@ -24,7 +26,14 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const { region, ...rest } = s;
 
   const country = isKnownCountry(rest.country) ? rest.country : isKnownCountry(region) ? region : DEFAULT_SETTINGS.country;
-  const categories = (rest.categories ?? DEFAULT_SETTINGS.categories).filter((c) => CATEGORIES.includes(c));
+  let categories = (rest.categories ?? DEFAULT_SETTINGS.categories).filter((c) => CATEGORIES.includes(c));
+  // New categories are switched on once; afterwards the family's choice is kept.
+  if ((rest.catalogVersion ?? 1) < CATALOG_VERSION) categories = [...new Set([...categories, ...NEW_IN_V2])];
+  const frequency = rest.frequency ?? DEFAULT_SETTINGS.frequency;
+  const days =
+    Array.isArray(rest.days) && rest.days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6) && rest.days.length > 0
+      ? [...new Set(rest.days)].sort()
+      : [...(frequency !== 'custom' ? FREQUENCY_DAYS[frequency] : FREQUENCY_DAYS.daily)];
   const traditions = (rest.traditions ?? DEFAULT_SETTINGS.traditions).filter((x) => TRADITIONS.includes(x));
 
   const settings: Settings = {
@@ -32,8 +41,12 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     ...rest,
     locale: isSupportedLocale(rest.locale) ? rest.locale : 'en',
     country,
-    categories: categories.some((c) => c !== 'holidays') ? categories : DEFAULT_SETTINGS.categories,
+    categories: categories.some((c) => !DAY_CATEGORIES.includes(c)) ? categories : DEFAULT_SETTINGS.categories,
     traditions,
+    days,
+    resurfaceAfter: rest.resurfaceAfter === 'halfYear' ? 'halfYear' : 'year',
+    notifications: !!rest.notifications,
+    catalogVersion: CATALOG_VERSION,
   };
 
   const members = (raw.family?.members ?? []).map(
@@ -74,12 +87,20 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     return entry;
   });
 
+  const specialDays: SpecialDay[] = (Array.isArray(raw.specialDays) ? raw.specialDays : []).filter(
+    (d) => d && d.id && d.kind && typeof d.date === 'string',
+  );
+  const questionOverrides: Record<string, string> =
+    raw.questionOverrides && typeof raw.questionOverrides === 'object' ? { ...raw.questionOverrides } : {};
+
   const data: AppData = {
     onboarded: !!raw.onboarded,
     family: raw.family ? { ...raw.family, members } : null,
     settings,
     entries,
     highlights,
+    specialDays,
+    questionOverrides,
   };
   return { data, changed: JSON.stringify(data) !== before };
 }

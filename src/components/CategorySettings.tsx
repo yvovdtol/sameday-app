@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { fadeIn } from '@/theme/motion';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
-import { CATEGORIES, toggle } from '@/domain/options';
+import { CATEGORIES, DAY_CATEGORIES, toggle } from '@/domain/options';
 import { ageBand, exampleQuestions, youngestAge } from '@/domain/questionEngine';
 import type { QuestionCategory } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
@@ -30,7 +30,7 @@ export function CategorySettings() {
   const setEnabled = (c: QuestionCategory, on: boolean) => {
     const next = on ? [...new Set([...s.categories, c])] : toggle(s.categories, c);
     // Keep at least one regular category so there is always a question.
-    if (!next.some((x) => x !== 'holidays')) {
+    if (!next.some((x) => !DAY_CATEGORIES.includes(x))) {
       setWarning(true);
       return;
     }
@@ -64,7 +64,7 @@ export function CategorySettings() {
                   <AppText variant="bodyStrong" color={enabled ? colors.ink : colors.inkMuted}>
                     {name}
                   </AppText>
-                  <AppText variant="caption" color={colors.inkMuted} numberOfLines={expanded ? undefined : 1}>
+                  <AppText variant="caption" color={colors.inkMuted}>
                     {t(`categoryInfo.${c}`)}
                   </AppText>
                 </View>
@@ -93,7 +93,7 @@ export function CategorySettings() {
                     </AppText>
                   </View>
                 ))}
-                {showAgeNote && c !== 'holidays' ? (
+                {showAgeNote && !DAY_CATEGORIES.includes(c) ? (
                   <AppText variant="caption" color={colors.inkFaint}>
                     {t('settings.examplesForAge', { age: youngest })}
                   </AppText>

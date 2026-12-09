@@ -11,5 +11,12 @@ export const CATEGORY_ICONS: Record<QuestionCategory, IconName> = {
   values: 'compass',
   memories: 'photo',
   future: 'sprout',
+  humor: 'laugh',
+  dilemmas: 'compare',
+  favorites: 'star',
+  knowing: 'hug',
+  world: 'globe',
+  statements: 'chat',
   holidays: 'gift',
+  special: 'cake',
 };
