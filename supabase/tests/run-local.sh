@@ -24,10 +24,8 @@ echo "migrations 0001–0006 (as one bundle): ok"
 for f in supabase/migrations/000[2-6]*.sql; do "${PSQL[@]}" -f "$f" 2>/dev/null; done
 echo "re-run of 0002–0006: ok"
 "${PSQL[@]}" -f supabase/tests/after-migrations.sql
-if "${PSQL[@]}" -f supabase/tests/isolation.test.sql > "$DIR/isolation.log" 2>&1; then
-  sed -n 's/^psql:[^ ]* NOTICE:  /  /p' "$DIR/isolation.log"
-  echo "ISOLATION TEST PASSED"
-else
-  sed 's/^psql:[^ ]* NOTICE:  /  /' "$DIR/isolation.log"
-  echo "ISOLATION TEST FAILED"; exit 1
-fi
+OUT=$(psql -h "$DIR" -p "$PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 -q -t -A -f supabase/tests/isolation.test.sql)
+echo "$OUT" | sed 's/^/  /'
+LEFT=$(psql -h "$DIR" -p "$PORT" -U postgres -d postgres -q -t -A -c "select (select count(*) from auth.users) + (select count(*) from public.families) + (select count(*) from public.question_feedback_totals)")
+echo "  rows left after the test: $LEFT"
+if grep -q "ALLE CONTROLES GESLAAGD" <<<"$OUT" && [ "$LEFT" = 0 ]; then echo "ISOLATION TEST PASSED"; else echo "ISOLATION TEST FAILED"; exit 1; fi
