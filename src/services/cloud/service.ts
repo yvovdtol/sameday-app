@@ -83,8 +83,7 @@ export function createCloudService(deps: {
         // The cloud was empty before this attempt, so any family there now is
         // our own half-finished copy: remove it, so a retry starts clean.
         try {
-          const partial = await deps.cloudRepo.load();
-          if (partial?.family) await deps.discardCloudFamily(partial.family.id);
+          if (res.familyId) await deps.discardCloudFamily(res.familyId);
         } catch {
           // Left for the next attempt (it then reports cloudNotEmpty).
         }

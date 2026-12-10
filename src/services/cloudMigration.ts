@@ -86,7 +86,7 @@ export function compareData(local: AppData, cloud: AppData): MigrationCheck {
 export type MigrationResult =
   | { status: 'nothingToMove' }
   | { status: 'cloudNotEmpty' }
-  | { status: 'failed'; step: 'upload' | 'verify'; error?: unknown; check?: MigrationCheck }
+  | { status: 'failed'; step: 'upload' | 'verify'; error?: unknown; check?: MigrationCheck; familyId?: string }
   | { status: 'done'; check: MigrationCheck; idMap: Record<string, string>; data: AppData };
 
 /**
@@ -106,15 +106,15 @@ export async function migrateLocalToCloud(
   try {
     await cloud.replaceAll(data);
   } catch (error) {
-    return { status: 'failed', step: 'upload', error };
+    return { status: 'failed', step: 'upload', error, familyId: data.family!.id };
   }
   let back: AppData | null;
   try {
     back = await cloud.load();
   } catch (error) {
-    return { status: 'failed', step: 'verify', error };
+    return { status: 'failed', step: 'verify', error, familyId: data.family!.id };
   }
-  if (!back) return { status: 'failed', step: 'verify' };
+  if (!back) return { status: 'failed', step: 'verify', familyId: data.family!.id };
   const check = compareData(data, back);
-  return check.ok ? { status: 'done', check, idMap, data } : { status: 'failed', step: 'verify', check };
+  return check.ok ? { status: 'done', check, idMap, data } : { status: 'failed', step: 'verify', check, familyId: data.family!.id };
 }

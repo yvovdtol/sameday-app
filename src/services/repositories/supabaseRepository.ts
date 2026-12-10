@@ -30,7 +30,10 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
           supabase.from('members').select('id, first_name, birth_date, avatar, avatar_tone, role, archived').eq('family_id', familyId),
           supabase
             .from('entries')
-            .select('id, date, question_id, locale, speaking_order, absent, feedback, answers(member_id, age_at_answer, answer, favorite)')
+            .select(
+              // Two foreign keys link answers to entries since 0006: name the plain one, or PostgREST cannot choose.
+              'id, date, question_id, locale, speaking_order, absent, feedback, answers!answers_entry_id_fkey(member_id, age_at_answer, answer, favorite)',
+            )
             .eq('family_id', familyId),
           supabase
             .from('highlights')

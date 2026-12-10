@@ -70,11 +70,15 @@ export default function AccountScreen() {
     cloud
       .cloudFamily()
       .then((f) => alive && setCloudHasFamily(f !== null))
-      .catch(() => alive && setCloudHasFamily(null));
+      .catch((err: unknown) => {
+        if (!alive) return;
+        setCloudHasFamily(null);
+        setNotice({ tone: 'problem', text: `${t('account.errUnknown')}\n(cloud: ${errorText(err)})` });
+      });
     return () => {
       alive = false;
     };
-  }, [cloud, step, sync.familyId]);
+  }, [cloud, step, sync.familyId, t]);
 
   if (!cloud) return null;
 
