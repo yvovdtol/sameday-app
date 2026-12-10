@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Roadmap: één telefoon per gezin in de bèta
+- **Wat:** in de bèta gebruikt een gezin één account op één telefoon; de cloud is back-up en herstel. "Twee telefoons per gezin" staat op de roadmap voor na de bèta.
+- **Gevolg voor social media:** geen. Noem geen accounts, cloud of meerdere telefoons: dat is nog niet beschikbaar.
+
 ## 2026-12-10 – Testprofiel voor de cloudtest
 - **Wat:**
   - Testbuilds hebben een schakelaar *Testprofiel met fictieve gegevens*: een apart profiel, bijvoorbeeld met het voorbeeldgezin. Het eigen gezin blijft onaangeraakt.
