@@ -80,7 +80,8 @@ Alle animaties komen uit `src/theme/motion.ts`: alleen fades en crossfades (≈ 
 - Sessietokens worden opgeslagen in de iOS Keychain / Android Keystore (`expo-secure-store`, `secureStorage.ts`).
 - `create_family` is een `security definer`-functie die een gezin en de eigenaar in één keer aanmaakt, en weigert bestaande id's.
 - Een gezin verwijderen verwijdert via `on delete cascade` ook alle leden, avonden, antwoorden en hoogtepunten. Eén gezinslid met herinneringen verwijderen kan niet (`on delete no action`, sinds `0005`): de app archiveert dan. ⛔ Niet juridisch gecontroleerd.
-- **Prototype:** de lokale opslag (AsyncStorage) is niet versleuteld. Dat is acceptabel voor fictieve testdata, maar niet voor echte gezinsgegevens.
+- **Lokale opslag:** op iOS en Android versleuteld (`src/services/storage/dataCipher.ts`): XChaCha20-Poly1305 met een sleutel in de Keychain/Keystore. Opgeslagen tekst begint met `sdenc1:`; platte JSON van oudere versies wordt nog gelezen en bij de volgende opslag versleuteld. Ontbreekt de sleutel, dan wordt er bij het lezen géén nieuwe gemaakt: de gegevens worden bewaard als kopie en de app meldt het probleem. Web: onversleuteld (geen sleutelopslag). Nog niet op een echt toestel getest.
+- **Databasetests:** `npm run test:db` (map `supabase/tests/`) test alle migraties en de scheiding tussen gezinnen op een tijdelijke lokale PostgreSQL. Vereist PostgreSQL 16 op de machine.
 
 ## Bekende beperkingen van het prototype
 - Herinneringen zijn lokale meldingen (`expo-notifications`, `src/services/reminders.ts`): één wekelijkse trigger per vraagdag op lokale tijd, zodat zomer- en wintertijd en reizen geen verschuiving geven. Op Android zonder "exacte alarmen" kan een melding een paar minuten later komen. Nog niet op een echt toestel getest.

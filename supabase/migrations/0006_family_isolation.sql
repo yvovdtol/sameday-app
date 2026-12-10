@@ -33,22 +33,23 @@ begin
 end;
 $$;
 
+-- Drop in dependency order first, so this migration can safely run again.
+alter table public.answers drop constraint if exists answers_entry_same_family;
+alter table public.answers drop constraint if exists answers_member_same_family;
+alter table public.highlights drop constraint if exists highlights_member_same_family;
 alter table public.entries drop constraint if exists entries_id_family_key;
 alter table public.entries add constraint entries_id_family_key unique (id, family_id);
 alter table public.members drop constraint if exists members_id_family_key;
 alter table public.members add constraint members_id_family_key unique (id, family_id);
 
-alter table public.answers drop constraint if exists answers_entry_same_family;
 alter table public.answers
   add constraint answers_entry_same_family
   foreign key (entry_id, family_id) references public.entries(id, family_id) on delete cascade;
 
-alter table public.answers drop constraint if exists answers_member_same_family;
 alter table public.answers
   add constraint answers_member_same_family
   foreign key (member_id, family_id) references public.members(id, family_id) on delete no action;
 
-alter table public.highlights drop constraint if exists highlights_member_same_family;
 alter table public.highlights
   add constraint highlights_member_same_family
   foreign key (member_id, family_id) references public.members(id, family_id) on delete no action;

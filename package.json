@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",
     "@expo-google-fonts/inter": "^0.4.2",
+    "@noble/ciphers": "^2.5.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.120.0",
     "eslint-config-expo": "~58.0.4",
@@ -53,7 +54,8 @@
     "brand:check": "node --no-warnings --import ./scripts/brand/register.mjs scripts/brand/build.mts --check",
     "brand:png": "node scripts/brand/render-logo-png.mjs",
     "test": "node --no-warnings --import ./tests/register.mjs --test tests/*.test.mts",
-    "test:e2e": "node tests/e2e/web-flow.cjs"
+    "test:e2e": "node tests/e2e/web-flow.cjs",
+    "test:db": "bash supabase/tests/run-local.sh"
   },
   "private": true
 }

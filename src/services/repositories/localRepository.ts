@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types';
+import { createDataCipher, type DataCipher } from '@/services/storage/dataCipher';
 import type { SameDayRepository } from './types';
 
 const STORAGE_KEY = 'sameday:data:v1';
@@ -9,15 +10,19 @@ export const BACKUP_KEY = 'sameday:data:v1:unreadable';
 /**
  * Prototype repository: everything lives on the device.
  * Writes are serialised so quick successive saves never overwrite each other.
+ * On iOS and Android the stored data is encrypted (see dataCipher.ts).
  */
-export function createLocalRepository(): SameDayRepository {
+export function createLocalRepository(cipher: DataCipher = createDataCipher()): SameDayRepository {
   let queue: Promise<unknown> = Promise.resolve();
+
+  const write = async (data: AppData) =>
+    AsyncStorage.setItem(STORAGE_KEY, await cipher.encode(JSON.stringify(data)));
 
   async function read(): Promise<AppData | null> {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     try {
-      return JSON.parse(raw) as AppData;
+      return JSON.parse(await cipher.decode(raw)) as AppData;
     } catch (err) {
       // Never lose unreadable data: keep a copy aside (the first one wins) so it
       // can be recovered later, then report the problem instead of acting empty.
@@ -30,7 +35,7 @@ export function createLocalRepository(): SameDayRepository {
     const next = queue.then(async () => {
       const current = await read().catch(() => null);
       if (!current) return;
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(mutate(current)));
+      await write(mutate(current));
     });
     queue = next.catch(() => undefined);
     return next;
@@ -41,7 +46,7 @@ export function createLocalRepository(): SameDayRepository {
     load: read,
     async replaceAll(data) {
       await queue;
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      await write(data);
     },
     saveFamily: (family: Family) => update((d) => ({ ...d, family })),
     saveSettings: (_familyId: string | null, settings: Settings) => update((d) => ({ ...d, settings })),
