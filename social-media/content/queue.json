@@ -31,20 +31,33 @@
       "manual": true
     },
     "R2": {
-      "status": "pending",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-11"
+        },
+        {
+          "at": "2026-12-10T13:35:43.744Z",
+          "by": "eigenaar",
+          "action": "approved"
+        },
+        {
+          "at": "2026-12-10T13:35:43.745Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "R2",
       "date": "2026-12-11",
       "time": "15:00Z",
       "kind": "reel",
-      "story": false
+      "story": false,
+      "approvedBy": "eigenaar",
+      "manual": true
     },
     "P02": {
       "status": "pending",
