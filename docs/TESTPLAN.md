@@ -78,6 +78,20 @@ De preview draait in Expo Go. Daarin zitten alleen de standaardmodules van Expo,
 | Prestaties | Ontwikkelmodus, trager | Productiebuild is representatief |
 | Versleutelde opslag | Werkt (Keychain/Keystore van Expo Go) | Eigen sleutel per app pas in een eigen build; Android zonder app-back-up (`allowBackup: false`) alleen in een eigen build |
 
+## Cloudtest op staging (2026-12-10, iPhone, Expo Go, testprofiel)
+
+Alleen met het fictieve voorbeeldgezin in het testprofiel.
+
+| Test | Resultaat |
+|------|-----------|
+| Inloggen met e-mailcode (eigen SMTP via Gmail) | ✅ |
+| Cloudkopie maken en teruglezen ter controle | ✅ (na herstel van een dubbelzinnige koppeling answers–entries) |
+| Wijziging gaat automatisch mee | ✅ |
+| Offline: wijziging wacht, wordt later verstuurd | ✅ |
+| Account verwijderen: account en cloudgezin weg, telefoon houdt gegevens | ✅ |
+| Herstel op een leeg toestel (testprofiel gewist, gezin teruggezet) | ✅ |
+| Twee telefoons tegelijk (medeouder) | ⛔ nog niet gebouwd |
+
 ## Bèta met testgezinnen (voorbereiding)
 
 1. **Vóór de bèta:**
