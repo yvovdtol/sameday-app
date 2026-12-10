@@ -1,21 +1,11 @@
 {
   "brand": "a9a3a77f400ff637",
-  "generated": "2026-12-10T11:02:03.877Z",
+  "generated": "2026-12-10T17:08:31.537Z",
   "files": [
-    "output/posts/P04/01-cover.png",
-    "output/posts/P04/02-listItem.png",
-    "output/posts/P04/03-listItem.png",
-    "output/posts/P04/04-listItem.png",
-    "output/posts/P04/05-listItem.png",
-    "output/posts/P04/06-listItem.png",
-    "output/posts/P04/07-end.png",
-    "output/posts/P10/01-cover.png",
-    "output/posts/P10/02-listItem.png",
-    "output/posts/P10/03-listItem.png",
-    "output/posts/P10/04-listItem.png",
-    "output/posts/P10/05-listItem.png",
-    "output/posts/P10/06-end.png",
-    "output/stories/P04-story.png",
-    "output/stories/P10-story.png"
+    "output/posts/P01/01-cover.png",
+    "output/posts/P01/02-step.png",
+    "output/posts/P01/03-step.png",
+    "output/posts/P01/04-step.png",
+    "output/posts/P01/05-slogan.png"
   ]
 }
