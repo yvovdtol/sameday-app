@@ -9,7 +9,7 @@ import { colors, spacing } from '@/theme/tokens';
 
 /** 1. Welcome screen */
 export default function WelcomeScreen() {
-  const { data, t, actions } = useApp();
+  const { data, t, actions, profile } = useApp();
 
   if (data.onboarded) return <Redirect href="/today" />;
 
@@ -37,6 +37,14 @@ export default function WelcomeScreen() {
               router.replace('/today');
             }}
           />
+          {profile === 'test' ? (
+            <Button
+              small
+              variant="ghost"
+              label={`${t('profile.badge')} – ${t('profile.backToOwn')}`}
+              onPress={() => void actions.setProfile('main')}
+            />
+          ) : null}
           <View style={styles.privacy}>
             <Icon name="lock" size={14} color={colors.inkMuted} />
             <AppText variant="caption" color={colors.inkMuted}>

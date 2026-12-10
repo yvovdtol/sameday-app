@@ -1,17 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState } from 'react-native';
 import { createLocalRepository } from '@/services/repositories/localRepository';
+import { PROFILE_STORAGE } from '@/services/profile';
 import { isSupabaseConfigured } from '@/services/supabase/config';
 import { createId } from '@/utils/random';
 import type { CloudService } from './service';
 import type { SyncState } from './syncedRepository';
 
-const STATE_KEY = 'sameday:cloud:v1';
 let service: CloudService | null | undefined;
 
 /**
- * The account and cloud service, or null when this build has no Supabase
- * project configured (production builds, for now). Loads the Supabase SDK
+ * The account and cloud service of the fictional test profile, or null when
+ * this build has no Supabase project configured (production builds). The
+ * family's own data (profile `main`) never goes through this service. Loads the Supabase SDK
  * only when it is needed.
  */
 export function getCloud(): CloudService | null {
@@ -25,7 +26,7 @@ export function getCloud(): CloudService | null {
   /* eslint-enable @typescript-eslint/no-require-imports */
   const client = getSupabase()!;
   service = createCloudService({
-    local: createLocalRepository(),
+    local: createLocalRepository(undefined, PROFILE_STORAGE.test.data),
     client,
     cloudRepo: createSupabaseRepository(client),
     newId: createId,
@@ -35,10 +36,10 @@ export function getCloud(): CloudService | null {
     },
     store: {
       async get() {
-        const raw = await AsyncStorage.getItem(STATE_KEY);
+        const raw = await AsyncStorage.getItem(PROFILE_STORAGE.test.cloud);
         return raw ? (JSON.parse(raw) as SyncState) : null;
       },
-      set: (state) => AsyncStorage.setItem(STATE_KEY, JSON.stringify(state)),
+      set: (state) => AsyncStorage.setItem(PROFILE_STORAGE.test.cloud, JSON.stringify(state)),
     },
   });
   // Send waiting changes when the app comes back to the foreground.

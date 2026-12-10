@@ -495,7 +495,13 @@ export const de: Dictionary = {
     exportFirst: 'Erst eine Kopie sichern',
     understand: 'Ich verstehe, dass alles auf diesem Gerät endgültig verschwindet',
     confirm: 'Endgültig löschen',
-  },  account: {
+  },  profile: {
+    testTitle: 'Testprofil mit erfundenen Daten',
+    testBody: 'Ein eigenes Profil zum Testen der Cloud, zum Beispiel mit der Beispielfamilie. Deine eigene Familie bleibt unberührt und kommt nie in die Cloud.',
+    badge: 'Testprofil · nur erfundene Daten',
+    backToOwn: 'zurück zu deiner eigenen Familie',
+  },
+  account: {
     title: 'Konto und Cloud (Test)',
     rowSummary: 'Testversion, nur mit erfundenen Daten',
     betaNote: 'Dies ist eine Testfunktion. Deine E-Mail-Adresse und eine Kopie der Familiendaten werden in einer Testdatenbank in der EU gespeichert. Verwende nur erfundene Daten.',
@@ -531,6 +537,7 @@ export const de: Dictionary = {
     errWrongCode: 'Dieser Code stimmt nicht oder ist abgelaufen. Fordere einen neuen Code an.',
     errTooMany: 'Zu viele Versuche. Warte kurz und versuche es noch einmal.',
     errOffline: 'Keine Verbindung. Versuche es erneut, sobald du online bist.',
+    fictionalConfirm: 'Dieses Profil enthält nur erfundene Daten, keine echten Namen oder Antworten.',
     errUnknown: 'Etwas ist schiefgelaufen. Versuche es noch einmal.',
   },
 

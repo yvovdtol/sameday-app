@@ -495,7 +495,13 @@ export const it: Dictionary = {
     exportFirst: 'Prima salva una copia',
     understand: 'Capisco che tutto su questo dispositivo sparirà per sempre',
     confirm: 'Elimina definitivamente',
-  },  account: {
+  },  profile: {
+    testTitle: 'Profilo di prova con dati fittizi',
+    testBody: 'Un profilo separato per provare il cloud, per esempio con la famiglia di esempio. La tua famiglia resta intatta e non va mai nel cloud.',
+    badge: 'Profilo di prova · solo dati fittizi',
+    backToOwn: 'torna alla tua famiglia',
+  },
+  account: {
     title: 'Account e cloud (test)',
     rowSummary: 'Versione di prova, solo con dati fittizi',
     betaNote: 'Questa è una funzione di prova. Il tuo indirizzo e-mail e una copia dei dati della famiglia sono conservati in un database di prova nell’UE. Usa solo dati fittizi.',
@@ -531,6 +537,7 @@ export const it: Dictionary = {
     errWrongCode: 'Questo codice è sbagliato o scaduto. Richiedi un nuovo codice.',
     errTooMany: 'Troppi tentativi. Attendi un momento e riprova.',
     errOffline: 'Nessuna connessione. Riprova quando sei online.',
+    fictionalConfirm: 'Questo profilo contiene solo dati fittizi, nessun nome o risposta reale.',
     errUnknown: 'Qualcosa è andato storto. Riprova.',
   },
 

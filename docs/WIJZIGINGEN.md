@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Testprofiel voor de cloudtest
+- **Wat:**
+  - Testbuilds hebben een schakelaar *Testprofiel met fictieve gegevens*: een apart profiel, bijvoorbeeld met het voorbeeldgezin. Het eigen gezin blijft onaangeraakt.
+  - Account en cloud zijn alleen in het testprofiel te gebruiken; vóór een cloudkopie bevestigt de ouder dat het om fictieve gegevens gaat.
+  - Aanleiding: bij een test kwam een echt gezin in de testdatabase. Dat is direct verwijderd en gecontroleerd (0 rijen over).
+- **Gevolg voor social media:**
+  - Geen. Testfunctie, niet beschikbaar voor gebruikers.
+
 ## 2026-12-10 – Account en cloudkopie (alleen in testbuilds)
 - **Wat:**
   - Nieuw scherm *Instellingen → Account en cloud (test)*: inloggen met een e-mailcode, een kopie in de cloud zetten, herstellen op een nieuwe telefoon, uitloggen en het account verwijderen.

@@ -497,7 +497,13 @@ export const nl = {
     exportFirst: 'Eerst een kopie bewaren',
     understand: 'Ik begrijp dat alles op dit toestel definitief verdwijnt',
     confirm: 'Definitief verwijderen',
-  },  account: {
+  },  profile: {
+    testTitle: 'Testprofiel met fictieve gegevens',
+    testBody: 'Een apart profiel om de cloud te testen, bijvoorbeeld met het voorbeeldgezin. Je eigen gezin blijft onaangeraakt en gaat nooit naar de cloud.',
+    badge: 'Testprofiel · alleen fictieve gegevens',
+    backToOwn: 'terug naar je eigen gezin',
+  },
+  account: {
     title: 'Account en cloud (test)',
     rowSummary: 'Testversie, alleen met fictieve gegevens',
     betaNote: 'Dit is een testfunctie. Je e-mailadres en een kopie van de gezinsgegevens worden bewaard in een testdatabase in de EU. Gebruik alleen fictieve gegevens.',
@@ -533,6 +539,7 @@ export const nl = {
     errWrongCode: 'Deze code klopt niet of is verlopen. Vraag een nieuwe code aan.',
     errTooMany: 'Te veel pogingen. Wacht even en probeer het opnieuw.',
     errOffline: 'Geen verbinding. Probeer het opnieuw zodra je online bent.',
+    fictionalConfirm: 'Dit profiel bevat alleen fictieve gegevens, geen echte namen of antwoorden.',
     errUnknown: 'Er ging iets mis. Probeer het opnieuw.',
   },
 

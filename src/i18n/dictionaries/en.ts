@@ -495,7 +495,13 @@ export const en: Dictionary = {
     exportFirst: 'Keep a copy first',
     understand: 'I understand that everything on this device will be gone for good',
     confirm: 'Delete for good',
-  },  account: {
+  },  profile: {
+    testTitle: 'Test profile with fictional data',
+    testBody: 'A separate profile for testing the cloud, for example with the example family. Your own family stays untouched and never goes to the cloud.',
+    badge: 'Test profile · fictional data only',
+    backToOwn: 'back to your own family',
+  },
+  account: {
     title: 'Account and cloud (test)',
     rowSummary: 'Test version, fictional data only',
     betaNote: 'This is a test feature. Your email address and a copy of the family data are kept in a test database in the EU. Use fictional data only.',
@@ -531,6 +537,7 @@ export const en: Dictionary = {
     errWrongCode: 'This code is wrong or has expired. Ask for a new code.',
     errTooMany: 'Too many attempts. Wait a moment and try again.',
     errOffline: 'No connection. Try again once you’re online.',
+    fictionalConfirm: 'This profile contains only fictional data, no real names or answers.',
     errUnknown: 'Something went wrong. Please try again.',
   },
 

@@ -495,7 +495,13 @@ export const tr: Dictionary = {
     exportFirst: 'Önce bir kopya sakla',
     understand: 'Bu cihazdaki her şeyin kalıcı olarak silineceğini anlıyorum',
     confirm: 'Kalıcı olarak sil',
-  },  account: {
+  },  profile: {
+    testTitle: 'Hayali verilerle test profili',
+    testBody: 'Bulutu denemek için ayrı bir profil, örneğin örnek aileyle. Kendi ailen olduğu gibi kalır ve asla buluta gitmez.',
+    badge: 'Test profili · yalnızca hayali veriler',
+    backToOwn: 'kendi ailene dön',
+  },
+  account: {
     title: 'Hesap ve bulut (test)',
     rowSummary: 'Test sürümü, yalnızca hayali verilerle',
     betaNote: 'Bu bir test özelliğidir. E-posta adresin ve aile verilerinin bir kopyası AB’deki bir test veritabanında saklanır. Yalnızca hayali veriler kullan.',
@@ -531,6 +537,7 @@ export const tr: Dictionary = {
     errWrongCode: 'Bu kod yanlış veya süresi dolmuş. Yeni bir kod iste.',
     errTooMany: 'Çok fazla deneme. Biraz bekle ve tekrar dene.',
     errOffline: 'Bağlantı yok. Çevrimiçi olunca tekrar dene.',
+    fictionalConfirm: 'Bu profilde yalnızca hayali veriler var, gerçek isim veya cevap yok.',
     errUnknown: 'Bir şeyler ters gitti. Tekrar dene.',
   },
 

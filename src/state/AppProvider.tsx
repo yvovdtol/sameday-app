@@ -5,6 +5,7 @@ import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
 import { hasMemories } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
+import { loadProfile, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
 import { syncReminders } from '@/services/reminders';
 import { setTextLocale } from '@/components/ui/AppText';
@@ -23,6 +24,8 @@ interface AppContextValue {
   /** Last storage problem, shown as a calm message; cleared with dismissError. */
   error: AppError | null;
   dismissError(): void;
+  /** `test`: separate fictional profile (staging builds); `main`: the family's own data. */
+  profile: Profile;
   actions: {
     startOnboarding(): void;
     setFamilyName(name: string): void;
@@ -49,13 +52,20 @@ interface AppContextValue {
     resetAll(): void;
     /** Read the stored data again (after a cloud copy changed it). */
     reload(): Promise<void>;
+    /** Switch between the family's own data and the fictional test profile. */
+    setProfile(profile: Profile): Promise<void>;
   };
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const repo = useMemo(() => createRepository(), []);
+  // Which data the app shows: known after one read at start-up.
+  const [profile, setProfileState] = useState<Profile | null>(null);
+  useEffect(() => {
+    void loadProfile().then(setProfileState, () => setProfileState('main'));
+  }, []);
+  const repo = useMemo(() => createRepository(profile ?? 'main'), [profile]);
   const [ready, setReady] = useState(false);
   // First start: language and country suggested from the device settings.
   const [data, setData] = useState<AppData>(() => createEmptyData(deviceLocale(), deviceCountry()));
@@ -64,6 +74,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const dataRef = useRef(data);
 
   useEffect(() => {
+    if (!profile) return;
     let alive = true;
     repo
       .load()
@@ -101,7 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       alive = false;
     };
-  }, [repo]);
+  }, [repo, profile]);
 
   const persist = useCallback((task: Promise<void>) => {
     task.catch((err) => {
@@ -306,6 +317,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setError('loadFailed');
         }
       },
+      async setProfile(next) {
+        await saveProfile(next);
+        // Start from an empty state: never show the other profile's data.
+        const empty = createEmptyData(deviceLocale(), deviceCountry());
+        commit(empty);
+        setError(null);
+        setReady(false);
+        setProfileState(next);
+      },
       resetAll() {
         const { locale, country, traditions } = dataRef.current.settings;
         const next = createEmptyData(locale, country, traditions);
@@ -339,8 +359,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, [ready, notifications, onboarded, reminderTime, daysKey, t]);
   const value = useMemo(
-    () => ({ ready, data, locale, dateLocale, t, error, dismissError, actions }),
-    [ready, data, locale, dateLocale, t, error, dismissError, actions],
+    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', actions }),
+    [ready, data, locale, dateLocale, t, error, dismissError, profile, actions],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

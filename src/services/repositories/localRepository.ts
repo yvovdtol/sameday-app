@@ -12,21 +12,25 @@ export const BACKUP_KEY = 'sameday:data:v1:unreadable';
  * Writes are serialised so quick successive saves never overwrite each other.
  * On iOS and Android the stored data is encrypted (see dataCipher.ts).
  */
-export function createLocalRepository(cipher: DataCipher = createDataCipher()): SameDayRepository {
+export function createLocalRepository(
+  cipher: DataCipher = createDataCipher(),
+  storageKey: string = STORAGE_KEY,
+): SameDayRepository {
   let queue: Promise<unknown> = Promise.resolve();
+  const backupKey = storageKey === STORAGE_KEY ? BACKUP_KEY : `${storageKey}:unreadable`;
 
   const write = async (data: AppData) =>
-    AsyncStorage.setItem(STORAGE_KEY, await cipher.encode(JSON.stringify(data)));
+    AsyncStorage.setItem(storageKey, await cipher.encode(JSON.stringify(data)));
 
   async function read(): Promise<AppData | null> {
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    const raw = await AsyncStorage.getItem(storageKey);
     if (!raw) return null;
     try {
       return JSON.parse(await cipher.decode(raw)) as AppData;
     } catch (err) {
       // Never lose unreadable data: keep a copy aside (the first one wins) so it
       // can be recovered later, then report the problem instead of acting empty.
-      if (!(await AsyncStorage.getItem(BACKUP_KEY))) await AsyncStorage.setItem(BACKUP_KEY, raw);
+      if (!(await AsyncStorage.getItem(backupKey))) await AsyncStorage.setItem(backupKey, raw);
       throw err;
     }
   }
@@ -64,7 +68,7 @@ export function createLocalRepository(cipher: DataCipher = createDataCipher()): 
     setOnboarded: (onboarded: boolean) => update((d) => ({ ...d, onboarded })),
     async clear() {
       await queue;
-      await AsyncStorage.removeItem(STORAGE_KEY);
+      await AsyncStorage.removeItem(storageKey);
     },
   };
 }

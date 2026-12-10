@@ -495,7 +495,13 @@ export const pt: Dictionary = {
     exportFirst: 'Guardar primeiro uma cópia',
     understand: 'Compreendo que tudo neste dispositivo desaparece para sempre',
     confirm: 'Apagar definitivamente',
-  },  account: {
+  },  profile: {
+    testTitle: 'Perfil de teste com dados fictícios',
+    testBody: 'Um perfil separado para testar a nuvem, por exemplo com a família de exemplo. Sua própria família fica intacta e nunca vai para a nuvem.',
+    badge: 'Perfil de teste · apenas dados fictícios',
+    backToOwn: 'voltar para sua própria família',
+  },
+  account: {
     title: 'Conta e nuvem (teste)',
     rowSummary: 'Versão de teste, apenas com dados fictícios',
     betaNote: 'Esta é uma função de teste. Seu e-mail e uma cópia dos dados da família ficam guardados em um banco de dados de teste na UE. Use apenas dados fictícios.',
@@ -531,6 +537,7 @@ export const pt: Dictionary = {
     errWrongCode: 'Este código está errado ou expirou. Peça um novo código.',
     errTooMany: 'Tentativas demais. Espere um pouco e tente de novo.',
     errOffline: 'Sem conexão. Tente de novo quando estiver online.',
+    fictionalConfirm: 'Este perfil contém apenas dados fictícios, sem nomes ou respostas reais.',
     errUnknown: 'Algo deu errado. Tente de novo.',
   },
 

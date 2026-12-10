@@ -1,12 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
-import { AppText, Button, Card, IconButton, Screen, TextField } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, Screen, TextField } from '@/components/ui';
 import { getCloud } from '@/services/cloud';
 import type { AuthProblem } from '@/services/cloud/auth';
 import type { SyncStatus } from '@/services/cloud/syncedRepository';
 import { useApp } from '@/state/AppProvider';
-import { colors, spacing } from '@/theme/tokens';
+import { colors, radii, spacing } from '@/theme/tokens';
 import { goBack } from '@/utils/navigation';
 
 type Step = 'email' | 'code' | 'signedIn';
@@ -26,7 +26,7 @@ function errorText(error: unknown): string {
  * account everything stays on this phone, exactly as before.
  */
 export default function AccountScreen() {
-  const { t, data, dateLocale, actions } = useApp();
+  const { t, data, dateLocale, actions, profile } = useApp();
   const cloud = getCloud();
   const sync = useSyncExternalStore(cloud?.sync.subscribe ?? noop, cloud?.sync.getSnapshot ?? (() => NO_SYNC));
   const [step, setStep] = useState<Step>('email');
@@ -36,6 +36,7 @@ export default function AccountScreen() {
   const [notice, setNotice] = useState<Notice>(null);
   const [cloudHasFamily, setCloudHasFamily] = useState<boolean | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [fictional, setFictional] = useState(false);
 
   const problem = (p: AuthProblem) => {
     const key = ({
@@ -80,7 +81,8 @@ export default function AccountScreen() {
     };
   }, [cloud, step, sync.familyId, t]);
 
-  if (!cloud) return null;
+  // The family's own data never goes to the cloud from this screen.
+  if (!cloud || profile !== 'test') return null;
 
   const run = async (task: () => Promise<void>) => {
     setBusy(true);
@@ -257,7 +259,18 @@ export default function AccountScreen() {
           ) : hasLocalFamily && cloudHasFamily === false ? (
             <Card style={styles.block}>
               <AppText>{t('account.notLinked')}</AppText>
-              <Button label={busy ? t('account.uploadBusy') : t('account.upload')} onPress={upload} disabled={busy} />
+              <Pressable
+                onPress={() => setFictional((f) => !f)}
+                style={styles.check}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: fictional }}
+              >
+                <View style={[styles.box, fictional && styles.boxOn]}>
+                  {fictional ? <Icon name="check" size={16} color={colors.surface} strokeWidth={2.6} /> : null}
+                </View>
+                <AppText style={{ flex: 1 }}>{t('account.fictionalConfirm')}</AppText>
+              </Pressable>
+              <Button label={busy ? t('account.uploadBusy') : t('account.upload')} onPress={upload} disabled={busy || !fictional} />
             </Card>
           ) : null}
 
@@ -299,4 +312,15 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md },
   note: { backgroundColor: colors.surfaceMuted },
   block: { gap: spacing.md },
+  check: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  box: {
+    width: 26,
+    height: 26,
+    borderRadius: radii.sm,
+    borderWidth: 2,
+    borderColor: colors.line,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxOn: { backgroundColor: colors.terracotta, borderColor: colors.terracotta },
 });
