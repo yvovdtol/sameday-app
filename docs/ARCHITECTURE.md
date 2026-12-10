@@ -60,7 +60,7 @@ Alle animaties komen uit `src/theme/motion.ts`: alleen fades en crossfades (≈ 
 
 ## Account en cloudkopie (bèta, alleen staging)
 
-**Stand (2026-12-10):** gebouwd en getest met nepdiensten (`tests/cloud.test.mts`). Op het echte staging-project via Expo Go (iPhone) getest: inloggen met code ✅, cloudkopie van het fictieve voorbeeldgezin in het testprofiel ✅. Nog te testen: wijzigingen nasturen, offline, herstel op een tweede toestel, uitloggen en account verwijderen.
+**Stand (2026-12-10):** gebouwd en getest met nepdiensten (`tests/cloud.test.mts`). Op het echte staging-project via Expo Go (iPhone) getest: inloggen met code ✅, cloudkopie van het fictieve voorbeeldgezin in het testprofiel ✅. Daarna ook ✅: wijzigingen automatisch nasturen, offline wachten en later versturen, account verwijderen (account en cloudgezin weg, telefoon houdt zijn gegevens). Nog te testen: herstel op een leeg toestel en uitloggen.
 
 - **Testprofiel:** in die builds staat in *Instellingen → Privacy en gegevens* een schakelaar *Testprofiel met fictieve gegevens* (`src/services/profile.ts`). Het testprofiel heeft eigen opslag (`sameday:test:data:v1`, wachtrij `sameday:test:cloud:v1`); het eigen gezin (`sameday:data:v1`) wordt nooit naar de cloud gestuurd en blijft bij wisselen onaangeraakt. Account en cloud zijn alleen in het testprofiel bereikbaar, en vóór een cloudkopie moet de ouder bevestigen dat de gegevens fictief zijn. *Vandaag* toont dan "Testprofiel · alleen fictieve gegevens".
 - **Aan of uit:** alleen builds met `EXPO_PUBLIC_SUPABASE_URL` en `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` tonen *Instellingen → Account en cloud (test)*. Die variabelen horen alleen in de EAS-omgeving `preview`, voor het staging-project. Productiebuilds hebben ze niet: daar verandert niets.

@@ -38,6 +38,9 @@ export default function WelcomeScreen() {
             }}
           />
           {profile === 'test' ? (
+            <Button small variant="secondary" icon="user" iconPosition="left" label={t('account.title')} onPress={() => router.push('/account')} />
+          ) : null}
+          {profile === 'test' ? (
             <Button
               small
               variant="ghost"
