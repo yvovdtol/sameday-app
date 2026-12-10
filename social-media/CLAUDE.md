@@ -92,6 +92,7 @@ Aanleiding: Meta heeft het advertentieaccount van SameDay beperkt wegens vermoed
 | Beheerpagina | `node social-media/generator/preview.mjs` → `preview/index.html` |
 | Besluiten lokaal verwerken | `node social-media/generator/queue.mjs "/approve P01"` (normaal via een GitHub-issue) |
 | Handmatig plaatsen | `node social-media/generator/manual.mjs` (goedgekeurde items; `--all` ook wachtende) → `output/handmatig/<datum>-<id>/` met beelden, `POST.txt` en stappen. Na plaatsen: `queue.mjs "/posted P01"` |
+| Highlight-omslagen | `node social-media/generator/highlights.mjs` → `output/profile/highlights/` (uitleg: `strategie/PROFIEL-INRICHTING.md`) |
 | Tests | `node --test 'social-media/tests/*.test.mjs'` |
 
 - **Status:** de status van een item staat alleen in `content/queue.json`. Pas die nooit met de hand aan.
