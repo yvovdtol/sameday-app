@@ -13,6 +13,7 @@
   - De app gebruikt de cloud nog niet; alles staat nog alleen op het toestel.
 - **Gevolg voor social media:**
   - Geen. Cloudopslag, synchronisatie en inloggen zijn **nog niet beschikbaar**.
+- **Aanvulling:** op staging is inloggen met een e-mailcode ingesteld en met een testaccount gecontroleerd. In de app zit dit nog niet.
 
 ## 2026-12-09 – Versleutelde opslag op het toestel en databasetests
 - **Wat:**
