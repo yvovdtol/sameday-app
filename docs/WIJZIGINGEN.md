@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Database-staging ingericht en getest
+- **Wat:**
+  - Een apart Supabase-project "SameDay staging" (EU) bevat nu alle tabellen en beveiligingsregels, alleen voor fictieve testgegevens.
+  - De scheiding tussen gezinnen is daar met fictieve accounts getest: 32 van 32 controles geslaagd.
+  - De app gebruikt de cloud nog niet; alles staat nog alleen op het toestel.
+- **Gevolg voor social media:**
+  - Geen. Cloudopslag, synchronisatie en inloggen zijn **nog niet beschikbaar**.
+
 ## 2026-12-09 – Versleutelde opslag op het toestel en databasetests
 - **Wat:**
   - Op iOS en Android worden de gezinsgegevens op het toestel versleuteld opgeslagen, met een sleutel in de Keychain/Keystore. Bestaande gegevens worden bij de volgende opslag automatisch omgezet.
