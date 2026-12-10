@@ -12,6 +12,7 @@
 // Commando's (alleen van de eigenaar, via een GitHub-issue of lokaal):
 //   /approve P01 A261212 ...   /approve all            /approve until 2026-12-24
 //   /reject A261213 reden       /regenerate A261214     /stop  /resume  (noodstop voor publiceren)
+//   /posted P01 [link]          (eigenaar heeft een goedgekeurd item zelf handmatig geplaatst: nooit meer automatisch)
 // Gebruik lokaal: node social-media/generator/queue.mjs "/approve P01 P02" [--by naam]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -65,7 +66,7 @@ export function applyCommands(text, by) {
   const report = [];
   for (const raw of text.split('\n')) {
     const line = raw.trim();
-    const m = line.match(/^\/(approve|reject|regenerate|stop|resume)\b\s*(.*)$/i);
+    const m = line.match(/^\/(approve|reject|regenerate|stop|resume|posted)\b\s*(.*)$/i);
     if (!m) continue;
     const cmd = m[1].toLowerCase();
     const rest = m[2].trim();
@@ -73,6 +74,16 @@ export function applyCommands(text, by) {
       control.stopped = cmd === 'stop';
       control.log = [...(control.log ?? []), { at: new Date().toISOString(), by, action: cmd, note: rest }];
       report.push(cmd === 'stop' ? 'Noodstop AAN: er wordt niets gepubliceerd tot /resume.' : 'Noodstop UIT (publiceren gebeurt alleen als PUBLISHING_ENABLED ook aan staat).');
+      continue;
+    }
+    if (cmd === 'posted') {
+      const [id, ...link] = rest.split(/\s+/);
+      const it = q.items[id];
+      if (!it) { report.push(`${id || '?'}: onbekend, niets gedaan`); continue; }
+      if (it.status !== 'approved') { report.push(`${id}: status is '${it.status}'; alleen goedgekeurde items kunnen als handmatig geplaatst worden gemeld`); continue; }
+      q.set(id, 'published', by, ['handmatig geplaatst', ...link].join(' '));
+      it.manual = true;
+      report.push(`${id} (${it.date}): gepubliceerd (handmatig), wordt nooit automatisch geplaatst`);
       continue;
     }
     let ids;
