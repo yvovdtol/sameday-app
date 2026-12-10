@@ -6,6 +6,13 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Eerste Android-testversies
+- **Wat:**
+  - Een installeerbare Android-app (APK) voor de eigenaar, met het testprofiel voor de cloudtest.
+  - Een aparte bètaversie voor een paar testgezinnen: zonder testprofiel, account of cloud. Alle gegevens blijven op de telefoon van het gezin.
+  - Nog geen iPhone-versie en niets in de Play Store of App Store.
+- **Gevolg voor social media:** geen. De app is niet gepubliceerd; gebruik geen downloadlinks en roep niet op tot testen.
+
 ## 2026-12-10 – Roadmap: één telefoon per gezin in de bèta
 - **Wat:** in de bèta gebruikt een gezin één account op één telefoon; de cloud is back-up en herstel. "Twee telefoons per gezin" staat op de roadmap voor na de bèta.
 - **Gevolg voor social media:** geen. Noem geen accounts, cloud of meerdere telefoons: dat is nog niet beschikbaar.

@@ -102,6 +102,9 @@ Alleen met het fictieve voorbeeldgezin in het testprofiel.
    - `eas build --profile preview --platform all` maakt een interne build (`preview`-kanaal);
    - iOS via TestFlight vraagt een Apple Developer-account (€ 99/jaar), Android via interne tests in Google Play (eenmalig $ 25).
    - Android kan eerst zonder Google Play-account: de `preview`-build is een APK die testers via een link van EAS installeren (het gratis EAS-plan heeft een beperkt aantal builds per maand).
+   - **Testers buiten het team krijgen de `beta`-build:** `eas build --profile beta --platform android`. Die gebruikt de lege EAS-omgeving `production` en zet `EXPO_PUBLIC_CLOUD_OFF=1`: geen testprofiel, geen account, geen cloud. Alles blijft op de telefoon van het gezin. Updates voor deze build altijd met `--channel beta --environment production` en `EXPO_PUBLIC_CLOUD_OFF=1`.
+   - De `preview`-build (met testprofiel en staging-cloud) is alleen voor de eigenaar en het team, met fictieve gegevens.
+   - Android waarschuwt bij elke APK buiten de Play Store; via interne tests in Google Play verdwijnen die meldingen.
    - Voor iOS is ook een interne build alleen mogelijk met een betaald Apple Developer-account; er wordt niets aangeschaft zonder toestemming van de eigenaar.
    - Bij de eerste iOS-upload vraagt Apple naar exportregels voor versleuteling. De app versleutelt alleen eigen gegevens op het toestel met een standaardalgoritme; laat het antwoord (en of `ITSAppUsesNonExemptEncryption` in `app.json` op `false` mag) bevestigen voordat het wordt ingevuld.
 3. **Testgezinnen:**

@@ -17,6 +17,17 @@
         "buildType": "apk"
       }
     },
+    "beta": {
+      "distribution": "internal",
+      "channel": "beta",
+      "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_CLOUD_OFF": "1"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "channel": "production",
       "autoIncrement": true
