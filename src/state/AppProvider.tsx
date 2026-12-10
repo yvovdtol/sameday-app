@@ -47,6 +47,8 @@ interface AppContextValue {
     /** Bring an archived member back to the table. */
     restoreMember(id: string): void;
     resetAll(): void;
+    /** Read the stored data again (after a cloud copy changed it). */
+    reload(): Promise<void>;
   };
 }
 
@@ -294,6 +296,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const cur = dataRef.current;
         commit({ ...cur, specialDays });
         if (cur.family) persist(repo.saveMeta(cur.family.id, { specialDays, questionOverrides: cur.questionOverrides }));
+      },
+      async reload() {
+        try {
+          const stored = await repo.load();
+          if (stored) commit(migrateData(stored).data);
+        } catch (err) {
+          console.warn('[SameDay] Could not reload data', err);
+          setError('loadFailed');
+        }
       },
       resetAll() {
         const { locale, country, traditions } = dataRef.current.settings;

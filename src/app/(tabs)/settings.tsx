@@ -27,6 +27,7 @@ import {
 import { activeMembers, archivedMembers } from '@/domain/family';
 import { CATEGORIES, toggle, TRADITIONS } from '@/domain/options';
 import { QuestionDays } from '@/components/QuestionDays';
+import { cloudAvailable } from '@/services/cloud';
 import { clearFeedbackOutbox } from '@/services/feedback';
 import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
@@ -230,6 +231,15 @@ export default function SettingsScreen() {
       <FadeIn index={6}>
         <Card style={styles.sectionCard}>
           <CollapsibleSection icon="lock" title={t('settings.data')} summary={t('settings.dataSummary')}>
+            {cloudAvailable() ? (
+              <>
+                <ListRow icon="user" title={t('account.title')} onPress={() => router.push('/account')} />
+                <AppText variant="caption" color={colors.inkMuted}>
+                  {t('account.rowSummary')}
+                </AppText>
+                <Divider />
+              </>
+            ) : null}
             <View style={styles.privacy}>
               <Icon name="lock" size={18} color={colors.sage} />
               <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>

@@ -87,7 +87,7 @@ export type MigrationResult =
   | { status: 'nothingToMove' }
   | { status: 'cloudNotEmpty' }
   | { status: 'failed'; step: 'upload' | 'verify'; error?: unknown; check?: MigrationCheck }
-  | { status: 'done'; check: MigrationCheck; idMap: Record<string, string> };
+  | { status: 'done'; check: MigrationCheck; idMap: Record<string, string>; data: AppData };
 
 /**
  * Copy local data to an (empty) cloud family. The caller keeps using the
@@ -116,5 +116,5 @@ export async function migrateLocalToCloud(
   }
   if (!back) return { status: 'failed', step: 'verify' };
   const check = compareData(data, back);
-  return check.ok ? { status: 'done', check, idMap } : { status: 'failed', step: 'verify', check };
+  return check.ok ? { status: 'done', check, idMap, data } : { status: 'failed', step: 'verify', check };
 }

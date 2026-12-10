@@ -58,25 +58,30 @@ Alle animaties komen uit `src/theme/motion.ts`: alleen fades en crossfades (≈ 
 
 **Een avatar toevoegen:** zet een pictogramnaam in een groep in `src/components/avatars/library.ts` en de naam in elk woordenboek (`avatarNames.*`).
 
-## Supabase activeren
+## Account en cloudkopie (bèta, alleen staging)
 
-1. Maak een Supabase-project aan en voer de migraties in `supabase/migrations/` op volgorde uit (`0001` t/m `0006`), via de SQL-editor of `supabase db push`. `0003` is puur aanvullend: een nieuwe tabel `highlights` (met RLS), eenmalig gevuld uit `answers.highlight` met `on conflict do nothing`; er wordt niets verwijderd, zodat oudere app-versies blijven werken. `0005` brengt het schema gelijk met het huidige datamodel (`families.meta`, gearchiveerde leden, favorieten, afwezigen, duimpjes) en zorgt dat het verwijderen van één gezinslid nooit antwoorden of hoogtepunten meeneemt. **Nog nooit op een echt project uitgevoerd: eerst testen op een staging-project.**
-2. Kopieer `.env.example` naar `.env.local` en vul `EXPO_PUBLIC_SUPABASE_URL` en `EXPO_PUBLIC_SUPABASE_ANON_KEY` in.
-3. Bouw de inlogschermen (bijv. e-mail met magic link of Sign in with Apple/Google) met `getSupabase().auth`.
-4. Zet `USE_SUPABASE = true` in `src/services/repositories/index.ts`.
-5. Zet bij de eerste login de lokale gegevens over met `migrateLocalToCloud()` (`src/services/cloudMigration.ts`). Die:
-   - wijzigt of verwijdert nooit de lokale gegevens;
-   - stopt als het account al een gezin in de cloud heeft (`cloudNotEmpty`): laat het gezin dan kiezen, niets overschrijven;
-   - geeft oude id's (zoals `m-sanne`) een nieuwe UUID en past alle verwijzingen aan;
-   - meldt pas `done` als alles is teruggelezen en vergeleken (aantallen en de tekst van elk antwoord).
-   Getest met een nep-repository (`tests/phase3.test.mts`), nog niet tegen een echt project.
-6. Nog te bouwen voor publicatie: inlogschermen, synchronisatie met offline wachtrij en conflictregels, herstel op een nieuw toestel, en account verwijderen (via een `security definer`-functie die het gezin en de `auth.users`-rij verwijdert).
+**Stand (2026-12-10):** gebouwd en getest met nepdiensten (`tests/cloud.test.mts`); nog **niet** getest tegen het echte staging-project.
+
+- **Aan of uit:** alleen builds met `EXPO_PUBLIC_SUPABASE_URL` en `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` tonen *Instellingen → Account en cloud (test)*. Die variabelen horen alleen in de EAS-omgeving `preview`, voor het staging-project. Productiebuilds hebben ze niet: daar verandert niets.
+- **Inloggen** (`src/services/cloud/auth.ts`, scherm `src/app/account.tsx`): alleen ouders, met een code van 6 cijfers per e-mail (`signInWithOtp` / `verifyOtp`), zonder wachtwoord. De sessie staat in de Keychain/Keystore (`secureStorage.ts`); in de webvoorvertoning in de browseropslag.
+- **Telefoon eerst** (`src/services/cloud/syncedRepository.ts`): elke wijziging wordt eerst op de telefoon bewaard (versleuteld), precies als zonder account. Is de telefoon gekoppeld aan een cloudgezin, dan wordt het gewijzigde deel gemarkeerd en daarna verstuurd. Lukt dat niet (offline, uitgelogd), dan blijft de markering staan en wordt het later verstuurd: bij het openen van de app, na het inloggen of met *Nu bijwerken*. De wachtrij (`sameday:cloud:v1`) bevat alleen id's en datums, geen namen of antwoorden.
+- **Overzetten** (`upload()` in `src/services/cloud/service.ts`): via `migrateLocalToCloud()`. Lokale gegevens worden nooit verwijderd; een bestaand cloudgezin wordt nooit overschreven (`cloudNotEmpty`); oude id's krijgen een UUID, op de telefoon én in de cloud; pas `done` na teruglezen en vergelijken.
+- **Nieuwe telefoon** (`restore()`): alleen op een telefoon zonder gezin; zet het cloudgezin terug en koppelt.
+- **Uitloggen:** verstuurt eerst wat nog wacht, ontkoppelt dan. Alles blijft op de telefoon.
+- **Account verwijderen:** `delete_my_account()` (`0006`) wist het account en het cloudgezin; de telefoon houdt zijn gegevens (die zijn apart te wissen via *Alle gegevens verwijderen*).
+- **Ander gezin op de telefoon** (opnieuw beginnen, voorbeeldgezin, alles wissen): de koppeling stopt, zodat er nooit gegevens in het verkeerde cloudgezin komen.
+- **Nog niet gebouwd:** wijzigingen van een *andere* telefoon ontvangen (twee ouders tegelijk). Tijdens de bèta gebruikt een gezin één telefoon per account; de laatste wijziging per onderdeel wint. Ook Sign in with Apple/Google en `USE_SUPABASE` (de cloud als enige opslag) zijn niet gebouwd.
+
+### Staging-project instellen
+1. Migraties: `bash supabase/tests/bundle-staging.sh` en het resultaat in de SQL Editor uitvoeren (één transactie). Controle: `supabase/tests/isolation.test.sql` in de SQL Editor (alles wordt teruggedraaid).
+2. Auth: e-mail met code (OTP 6 cijfers, 10 minuten), eigen SMTP, e-mailtemplates met `{{ .Token }}`.
+3. EAS-omgeving `preview`: `EXPO_PUBLIC_SUPABASE_URL` en `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (publiek, geen geheim). Nooit de *service-role key* of het databasewachtwoord.
 
 ### Beveiliging en privacy
 - **Row Level Security** op alle tabellen: een ingelogde ouder kan alleen rijen van een gezin zien waarvan hij of zij `family_guardian` is.
 - Kinderen hebben geen account. We slaan alleen voornaam, een geschatte leeftijd (als referentiedatum, geen echte geboortedatum), een gekozen teken en kleur op: geen achternaam, foto's of contactgegevens. Het teken is een getekend pictogram of een letter, nooit een foto.
 - Taal en land zijn gezinsinstellingen; de app leest de toestelinstellingen alleen lokaal om bij de eerste start een voorstel te doen, en stuurt die nergens heen.
-- De app bevat alleen de publieke *anon key*. De *service-role key* komt nooit in de app.
+- De app bevat alleen de publieke *publishable/anon key*. De *service-role key* komt nooit in de app.
 - Sessietokens worden opgeslagen in de iOS Keychain / Android Keystore (`expo-secure-store`, `secureStorage.ts`).
 - `create_family` is een `security definer`-functie die een gezin en de eigenaar in één keer aanmaakt, en weigert bestaande id's.
 - Een gezin verwijderen verwijdert via `on delete cascade` ook alle leden, avonden, antwoorden en hoogtepunten. Eén gezinslid met herinneringen verwijderen kan niet (`on delete no action`, sinds `0005`): de app archiveert dan. ⛔ Niet juridisch gecontroleerd.

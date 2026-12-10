@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Account en cloudkopie (alleen in testbuilds)
+- **Wat:**
+  - Nieuw scherm *Instellingen → Account en cloud (test)*: inloggen met een e-mailcode, een kopie in de cloud zetten, herstellen op een nieuwe telefoon, uitloggen en het account verwijderen.
+  - Alleen zichtbaar in testbuilds die met het staging-project zijn verbonden. In gewone builds verandert niets.
+  - De telefoon blijft de hoofdopslag; zonder verbinding wacht de cloudkopie tot er weer verbinding is.
+- **Gevolg voor social media:**
+  - Geen. Accounts en cloudopslag zijn **niet beschikbaar** voor gebruikers en mogen niet worden genoemd.
+
 ## 2026-12-10 – Database-staging ingericht en getest
 - **Wat:**
   - Een apart Supabase-project "SameDay staging" (EU) bevat nu alle tabellen en beveiligingsregels, alleen voor fictieve testgegevens.

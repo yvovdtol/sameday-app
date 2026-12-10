@@ -6,7 +6,7 @@
 
 | Controle | Commando | Wat het dekt |
 |----------|----------|--------------|
-| Unittests | `npm test` | Opslag (ook onleesbare gegevens), versleuteling (geen namen of antwoorden leesbaar, oude gegevens overzetten, wijzigingen herkennen, ontbrekende sleutel), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), snelheid bij 7.300 antwoorden |
+| Unittests | `npm test` | Opslag (ook onleesbare gegevens), versleuteling (geen namen of antwoorden leesbaar, oude gegevens overzetten, wijzigingen herkennen, ontbrekende sleutel), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), inloggen met een code, cloudkopie met offline wachtrij, herstel op een nieuwe telefoon, uitloggen en account verwijderen (met nepdiensten), snelheid bij 7.300 antwoorden |
 | Typen | `npx tsc --noEmit` | Hele app |
 | Lint | `npx expo lint` | Hele app |
 | Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |

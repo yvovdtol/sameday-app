@@ -21,5 +21,13 @@ export function createRepository(): SameDayRepository {
     /* eslint-enable @typescript-eslint/no-require-imports */
     return createSupabaseRepository(getSupabase()!);
   }
+  // Builds with a (staging) Supabase project: still local first, plus an
+  // optional cloud copy once a parent signs in and links the family.
+  if (isSupabaseConfigured()) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { getCloud } = require('@/services/cloud') as typeof import('@/services/cloud');
+    const cloud = getCloud();
+    if (cloud) return cloud.repo;
+  }
   return createLocalRepository();
 }
