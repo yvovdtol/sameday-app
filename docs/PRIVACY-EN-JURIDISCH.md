@@ -43,6 +43,8 @@
 
 ### Controle database (vóór de bèta, op een staging-project)
 
+> **Staging-project (2026-12-10):** een leeg Supabase-project "SameDay staging" (gratis plan, regio West EU/Ierland), alleen voor fictieve testgegevens. De eigenaar voert de migraties zelf uit in de SQL Editor met het script van `bash supabase/tests/bundle-staging.sh` (één transactie). Er staan geen databasesleutels in de repository of in de cloudomgeving. Voor echte gezinnen komt later een apart project.
+
 > **Lokaal al gecontroleerd (2026-12-09):** `npm run test:db` zet een tijdelijke PostgreSQL 16-database op met een nagebootste Supabase-`auth`, voert `0001`–`0006` uit (en `0002`–`0006` nog een keer, om te zien dat ze herhaalbaar zijn) en test met fictieve accounts van twee gezinnen, een buitenstaander en een niet-ingelogde gebruiker. Alle pogingen tot inzage, wijziging of overname bij een ander gezin worden geweigerd; `delete_my_account()` en het verwijderen van een gezin laten geen rijen achter. Dit vervangt de controle op een echt Supabase-project niet: daar gelden de echte rollen, standaardrechten en Auth.
 
 - [ ] Twee testgezinnen aanmaken en met elk account proberen de rijen van het andere gezin te lezen, wijzigen en verwijderen. Dat moet steeds mislukken.

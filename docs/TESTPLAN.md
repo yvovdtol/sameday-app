@@ -12,7 +12,7 @@
 | Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |
 | Brand Kit | `npm run brand:check` | `brand/` en `docs/content/` kloppen met de app |
 | End-to-end (web) | `npm run test:e2e` (met de webserver aan) | Onboarding, pictogrammen kiezen, beantwoorden en meteen doortypen bij een beurtwissel, duimpjes, hoogtepunten toevoegen en overslaan, herinneringen zoeken, gegevens na herladen, taalwissel, onleesbare opslag |
-| Database (lokaal) | `npm run test:db` | Alle migraties `0001`–`0006` (en herhaald), scheiding tussen twee fictieve gezinnen, een buitenstaander en een niet-ingelogde gebruiker: lezen, wijzigen, overnemen en koppelen aan een ander gezin worden geweigerd; accountverwijdering en gezinsverwijdering laten niets achter. Lokaal nagebootst, nog niet op een echt Supabase-project |
+| Database (lokaal) | `npm run test:db` (voert precies het staging-script uit `supabase/tests/bundle-staging.sh` uit) | Alle migraties `0001`–`0006` (en herhaald), scheiding tussen twee fictieve gezinnen, een buitenstaander en een niet-ingelogde gebruiker: lezen, wijzigen, overnemen en koppelen aan een ander gezin worden geweigerd; accountverwijdering en gezinsverwijdering laten niets achter. Lokaal nagebootst, nog niet op een echt Supabase-project |
 | Native bundel | `npx expo export --platform ios --platform android` | De app bundelt voor iOS en Android |
 
 ## Handmatig in de browser getest (ontwikkelserver)
