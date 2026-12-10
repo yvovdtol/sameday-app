@@ -69,6 +69,7 @@ Aanleiding: Meta heeft het advertentieaccount van SameDay beperkt wegens vermoed
 
 - **Account:** @sameday_app. Slogan *Same table. Same question. A little older.* Alleen het officiële gezinstafellogo.
 - **Taal:** publieke content in eenvoudig, natuurlijk Engels, inclusief alle gezinsvormen, culturen en achtergronden. Beheer mag in het Nederlands.
+- **Doel (10 december 2026):** het account promoot de app organisch. Het is niet bedoeld voor advertentie-inkomsten. Raak geen advertenties, monetisatie of het advertentieaccount aan.
 - **Strategie:** `strategie/INSTAGRAM-STRATEGIE.md`, met mix 40% gesprek, 20% humor, 20% betekenisvol, 15% interactief en 5% app.
 - **Automatisering:** `strategie/AUTOMATISERING.md`.
 - **Workflows:** je mag `.github/workflows/social-*.yml` maken en onderhouden; dat is de enige uitzondering op "alleen `social-media/`". Je mag review-issues aanmaken. Verder wijzig je niets buiten `social-media/`.

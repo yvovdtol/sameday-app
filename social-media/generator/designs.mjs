@@ -533,7 +533,7 @@ export const DESIGNS = {
           </div>
           <div class="abs" style="left:0; right:0; bottom:90px; display:flex; justify-content:center; gap:12px">
             <span class="pill" style="${fill('surface')} color:var(--sd-color-ink)">Save for dinner</span>
-            <span class="pill" style="box-shadow:inset 0 0 0 1.5px var(--sd-color-onAccent)">Send to your partner</span>
+            <span class="pill" style="box-shadow:inset 0 0 0 1.5px var(--sd-color-onAccent)">Send to someone at your table</span>
           </div>
           <div class="abs it" style="left:0; right:0; bottom:40px; text-align:center; font-size:15px; color:var(--sd-color-line)">${esc(tokens.slogan)}</div>
         </div>`,

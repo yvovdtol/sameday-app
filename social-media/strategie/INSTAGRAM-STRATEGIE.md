@@ -134,6 +134,10 @@ Zie `strategie/AUTOMATISERING.md` §10 voor de technische fasen 1–7.
 7. **Workflows** en review-issues: de Social Media Manager mag `.github/workflows/social-*.yml` maken en review-issues aanmaken.
 8. **Muziek:** alleen met aantoonbare commerciële rechten. Anders zonder muziek, of handmatig in de app.
 9. **Kosten:** niets betaalds zonder toestemming; eerst een kostenoverzicht (zie AUTOMATISERING §3).
+10. **Doel van het account (10 december 2026):**
+    - @sameday_app is er om de app te promoten, organisch.
+    - Het account is niet bedoeld voor advertentie-inkomsten: geen monetisatie, geen betaalde samenwerkingen en geen gesponsorde content.
+    - Advertenties of het promoten van posts horen niet bij de automatisering. Doet de eigenaar dat ooit, dan doet hij het zelf, apart en handmatig.
 
 ## 13. Publiek opbouwen vóór de lancering van de app
 
