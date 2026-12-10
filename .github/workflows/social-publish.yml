@@ -1,3 +1,5 @@
+# META-STOP (10 december 2026): geen schema; draait alleen handmatig ÉN als repovariabele META_ACTIVITY_ALLOWED == 'true'.
+# Zie social-media/content/meta-freeze.json en social-media/CLAUDE.md, sectie "Meta: alleen officiële API's".
 # SameDay Social Media – publiceren van GOEDGEKEURDE content naar Instagram.
 # Publiceert alleen als: repovariabele PUBLISHING_ENABLED == 'true', de noodstop uit staat
 # (social-media/content/control.json) en het item 'approved' is met een bereikte datum/tijd.
@@ -6,8 +8,6 @@
 # of schakel deze workflow uit (Actions → social-publish → Disable workflow).
 name: social-publish
 on:
-  schedule:
-    - cron: '7 15 * * *'
   workflow_dispatch:
     inputs:
       live:
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' # nooit met geheimen vanaf een andere branch
+    if: vars.META_ACTIVITY_ALLOWED == 'true' && github.ref == 'refs/heads/main' # Meta-stop; nooit met geheimen vanaf een andere branch
     runs-on: ubuntu-latest
     permissions:
       contents: write # alleen queue.json op de branch social-media

@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SM_DIR } from './brand.mjs';
-import { makeClient } from './publish.mjs';
+import { makeClient, META_FREEZE } from './publish.mjs';
 import { loadQueue, MIN_STOCK_DAYS, stockDays } from './queue.mjs';
 
 const FILE = join(SM_DIR, 'content/insights.json');
@@ -141,7 +141,8 @@ ${tips.map((t) => `- ${t}`).join('\n')}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cmd = process.argv[2];
-  if (cmd === 'collect') await collect();
+  if (cmd === 'collect' && existsSync(META_FREEZE)) console.log('Meta-stop actief (content/meta-freeze.json): geen statistieken opgehaald.');
+  else if (cmd === 'collect') await collect();
   else if (cmd === 'report') console.log(report() ?? 'Nog geen statistieken (content/insights.json ontbreekt).');
   else console.log('Gebruik: insights.mjs collect | report');
 }

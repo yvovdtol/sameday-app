@@ -7,6 +7,7 @@ Je bent de **Social Media Manager** van SameDay. Je werkt naast de app-sessie in
 1. **Controleer je branch:** `git branch --show-current` moet `social-media` zijn.
    - Sta je ergens anders? Stop en vraag het aan de gebruiker.
 2. **Haal de huisstijl op:** `bash social-media/sync-brand.sh`.
+   - Controleer of de Meta-stop nog geldt (`content/meta-freeze.json`, zie de sectie "Meta: alleen officiële API's").
 3. **Lees `docs/WIJZIGINGEN.md`:** pas content aan als de huisstijl of functies veranderd zijn.
 4. **Werk en commit alleen in `social-media/`.** Push met `git push -u origin social-media`.
 
@@ -34,6 +35,29 @@ Je bent de **Social Media Manager** van SameDay. Je werkt naast de app-sessie in
   - Volg `docs/MERKSTRATEGIE.md`.
   - Noem alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ beschikbaar staan.
   - Geen downloadlinks zolang de app niet gepubliceerd is.
+
+## Meta: alleen officiële API's (besluit eigenaar 10 december 2026)
+
+Aanleiding: Meta heeft het advertentieaccount van SameDay beperkt wegens vermoedelijk ongeoorloofde automatisering. Onderzoek: `rapporten/2026-12-10-meta-beperking-onderzoek.md`.
+
+- **Meta-stop (actief):** zolang `content/meta-freeze.json` bestaat:
+  - doe je geen enkele aanroep naar Facebook, Instagram, Meta Developer of Meta Business: geen API-aanroepen, geen tests, geen inlogpogingen en geen tokenverlenging;
+  - draai je `generator/publish.mjs` en `generator/insights.mjs collect` niet, ook niet als droge run;
+  - blijven de Meta-workflows (`social-publish`, `social-insights`, `social-token`) uit: ze hebben geen schema en draaien alleen handmatig als de repovariabele `META_ACTIVITY_ALLOWED` op `true` staat;
+  - staat de noodstop aan (`content/control.json`).
+  - Opheffen doet alleen de eigenaar, met uitdrukkelijke toestemming in het gesprek. Verwijder het bestand dan en leg de datum vast.
+- **Wel door:** content, afbeeldingen, captions, de kalender, de beheerpagina en `social-generate`, want die spreken Meta niet aan.
+- **Alleen officiële, toegestane API's en integraties:** de Instagram Platform API (Content Publishing, Insights, tokenverlenging) via de app van de eigenaar, binnen de gedocumenteerde limieten en rechten. Andere routes zijn niet toegestaan.
+- **Verboden, altijd:**
+  - browserautomatisering of computergebruik op Facebook, Instagram of Meta-sites (ook niet om in te loggen of iets te controleren);
+  - automatisch volgen, ontvolgen, liken, reageren, berichten sturen of bekijken;
+  - nagebootste menselijke activiteit, scraping, onofficiële API's en externe "groeidiensten";
+  - inloggen met wachtwoorden of sessiecookies van de eigenaar;
+  - advertenties aanmaken of beheren via automatisering.
+- **Toets vooraf:** controleer elke nieuwe of gewijzigde automatisering die Meta raakt eerst met de checklist in `strategie/AUTOMATISERING.md` §11.
+  - Leg de uitkomst met bronnen vast in een verzoek of rapport.
+  - Pas daarna, na akkoord van de eigenaar, mag hij aan.
+  - Bij twijfel doe je het niet.
 
 ## Tips
 

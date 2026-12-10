@@ -18,6 +18,11 @@ import { fileURLToPath } from 'node:url';
 import { SM_DIR } from './brand.mjs';
 import { loadControl, loadQueue, saveQueue } from './queue.mjs';
 
+// Meta-stop: zolang content/meta-freeze.json bestaat, gaat er geen enkele aanroep naar Meta de deur uit.
+export const META_FREEZE = join(SM_DIR, 'content/meta-freeze.json');
+export function assertMetaAllowed() {
+  if (existsSync(META_FREEZE)) throw new Error('Meta-stop actief (social-media/content/meta-freeze.json): geen aanroepen naar Instagram/Facebook/Meta.');
+}
 const API = `https://graph.instagram.com/${process.env.IG_API_VERSION ?? 'v23.0'}`; // ⚠ versie bij eerste test controleren
 const OUT = join(SM_DIR, 'output');
 const TMP = join(SM_DIR, 'tmp/publish');
@@ -51,6 +56,7 @@ function toJpeg(png) {
 
 export function makeClient({ token, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   const call = async (method, path, params = {}) => {
+    if (fetchImpl === fetch) assertMetaAllowed(); // echte netwerkaanroep: Meta-stop respecteren (tests gebruiken een nep-fetch)
     const url = new URL(API + path);
     const body = new URLSearchParams({ ...params, access_token: token });
     const res = method === 'GET' ? await fetchImpl(`${url}?${body}`) : await fetchImpl(url, { method, body });
@@ -228,6 +234,7 @@ export async function run({ live = false, now = new Date(), only = null, env = p
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (existsSync(META_FREEZE)) { console.log('Meta-stop actief (content/meta-freeze.json): niets gedaan.'); process.exit(0); }
   const arg = (k) => (process.argv.indexOf(k) > -1 ? process.argv[process.argv.indexOf(k) + 1] : undefined);
   const res = await run({ live: process.argv.includes('--live'), now: arg('--now') ? new Date(arg('--now')) : new Date(), only: arg('--only')?.split(',') });
   if (res.published.length) console.log(`Gepubliceerd: ${res.published.join(', ')}`);

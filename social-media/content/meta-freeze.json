@@ -1,0 +1,6 @@
+{
+  "$comment": "Meta-stop. Zolang dit bestand bestaat, doen de generator en de workflows GEEN enkele aanroep naar Instagram, Facebook of Meta (publiceren, statistieken, token verlengen). Alleen de eigenaar beslist over opheffen: verwijder het bestand pas na uitdrukkelijke toestemming in het gesprek.",
+  "since": "2026-12-10",
+  "reason": "Meta heeft het advertentieaccount van SameDay beperkt wegens vermoedelijk ongeoorloofde automatisering; identiteitsverificatie en beoordeling lopen.",
+  "liftedBy": null
+}

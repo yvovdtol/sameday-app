@@ -1,3 +1,5 @@
+# META-STOP (10 december 2026): geen schema; draait alleen handmatig ÉN als repovariabele META_ACTIVITY_ALLOWED == 'true'.
+# Zie social-media/content/meta-freeze.json en social-media/CLAUDE.md, sectie "Meta: alleen officiële API's".
 # SameDay Social Media – Instagram-token verlengen (een langlevend token is 60 dagen geldig).
 # Vernieuwt het token op de 1e en 15e van de maand en slaat het op als omgevingsgeheim IG_ACCESS_TOKEN (omgeving "instagram").
 # Nodig: omgevingsgeheim SECRETS_PAT in omgeving "instagram": fine-grained token, alleen deze repository,
@@ -5,13 +7,11 @@
 # Het token wordt nooit gelogd.
 name: social-token
 on:
-  schedule:
-    - cron: '17 4 1,15 * *'
   workflow_dispatch:
 permissions: {} # standaard geen rechten; per job het minimum
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main' # nooit met geheimen vanaf een andere branch
+    if: vars.META_ACTIVITY_ALLOWED == 'true' && github.ref == 'refs/heads/main' # Meta-stop; nooit met geheimen vanaf een andere branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: {} # gebruikt alleen SECRETS_PAT, niet GITHUB_TOKEN

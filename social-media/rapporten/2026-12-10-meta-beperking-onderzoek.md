@@ -1,0 +1,59 @@
+# Onderzoek: beperking van het Meta-advertentieaccount van SameDay
+
+**Datum:** 10 december 2026 · **Opgesteld door:** Social Media Manager (Claude) · **Status:** Meta-stop actief
+
+**Aanleiding:** Meta heeft het advertentieaccount van SameDay beperkt wegens vermoedelijk ongeoorloofde automatisering. De eigenaar verifieert zijn identiteit en vraagt een beoordeling aan.
+
+Dit rapport noemt alleen wat de logs aantonen. Waar bewijs ontbreekt, staat dat er. Er worden geen conclusies getrokken over de oorzaak.
+
+## 1. Direct genomen maatregelen
+
+| Maatregel | Waar |
+|-----------|------|
+| Meta-stop: zolang dit bestand bestaat, weigert de code elke echte aanroep naar Meta | `content/meta-freeze.json`, `generator/publish.mjs` (`assertMetaAllowed`), `generator/insights.mjs` |
+| Schema's verwijderd uit `social-publish`, `social-insights` en `social-token`. Ze draaien alleen handmatig en alleen als repovariabele `META_ACTIVITY_ALLOWED` `true` is | `.github/workflows/` |
+| Noodstop voor publiceren aangezet (`/stop`) | `content/control.json` |
+| Beleid vastgelegd: alleen officiële API's, geen browserautomatisering of nagebootste activiteit, toets vooraf | `CLAUDE.md`, `strategie/AUTOMATISERING.md` §11 |
+| Test toegevoegd die controleert dat de stop werkt (zonder netwerk) | `tests/meta-freeze.test.mjs` |
+
+Bij dit onderzoek is niets naar Meta gestuurd. Er zijn geen tests, inlogpogingen of API-aanroepen naar Meta gedaan.
+
+## 2. Bevindingen per bron
+
+| Bron | Wat is bekeken | Bevinding |
+|------|----------------|-----------|
+| GitHub Actions (API, alleen lezen) | lijst van workflows en alle runs | **0 geregistreerde workflows, 0 runs ooit.** `main` bevat alleen de eerste commit. Geplande workflows draaien alleen vanaf de standaardbranch, dus `social-publish`, `social-insights` en `social-token` zijn nooit uitgevoerd. |
+| Git-geschiedenis (alle branches) | auteurs en commits | Geen commits van `sameday-social-bot`, dus geen enkele workflow heeft iets vastgelegd. |
+| `content/queue.json` | status van alle items | 35 × `pending`, 0 × `approved`, 0 × `published`, 0 × `failed`. Er is nooit iets gepubliceerd. |
+| `content/insights*.json` | bestaat het? | Nee. Er zijn nooit statistieken opgehaald. |
+| Code (`generator/`, workflows) | alle verwijzingen naar Meta-domeinen | Alleen het officiële `graph.instagram.com` (Content Publishing, Insights, `refresh_access_token`). Playwright rendert alleen lokale HTML (`setContent`, `file://`) en opent geen Meta-site. Er is geen code om te volgen, liken, reageren, berichten te sturen of te scrapen. |
+| Logboek Claude-sessie "SameDay Insta Manager" (9 december, 18:32–20:48 UTC) | tool-aanroepen en antwoorden | Geen aanroepen naar Meta-domeinen en geen browser- of computergebruik. Claude gaf **handmatige stappen** die de eigenaar zelf uitvoerde: tweestapsverificatie, profielfoto, naam en bio, categorie, ontwikkelaarsaccount op developers.facebook.com, en de app "SameDay Publisher" (ontwikkelmodus, bedrijfsportfolio "SameDay"). |
+| Logboek van diezelfde sessie, 08:24–18:32 UTC | – | **Niet volledig doorzocht** (zeer groot). Wel bekend: in die periode zijn de publisher en de workflows geschreven (commits 11:42 en 15:58 UTC), niet uitgevoerd. |
+| Deze sessie (10 december) | eigen handelingen | Geen contact met Meta. Wel GitHub-API (alleen lezen) en een privépagina op claude.ai. |
+| Logboek app-sessie "SameDay App" | – | Niet doorzocht. Laatst gevraagd: een Gmail-account voor SameDay aanmaken (handmatig, door de eigenaar). |
+
+## 3. Wat de logs **niet** laten zien
+
+Dit kan alleen de eigenaar of Meta zelf vaststellen:
+
+- wat er handmatig in Facebook, Instagram, Meta Business Suite of Ads Manager is gedaan, en vanaf welke apparaten, netwerken of VPN;
+- de reden die Meta noemt in Accountkwaliteit (Account Quality) of Business Support Home;
+- of er andere apps, tools of diensten aan de accounts gekoppeld zijn (te zien onder Instellingen → Apps en websites, en Bedrijfsinstellingen → Integraties);
+- of er een token is aangemaakt en in GitHub is opgeslagen. Ook dan is hij volgens de Actions-logs nooit gebruikt.
+
+## 4. Mogelijke aanleidingen (niet bewezen)
+
+Deze punten volgen uit de tijdlijn, niet uit bewijs van een overtreding:
+
+1. **Veel nieuwe accounts en objecten kort na elkaar:** op 9 december zijn een Instagram-account, een ontwikkelaarsaccount, een app en een bedrijfsportfolio ingericht, en mogelijk een advertentieaccount. Het is onbekend of Meta dit patroon meeweegt.
+2. **Een ontwikkelaarsapp gekoppeld aan het bedrijfsportfolio van het advertentieaccount:** de app heet "SameDay Publisher" en staat in ontwikkelmodus. Volgens de logs heeft de app nooit een API-aanroep gedaan.
+3. **Handmatige handelingen buiten deze logs:** zie §3.
+
+Voor geautomatiseerde activiteit vanuit deze repository of van Claude naar Meta is **geen bewijs gevonden**. Het deel van het logboek dat niet is doorzocht (§2) is een open punt.
+
+## 5. Open punten
+
+- [ ] Eigenaar: de reden van Meta in Accountkwaliteit noteren (zonder persoonlijke gegevens of geheimen).
+- [ ] Eigenaar: gekoppelde apps en integraties controleren en onbekende verwijderen.
+- [ ] Claude: op verzoek het resterende sessielogboek (9 december, 08:24–18:32 UTC) doorzoeken op contact met Meta.
+- [ ] Meta-stop pas opheffen na een uitdrukkelijk besluit van de eigenaar, en daarna eerst de toets in `strategie/AUTOMATISERING.md` §11.

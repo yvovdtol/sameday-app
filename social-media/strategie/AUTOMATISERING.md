@@ -215,6 +215,25 @@ Plak tokens of wachtwoorden **nooit in de chat**: je zet ze zelf rechtstreeks in
 | 6 | Automatisch publiceren aanzetten (`PUBLISHING_ENABLED=true`) | jouw besluit |
 | 7 | Statistieken en optimalisatie (mix en tijden bijsturen op weekrapporten) | na de eerste weken |
 
+## 11. Meta-richtlijnen: toets vooraf (sinds 10 december 2026)
+
+Elke nieuwe of gewijzigde automatisering die Facebook, Instagram of Meta raakt, doorloopt deze toets vóór gebruik. De uitkomst komt met bronnen in een verzoek of rapport. De eigenaar beslist.
+
+| # | Vraag | Moet zijn |
+|---|-------|-----------|
+| 1 | Loopt het via een officieel gedocumenteerd endpoint van de Instagram Platform API of Graph API, met de app van de eigenaar? | Ja |
+| 2 | Zijn de benodigde rechten (permissions) en het gebruiksscenario van de app daarvoor bedoeld en toegekend? | Ja |
+| 3 | Blijft het ruim binnen de gedocumenteerde limieten (zoals de publicatielimiet per 24 uur en de rate limits)? | Ja |
+| 4 | Is er een browser, computergebruik, scraping, een onofficiële API of een dienst van derden bij betrokken? | Nee |
+| 5 | Bootst het menselijke interactie na (volgen, liken, reageren, DM's, bekijken)? | Nee |
+| 6 | Gebruikt het wachtwoorden of sessiecookies in plaats van een OAuth-token? | Nee |
+| 7 | Raakt het advertenties of het advertentieaccount? | Nee, tenzij de eigenaar dit apart en uitdrukkelijk goedkeurt |
+| 8 | Doet een mens de eindcontrole (handmatig goedkeuren), en is er een noodstop? | Ja |
+| 9 | Is de Meta-stop (`content/meta-freeze.json`) opgeheven door de eigenaar? | Ja, anders niets aanzetten |
+| 10 | Zijn de bronnen (Meta-documentatie en voorwaarden) recent opnieuw gelezen, met datum? | Ja |
+
+Is één antwoord anders dan in de kolom **Moet zijn**, dan gaat de automatisering niet aan.
+
 ## Bronnen
 
 - [Instagram Platform – overzicht](https://developers.facebook.com/documentation/instagram-platform/overview)
