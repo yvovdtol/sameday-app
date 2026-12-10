@@ -15,6 +15,12 @@ type Notice = { tone: 'ok' | 'problem'; text: string } | null;
 const NO_SYNC: SyncStatus = { familyId: null, dirty: [], lastSyncedAt: null, sending: false, lastError: null };
 const noop = () => () => undefined;
 
+function errorText(error: unknown): string {
+  if (!error) return 'unknown';
+  const e = error as { code?: string; message?: string; details?: string; hint?: string };
+  return [e.code, e.message, e.details, e.hint].filter(Boolean).join(' – ').slice(0, 300) || String(error);
+}
+
 /**
  * Account and cloud copy (beta, staging builds only). Optional: without an
  * account everything stays on this phone, exactly as before.
@@ -106,7 +112,18 @@ export default function AccountScreen() {
         await actions.reload();
         setNotice({ tone: 'ok', text: t('account.uploadDone') });
       } else if (res.status === 'cloudNotEmpty') setNotice({ tone: 'problem', text: t('account.cloudNotEmpty') });
-      else setNotice({ tone: 'problem', text: t('account.uploadFailed') });
+      else if (res.status === 'failed') {
+        // Test builds only: the technical reason helps to find the cause.
+        const detail = res.check
+          ? (['members', 'entries', 'answers', 'highlights', 'specialDays'] as const)
+              .filter((k) => res.check![k][0] !== res.check![k][1])
+              .map((k) => `${k} ${res.check![k][0]}≠${res.check![k][1]}`)
+              .concat(res.check.mismatchedAnswers ? [`answers text ${res.check.mismatchedAnswers}`] : [])
+              .join(', ')
+          : errorText(res.error);
+        setNotice({ tone: 'problem', text: `${t('account.uploadFailed')}
+(${res.step}: ${detail})` });
+      } else setNotice({ tone: 'problem', text: t('account.uploadFailed') });
     });
 
   const restore = () =>

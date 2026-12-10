@@ -15,6 +15,8 @@ export function createCloudService(deps: {
   cloudRepo: SameDayRepository;
   store: SyncStateStore;
   newId: () => string;
+  /** Removes a cloud family (owner only, RLS); used to undo a failed upload. */
+  discardCloudFamily?: (familyId: string) => Promise<void>;
 }) {
   const auth = createAuth(deps.client);
   let signedIn = false;
@@ -77,6 +79,15 @@ export function createCloudService(deps: {
       if (res.status === 'done') {
         if (Object.keys(res.idMap).length) await deps.local.replaceAll(res.data);
         await sync.link(res.data.family!.id);
+      } else if (res.status === 'failed' && deps.discardCloudFamily) {
+        // The cloud was empty before this attempt, so any family there now is
+        // our own half-finished copy: remove it, so a retry starts clean.
+        try {
+          const partial = await deps.cloudRepo.load();
+          if (partial?.family) await deps.discardCloudFamily(partial.family.id);
+        } catch {
+          // Left for the next attempt (it then reports cloudNotEmpty).
+        }
       }
       return res;
     },

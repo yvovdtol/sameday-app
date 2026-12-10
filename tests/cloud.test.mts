@@ -263,3 +263,36 @@ async function sync_unlinked(svc: ReturnType<typeof createCloudService>) {
 }
 
 console.log('cloud tests passed');
+
+// ── A failed upload removes its own half-finished cloud copy ─────────────────
+{
+  const { client } = fakeClient();
+  const local = memRepo(demo);
+  const cloud = memRepo(null);
+  const discarded: string[] = [];
+  const realReplaceAll = cloud.repo.replaceAll;
+  // Family created, then an answer is refused halfway.
+  cloud.repo.replaceAll = async (d) => {
+    await realReplaceAll({ ...d, entries: [] });
+    throw Object.assign(new Error('new row violates check constraint'), { code: '23514' });
+  };
+  const svc = createCloudService({
+    local: local.repo,
+    client,
+    cloudRepo: cloud.repo,
+    store: memStore(),
+    newId: uuid,
+    discardCloudFamily: async (id) => {
+      discarded.push(id);
+      await cloud.repo.clear();
+    },
+  });
+  const res = await svc.upload();
+  assert.equal(res.status, 'failed');
+  assert.equal(discarded.length, 1, 'partial cloud family removed');
+  assert.equal(cloud.peek(), null);
+  assert.deepEqual(local.peek(), clone(demo), 'phone data untouched by a failed upload');
+  cloud.repo.replaceAll = realReplaceAll;
+  assert.equal((await svc.upload()).status, 'done', 'retry starts clean');
+  console.log('cloud rollback tests passed');
+}

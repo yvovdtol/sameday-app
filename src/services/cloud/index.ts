@@ -29,6 +29,10 @@ export function getCloud(): CloudService | null {
     client,
     cloudRepo: createSupabaseRepository(client),
     newId: createId,
+    async discardCloudFamily(familyId) {
+      const { error } = await client.from('families').delete().eq('id', familyId);
+      if (error) throw error;
+    },
     store: {
       async get() {
         const raw = await AsyncStorage.getItem(STATE_KEY);
