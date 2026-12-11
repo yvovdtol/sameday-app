@@ -234,6 +234,17 @@ Elke nieuwe of gewijzigde automatisering die Facebook, Instagram of Meta raakt, 
 
 Is één antwoord anders dan in de kolom **Moet zijn**, dan gaat de automatisering niet aan.
 
+### Uitkomst toets automatisch plaatsen (11 december 2026)
+
+- **Uitkomst:** alle tien vragen zijn zoals vereist beantwoord, zie `rapporten/2026-12-10-meta-beperking-onderzoek.md`.
+- **Besluit:** de eigenaar heeft op 11 december de Meta-stop opgeheven.
+- **Instelling van `generator/publish.mjs`:**
+  - Standaard plaatst hij alleen carrousels. Uitbreiden kan met de repovariabele `AUTO_KINDS`, bijvoorbeeld `carousel,reel`.
+  - Story-beelden plaatst hij alleen als `AUTO_STORY` op `true` staat. Standaard staat dat uit, omdat stickers met de hand moeten.
+  - Story-items uit de planning (Story-slot) slaat hij altijd over.
+  - Items die meer dan 36 uur te laat zijn, slaat hij over.
+- **Let op:** zodra het automatisch plaatsen aan staat, plaatst de eigenaar carrousels niet meer met de hand, anders verschijnen ze dubbel.
+
 ## Bronnen
 
 - [Instagram Platform – overzicht](https://developers.facebook.com/documentation/instagram-platform/overview)
