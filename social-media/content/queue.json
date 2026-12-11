@@ -132,20 +132,26 @@
       "approvedBy": "eigenaar"
     },
     "P07": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-15"
+        },
+        {
+          "at": "2026-12-11T11:32:00.790Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P07",
       "date": "2026-12-15",
       "time": "15:00Z",
       "kind": "carousel",
-      "story": false
+      "story": false,
+      "approvedBy": "eigenaar"
     },
     "P05": {
       "status": "pending",
