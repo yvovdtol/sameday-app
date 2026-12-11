@@ -42,6 +42,7 @@ jobs:
           AUTO_KINDS: ${{ vars.AUTO_KINDS }}
           AUTO_STORY: ${{ vars.AUTO_STORY }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           MEDIA_REPO: ${{ vars.MEDIA_REPO }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
