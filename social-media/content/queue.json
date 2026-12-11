@@ -176,52 +176,70 @@
       "approvedBy": "eigenaar"
     },
     "P06": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-17"
+        },
+        {
+          "at": "2026-12-11T11:39:05.840Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P06",
       "date": "2026-12-17",
       "time": "15:00Z",
       "kind": "image",
-      "story": false
+      "story": false,
+      "approvedBy": "eigenaar"
     },
     "R1": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-18"
+        },
+        {
+          "at": "2026-12-11T11:39:05.848Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R1",
       "date": "2026-12-18",
       "time": "15:00Z",
       "kind": "reel",
-      "story": false
+      "story": false,
+      "approvedBy": "eigenaar"
     },
     "P08": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-19"
+        },
+        {
+          "at": "2026-12-11T11:39:05.848Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P08",
       "date": "2026-12-19",
       "time": "15:00Z",
       "kind": "carousel",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P10": {
       "status": "pending",
