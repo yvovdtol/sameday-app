@@ -10,7 +10,11 @@
 - **Juridisch:** de conceptteksten voor privacy en voorwaarden laten controleren.
 
 ## Fase 4: Bèta en publicatie
-- **Bèta met echte testgezinnen** via TestFlight (iOS) en interne tests in Google Play: eerst een app-build (`eas build --profile preview`), zie `docs/TESTPLAN.md` → "Bèta".
+- **Bèta met echte testgezinnen** via TestFlight (iOS) en een gesloten test in Google Play, zie `docs/TESTPLAN.md` → "Bèta".
+  - Android: de build, de store-teksten en het draaiboek zijn klaar (`docs/GOOGLE-PLAY.md`).
+  - Wacht op het ontwikkelaarsaccount van de eigenaar en een online privacyverklaring.
+  - Google eist voor nieuwe persoonlijke accounts 12 testers gedurende 14 dagen, voordat de app gepubliceerd mag worden.
+  - iOS wacht op het Apple Developer-account.
 - Testen op verschillende toestellen, schermformaten en talen.
 - Publicatie in de App Store en Google Play, alleen met toestemming van de eigenaar. Pas daarna komt er een echte downloadlink.
 
