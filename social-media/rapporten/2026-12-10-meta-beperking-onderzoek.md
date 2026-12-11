@@ -57,3 +57,10 @@ Voor geautomatiseerde activiteit vanuit deze repository of van Claude naar Meta 
 - [ ] Eigenaar: gekoppelde apps en integraties controleren en onbekende verwijderen.
 - [ ] Claude: op verzoek het resterende sessielogboek (9 december, 08:24–18:32 UTC) doorzoeken op contact met Meta.
 - [ ] Meta-stop pas opheffen na een uitdrukkelijk besluit van de eigenaar, en daarna eerst de toets in `strategie/AUTOMATISERING.md` §11.
+
+## Aanvulling 11 december 2026 (schermafbeeldingen van de eigenaar)
+
+- **Bedrijfsportfolio "SameDay", sectie "Gegevensbronnen":** de app *SameDay Publisher* staat er met de status "Geen problemen met gegevensbron" over de afgelopen 30 dagen.
+  - Dit wijst er niet op dat Meta de app zelf als probleem ziet. Het bewijst niet wat de oorzaak van de beperking was.
+- **Sectie "Beperkingen voor adverteren":** de lijst met beperkte advertentieaccounts of pagina's viel buiten de schermafbeelding. Nog niet bekeken: welk account, welke reden en welke status.
+- **Besluit:** de Meta-stop blijft van kracht tot de eigenaar hem uitdrukkelijk opheft.
