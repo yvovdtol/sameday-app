@@ -154,20 +154,26 @@
       "approvedBy": "eigenaar"
     },
     "P05": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-16"
+        },
+        {
+          "at": "2026-12-11T11:32:14.706Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P05",
       "date": "2026-12-16",
       "time": "15:00Z",
       "kind": "image",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P06": {
       "status": "pending",
