@@ -96,3 +96,41 @@ Voor geautomatiseerde activiteit vanuit deze repository of van Claude naar Meta 
 | 10 | Bronnen recent gelezen | Ja, 11 december 2026 (zoekresultaten over de Meta-documentatie; Meta-sites niet zelf geopend): Content Publishing (developers.facebook.com/docs/instagram-platform/content-publishing) en IG User Content Publishing Limit (developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit) |
 
 **Conclusie:** alle antwoorden zijn zoals vereist. Volgende stap: de eigenaar richt token en GitHub in, daarna een proefrun en één testpost met toestemming.
+
+## Wijziging: system-user token uit Unified Login (11 december 2026)
+
+**Aanleiding.** In de Meta-app heet de Instagram-koppeling nu *API setup with Unified login*. Een token aanmaken vraagt daar om een configuratie. Die levert een *System-user access token* (SUAT) op, dat niet verloopt.
+
+Het voorbeeld van Meta bevat standaard deze rechten: `ads_management`, `ads_read`, `instagram_manage_messages` en `instagram_manage_comments`. Die passen niet bij de besluiten van de eigenaar.
+
+**Aanpassing.** De publisher kiest de API aan de hand van het token:
+
+| Token | API | Paden |
+|-------|-----|-------|
+| Begint met `IG` | `graph.instagram.com` | `/me/...` |
+| Andere tokens | `graph.facebook.com` | `/{IG_USER_ID}/...` |
+
+- `IG_USER_ID` is een nieuwe variabele met het Instagram-account-ID. Dat ID is niet geheim.
+- De workflow `social-token` slaat tokens over die niet met `IG` beginnen, want die verlopen niet. `SECRETS_PAT` is dan niet nodig.
+
+### Toets volgens AUTOMATISERING.md §11
+
+| # | Vraag | Uitkomst |
+|---|-------|----------|
+| 1 | Officieel endpoint, eigen app | Ja. Instagram Graph API op `graph.facebook.com`: `/{ig-user-id}/media`, `/media_publish` en `/content_publishing_limit` (officiële Meta-referentie). Het token komt uit de eigen app SameDay Publisher. |
+| 2 | Rechten bedoeld en toegekend | Alleen `instagram_basic` en `instagram_content_publish`, eventueel aangevuld met `instagram_manage_insights`. **Niet:** `ads_management`, `ads_read`, `instagram_manage_messages` of `instagram_manage_comments`. Bij *Business assets* alleen het Instagram-account kiezen, geen advertentieaccount. Kan Meta de advertentierechten niet weglaten, dan maken we het token niet aan en kijken we opnieuw. |
+| 3 | Ruim binnen de limieten | Ja. Ongewijzigd: één post per dag, en eerst wordt `content_publishing_limit` opgevraagd. |
+| 4 | Browser, scraping, onofficiële API of derde partij | Nee. |
+| 5 | Nagebootste interactie | Nee. Alleen plaatsen en statistieken lezen. |
+| 6 | Wachtwoorden of cookies | Nee. Het token staat als GitHub-omgevingsgeheim. Het verloopt niet: bij misbruik trekt de eigenaar het in via Bedrijfsinstellingen → Systeemgebruikers. |
+| 7 | Advertenties | Nee. Geen advertentierechten en geen advertentieaccount. |
+| 8 | Menselijke eindcontrole en noodstop | Ja, ongewijzigd. |
+| 9 | Meta-stop opgeheven | Ja, op 11 december 2026. |
+| 10 | Bronnen | De Meta-referenties hieronder, gelezen via zoekresultaten op 11 december 2026. Over Unified Login zelf vond ik geen officiële Meta-documentatie. Wat daarover hierboven staat, komt uit ervaringen van andere ontwikkelaars (Postiz PR 5, MemeOS PR 1 en Peal PR 387 op GitHub) en is bij de eerste droge run en testpost te controleren. |
+
+**Bronnen**
+- [Content Publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing/)
+- [IG User Media Publish](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media_publish)
+- [IG User Content Publishing Limit](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit)
+
+**Conclusie.** Dit voldoet aan de toets, mits de configuratie alleen de genoemde rechten krijgt en geen advertentieaccount. Akkoord van de eigenaar in het gesprek: "Ja, pas de publisher aan". Het aanzetten volgt pas na de droge run en de testpost.

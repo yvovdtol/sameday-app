@@ -243,6 +243,11 @@ Is één antwoord anders dan in de kolom **Moet zijn**, dan gaat de automatiseri
   - Story-beelden plaatst hij alleen als `AUTO_STORY` op `true` staat. Standaard staat dat uit, omdat stickers met de hand moeten.
   - Story-items uit de planning (Story-slot) slaat hij altijd over.
   - Items die meer dan 36 uur te laat zijn, slaat hij over.
+- **Type token (aanvulling 11 december 2026):**
+  - Een token dat met `IG` begint, gaat via `graph.instagram.com`.
+  - Elk ander token gaat via `graph.facebook.com` met variabele `IG_USER_ID`. Dat geldt bijvoorbeeld voor het system-user token uit Meta's *Unified login*-configuratie.
+  - Rechten van zo'n configuratie: alleen `instagram_basic`, `instagram_content_publish` en eventueel `instagram_manage_insights`. Geen advertentie-, berichten- of reactierechten, en geen advertentieaccount.
+  - `social-token` slaat zulke tokens over, omdat ze niet verlopen.
 - **Let op:** zodra het automatisch plaatsen aan staat, plaatst de eigenaar carrousels niet meer met de hand, anders verschijnen ze dubbel.
 
 ## Bronnen

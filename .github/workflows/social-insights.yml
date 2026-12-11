@@ -29,6 +29,7 @@ jobs:
       - name: Statistieken
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: |
           [ -n "$IG_ACCESS_TOKEN" ] || { echo "Nog geen koppeling (IG_ACCESS_TOKEN ontbreekt)."; exit 0; }
           node social-media/generator/insights.mjs collect

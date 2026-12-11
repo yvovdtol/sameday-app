@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Publiceert goedgekeurde content naar Instagram (Instagram API with Instagram Login, graph.instagram.com).
+// Publiceert goedgekeurde content naar Instagram via de officiële API: graph.instagram.com (Instagram-login-token)
+// of graph.facebook.com (system-user token uit Meta's Unified Login), zie apiFor().
 // VEILIGHEID
 // - Standaard een droge run: er gaat niets naar Instagram. Echt publiceren alleen als ALLE drie gelden:
 //   1. vlag --live, 2. omgevingsvariabele PUBLISHING_ENABLED=true (GitHub-repovariabele), 3. noodstop uit
@@ -23,7 +24,19 @@ export const META_FREEZE = join(SM_DIR, 'content/meta-freeze.json');
 export function assertMetaAllowed() {
   if (existsSync(META_FREEZE)) throw new Error('Meta-stop actief (social-media/content/meta-freeze.json): geen aanroepen naar Instagram/Facebook/Meta.');
 }
-const API = `https://graph.instagram.com/${process.env.IG_API_VERSION ?? 'v23.0'}`; // ⚠ versie bij eerste test controleren
+const API_VERSION = process.env.IG_API_VERSION ?? 'v23.0'; // ⚠ versie bij eerste test controleren
+
+/**
+ * Welke officiële Instagram-API bij het token hoort.
+ * - Token begint met "IG": Instagram API with Instagram Login, graph.instagram.com, paden via /me.
+ * - Anders (bijv. "EAA…", system-user token uit Meta's Unified Login-configuratie): Instagram Graph API via
+ *   graph.facebook.com; /me wordt dan /{IG_USER_ID} (het Instagram-account-ID, repovariabele IG_USER_ID).
+ */
+export function apiFor(token = '', igUserId = '') {
+  if (token.startsWith('IG')) return { base: `https://graph.instagram.com/${API_VERSION}`, path: (p) => p };
+  if (!/^\d+$/.test(igUserId)) throw new Error('Dit token hoort bij graph.facebook.com: zet de variabele IG_USER_ID (het Instagram-account-ID, alleen cijfers).');
+  return { base: `https://graph.facebook.com/${API_VERSION}`, path: (p) => p.replace(/^\/me(?=\/|$)/, `/${igUserId}`) };
+}
 const OUT = join(SM_DIR, 'output');
 const TMP = join(SM_DIR, 'tmp/publish');
 
@@ -55,10 +68,11 @@ function toJpeg(png) {
   return out;
 }
 
-export function makeClient({ token, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+export function makeClient({ token, igUserId = process.env.IG_USER_ID, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+  const api = apiFor(token, igUserId);
   const call = async (method, path, params = {}) => {
     if (fetchImpl === fetch) assertMetaAllowed(); // echte netwerkaanroep: Meta-stop respecteren (tests gebruiken een nep-fetch)
-    const url = new URL(API + path);
+    const url = new URL(api.base + api.path(path));
     const body = new URLSearchParams({ ...params, access_token: token });
     const res = method === 'GET' ? await fetchImpl(`${url}?${body}`) : await fetchImpl(url, { method, body });
     const json = await res.json();

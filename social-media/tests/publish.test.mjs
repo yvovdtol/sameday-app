@@ -132,3 +132,18 @@ test('standaard alleen carrousels: Reels, Story-beelden en te late items blijven
   assert.ok(lines.some((l) => /T2: Story wordt met de hand/.test(l)));
   assert.ok(lines.some((l) => /T3: gepland op 2026-12-17, te laat/.test(l)));
 });
+
+test('juiste officiële API per type token (Instagram-login of system-user token)', async () => {
+  const { makeClient } = await import('../generator/publish.mjs');
+  const seen = [];
+  const fetchImpl = async (url, opts) => { seen.push([String(url).split('?')[0], opts?.method ?? 'GET']); return { ok: true, json: async () => ({ id: 'x' }) }; };
+  await makeClient({ token: 'IGtest', fetchImpl }).call('POST', '/me/media', { caption: 'a' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('POST', '/me/media_publish', { creation_id: '1' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('GET', '/me', { fields: 'username' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('GET', '/123/insights', { metric: 'reach' });
+  assert.match(seen[0][0], /^https:\/\/graph\.instagram\.com\/v[\d.]+\/me\/media$/);
+  assert.match(seen[1][0], /^https:\/\/graph\.facebook\.com\/v[\d.]+\/17841400000000000\/media_publish$/);
+  assert.match(seen[2][0], /^https:\/\/graph\.facebook\.com\/v[\d.]+\/17841400000000000$/);
+  assert.match(seen[3][0], /\/123\/insights$/);
+  assert.throws(() => makeClient({ token: 'EAAtest', igUserId: '' }), /IG_USER_ID/);
+});
