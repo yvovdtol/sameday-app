@@ -1,9 +1,11 @@
-# META-STOP (10 december 2026): geen schema; draait alleen handmatig ÉN als repovariabele META_ACTIVITY_ALLOWED == 'true'.
-# Zie social-media/content/meta-freeze.json en social-media/CLAUDE.md, sectie "Meta: alleen officiële API's".
+# Meta-stop opgeheven door de eigenaar op 11 december 2026. Hoofdschakelaar blijft de repovariabele
+# META_ACTIVITY_ALLOWED == 'true' (uit = deze workflow doet niets). Zie social-media/CLAUDE.md.
 # SameDay Social Media – statistieken ophalen (dagelijks) en weekrapport (maandag).
 # Alleen officiële metrics van de Instagram API. Commit content/insights*.json en social-media/rapporten/.
 name: social-insights
 on:
+  schedule:
+    - cron: '41 6 * * *'
   workflow_dispatch:
 permissions: {} # standaard geen rechten; per job het minimum
 concurrency:

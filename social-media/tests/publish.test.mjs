@@ -83,12 +83,12 @@ test('carrousel publiceren, en een tweede run publiceert niet opnieuw', async ()
 test('fout wordt vastgelegd als failed en niet automatisch herhaald', async () => {
   applyCommands('/approve R2', 'test');
   const { client, host } = fakes({ failOn: 'media_publish' });
-  await run({ live: true, now: new Date('2026-12-11T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  await run({ live: true, now: new Date('2026-12-11T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: 'carousel,reel' }, client, host, log: () => {} });
   const r2 = loadQueue().items.R2;
   assert.equal(r2.status, 'failed');
   assert.match(r2.errors.at(-1).message, /nep-fout/);
   const again = fakes();
-  await run({ live: true, now: new Date('2026-12-11T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, ...again, log: () => {} });
+  await run({ live: true, now: new Date('2026-12-11T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: 'carousel,reel' }, ...again, log: () => {} });
   assert.equal(again.client.calls.length, 0);
 });
 
@@ -114,4 +114,21 @@ test('voorraadteller telt aaneengesloten goedgekeurde dagen', async () => {
   const items = { a: it('2026-12-10', 'approved'), b: it('2026-12-11', 'approved'), c: it('2026-12-12', 'pending'), d: it('2026-12-13', 'approved') };
   assert.equal(stockDays(items, '2026-12-10'), 2);
   assert.equal(stockDays(items, '2026-12-09'), 0);
+});
+
+test('standaard alleen carrousels: Reels, Story-beelden en te late items blijven handwerk', async () => {
+  const { saveQueue } = await import('../generator/queue.mjs');
+  const q = loadQueue();
+  q.items.T1 = { id: 'T1', date: '2026-12-20', time: '19:00Z', kind: 'reel', status: 'approved', log: [] };
+  q.items.T2 = { id: 'T2', date: '2026-12-20', time: '16:00Z', kind: 'story', slot: 'story', status: 'approved', log: [] };
+  q.items.T3 = { id: 'T3', date: '2026-12-17', time: '15:00Z', kind: 'carousel', status: 'approved', log: [] };
+  saveQueue(q);
+  const lines = [];
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-20T20:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: '' }, client, host, log: (l) => lines.push(l) });
+  assert.deepEqual(r.published, []);
+  assert.equal(client.calls.length, 0);
+  assert.ok(lines.some((l) => /T1: reel wordt met de hand/.test(l)));
+  assert.ok(lines.some((l) => /T2: Story wordt met de hand/.test(l)));
+  assert.ok(lines.some((l) => /T3: gepland op 2026-12-17, te laat/.test(l)));
 });

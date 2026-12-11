@@ -43,7 +43,8 @@ export function mediaFor(item) {
   const dir = join(OUT, curated ? 'posts' : 'planned', item.id);
   const slides = readdirSync(dir).filter((f) => /^\d\d-.*\.png$/.test(f)).sort().map((f) => join(dir, f));
   const story = curated ? join(OUT, 'stories', `${item.id}-story.png`) : join(dir, `${item.id}-story.png`);
-  return { slides, caption: join(dir, 'caption.txt'), alt: join(dir, 'alt.txt'), story: item.story && existsSync(story) ? story : null };
+  // Automatische Story zonder sticker alleen als AUTO_STORY=true; standaard plaatst de eigenaar de Story met sticker zelf.
+  return { slides, caption: join(dir, 'caption.txt'), alt: join(dir, 'alt.txt'), story: item.story && autoStory && existsSync(story) ? story : null };
 }
 
 /** PNG → JPEG (Instagram accepteert voor afbeeldingen alleen JPEG). */
@@ -168,16 +169,26 @@ async function publishItem(item, { client, host, log }) {
 }
 
 let saveQueueNow = () => {};
+let autoStory = false;
 
 export async function run({ live = false, now = new Date(), only = null, env = process.env, client, host, log = console.log } = {}) {
   const queue = loadQueue();
   const control = loadControl();
   const enabled = env.PUBLISHING_ENABLED === 'true';
+  autoStory = env.AUTO_STORY === 'true';
   // Reels met "manual": true plaats je zelf in de Instagram-app (bijv. met muziek uit de bibliotheek).
   const specs = ['reels.json', 'planned.json'].flatMap((f) => (existsSync(join(SM_DIR, 'content', f)) ? JSON.parse(readFileSync(join(SM_DIR, 'content', f), 'utf8')).reels ?? [] : []));
   const manual = new Set(specs.filter((r) => r.manual).map((r) => r.id));
   for (const i of dueItems(queue, now)) if (manual.has(i.id)) log(`${i.id}: handmatig te plaatsen (manual), overgeslagen`);
-  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id));
+  // Wat automatisch mag (besluit eigenaar 11 december 2026): standaard alleen carrousels. Reels (muziek uit de
+  // Instagram-bibliotheek kan niet via de API) en Stories (stickers kunnen niet via de API) blijven handwerk.
+  // Repovariabele AUTO_KINDS (bijv. "carousel,reel") verruimt dit. Losse Story-beelden (slot 'story') nooit.
+  const kinds = new Set((env.AUTO_KINDS || 'carousel').split(',').map((k) => k.trim()).filter((k) => ['carousel', 'reel', 'image'].includes(k)));
+  for (const i of dueItems(queue, now)) if (i.slot === 'story' || !kinds.has(i.kind)) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
+  // Te laat (meer dan een dag na de geplande datum)? Dan niet alsnog automatisch: misschien is hij al met de hand geplaatst.
+  const lateLimit = new Date(now.getTime() - 36 * 3600 * 1000).toISOString().slice(0, 10);
+  for (const i of dueItems(queue, now)) if (i.status === 'approved' && i.date < lateLimit) log(`${i.id}: gepland op ${i.date}, te laat voor automatisch plaatsen; overgeslagen (meld /posted of plan opnieuw)`);
+  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && i.slot !== 'story' && kinds.has(i.kind) && (i.status === 'publishing' || i.date >= lateLimit));
   log(`Te publiceren: ${due.map((i) => i.id).join(', ') || 'niets'} (live=${live}, PUBLISHING_ENABLED=${enabled}, noodstop=${!!control.stopped})`);
   if (!due.length) return { published: [] };
   if (!live || !enabled || control.stopped) {

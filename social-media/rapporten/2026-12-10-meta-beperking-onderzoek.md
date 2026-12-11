@@ -68,3 +68,31 @@ Voor geautomatiseerde activiteit vanuit deze repository of van Claude naar Meta 
   - Meta: "We hebben de toegang van het bedrijf tot adverteren hersteld. De advertenties, advertentieaccounts en andere getroffen advertentiemiddelen worden teruggezet naar de eerdere status. Onze excuses voor het ongemak."
   - Meta noemt geen oorzaak. De excuses wijzen erop dat Meta de beperking na beoordeling niet terecht vond. Bewezen is dat niet.
   - De Meta-stop (`content/meta-freeze.json`) blijft staan tot de eigenaar hem uitdrukkelijk opheft in het gesprek.
+
+## Meta-stop opgeheven (11 december 2026)
+
+- **Besluit eigenaar in het gesprek:** "Oke letsgo. Nu automatiseren?", na de melding "Access reinstated". `content/meta-freeze.json` is verwijderd.
+- **Wat er automatisch mag:** alleen goedgekeurde carrousels, één per dag, via de Instagram API with Instagram Login (Content Publishing), vanuit GitHub Actions. Reels en Stories blijven handwerk.
+- **Veiligheden die blijven:**
+  - de noodstop staat aan tot de testpost;
+  - `PUBLISHING_ENABLED` staat uit tot de eigenaar hem aanzet;
+  - `META_ACTIVITY_ALLOWED` is de hoofdschakelaar voor alle Meta-workflows;
+  - alleen goedgekeurde items worden geplaatst;
+  - items die meer dan een dag te laat zijn, worden niet alsnog geplaatst.
+
+### Toets volgens AUTOMATISERING.md §11
+
+| # | Vraag | Uitkomst |
+|---|-------|----------|
+| 1 | Officieel endpoint, eigen app | Ja: `graph.instagram.com` (`/me/media`, `/me/media_publish`, `/me/content_publishing_limit`), app SameDay Publisher |
+| 2 | Rechten bedoeld en toegekend | Ja, mits de eigenaar bij het koppelen alleen basis, content publiceren en inzichten toestaat. Te controleren bij het aanmaken van het token |
+| 3 | Ruim binnen de limieten | Ja: 1 post per dag. Meta noemt 100 posts per 24 uur (oudere pagina's: 50; een carrousel telt als één). De publisher vraagt eerst `content_publishing_limit` op |
+| 4 | Browser, scraping, onofficiële API of derde partij | Nee. Mediahost is de eigen GitHub Pages-repository |
+| 5 | Nagebootste interactie | Nee: alleen plaatsen, geen volgen, liken, reageren of DM's |
+| 6 | Wachtwoorden of cookies | Nee: een OAuth-toegangstoken als GitHub-geheim |
+| 7 | Advertenties | Nee |
+| 8 | Menselijke eindcontrole en noodstop | Ja: alles handmatig goedgekeurd; `/stop`, `PUBLISHING_ENABLED` en `META_ACTIVITY_ALLOWED` |
+| 9 | Meta-stop opgeheven door de eigenaar | Ja, 11 december 2026 |
+| 10 | Bronnen recent gelezen | Ja, 11 december 2026 (zoekresultaten over de Meta-documentatie; Meta-sites niet zelf geopend): Content Publishing (developers.facebook.com/docs/instagram-platform/content-publishing) en IG User Content Publishing Limit (developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit) |
+
+**Conclusie:** alle antwoorden zijn zoals vereist. Volgende stap: de eigenaar richt token en GitHub in, daarna een proefrun en één testpost met toestemming.
