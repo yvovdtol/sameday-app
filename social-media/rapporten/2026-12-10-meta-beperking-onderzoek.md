@@ -64,3 +64,7 @@ Voor geautomatiseerde activiteit vanuit deze repository of van Claude naar Meta 
   - Dit wijst er niet op dat Meta de app zelf als probleem ziet. Het bewijst niet wat de oorzaak van de beperking was.
 - **Sectie "Beperkingen voor adverteren":** de lijst met beperkte advertentieaccounts of pagina's viel buiten de schermafbeelding. Nog niet bekeken: welk account, welke reden en welke status.
 - **Besluit:** de Meta-stop blijft van kracht tot de eigenaar hem uitdrukkelijk opheft.
+- **Uitkomst (11 december 2026, 21:21, melding in de Meta-app):** "Beperking bedrijfsportfolio – SameDay: Access reinstated."
+  - Meta: "We hebben de toegang van het bedrijf tot adverteren hersteld. De advertenties, advertentieaccounts en andere getroffen advertentiemiddelen worden teruggezet naar de eerdere status. Onze excuses voor het ongemak."
+  - Meta noemt geen oorzaak. De excuses wijzen erop dat Meta de beperking na beoordeling niet terecht vond. Bewezen is dat niet.
+  - De Meta-stop (`content/meta-freeze.json`) blijft staan tot de eigenaar hem uitdrukkelijk opheft in het gesprek.
