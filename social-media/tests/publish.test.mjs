@@ -2,14 +2,20 @@
 // node --test 'social-media/tests/*.test.mjs'
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SM = join(fileURLToPath(import.meta.url), '../..');
 const dir = mkdtempSync(join(tmpdir(), 'smq-'));
-copyFileSync(join(SM, 'content/queue.json'), join(dir, 'queue.json'));
+// Eigen uitgangssituatie, los van de echte wachtrij: P01 wacht nog (in werkelijkheid is hij al handmatig geplaatst)
+// en R2 wacht op 11 december; niets anders staat op of vóór 11 december klaar.
+const real = JSON.parse(readFileSync(join(SM, 'content/queue.json'), 'utf8'));
+const items = Object.fromEntries(Object.entries(real.items).filter(([id, it]) => !['P01', 'R2'].includes(id) && it.date > '2026-12-11'));
+items.P01 = { id: 'P01', date: '2026-12-10', time: '15:00Z', kind: 'carousel', status: 'pending', log: [] };
+items.R2 = { id: 'R2', date: '2026-12-11', time: '15:00Z', kind: 'reel', status: 'pending', log: [] };
+writeFileSync(join(dir, 'queue.json'), JSON.stringify({ items }));
 process.env.SM_STATE_DIR = dir;
 const { applyCommands, loadQueue } = await import('../generator/queue.mjs');
 const { run } = await import('../generator/publish.mjs');

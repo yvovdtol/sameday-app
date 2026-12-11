@@ -63,7 +63,8 @@
         "#FamilyDinner",
         "#ConversationStarters"
       ],
-      "cover": 1
+      "cover": 1,
+      "formatName": "yearReel"
     },
     {
       "id": "R2",
@@ -189,7 +190,8 @@
         "#FamilyGames",
         "#DinnerTableTalk"
       ],
-      "cover": 0
+      "cover": 0,
+      "formatName": "dilemmaReel"
     },
     {
       "id": "R3",
@@ -250,7 +252,483 @@
         "#QuestionsForKids",
         "#FamilyTime"
       ],
-      "cover": 1
+      "cover": 1,
+      "formatName": "keepTalking"
+    },
+    {
+      "id": "R4",
+      "title": "Christmas dinner, a summary",
+      "pillar": "humor",
+      "status": "concept",
+      "pinDate": "2026-12-14",
+      "cover": 1,
+      "hook": "Christmas dinner, a summary:",
+      "idea": "Herkenbare kerstsituatie, regel voor regel. De laatste regel draait de grap om naar het SameDay-gevoel: het mooiste gesprek komt toch. Mensen sturen hem door naar familie.",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "christmasTree",
+          "accent": "sage",
+          "text": "Christmas dinner, a summary:",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "title": "Christmas dinner",
+          "icons": [
+            "clock",
+            "dinner",
+            "laugh",
+            "sleepy"
+          ],
+          "lines": [
+            "Cooking since 10 am.",
+            "Eaten in 12 minutes.",
+            "Someone tells the same story as last year.",
+            "The youngest falls asleep at the table."
+          ],
+          "duration": 6
+        },
+        {
+          "type": "hook",
+          "text": "And somewhere in between, one good question.",
+          "doodle": "HeartTrail",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-say-to-someone",
+          "layout": "card",
+          "overline": "Ask it this Christmas",
+          "duration": 3.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to the one who cooks.",
+          "duration": 3
+        }
+      ],
+      "caption": "Christmas dinner, a summary.\n\nCooking since 10 am. Eaten in 12 minutes. Someone tells the same story as last year. The youngest falls asleep at the table.\n\nAnd somewhere in between, one good question:\n\nWhat would you like to say more often to someone at the table?\n\nSend this to the one who does the cooking.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyChristmas",
+        "#ParentingHumor",
+        "#FamilyDinner"
+      ],
+      "formatName": "momentReel"
+    },
+    {
+      "id": "R5",
+      "title": "What SameDay is, in 20 seconds",
+      "pillar": "app",
+      "status": "concept",
+      "pinDate": "2026-12-18",
+      "cover": 1,
+      "hook": "One question. Everyone answers. Next year, again.",
+      "idea": "Het unieke concept in één Reel: één vraag per dag, iedereen aan de beurt (ook de jongste, met een eigen versie), en na een jaar komt de vraag terug. Alleen functies die ✅ beschikbaar zijn; geen appschermen, geen downloadoproep.",
+      "audio": "Hoopvol en licht oplopend: akoestisch of piano met een warme opbouw. Zoek in Instagram op \"hopeful acoustic\" of \"new beginnings piano\". Geen aftel- of vuurwerkgeluiden die de tekst overstemmen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "One question. Everyone answers. Next year, again.",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-same-as",
+          "layout": "center",
+          "overline": "Today’s question",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-same-as",
+          "young": true,
+          "layout": "card",
+          "overline": "For the youngest",
+          "duration": 3
+        },
+        {
+          "type": "lines",
+          "title": "Everyone gets a turn.",
+          "icons": [
+            "order",
+            "chat",
+            "listen"
+          ],
+          "lines": [
+            "Someone else starts each time.",
+            "A few follow-up questions, if you like.",
+            "Not at the table tonight? Skip them."
+          ],
+          "duration": 4.5
+        },
+        {
+          "type": "hook",
+          "icon": "yearLoop",
+          "accent": "plum",
+          "overline": "A year later",
+          "text": "The same question comes back.",
+          "duration": 3
+        },
+        {
+          "type": "table",
+          "italic": "Same table. Same question. A little older.",
+          "scale": 1.3,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "SameDay is still in development.",
+          "duration": 3
+        }
+      ],
+      "caption": "This is SameDay.\n\nOne question a day for the whole table, with a simpler version for the youngest. Someone else starts each time. And after a year, the same question comes back.\n\nToday's question: In what way are you like someone else at the table?\n\nSameDay is still in development. Follow along for a question a day in the meantime.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#FamilyMemories",
+        "#ConversationStarters"
+      ],
+      "formatName": "concept"
+    },
+    {
+      "id": "R6",
+      "title": "The longest night",
+      "pillar": "emotional",
+      "status": "concept",
+      "pinDate": "2026-12-21",
+      "cover": 1,
+      "hook": "Tonight is the longest night of the year.",
+      "idea": "Winterzonnewende als rustig, emotioneel moment: een vraag over licht in een donkere tijd, met de vervolgvragen. Caption noemt ook het zuidelijk halfrond.",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Geen zang, geen drop. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "moon",
+          "accent": "plum",
+          "text": "Tonight is the longest night of the year.",
+          "background": "ink",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "h-hanukkah",
+          "layout": "center",
+          "overline": "A question for a dark evening",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "h-hanukkah",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "h-hanukkah",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save this for a dark evening.",
+          "duration": 3
+        }
+      ],
+      "caption": "Tonight is the longest night of the year in the north (and the longest day in the south).\n\nA question for a dark evening: What brings light to you in a dark time?\n\nThen keep talking: \"Who could you be a light for?\"\n\nSave this for a dark evening.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#WinterSolstice",
+        "#FamilyTime",
+        "#ConversationStarters"
+      ],
+      "formatName": "keepTalking"
+    },
+    {
+      "id": "R7",
+      "title": "The holiday table challenge",
+      "pillar": "interactive",
+      "status": "concept",
+      "pinDate": "2026-12-23",
+      "cover": 1,
+      "hook": "Try this at the holiday table.",
+      "idea": "Een speelse tafeluitdaging voor de feestdagen, regel voor regel. Praktisch en meteen te doen; uitnodiging om te reageren wie won.",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "gift",
+          "accent": "terracotta",
+          "overline": "The holiday table challenge",
+          "text": "Try this at the holiday table.",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "title": "The rules",
+          "numbered": true,
+          "lines": [
+            "Everyone gets one question.",
+            "No “nothing”, no “I don’t know”.",
+            "The youngest asks first."
+          ],
+          "duration": 5
+        },
+        {
+          "type": "question",
+          "questionId": "q-good-at-other",
+          "layout": "card",
+          "overline": "Start with this one",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Who gave the most surprising answer?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save it for the big dinner.",
+          "duration": 3
+        }
+      ],
+      "caption": "The holiday table challenge.\n\n1. Everyone gets one question.\n2. No \"nothing\", no \"I don't know\".\n3. The youngest asks first.\n\nStart with this one: What is someone else at the table really good at?\n\nTell us below who gave the most surprising answer.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyGames",
+        "#FamilyChristmas",
+        "#DinnerTableTalk"
+      ],
+      "formatName": "challengeReel"
+    },
+    {
+      "id": "R8",
+      "title": "This Christmas, ask one question",
+      "pillar": "emotional",
+      "status": "concept",
+      "pinDate": "2026-12-25",
+      "cover": 1,
+      "hook": "This Christmas, ask one question.",
+      "idea": "Eerste kerstdag, kalm en emotioneel: het SameDay-idee in kerstvorm. Stel één vraag, onthoud de antwoorden, stel hem volgend jaar opnieuw.",
+      "audio": "Warm en feestelijk, maar rustig: zachte piano of akoestische gitaar, eventueel met subtiele bellen. Zoek in de muziekbibliotheek van Instagram op \"cozy christmas instrumental\" of \"soft christmas piano\". Geen bekende kerstliedjes met zang; volume laag zodat de tekst de hoofdrol houdt. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "candle",
+          "accent": "ochre",
+          "text": "This Christmas, ask one question.",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-dont-know-me",
+          "layout": "center",
+          "overline": "Around the table",
+          "duration": 3.5
+        },
+        {
+          "type": "year",
+          "year": "2026",
+          "overline": "This Christmas",
+          "text": "Listen. Remember the answers.",
+          "duration": 3
+        },
+        {
+          "type": "year",
+          "year": "2027",
+          "overline": "Next Christmas",
+          "text": "Ask it again.",
+          "doodle": "SparkleCluster",
+          "duration": 3
+        },
+        {
+          "type": "table",
+          "italic": "Same table. Same question. A little older.",
+          "scale": 1.3,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Merry Christmas to everyone celebrating.",
+          "duration": 3
+        }
+      ],
+      "caption": "This Christmas, ask one question:\n\nWhat might the others at the table not know about you yet?\n\nListen. Remember the answers. Next Christmas, ask it again, and see what changed.\n\nMerry Christmas to everyone celebrating today.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyChristmas",
+        "#FamilyMemories",
+        "#ChristmasTraditions"
+      ],
+      "formatName": "yearReel"
+    },
+    {
+      "id": "R9",
+      "title": "Before the year ends",
+      "pillar": "conversation",
+      "status": "concept",
+      "pinDate": "2026-12-28",
+      "cover": 1,
+      "hook": "Before this year ends, ask your table this.",
+      "idea": "Terugblik op het jaar met één vraag en de vervolgvragen die verschijnen. Sterke, directe opening; om op te slaan voor de laatste avonden van het jaar.",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Geen zang, geen drop. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "calendar",
+          "accent": "sky",
+          "text": "Before this year ends, ask your table this.",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-best-year",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-best-year",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-best-year",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save it for the last dinner of the year.",
+          "duration": 3
+        }
+      ],
+      "caption": "Before this year ends, ask your table this:\n\nWhat was the best moment of the past year?\n\nThen keep talking:\n\"Why that moment in particular?\"\n\"What would you like to experience again next year?\"\n\nSave it for one of the last dinners of the year.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#EndOfYear",
+        "#FamilyMemories",
+        "#DinnerTableTalk"
+      ],
+      "formatName": "keepTalking"
+    },
+    {
+      "id": "R10",
+      "title": "Someone at your table grew up this year",
+      "pillar": "emotional",
+      "status": "concept",
+      "pinDate": "2026-12-30",
+      "cover": 1,
+      "hook": "Someone at your table grew up a little this year.",
+      "idea": "Puur emotioneel: een rustige gedachte, langzaam woord voor woord, en daarna de vraag. Bedoeld om te bewaren en door te sturen naar een partner, ouder of grootouder.",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Geen zang, geen drop. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Someone at your table grew up a little this year.",
+          "duration": 3
+        },
+        {
+          "type": "quote",
+          "overline": "A small thought",
+          "text": "You did not see it happen. It happened one dinner at a time.",
+          "background": "ink",
+          "duration": 4.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-learn-skill",
+          "layout": "low",
+          "overline": "Ask them tonight",
+          "duration": 3.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to someone who sits at your table.",
+          "duration": 3
+        }
+      ],
+      "caption": "Someone at your table grew up a little this year.\n\nYou did not see it happen. It happened one dinner at a time.\n\nAsk them tonight: What would you like to learn this year?\n\nSend this to someone who sits at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingJourney",
+        "#FamilyMoments",
+        "#EndOfYear"
+      ],
+      "formatName": "quoteReel"
+    },
+    {
+      "id": "R11",
+      "title": "New year, same question",
+      "pillar": "emotional",
+      "status": "concept",
+      "pinDate": "2027-01-01",
+      "cover": 1,
+      "hook": "Write tonight’s answers down. You will want them next year.",
+      "idea": "Nieuwjaarsdag als begin van de SameDay-traditie: één vraag, antwoorden bewaren, volgend jaar opnieuw stellen. Hoopvol, rustig.",
+      "audio": "Hoopvol en licht oplopend: akoestisch of piano met een warme opbouw. Zoek in Instagram op \"hopeful acoustic\" of \"new beginnings piano\". Geen aftel- of vuurwerkgeluiden die de tekst overstemmen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "fireworks",
+          "accent": "plum",
+          "text": "Write tonight’s answers down. You will want them next year.",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "h-rosh",
+          "layout": "center",
+          "overline": "A question for the new year",
+          "duration": 3.5
+        },
+        {
+          "type": "year",
+          "year": "2027",
+          "overline": "This year",
+          "text": "Everyone answers in their own way.",
+          "duration": 3
+        },
+        {
+          "type": "year",
+          "year": "2028",
+          "overline": "Next year",
+          "text": "The question comes back.",
+          "doodle": "SparkleCluster",
+          "duration": 3
+        },
+        {
+          "type": "table",
+          "italic": "Same table. Same question. A little older.",
+          "scale": 1.3,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Happy new year from our table to yours.",
+          "duration": 3
+        }
+      ],
+      "caption": "A new year, and a new tradition for your table.\n\nAsk: What would you like to do differently this new year?\n\nWrite the answers down. Next year, ask the same question again. The question stays the same. The answers grow up.\n\nHappy new year, from our table to yours.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#NewYear",
+        "#FamilyTraditions",
+        "#FamilyMemories"
+      ],
+      "formatName": "yearReel"
     }
   ]
 }

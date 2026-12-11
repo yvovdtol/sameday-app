@@ -66,7 +66,7 @@ const ov = (text, t0) => (text ? `<div class="ov" style="${anim('rise', 0.5, t0)
 
 // ---- Scènes: elk geeft de inhoud van .body terug; t = starttijd van de scène -------------------
 const SCENES = {
-  hook: (s, t) => `${ov(s.overline, t + 0.1)}${big(s.text, t + 0.05, [50, 44, 36, 30], { step: 0.09 })}
+  hook: (s, t) => `${s.icon ? `<span class="ring" style="width:96px; height:96px; ${fill((s.accent ?? 'terracotta') + 'Soft')} ${anim('pop', 0.6, t + 0.05)}"><span style="line-height:0; ${anim('beat', 1.6, t + 0.7, 'ease-in-out', 'infinite')}">${icon(s.icon, 58)}</span></span>` : ''}${ov(s.overline, t + 0.1)}${big(s.text, t + 0.05, [50, 44, 36, 30], { step: 0.09 })}
     ${s.doodle ? `<div style="${anim('draw', 0.9, t + 0.8, 'ease-out')}; line-height:0">${doodle(s.doodle, 1)}</div>` : ''}`,
   title: (s, t) => SCENES.hook(s, t),
   question: (s, t) => {
@@ -123,6 +123,21 @@ const SCENES = {
       <div class="fr6" style="font-size:104px; line-height:108px; letter-spacing:-3px; ${anim('stamp', 0.6, t + 0.25)}">${esc(s.year)}</div>
       ${s.text ? `<div class="it in" style="font-size:22px; line-height:28px">${words(s.text, t + 0.8)}</div>` : ''}
       <div style="line-height:0; ${anim('draw', 0.8, t + 1.2, 'ease-out')}">${doodle(s.doodle ?? 'HeartTrail', 0.7)}</div></div>`,
+  // Herkenbare situatie of spelregels: titel, daarna regels die één voor één binnenkomen (over de hele scène verdeeld).
+  lines: (s, t, sc) => {
+    const n = s.lines.length;
+    const gap = Math.max(0.55, (sc.dur - 1.6) / (n + (s.punch ? 1 : 0)));
+    const mark = (i) => (s.numbered ? `<span class="ring" style="width:30px; height:30px; flex:none; ${fill('terracottaSoft')} font-size:14px">${i + 1}</span>`
+      : `<span style="line-height:0; flex:none">${icon(s.icons?.[i] ?? s.icon ?? 'check', 26)}</span>`);
+    return `${ov(s.overline, t + 0.05)}${big(s.title, t + 0.1, [36, 32, 28, 25], { step: 0.06 })}
+      <div style="display:flex; flex-direction:column; gap:10px">${s.lines.map((l, i) => `<div style="display:flex; gap:12px; align-items:center; padding:11px 14px; border-radius:18px; ${fill('surface')} ${anim('pop', 0.5, t + 0.9 + i * gap)}">
+        ${mark(i)}<div class="fr" style="font-size:18px; line-height:23px">${esc(l)}</div></div>`).join('')}</div>
+      ${s.punch ? `<div class="it in" style="font-size:19px; line-height:25px; ${anim('rise', 0.6, t + 0.9 + n * gap)}">${esc(s.punch)}</div>` : ''}`;
+  },
+  // Rustige gedachte: groot cursief, langzaam woord voor woord, met een hartjeslijn.
+  quote: (s, t) => `${ov(s.overline, t + 0.1)}
+      <div class="it" style="font-size:${s.text.length < 60 ? 34 : s.text.length < 95 ? 29 : 25}px; line-height:1.22">${words(s.text, t + 0.3, { step: 0.16, kind: 'rise' })}</div>
+      <div style="line-height:0; ${anim('draw', 1, t + 0.6 + s.text.split(' ').length * 0.08, 'ease-out')}">${doodle('HeartTrail', 0.7)}</div>`,
   end: (s, t, sc) => `<div style="display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center">
       <div style="line-height:0; ${anim('pop', 0.7, t + 0.15)}">${logo(sc.dark ? 'full-on-dark' : 'full-on-light', { width: 232 })}</div>
       <div style="line-height:0; ${anim('draw', 0.8, t + 0.7, 'ease-out')}">${doodle('HeartTrail', 0.6)}</div>
@@ -154,7 +169,7 @@ export function timeline(reel) {
       const pool = AUTO_BGS.filter((b) => b !== lastBg);
       bgName = s.type === 'end' ? 'background' : pool[Math.floor(rnd() * pool.length)];
     }
-    const item = { i, start: t, dur: s.duration, entrance, bg: bgName, dark: bgName === 'ink', continued, corner: CORNERS[Math.floor(rnd() * CORNERS.length)] };
+    const item = { i, type: s.type, start: t, dur: s.duration, entrance, bg: bgName, dark: bgName === 'ink', continued, corner: CORNERS[Math.floor(rnd() * CORNERS.length)] };
     if (entrance !== 'cut') lastIn = entrance;
     lastBg = bgName;
     t += s.duration - OVERLAP;
@@ -186,7 +201,8 @@ export function reelPage(reel) {
 }
 
 /** Tijdstip waarop een scène 'af' is (voor stilstaande frames, storyboard en cover). */
-export const settledAt = (tl, i) => Math.min(tl[i].start + tl[i].dur - OVERLAP - 0.05, tl[i].start + 2.6);
+// Regels en gedachten bouwen zich over de hele scène op: die pas aan het eind vastleggen.
+export const settledAt = (tl, i) => Math.min(tl[i].start + tl[i].dur - OVERLAP - 0.05, ['lines', 'quote'].includes(tl[i].type) ? Infinity : tl[i].start + 2.6);
 
 /**
  * Story (9:16, stilstaand) bij een post: dezelfde scènes als de Reels, met wisselende achtergrond en compositie.
@@ -194,21 +210,34 @@ export const settledAt = (tl, i) => Math.min(tl[i].start + tl[i].dur - OVERLAP -
  */
 const STORY_LAYOUTS = ['card', 'center', 'low', 'plain'];
 export function storyFor(post, index = 0) {
-  const main = post.slides.find((s) => s.questionId);
-  if (!main) return null;
+  const units = post.slides ?? post.scenes ?? [];
+  const main = units.find((s) => s.questionId && s.type !== 'listItem') ?? units.find((s) => s.questionId);
+  const isReel = !!post.scenes;
+  const share = isReel ? 'Deel daarnaast de Reel zelf in je Story (vliegtuigje → "Voeg Reel toe aan je verhaal").' : 'Deel daarnaast de post zelf in je Story (vliegtuigje → "Voeg bericht toe aan je verhaal").';
+  if (!main) {
+    // Geen vraag (slogan, manifest, herkenbare situatie, gedachte): een rustige tekstkaart.
+    const first = units[0] ?? {};
+    let scene;
+    if (first.type === 'manifest') scene = { type: 'lines', overline: first.overline, title: first.closing, lines: first.lines, duration: 4 };
+    else if (first.type === 'slogan') scene = { type: 'table', italic: 'Same table. Same question. A little older.', scale: 1.3, duration: 4 };
+    else if (first.type === 'lines' || first.type === 'moment') scene = { type: 'lines', overline: first.overline, title: first.title, lines: first.lines, icons: first.icons, duration: 4 };
+    else if (first.type === 'quote') scene = { type: 'quote', overline: 'A small thought', text: first.text, duration: 4 };
+    else scene = { type: 'hook', overline: isReel ? 'New Reel' : 'New post', text: post.hook ?? post.title ?? 'Something for tonight’s table.', doodle: 'SparkleCluster', duration: 4 };
+    return { reel: { id: `story-${post.id}`, scenes: [scene] }, manual: { sticker: 'none', text: `Geen sticker nodig. ${share}` } };
+  }
   const q = question(main.questionId);
   let scene;
   let manual = null;
   if (main.type === 'dilemma' && main.options?.length === 2) {
     scene = { type: 'dilemma', questionId: main.questionId, options: main.options, noTimer: true, duration: 4 };
-    manual = { sticker: 'poll', text: `Poll-sticker onder de vraag: "${main.options[0].label}" / "${main.options[1].label}"` };
+    manual = { sticker: 'poll', text: `Poll-sticker onder de vraag: "${main.options[0].label}" / "${main.options[1].label}". ${share}` };
   } else if (main.type === 'statement') {
     scene = { type: 'hook', overline: 'Where do you stand?', text: q.text.en, duration: 4 };
-    manual = { sticker: 'slider', text: 'Emoji-slider of poll "Agree / No way" onder de stelling' };
+    manual = { sticker: 'slider', text: `Poll-sticker "Agree" / "No way" onder de stelling. ${share}` };
   } else {
     const young = main.type === 'young';
     scene = { type: 'question', questionId: main.questionId, young, layout: STORY_LAYOUTS[index % STORY_LAYOUTS.length], overline: young ? 'For little ones' : 'Tonight at the table', note: 'Try it at your table tonight.', duration: 4 };
-    manual = { sticker: 'question', text: 'Optioneel: vraagsticker "What would your family say?" (geen namen of persoonlijke details vragen)' };
+    manual = { sticker: 'question', text: `Vraagsticker "What would your table say?" (vraag geen namen of persoonlijke details). ${share}` };
   }
   return { reel: { id: `story-${post.id}`, scenes: [scene] }, manual };
 }

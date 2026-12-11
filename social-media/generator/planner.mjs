@@ -34,14 +34,18 @@ export const CONFIG = {
     interactive: ['statement', 'challenge', 'pickOne', 'dilemma'],
     app: ['teaser'],
   },
-  reelFormats: { conversation: ['round', 'keepTalking'], humor: ['round'], emotional: ['yearReel'], interactive: ['dilemmaReel', 'round'], app: ['round'] },
-  reelDays: [2, 5], // dinsdag en vrijdag
-  times: { default: '15:00Z' }, // 16:00 Amsterdam, 10:00 New York; bijsturen op basis van inzichten
+  reelFormats: { conversation: ['keepTalking', 'round'], humor: ['momentReel', 'round'], emotional: ['quoteReel', 'yearReel'], interactive: ['challengeReel', 'dilemmaReel', 'round'], app: ['round'] },
+  // Weekritme (groeifase, besluit eigenaar 11 december 2026): 4 Reels en 3 carrousels per week, elke dag een Story.
+  // 0 = zondag. Losse afbeeldingen komen niet meer in de feed; ze worden carrousel of Story.
+  rhythm: { 0: 'reel', 1: 'reel', 2: 'carousel', 3: 'reel', 4: 'carousel', 5: 'reel', 6: 'carousel' },
+  // Aanbevolen tijden (UTC; startwaarden, bijsturen met Insights en de groeibriefings):
+  // carrousel 16:00 Amsterdam (voor het eten), Reel 20:00 Amsterdam (avond, 14:00 New York), Story 17:00 Amsterdam.
+  times: { default: '15:00Z', carousel: '15:00Z', reel: '19:00Z', story: '16:00Z' },
   avoid: {
     'q-st-screens': 'kan belerend overkomen over schermtijd',
     'q-worry': 'te persoonlijk voor een openbare post',
   },
-  conversationCats: ['gratitude', 'feelings', 'dreams', 'family', 'imagination', 'values', 'memories', 'future', 'favorites', 'knowing', 'world', 'humor', 'special'],
+  conversationCats: ['gratitude', 'feelings', 'dreams', 'family', 'imagination', 'values', 'memories', 'future', 'favorites', 'knowing', 'world', 'humor'], // 'special' (verjaardag, vakantie) alleen via momenten
   funnyCats: ['humor', 'imagination'],
   deepCats: ['feelings', 'values', 'gratitude', 'knowing'],
   yearCats: ['memories', 'dreams', 'future', 'knowing', 'favorites', 'family'],
@@ -80,6 +84,23 @@ const HOOKS = {
   app: ['A peek inside SameDay.', 'Something we are building.', 'How SameDay works.'],
 };
 const CTAS = ['Save it for dinner.', 'Try it at your table tonight.', 'Save this for a quiet evening.', 'Ask it tonight and listen.', 'Send this to the person you have dinner with.', 'Tell us below what your table said.', 'Which answer surprised you most?', 'Save this one for the weekend.'];
+// Audio voor Reels: alleen suggesties. De eigenaar kiest zelf audio uit de muziekbibliotheek van Instagram.
+const AUDIO_NOTE = 'Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.';
+export const AUDIO = {
+  warm: `Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op "warm acoustic" of "cozy instrumental". ${AUDIO_NOTE}`,
+  calm: `Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op "soft piano emotional" of "calm piano". ${AUDIO_NOTE}`,
+  playful: `Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op "playful pizzicato" of "funny ukulele". Laat elke nieuwe regel op een tel vallen. ${AUDIO_NOTE}`,
+  upbeat: `Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op "upbeat happy instrumental" of "game show light". ${AUDIO_NOTE}`,
+};
+const AUDIO_BY_FORMAT = { round: 'warm', keepTalking: 'calm', yearReel: 'calm', dilemmaReel: 'upbeat', momentReel: 'playful', quoteReel: 'calm', challengeReel: 'upbeat' };
+const END_SLIDES = [
+  { title: 'Save it for dinner.', body: 'One question is enough for a whole evening.' },
+  { title: 'Your turn tonight.', body: 'Ask it at the table, and let everyone answer in their own way.' },
+  { title: 'Small question. Big evening.', body: 'Give everyone time to answer. The youngest too.' },
+  { title: 'Send it to your table.', body: 'The person you have dinner with will know what to do.' },
+];
+export const kindFor = (date) => CONFIG.rhythm[weekday(date)];
+export const timeFor = (kind) => CONFIG.times[kind] ?? CONFIG.times.default;
 const STORY_FORMATS = new Set(['question', 'young', 'statement', 'dilemma', 'funny', 'deep', 'weekend', 'moment-q', 'set']);
 
 const hash = (s) => parseInt(createHash('sha256').update(s).digest('hex').slice(0, 8), 16);
@@ -120,6 +141,10 @@ export function plan({ days = 35, start } = {}) {
   for (const it of Object.values(queue.items)) {
     if (it.status === 'pending' && it.date < start && !isCurated(it.id)) queue.set(it.id, 'expired', 'planner', 'datum verstreken zonder goedkeuring');
   }
+  // Nieuw weekritme: automatische voorstellen die niet (meer) bij hun dag passen, vervallen en komen terug in de voorraad.
+  for (const it of Object.values(queue.items)) {
+    if (it.status === 'pending' && it.date >= start && !isCurated(it.id) && (it.kind === 'image' || (it.kind === 'reel') !== (kindFor(it.date) === 'reel'))) queue.set(it.id, 'expired', 'planner', 'past niet in het weekritme (4 Reels, 3 carrousels)');
+  }
   // 'regenerate' wordt hier verwerkt: het oude item vervalt, de datum komt vrij voor een nieuw concept.
   for (const it of Object.values(queue.items)) if (it.status === 'regenerate') queue.set(it.id, 'replaced', 'planner', 'vervangen door een nieuw concept');
   const live = Object.values(queue.items).filter((i) => LIVE.has(i.status));
@@ -135,55 +160,94 @@ export function plan({ days = 35, start } = {}) {
     h.bankIds?.forEach((b) => usedBank.add(b));
     if (h.hook) usedHooks.push(h.hook);
   }
-  for (const c of curated) if (queue.items[c.id]?.status !== 'rejected') usage(c).questionIds.forEach((q) => usedQ.add(q));
+  for (const c of curated) if (queue.items[c.id]?.status !== 'rejected') {
+    usage(c).questionIds.forEach((q) => usedQ.add(q));
+    if (c.hook) usedHooks.push(c.hook);
+    const first = c.slides?.find((x) => x.type !== 'cover') ?? null;
+    if (first?.type === 'end') usedHooks.push(first.title);
+  }
+  // Ook de eerste captionregel van uitgewerkte posts: automatische haken mogen die niet herhalen.
+  for (const c of curated) if (queue.items[c.id]?.status !== 'rejected') usedHooks.push(c.caption.split('\n')[0]);
   const recentLooks = history.items.filter((h) => !DEAD.has(h.status) && h.look && h.date < start).sort((a, b) => a.date.localeCompare(b.date)).map((h) => h.look);
   const pillarCount = Object.fromEntries(Object.keys(CONFIG.mix).map((k) => [k, 0]));
   for (const h of history.items) if (!DEAD.has(queue.items[h.id]?.status ?? h.status) && h.pillar in pillarCount && h.date < start) pillarCount[h.pillar]++;
 
-  // 3. Vaste plekken: alles wat leeft in de wachtrij, dan pinDates, dan uitgewerkte content in volgorde.
+  // 3. Vaste plekken. Feed: alles wat leeft in de wachtrij, daarna de redactieplanning (schedule.json, met datum en
+  //    plek 'feed' of 'story') en pinDates. Story: losse beelden die als Story van die dag dienen.
   const byDate = new Map();
-  for (const it of live) if (it.date >= start || LOCKED.has(it.status)) byDate.set(it.date, it);
+  const storyByDate = new Map();
   const queued = new Set(Object.values(queue.items).filter((i) => !DEAD.has(i.status)).map((i) => i.id));
-  const entryFor = (c, date) => ({ id: c.id, date, time: CONFIG.times.default, kind: c.scenes ? 'reel' : c.format, story: storyOf.get(c.id) ?? false });
-  for (const c of curated) if (c.pinDate && !queued.has(c.id) && c.pinDate >= start) byDate.set(c.pinDate, queue.add(entryFor(c, c.pinDate)));
-  const toPlace = [
-    ...live.filter((i) => isCurated(i.id) && i.status === 'pending' && i.date < start).map((i) => i.id),
-    ...schedule.map((i) => i.id).filter((id) => !queued.has(id) && !curated.find((c) => c.id === id)?.pinDate),
-  ];
-  let free = start;
-  for (const id of toPlace) {
-    while (byDate.has(free)) free = day(free, 1);
+  const entryFor = (c, date, slot = 'feed') => {
+    const kind = slot === 'story' ? 'story' : c.scenes ? 'reel' : c.format;
+    return { id: c.id, date, time: timeFor(kind), kind, slot, story: true };
+  };
+  const planned = new Map(schedule.filter((i) => i.date).map((i) => [i.id, i]));
+  for (const c of curated) if (c.pinDate && !planned.has(c.id)) planned.set(c.id, { id: c.id, date: c.pinDate, slot: 'feed' });
+  for (const [id, sch] of planned) {
     const c = curated.find((x) => x.id === id);
-    const entry = queue.items[id] ? Object.assign(queue.items[id], { date: free }) : queue.add(entryFor(c, free));
+    const cur = queue.items[id];
+    if (!c || DEAD.has(cur?.status) || ['published', 'publishing'].includes(cur?.status) || sch.date < start) continue;
+    const e = entryFor(c, sch.date, sch.slot);
+    if (cur) Object.assign(cur, { date: e.date, time: e.time, kind: e.kind, slot: e.slot, story: true });
+    else queue.add(e);
+  }
+  // Een automatisch voorstel dat nog wacht, maakt plaats voor uitgewerkte content op dezelfde datum.
+  const fixedDates = new Set([...planned.values()].filter((p) => p.slot !== 'story').map((p) => p.date));
+  for (const it of Object.values(queue.items)) {
+    if (it.status === 'pending' && !isCurated(it.id) && fixedDates.has(it.date) && it.date >= start) queue.set(it.id, 'expired', 'planner', 'plek nodig voor uitgewerkte content');
+  }
+  const past = []; // al geplaatst vóór de startdatum (soms twee op één dag)
+  for (const it of Object.values(queue.items)) {
+    if (!LIVE.has(it.status) || (it.date < start && !LOCKED.has(it.status))) continue;
+    if (it.status === 'pending' && it.slot !== 'story') it.time = timeFor(it.kind);
+    if (it.slot === 'story') storyByDate.set(it.date, it);
+    else if (it.date < start) past.push(it);
+    else byDate.set(it.date, it);
+  }
+  // Uitgewerkte items zonder datum in de planning: op de eerstvolgende vrije dag van hun soort.
+  const toPlace = [
+    ...live.filter((i) => isCurated(i.id) && i.status === 'pending' && i.date < start && !planned.has(i.id)).map((i) => i.id),
+    ...schedule.filter((i) => !i.date && !queued.has(i.id)).map((i) => i.id),
+  ];
+  for (const id of toPlace) {
+    const c = curated.find((x) => x.id === id);
+    const want = c.scenes ? 'reel' : 'carousel';
+    let free = start;
+    while (byDate.has(free) || kindFor(free) !== want) free = day(free, 1);
+    const entry = queue.items[id] ? Object.assign(queue.items[id], { date: free, time: timeFor(want), slot: 'feed' }) : queue.add(entryFor(c, free));
     byDate.set(free, entry);
   }
 
   // 4. Lege dagen vullen, dag voor dag (zodat mix en variatie ook de vaste items meetellen).
   const ctx = { usedQ, usedBank, usedHooks, bank };
   const generated = [];
+  const recentFmts = []; // formats in kalendervolgorde, ook van uitgewerkte content
   for (let n = 0; n < days; n++) {
     const date = day(start, n);
     if (byDate.has(date)) {
       const spec = specs.get(byDate.get(date).id);
+      recentFmts.push(spec?.formatName ?? spec?.format);
       if (spec?.pillar) pillarCount[spec.pillar] = (pillarCount[spec.pillar] ?? 0) + 1;
       if (spec?.slides) recentLooks.push(lookOf(spec));
       continue;
     }
     const moment = moments.find((m) => m.date === date && !usedQ.has(m.questionId));
-    const isReelDay = CONFIG.reelDays.includes(weekday(date));
+    const isReelDay = kindFor(date) === 'reel';
     const pillar = moment ? 'conversation' : nextPillar(pillarCount, date);
     const tries = [];
-    if (moment) tries.push(['moment-q', moment]);
     if (isReelDay) {
-      for (const f of CONFIG.reelFormats[pillar]) tries.push([f]);
-      for (const f of CONFIG.reelFormats.conversation) tries.push([f, null, 'conversation']);
+      if (moment) tries.push(['keepTalking', moment]);
+      for (const f of rotate(CONFIG.reelFormats[pillar], hash(date))) tries.push([f]);
+      for (const p of Object.keys(CONFIG.reelFormats)) for (const f of CONFIG.reelFormats[p]) tries.push([f, null, p]); // terugval
+    } else {
+      if (moment) tries.push(['moment-q', moment]);
+      if ([0, 6].includes(weekday(date)) && pillar === 'conversation') tries.push(['weekend']);
+      for (const f of rotate(CONFIG.formats[pillar], hash(date))) tries.push([f]);
+      for (const f of CONFIG.formats.conversation) tries.push([f, null, 'conversation']); // terugval
     }
-    if ([0, 6].includes(weekday(date)) && pillar === 'conversation') tries.push(['weekend']);
-    for (const f of rotate(CONFIG.formats[pillar], hash(date))) tries.push([f]);
-    for (const f of CONFIG.formats.conversation) tries.push([f, null, 'conversation']); // terugval
     let item = null;
     // Hetzelfde format niet binnen vijf dagen herhalen (tenzij er niets anders is).
-    const recentFormats = generated.slice(-4).map((g) => g.formatName);
+    const recentFormats = recentFmts.slice(-5);
     // Bij afwijzen of opnieuw maken: liefst een ander format dan het vorige concept op deze dag.
     const deadHere = history.items.filter((h) => h.date === date && DEAD.has(queue.items[h.id]?.status ?? h.status)).map((h) => h.format);
     const stale = (t) => (t[0] !== 'moment-q' && recentFormats.includes(t[0])) || deadHere.includes(t[0]);
@@ -198,13 +262,18 @@ export function plan({ days = 35, start } = {}) {
     }
     item.id = freshId(date, queue);
     item.status = 'auto-concept';
+    if (item.slides && item.format === 'image') toCarousel(item, `${date}:end`);
+    if (item.scenes) item.audio ??= AUDIO[AUDIO_BY_FORMAT[item.formatName] ?? 'warm'];
     if (item.slides) applyLook(item, recentLooks);
     const u = usage(item);
     u.questionIds.forEach((q) => usedQ.add(q));
     u.bankIds.forEach((b) => usedBank.add(b));
     if (item.hook) usedHooks.push(item.hook);
+    usedHooks.push(item.caption.split('\n')[0]);
     pillarCount[item.pillar]++;
-    const entry = queue.add({ id: item.id, date, time: CONFIG.times.default, kind: item.scenes ? 'reel' : item.format, story: !item.scenes && STORY_FORMATS.has(item.formatName) });
+    recentFmts.push(item.formatName);
+    const kind = item.scenes ? 'reel' : item.format;
+    const entry = queue.add({ id: item.id, date, time: timeFor(kind), kind, slot: 'feed', story: true });
     byDate.set(date, entry);
     generated.push(item);
     history.items.push({ id: item.id, date, pillar: item.pillar, format: item.formatName, look: item.slides ? lookOf(item) : null, ...u, hook: item.hook ?? null, firstLine: item.caption.split('\n')[0], status: 'pending', createdAt: new Date().toISOString() });
@@ -218,12 +287,13 @@ export function plan({ days = 35, start } = {}) {
 
   const autos = [...[...prevPlanned.posts, ...prevPlanned.reels].filter((x) => queue.items[x.id] && !DEAD.has(queue.items[x.id].status)), ...generated];
   const all = new Map([...specs, ...generated.map((g) => [g.id, g])]);
-  const calendar = [...byDate.values()]
+  const calendar = [...past, ...byDate.values()]
     .filter((e) => LIVE.has(e.status))
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((e) => {
       const s = all.get(e.id);
-      return { date: e.date, time: e.time, id: e.id, kind: e.kind, pillar: s?.pillar, format: s?.formatName ?? (s?.scenes ? 'reel' : s?.format), title: s?.title ?? s?.caption.split('\n')[0], story: e.story, source: isCurated(e.id) ? 'fixed' : 'auto', status: e.status };
+      const extra = storyByDate.get(e.date);
+      return { date: e.date, time: e.time, id: e.id, kind: e.kind, pillar: s?.pillar, format: s?.formatName ?? (s?.scenes ? 'reel' : s?.format), title: s?.title ?? s?.caption.split('\n')[0], story: true, storyId: extra?.id ?? e.id, storyTime: timeFor('story'), audio: s?.audio ?? null, source: isCurated(e.id) ? 'fixed' : 'auto', status: e.status };
     });
   return { autos, calendar, queue, history, pillarCount };
 }
@@ -263,9 +333,11 @@ function applyLook(item, recent) {
 }
 
 // ---- Bouwers per format: geven een item terug, of null als er geen ongebruikte voorraad is -------
-const pickHook = (c, kind) => {
-  const pool = HOOKS[kind].filter((h) => !c.usedHooks.slice(-12).includes(h));
-  return [...(pool.length ? pool : HOOKS[kind])].sort(byHash(c.seed))[0];
+const pickHook = (c, kind) => pickFrom(c, HOOKS[kind]);
+/** Haak uit een vaste lijst die nog niet gebruikt is; anders de langst niet gebruikte. */
+const pickFrom = (c, pool) => {
+  const free = pool.filter((h) => !c.usedHooks.includes(h)).sort(byHash(c.seed));
+  return free[0] ?? [...pool].sort((a, b) => c.usedHooks.lastIndexOf(a) - c.usedHooks.lastIndexOf(b))[0];
 };
 const pickCta = (c) => [...CTAS].sort(byHash(c.seed + 'cta'))[0];
 const tags = (c, pillar) => [CONFIG.hashtags.base, ...CONFIG.hashtags[pillar][hash(c.seed + 'tags') % CONFIG.hashtags[pillar].length]];
@@ -286,6 +358,26 @@ function questionPost(c, q, { formatName, label, hookKind = 'conversation', youn
     caption: lines.join('\n\n'), hashtags: tags(c, c.pillar === 'app' ? 'conversation' : c.pillar),
     alt: `An illustrated card in warm colours with the SameDay logo and the question: ${q.text.en}${young ? ` A second slide shows the version for young children: ${q.young.en}` : ''}`,
   };
+}
+
+/** Groeifase: geen losse afbeeldingen in de feed. Vul aan tot carrousel (kindversie, vervolgvragen, slotslide). */
+export function toCarousel(item, seed) {
+  const main = item.slides.find((s) => s.type === 'question' && s.questionId);
+  const q = main ? qById.get(main.questionId) : null;
+  const extra = [];
+  if (q?.young?.en && !item.slides.some((s) => s.type === 'young')) extra.push({ type: 'young', questionId: q.id });
+  if ((q?.followUps?.en?.length ?? 0) >= 2) extra.push({ type: 'followups', questionId: q.id });
+  // Zonder vraag (uitdaging, keuze, gedachte) passen alleen de algemene slotslides.
+  const pool = q ? END_SLIDES : [END_SLIDES[0], END_SLIDES[3]];
+  const end = pool[hash(seed) % pool.length];
+  item.slides.push(...extra, { type: 'end', ...end });
+  item.format = 'carousel';
+  const lines = item.caption.split('\n\n');
+  const swipe = extra.length ? (extra.some((s) => s.type === 'followups') ? 'Swipe for the follow-up questions.' : 'Swipe for the version for little ones.') : 'Swipe to the end, then save it for dinner.';
+  if (!lines.some((l) => /^Swipe|swipe for/i.test(l))) lines.splice(Math.max(1, lines.length - 1), 0, swipe);
+  item.caption = lines.join('\n\n');
+  item.alt = `${item.alt} ${extra.length ? 'Followed by ' + extra.map((s) => (s.type === 'young' ? 'the version for young children' : 'two follow-up questions')).join(' and ') + ', and' : 'Followed by'} a closing slide: ${end.title}`;
+  return item;
 }
 
 const FORMATS = {
@@ -453,7 +545,7 @@ const FORMATS = {
     if (!cats.length) return null;
     const qs = cats[0].qs.slice(0, 3);
     const name = category(cats[0].id).name.en;
-    const hook = ['Three questions, one evening.', 'Three questions for tonight.', 'Your next three dinners, sorted.'][hash(c.seed) % 3];
+    const hook = pickFrom(c, ['Three questions, one evening.', 'Three questions for tonight.', 'Your next three dinners, sorted.', 'Three questions. Pick one tonight.', 'Save this for the next three dinners.']);
     return {
       pillar: c.pillar === 'humor' ? 'humor' : 'conversation', formatName: 'round', hook, title: `Three questions: ${name}`, cover: 1,
       scenes: [
@@ -462,18 +554,19 @@ const FORMATS = {
         { type: 'hook', text: 'Which one will you ask?', doodle: 'Squiggle', duration: 2.5 },
         { type: 'end', duration: 3 },
       ],
-      caption: [`Three questions for your table, from the ${name} set.`, ...qs.map((q) => q.text.en), 'Which one will you ask tonight?'].join('\n\n'),
+      caption: [`Three questions for your table, from the ${name.replace(/^The /, '')} set.`, ...qs.map((q) => q.text.en), 'Which one will you ask tonight?'].join('\n\n'),
       hashtags: tags(c, c.pillar === 'humor' ? 'humor' : 'conversation'),
     };
   },
-  keepTalking: (c) => {
-    const q = freeQ(c, (x) => CONFIG.conversationCats.includes(x.category) && (x.followUps?.en?.length ?? 0) >= 2)[0];
-    if (!q) return null;
+  keepTalking: (c, m) => {
+    const q = m ? qById.get(m.questionId) : freeQ(c, (x) => CONFIG.conversationCats.includes(x.category) && (x.followUps?.en?.length ?? 0) >= 2)[0];
+    if (!q || (q.followUps?.en?.length ?? 0) < 2) return null;
     const ups = q.followUps.en;
+    const hook = m ? `${m.name}. A question for tonight.` : pickFrom(c, ['The first answer is rarely the whole story.', 'Ask this tonight. Then ask one more.', 'One question is the start, not the end.', 'Did your child just say “fine”? Try this.', 'For when dinner goes quiet.', 'This question opens the door. These keep it open.']);
     return {
-      pillar: 'conversation', formatName: 'keepTalking', hook: 'The first answer is rarely the whole story.', title: 'Keep talking a little longer', cover: 1,
+      pillar: 'conversation', formatName: 'keepTalking', hook, title: m ? `${m.name}: ${q.text.en}` : 'Keep talking a little longer', cover: 1, ...(m ? { momentId: m.id } : {}),
       scenes: [
-        { type: 'hook', text: 'The first answer is rarely the whole story.', doodle: 'Squiggle', duration: 3 },
+        { type: 'hook', text: hook, doodle: 'Squiggle', duration: 3 },
         { type: 'question', questionId: q.id, layout: 'card', duration: 3.5 },
         ...ups.map((_, i) => ({ type: 'followup', questionId: q.id, count: i + 1, duration: i === ups.length - 1 ? 3.5 : 2.5 })),
         { type: 'table', text: 'Small conversations. Big memories.', size: 28, scale: 1.2, duration: 3 },
@@ -499,6 +592,55 @@ const FORMATS = {
       ],
       caption: [q.text.en, 'Ask it tonight. Ask it again next year. The question stays the same, the answers grow up.', 'Save this one for a year from now.'].join('\n\n'),
       hashtags: tags(c, 'emotional'),
+    };
+  },
+  momentReel: (c) => {
+    const b = freeBank(c, 'moments')[0];
+    if (!b) return null;
+    const punch = b.lines.at(-1);
+    return {
+      pillar: 'humor', formatName: 'momentReel', hook: b.title, title: b.title.replace(/:$/, ''), cover: 1, bankIds: [b.id],
+      scenes: [
+        { type: 'hook', icon: 'family', accent: 'ochre', text: b.title, duration: 2.5 },
+        { type: 'lines', overline: 'Family life', title: b.title, lines: b.lines.slice(0, -1), punch, duration: 6.5 },
+        { type: 'hook', text: 'Tell us we are not the only ones.', doodle: 'Squiggle', duration: 2.5 },
+        { type: 'end', cta: 'Follow for a question a day.', sub: 'Send this to someone at your table.', duration: 3 },
+      ],
+      caption: [b.title, b.lines.join('\n'), 'Tell us below which one happens at your table.', 'Send this to someone who gets it.'].join('\n\n'),
+      hashtags: tags(c, 'humor'),
+    };
+  },
+  quoteReel: (c) => {
+    const b = freeBank(c, 'quotes')[0];
+    if (!b) return null;
+    const hook = pickFrom(c, ['Read this before dinner tonight.', 'For every parent at a busy table.', 'For the evenings that feel too busy to talk.', 'A small thought before dinner.', 'For the parent reading this at the end of a long day.']);
+    const q = freeQ(c, (x) => CONFIG.deepCats.includes(x.category) && x.minAge <= 6)[0];
+    return {
+      pillar: 'emotional', formatName: 'quoteReel', hook, title: b.text, cover: 1, bankIds: [b.id],
+      scenes: [
+        { type: 'hook', text: hook, duration: 2.5 },
+        { type: 'quote', overline: 'A small thought', text: b.text, background: 'ink', duration: 5 },
+        ...(q ? [{ type: 'question', questionId: q.id, layout: 'low', overline: 'Ask it tonight', duration: 3.5 }] : []),
+        { type: 'end', cta: 'Follow for a question a day.', sub: 'Save this for a tired evening.', duration: 3 },
+      ],
+      caption: [hook, b.text, q ? `A question for tonight: ${q.text.en}` : null, 'Save this for a tired evening, or send it to someone at your table.'].filter(Boolean).join('\n\n'),
+      hashtags: tags(c, 'emotional'),
+    };
+  },
+  challengeReel: (c) => {
+    const b = freeBank(c, 'challenges')[0];
+    if (!b) return null;
+    const hook = pickFrom(c, ['Try this at dinner tonight.', 'Tonight’s table challenge.', 'A small game for tonight’s table.', 'Make dinner a little game tonight.', 'One table, everyone plays.']);
+    return {
+      pillar: 'interactive', formatName: 'challengeReel', hook, title: b.title, cover: 1, bankIds: [b.id],
+      scenes: [
+        { type: 'hook', icon: 'dice', accent: 'sky', overline: b.title, text: hook, duration: 2.5 },
+        { type: 'lines', title: b.title, numbered: true, lines: b.rules, duration: 5.5 },
+        { type: 'hook', text: b.footer, doodle: 'StarScatter', duration: 2.5 },
+        { type: 'end', cta: 'Follow for a question a day.', sub: 'Save it for dinner.', duration: 3 },
+      ],
+      caption: [hook, `${b.title}.`, b.rules.map((r, i) => `${i + 1}. ${r}`).join('\n'), b.footer, 'Tell us below how it went at your table.'].join('\n\n'),
+      hashtags: tags(c, 'interactive'),
     };
   },
   dilemmaReel: (c) => {

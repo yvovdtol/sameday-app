@@ -1,96 +1,32 @@
 {
-  "$comment": "Voorstel lanceringsplanning (15 dagen: 12 posts + 3 Reels). Niets wordt ingepland of gepubliceerd zonder uitdrukkelijke toestemming van de eigenaar. Tijd in UTC (15:00Z = 16:00 Amsterdam, 10:00 New York). 'story': dezelfde vraag als 9:16-Story op die dag.",
+  "$comment": "Redactieplanning voor uitgewerkte content (posts.json, reels.json). Groeifase vanaf 11 december 2026: 4 Reels (zo, ma, wo, vr) en 3 carrousels (di, do, za) per week, elke dag een Story. slot feed = de post van die dag; slot story = een los beeld dat als Story van die dag dient (anders is de Story afgeleid van de post). Lege dagen vult de planner. Niets wordt gepubliceerd zonder goedkeuring van de eigenaar; plaatsen gebeurt voorlopig handmatig.",
   "timezone": "UTC",
   "items": [
-    {
-      "date": "2026-12-17",
-      "time": "15:00Z",
-      "id": "P01",
-      "story": false
-    },
-    {
-      "date": "2026-12-18",
-      "time": "15:00Z",
-      "id": "R2",
-      "story": false
-    },
-    {
-      "date": "2026-12-19",
-      "time": "15:00Z",
-      "id": "P02",
-      "story": true
-    },
-    {
-      "date": "2026-12-20",
-      "time": "15:00Z",
-      "id": "P04",
-      "story": true
-    },
-    {
-      "date": "2026-12-21",
-      "time": "15:00Z",
-      "id": "P03",
-      "story": true
-    },
-    {
-      "date": "2026-12-22",
-      "time": "15:00Z",
-      "id": "P07",
-      "story": false
-    },
-    {
-      "date": "2026-12-23",
-      "time": "15:00Z",
-      "id": "P05",
-      "story": true
-    },
-    {
-      "date": "2026-12-24",
-      "time": "15:00Z",
-      "id": "P06",
-      "story": false
-    },
-    {
-      "date": "2026-12-25",
-      "time": "15:00Z",
-      "id": "R1",
-      "story": false
-    },
-    {
-      "date": "2026-12-26",
-      "time": "15:00Z",
-      "id": "P08",
-      "story": true
-    },
-    {
-      "date": "2026-12-27",
-      "time": "15:00Z",
-      "id": "P10",
-      "story": true
-    },
-    {
-      "date": "2026-12-28",
-      "time": "15:00Z",
-      "id": "P11",
-      "story": true
-    },
-    {
-      "date": "2026-12-29",
-      "time": "15:00Z",
-      "id": "R3",
-      "story": false
-    },
-    {
-      "date": "2026-12-30",
-      "time": "15:00Z",
-      "id": "P12",
-      "story": false
-    },
-    {
-      "date": "2026-12-31",
-      "time": "15:00Z",
-      "id": "P09",
-      "story": true
-    }
+    {"date": "2026-12-10", "id": "P01", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-10", "id": "R2", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-11", "id": "P02", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-12", "id": "P07", "slot": "feed"},
+    {"date": "2026-12-12", "id": "P03", "slot": "story"},
+    {"date": "2026-12-13", "id": "R1", "slot": "feed"},
+    {"date": "2026-12-13", "id": "P05", "slot": "story"},
+    {"date": "2026-12-14", "id": "R4", "slot": "feed"},
+    {"date": "2026-12-15", "id": "P08", "slot": "feed"},
+    {"date": "2026-12-15", "id": "P06", "slot": "story"},
+    {"date": "2026-12-16", "id": "R3", "slot": "feed"},
+    {"date": "2026-12-17", "id": "P13", "slot": "feed"},
+    {"date": "2026-12-18", "id": "R5", "slot": "feed"},
+    {"date": "2026-12-19", "id": "P10", "slot": "feed"},
+    {"date": "2026-12-19", "id": "P12", "slot": "story"},
+    {"date": "2026-12-21", "id": "R6", "slot": "feed"},
+    {"date": "2026-12-22", "id": "P11", "slot": "feed"},
+    {"date": "2026-12-23", "id": "R7", "slot": "feed"},
+    {"date": "2026-12-24", "id": "P14", "slot": "feed"},
+    {"date": "2026-12-25", "id": "R8", "slot": "feed"},
+    {"date": "2026-12-26", "id": "P15", "slot": "feed"},
+    {"date": "2026-12-28", "id": "R9", "slot": "feed"},
+    {"date": "2026-12-29", "id": "P16", "slot": "feed"},
+    {"date": "2026-12-30", "id": "R10", "slot": "feed"},
+    {"date": "2026-12-31", "id": "P09", "slot": "feed"},
+    {"date": "2027-01-01", "id": "R11", "slot": "feed"}
   ]
 }

@@ -84,7 +84,10 @@ function collect() {
   const reelItem = (r, auto) => {
     const dir = join(OUT, auto ? 'planned' : 'reels', r.id);
     const frames = pngs(join(dir, 'frames'));
+    const story = [join(OUT, 'stories', `${r.id}-story.png`), join(dir, `${r.id}-story.png`)].find(existsSync);
     return {
+      story: story ? media(story, { width: 540 }) : null,
+      storyQuestion: qText(r.scenes.find((s) => s.questionId)?.questionId) ?? r.hook,
       id: r.id, type: 'reel', auto, title: r.title, pillar: r.pillar, status: r.status, date: when.get(r.id),
       hook: r.hook, idea: r.idea ?? null, audio: r.audio ?? null,
       cover: media(frames[r.cover ?? 0], { width: 540 }),
@@ -397,7 +400,7 @@ function reelCard(x, inModal) {
   el.innerHTML = '<div class="post-head"><b>' + x.id + ' · ' + esc(x.title) + '</b></div><div>' + meta(x) + '<span class="chip">± ' + Math.round(x.duration) + ' s</span></div>' +
     '<video controls muted loop playsinline preload="metadata" poster="' + x.cover + '" src="' + x.video + '"></video>' +
     '<div class="scenes">' + x.scenes.map((s, i) => '<figure><img src="' + s.thumb + '" data-i="' + i + '" alt="Scène ' + (i + 1) + '">' + (i + 1) + ' · ' + s.duration + 's</figure>').join('') + '</div>' +
-    '<div><span class="over">Haak</span> ' + esc(x.hook) + '</div>' + (x.idea ? '<details><summary>Idee en audio</summary><p style="margin-top:6px">' + esc(x.idea) + '</p><p style="margin-top:6px">' + esc(x.audio) + '</p></details>' : '');
+    '<div><span class="over">Haak</span> ' + esc(x.hook) + '</div>' + (x.idea || x.audio ? '<details><summary>Idee en audio</summary>' + (x.idea ? '<p style="margin-top:6px">' + esc(x.idea) + '</p>' : '') + (x.audio ? '<p style="margin-top:6px"><b>Audio:</b> ' + esc(x.audio) + '</p>' : '') + '</details>' : '');
   const v = $('video', el);
   let starts = [], t = 0; x.scenes.forEach((s) => { starts.push(t); t += s.duration - 0.5; });
   el.querySelectorAll('.scenes img').forEach((img) => (img.onclick = () => { v.currentTime = starts[+img.dataset.i] + 0.3; v.play(); }));
@@ -426,7 +429,9 @@ function phone() {
 }
 
 // Stories
-const STORIES = DATA.posts.filter((p) => p.story);
+// Eén Story per kalenderdag (groeifase): de Story van de post zelf, of een los beeld dat die dag als Story dient.
+const STORIES = DATA.calendar.filter((d) => d.date >= new Date().toISOString().slice(0, 10)).map((d) => byId[d.storyId || d.id]).filter((x) => x && x.story);
+const nlTime = (date, t) => (t ? new Date(date + 'T' + t.replace('Z', '') + ':00Z').toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }) : '');
 let si = 0, timer = null, raf = null;
 function openStories(i) { $('#viewer').classList.add('open'); showStory(i); }
 function showStory(i) {
@@ -479,11 +484,11 @@ function calendar() {
   for (const d of days) {
     const x = byId[d.id];
     const img = x.type === 'reel' ? x.cover : x.slides[0];
-    h += '<button class="day' + (d.source === 'auto' ? ' auto' : '') + '" data-open="' + d.id + '"><span class="d"><span>' + fmtDate(d.date) + '</span><span>' + d.id + '</span></span><img loading="lazy" src="' + img + '" alt=""><span class="t">' + esc(d.title) + '</span><span>' + (d.kind === 'reel' ? '<span class="chip isreel">Reel</span>' : '') + '<span class="chip s-' + x.status + '">' + esc(STATUS[x.status] || x.status) + '</span>' + (d.story ? '<span class="chip">+ Story</span>' : '') + '</span></button>';
+    h += '<button class="day' + (d.source === 'auto' ? ' auto' : '') + '" data-open="' + d.id + '"><span class="d"><span>' + fmtDate(d.date) + '</span><span>' + d.id + '</span></span><img loading="lazy" src="' + img + '" alt=""><span class="t">' + esc(d.title) + '</span><span>' + (d.kind === 'reel' ? '<span class="chip isreel">Reel</span>' : '') + '<span class="chip s-' + x.status + '">' + esc(STATUS[x.status] || x.status) + '</span>' + '<span class="chip">' + nlTime(d.date, d.time) + '</span>' + (d.story ? '<span class="chip">+ Story' + (d.storyId && d.storyId !== d.id ? ' ' + d.storyId : '') + '</span>' : '') + '</span></button>';
   }
   $('#cal').innerHTML = h;
   $('#calList').innerHTML = '<tr><th>Datum</th><th>Item</th><th>Soort</th><th>Pijler</th><th>Onderwerp</th><th>Status</th></tr>' +
-    days.map((d) => '<tr><td>' + d.date + '</td><td><a href="#" data-open="' + d.id + '">' + d.id + '</a></td><td>' + (d.kind === 'reel' ? 'Reel' : d.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + (d.story ? ' + Story' : '') + '</td><td>' + esc(PILLAR[d.pillar] || d.pillar) + '</td><td>' + esc(d.title) + '</td><td>' + esc(STATUS[byId[d.id].status] || '') + '</td></tr>').join('');
+    days.map((d) => '<tr><td>' + d.date + '</td><td><a href="#" data-open="' + d.id + '">' + d.id + '</a></td><td>' + (d.kind === 'reel' ? 'Reel' : d.kind === 'carousel' ? 'Carrousel' : 'Afbeelding') + ' ' + nlTime(d.date, d.time) + (d.story ? ' + Story' + (d.storyId && d.storyId !== d.id ? ' (' + d.storyId + ')' : '') : '') + '</td><td>' + esc(PILLAR[d.pillar] || d.pillar) + '</td><td>' + esc(d.title) + '</td><td>' + esc(STATUS[byId[d.id].status] || '') + '</td></tr>').join('');
 }
 
 // Beheer

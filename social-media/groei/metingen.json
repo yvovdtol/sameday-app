@@ -1,0 +1,7 @@
+{
+  "$comment": "Groeimetingen van @sameday_app, met de hand ingevuld door de eigenaar (uit de Instagram-app). Geen API-aanroepen. Alleen totalen, geen gegevens over volgers.",
+  "doel": { "volgers": 100, "omschrijving": "100 relevante, organische volgers", "gesteld": "2026-12-11" },
+  "metingen": [
+    { "datum": "2026-12-11", "soort": "nulmeting", "volgers": 2, "weergaven": 37, "berichten": 3, "bron": "eigenaar" }
+  ]
+}

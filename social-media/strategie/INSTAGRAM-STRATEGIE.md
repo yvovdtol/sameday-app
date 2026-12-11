@@ -55,11 +55,21 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
   - Nooit: "comment YES", "tag 3 friends", of vragen naar namen, leeftijden, foto's of andere herkenbare details van kinderen.
 - **Geen herhaling** van vragen, captions, citaten of concepten. De geschiedenis staat in `content/history.json`.
 
-## 5. Ritme
+## 5. Ritme (groeifase, sinds 11 december 2026)
 
-- **Elke dag één feedpost** om 15:00 UTC (Londen 15:00, Amsterdam 16:00, New York 10:00). Na vier weken bijstellen op het weekrapport.
-- **Reels op dinsdag en vrijdag.** Reels zijn het groeikanaal; feedposts zijn het archief dat mensen bewaren.
-- **Stories** bij elke vraag-, stelling- en dilemmapost: dezelfde vraag in 9:16, in wisselende composities.
+- **Elke dag één feedpost.** Per week 4 Reels en 3 carrousels:
+
+  | Dag | Format | Tijd (Amsterdam) |
+  |-----|--------|------------------|
+  | zondag, maandag, woensdag, vrijdag | Reel | 20:00 (14:00 New York) |
+  | dinsdag, donderdag, zaterdag | carrousel | 16:00 (10:00 New York) |
+  | elke dag | minimaal één Story | 17:00, plus de post zelf in de Story zodra hij live staat |
+
+  De tijden zijn startwaarden; bijstellen op basis van Insights en de groeibriefings (`groei/README.md`).
+- **Geen losse afbeeldingen meer in de feed.** Een vraag wordt een carrousel (vraag, kindversie, vervolgvragen, slot). Losse beelden die al zijn goedgekeurd, dienen als Story.
+- **Reels zijn het groeikanaal:** echte bewegende video met een sterke openingszin in de eerste seconde, subtiele animaties (tekst per woord, regels die één voor één verschijnen, rustige overgangen) en een audiosuggestie. Geen AI-foto's, geen mensen in beeld, altijd met het familietafel-logo.
+- **Carrousels zijn het archief** dat mensen bewaren en doorsturen.
+- **Stories** elke dag: dezelfde vraag in 9:16, in wisselende composities, of een los goedgekeurd beeld.
   - Een poll-, slider- of vraagsticker kan niet via de API. De handmatige stap staat in `<id>-story.txt`.
   - Stickers vragen nooit naar antwoorden van kinderen.
 - **Weekend:** een weekendvraag of een lichter format.
@@ -115,7 +125,7 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
 | **Saves per bereik** | Mensen bewaren de vraag voor aan tafel: onze kern | > 3% |
 | **Shares per bereik** | Doorsturen naar partner of familie | > 1,5% |
 | Reel-kijkduur (gemiddeld % bekeken) | Rustige Reels moeten toch boeien | > 60% |
-| Volgers | Pas belangrijk na publicatie van de app | Geen hard doel |
+| Volgers | Eerste streefdoel (11 december 2026) | **100 relevante, organische volgers**; nulmeting 2 volgers, 37 weergaven, 3 berichten (`groei/metingen.json`) |
 
 Likes zijn een bijzaak. We sturen niet op volume maar op *bewaren en delen*.
 
@@ -139,11 +149,19 @@ Zie `strategie/AUTOMATISERING.md` §10 voor de technische fasen 1–7.
     - Het account is niet bedoeld voor advertentie-inkomsten: geen monetisatie, geen betaalde samenwerkingen en geen gesponsorde content.
     - Advertenties of het promoten van posts horen niet bij de automatisering. Doet de eigenaar dat ooit, dan doet hij het zelf, apart en handmatig.
 
+11. **Groeifase (11 december 2026):**
+    - Eerste streefdoel: 100 relevante, organische volgers.
+    - Ritme: 4 Reels en 3 carrousels per week, elke dag minimaal één Story (§5).
+    - Focus: herkenbare gezinssituaties, emotionele content, praktische gespreksvragen en het unieke SameDay-concept. Content die ouders willen bewaren en doorsturen.
+    - Thema's in december en januari: kerst en de jaarwisseling.
+    - **ChatGPT is Growth Manager** en stuurt via de eigenaar elke maandag een groeibriefing. De Social Media Manager verwerkt die in de kalender volgens `groei/README.md`, binnen alle regels.
+    - Elke dag een kant-en-klaar publicatiepakket (beelden of video, caption, hashtags, tijd, audio en Story). De eigenaar plaatst met de hand; niets gaat automatisch.
+
 ## 13. Publiek opbouwen vóór de lancering van de app
 
 - **Eerst waarde:** elke post moet bruikbaar zijn aan tafel, ook zonder app. Dat is de reden om te volgen.
 - **Bewaren en delen** zijn de groeimotor. Elke post krijgt een concrete reden om hem te bewaren ("Save it for Sunday dinner") of door te sturen ("Send this to the person you have dinner with").
-- **Reels** twee keer per week voor bereik buiten de volgers. Een sterke openingszin in de eerste seconde.
+- **Reels** vier keer per week voor bereik buiten de volgers (§5). Een sterke openingszin in de eerste seconde.
 - **Series** die terugkomen, zodat mensen weten wat ze kunnen verwachten:
   - een weekendvraag;
   - "Same question, one year later";

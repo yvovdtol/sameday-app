@@ -74,29 +74,6 @@ if (what === 'posts' || what === 'all') {
   }
 }
 
-if (what === 'stories' || what === 'all') {
-  const dir = join(OUT, 'stories');
-  mkdirSync(dir, { recursive: true });
-  for (const [idx, post] of posts.entries()) {
-    if (!want(post.id)) continue;
-    const st = storyFor(post, idx);
-    if (!st) continue;
-    const file = join(isAuto(post) ? join(OUT, 'planned', post.id) : dir, `${post.id}-story.png`);
-    mkdirSync(join(file, '..'), { recursive: true });
-    const rp = reelPage(st.reel);
-    const f = FORMATS.story;
-    const sp = (pages.storyfx ??= await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale }));
-    await sp.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
-    await sp.evaluate(() => document.fonts.ready);
-    await sp.evaluate((ms) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }), 3500);
-    await sp.locator('.card').screenshot({ path: file });
-    // Handmatige stap: interactieve stickers kunnen niet via de API (zie strategie/AUTOMATISERING.md).
-    writeFileSync(file.replace(/\.png$/, '.txt'), `${st.manual.text}\n`);
-    manifest.files.push(file.replace(SM_DIR + '/', ''));
-    console.log(`story ${post.id}`);
-  }
-}
-
 if (what === 'reels' || what === 'all') {
   for (const reel of reels.filter((r) => want(r.id))) {
     const dir = join(OUT, isAuto(reel) ? 'planned' : 'reels', reel.id);
@@ -155,6 +132,30 @@ if (what === 'reels' || what === 'all') {
     writeFileSync(join(dir, 'caption.txt'), `${reel.caption}\n\n${reel.hashtags.join(' ')}\n`);
     manifest.files.push(board.replace(SM_DIR + '/', ''));
     console.log(`reel ${reel.id}: ${frames.length} scènes`);
+  }
+}
+
+if (what === 'stories' || what === 'all') {
+  const dir = join(OUT, 'stories');
+  mkdirSync(dir, { recursive: true });
+  // Ook bij Reels: elke dag een Story (na de Reels, want die maken hun map leeg).
+  for (const [idx, post] of [...posts, ...reels].entries()) {
+    if (!want(post.id)) continue;
+    const st = storyFor(post, idx);
+    if (!st) continue;
+    const file = join(isAuto(post) ? join(OUT, 'planned', post.id) : dir, `${post.id}-story.png`);
+    mkdirSync(join(file, '..'), { recursive: true });
+    const rp = reelPage(st.reel);
+    const f = FORMATS.story;
+    const sp = (pages.storyfx ??= await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale }));
+    await sp.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
+    await sp.evaluate(() => document.fonts.ready);
+    await sp.evaluate((ms) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }), 3500);
+    await sp.locator('.card').screenshot({ path: file });
+    // Handmatige stap: interactieve stickers kunnen niet via de API (zie strategie/AUTOMATISERING.md).
+    writeFileSync(file.replace(/\.png$/, '.txt'), `${st.manual.text}\n`);
+    manifest.files.push(file.replace(SM_DIR + '/', ''));
+    console.log(`story ${post.id}`);
   }
 }
 

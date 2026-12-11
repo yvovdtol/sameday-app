@@ -323,7 +323,7 @@
     {
       "id": "P09",
       "pillar": "conversation",
-      "format": "image",
+      "format": "carousel",
       "status": "concept",
       "holidayId": "new-year",
       "accent": "ochre",
@@ -340,16 +340,27 @@
           },
           "stamp": "New Year",
           "stampTop": "A question for"
+        },
+        {
+          "type": "followups",
+          "questionId": "h-newyear"
+        },
+        {
+          "type": "end",
+          "title": "Write the answers down.",
+          "body": "Next New Year’s Eve, ask the same question again. See what changed.",
+          "design": "endSave",
+          "v": {}
         }
       ],
-      "caption": "For the last dinner of the year, or the first one of the next.\n\nWhat are you most looking forward to in the new year?\n\nWrite the answers down somewhere. Next year, ask the same question again.",
+      "caption": "For the last dinner of the year, or the first one of the next.\n\nWhat are you most looking forward to in the new year?\n\nSwipe for two follow-up questions, for when the first answer is just the start.\n\nWrite the answers down somewhere. Next year, ask the same question again.\n\nSave this for New Year’s Eve.",
       "hashtags": [
         "#SameDayQuestion",
         "#NewYear",
         "#FamilyDinner",
         "#FamilyMemories"
       ],
-      "alt": "A warm ochre card with small stars and the question: What are you most looking forward to in the new year?",
+      "alt": "Three slides. A warm ochre card with small stars and the question: What are you most looking forward to in the new year? Then two follow-up questions, and a closing slide: Write the answers down.",
       "pinDate": "2026-12-31"
     },
     {
@@ -460,6 +471,229 @@
         "#FamilyDinner"
       ],
       "alt": "A cream card listing No streaks. No points. No leaderboards. No pressure. Closing with: Just one question at the table."
+    },
+    {
+      "id": "P13",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "terracotta",
+      "pinDate": "2026-12-17",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "For the holiday table",
+          "title": "Four questions for the holiday table",
+          "doodle": "StarScatter",
+          "design": "coverArch",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-family-recipe"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "h-epiphany"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-grateful-home"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-special-family"
+        },
+        {
+          "type": "end",
+          "title": "One is enough.",
+          "body": "Pick one for the big dinner. Save the others for the quiet days after.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "The holiday table is full. Of food, of people, of noise.\n\nHere are four questions that work for every age at that table:\n\nWhich food really belongs to our family?\nIf you could bring a gift to someone far away, what would it be?\nWhat do you like best about our home?\nWhat makes our family special?\n\nYou only need one. Save this for the big dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyChristmas",
+        "#ConversationStarters",
+        "#FamilyDinner"
+      ],
+      "alt": "Six slides titled Four questions for the holiday table: Which food really belongs to our family? If you could bring a gift to someone far away, what would it be? What do you like best about our home? What makes our family special? The last slide says: One is enough."
+    },
+    {
+      "id": "P14",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sage",
+      "pinDate": "2026-12-24",
+      "holidayId": "christmas",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "h-christmas",
+          "label": "Christmas Eve",
+          "doodle": "StarScatter",
+          "background": "sageSoft",
+          "design": "stamp",
+          "v": {
+            "bg": "sageSoft"
+          },
+          "stamp": "Christmas",
+          "stampTop": "A question for"
+        },
+        {
+          "type": "young",
+          "questionId": "h-christmas"
+        },
+        {
+          "type": "followups",
+          "questionId": "h-christmas"
+        },
+        {
+          "type": "end",
+          "title": "Everyone gets a turn.",
+          "body": "The youngest too. Then listen, and let the answers be different.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Christmas Eve.\n\nFor everyone celebrating Christmas, and anyone who wants to join in.\n\nWhich Christmas tradition should never disappear?\n\nFor the youngest, swipe for the short version: \"What do you like most about Christmas?\"\n\nThen keep talking: \"What new tradition could we start?\"\n\nOne question, everyone gets a turn. Save it for tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ChristmasEve",
+        "#ChristmasTraditions",
+        "#FamilyChristmas"
+      ],
+      "alt": "Four slides. A green card with a Christmas stamp and the question: Which Christmas tradition should never disappear? Then the version for young children: What do you like most about Christmas? Then two follow-up questions, and a closing slide: Everyone gets a turn."
+    },
+    {
+      "id": "P15",
+      "pillar": "humor",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "pinDate": "2026-12-26",
+      "slides": [
+        {
+          "type": "moment",
+          "overline": "The days after Christmas",
+          "title": "Between Christmas and New Year, a summary:",
+          "lines": [
+            "Nobody knows what day it is.",
+            "Leftovers for breakfast.",
+            "Someone is still in pyjamas at four.",
+            "And the best talks happen at the table."
+          ],
+          "punchline": true,
+          "design": "checklist",
+          "v": {
+            "bg": "ochreSoft"
+          }
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-game",
+          "label": "For a slow afternoon",
+          "design": "bubble",
+          "v": {
+            "accent": "ochre"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-fav-game"
+        },
+        {
+          "type": "end",
+          "title": "No plans needed.",
+          "body": "One question and a slow afternoon. That is enough.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Between Christmas and New Year. Nobody knows what day it is, and that is fine.\n\nA question for these slow days: Which game do you like playing most right now?\n\nThen ask: \"Shall we play it together this week?\"\n\nSend this to someone who is also still in pyjamas.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyLife",
+        "#ParentingHumor",
+        "#FamilyTime"
+      ],
+      "alt": "Four slides. A checklist titled Between Christmas and New Year, a summary: Nobody knows what day it is. Leftovers for breakfast. Someone is still in pyjamas at four. And the best talks happen at the table. Then the question: Which game do you like playing most right now? Then two follow-up questions, and a closing slide: No plans needed."
+    },
+    {
+      "id": "P16",
+      "pillar": "emotional",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "pinDate": "2026-12-29",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Before the year ends",
+          "title": "Four questions to close the year",
+          "doodle": "EveningCloud",
+          "design": "coverGiant",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-learn-from",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-thank-someone",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-favorite-together",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-next-year",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Same questions, next year.",
+          "body": "Ask them again in twelve months. The answers will have grown up a little."
+        }
+      ],
+      "caption": "The year is almost over. Before it goes, ask your table:\n\nWhat have you learned from someone at this table?\nWho should you actually thank sometime?\nWhat's your favourite memory of something we did together?\nWhat do you hope will happen next year?\n\nOne question per evening is plenty. Save this for the last days of the year.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#EndOfYear",
+        "#FamilyMemories",
+        "#ConversationStarters"
+      ],
+      "alt": "Six slides titled Four questions to close the year: What have you learned from someone at this table? Who should you actually thank sometime? What's your favourite memory of something we did together? What do you hope will happen next year? The last slide says: Same questions, next year."
     }
   ]
 }

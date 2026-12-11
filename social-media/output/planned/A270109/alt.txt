@@ -1,1 +1,0 @@
-A card with four choices. Which pet would suit your family? A dog, A cat, A fish, A snail.

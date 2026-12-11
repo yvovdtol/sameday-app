@@ -12,7 +12,7 @@
 // Commando's (alleen van de eigenaar, via een GitHub-issue of lokaal):
 //   /approve P01 A261212 ...   /approve all            /approve until 2026-12-24
 //   /reject A261213 reden       /regenerate A261214     /stop  /resume  (noodstop voor publiceren)
-//   /posted P01 [link]          (eigenaar heeft een goedgekeurd item zelf handmatig geplaatst: nooit meer automatisch)
+//   /posted P01 [2026-12-11] [link]        (eigenaar heeft een goedgekeurd item zelf handmatig geplaatst: nooit meer automatisch)
 // Gebruik lokaal: node social-media/generator/queue.mjs "/approve P01 P02" [--by naam]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -52,6 +52,9 @@ export function saveQueue(q) {
   writeFileSync(FILE, JSON.stringify({ $comment: 'Status per item. Alleen wijzigen via generator/queue.mjs (of de review-workflow). Zie de uitleg bovenaan queue.mjs.', items }, null, 2) + '\n');
 }
 
+/** Datum in Amsterdam (de eigenaar plaatst vanuit Nederland). */
+export const amsterdamToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+
 export function loadControl() {
   return existsSync(CONTROL) ? JSON.parse(readFileSync(CONTROL, 'utf8')) : { stopped: false };
 }
@@ -77,12 +80,14 @@ export function applyCommands(text, by) {
       continue;
     }
     if (cmd === 'posted') {
-      const [id, ...link] = rest.split(/\s+/);
+      const [id, ...more] = rest.split(/\s+/).filter(Boolean);
+      const on = /^\d{4}-\d{2}-\d{2}$/.test(more[0] ?? '') ? more.shift() : amsterdamToday();
       const it = q.items[id];
       if (!it) { report.push(`${id || '?'}: onbekend, niets gedaan`); continue; }
       if (it.status !== 'approved') { report.push(`${id}: status is '${it.status}'; alleen goedgekeurde items kunnen als handmatig geplaatst worden gemeld`); continue; }
-      q.set(id, 'published', by, ['handmatig geplaatst', ...link].join(' '));
+      q.set(id, 'published', by, ['handmatig geplaatst', ...more].join(' '));
       it.manual = true;
+      it.date = on; // de echte plaatsingsdatum: zo blijft de kalender kloppen
       report.push(`${id} (${it.date}): gepubliceerd (handmatig), wordt nooit automatisch geplaatst`);
       continue;
     }

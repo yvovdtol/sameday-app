@@ -141,6 +141,27 @@ export function validateAll() {
       if (/^(TableScene|[A-Z][a-z]+(Scene|Cloud|Corner|Cluster|Scatter|Trail|Sprig))$/.test(n)) problems.push(`generator/${f}: doodle '${n}' staat niet (meer) in de Brand Kit`);
     }
   }
+  // Geen dubbele content: binnen alles wat leeft (wachtend, goedgekeurd, geplaatst) geen herhaalde
+  // hoofdvraag in de feed, geen herhaalde Reel-haak en geen herhaalde eerste captionregel.
+  const queueFile = join(SM_DIR, 'content/queue.json');
+  if (existsSync(queueFile)) {
+    const items = JSON.parse(readFileSync(queueFile, 'utf8')).items;
+    const LIVE = new Set(['pending', 'approved', 'publishing', 'published', 'failed']);
+    const all = [...posts, ...reels, ...planned.posts, ...planned.reels].filter((x) => LIVE.has(items[x.id]?.status));
+    const seen = { q: new Map(), hook: new Map(), first: new Map() };
+    const dup = (kind, key, id, label) => {
+      if (!key) return;
+      if (seen[kind].has(key) && seen[kind].get(key) !== id) problems.push(`dubbel: ${seen[kind].get(key)} en ${id} hebben dezelfde ${label}: ${key}`);
+      else seen[kind].set(key, id);
+    };
+    for (const x of all) {
+      const feed = items[x.id].slot !== 'story';
+      const main = (x.slides ?? x.scenes).find((u) => ['question', 'dilemma', 'statement'].includes(u.type) && u.questionId);
+      if (feed && main) dup('q', main.questionId, x.id, 'hoofdvraag');
+      if (x.scenes) dup('hook', x.hook, x.id, 'Reel-haak');
+      dup('first', x.caption.split('\n')[0], x.id, 'eerste captionregel');
+    }
+  }
   // Downloadlinks pas als de app gepubliceerd is.
   const links = readFileSync(join(ROOT, 'src/config/links.ts'), 'utf8');
   if (!/null as string \| null/.test(links)) problems.push('src/config/links.ts is veranderd: controleer of er nu een downloadlink is en werk de regels bij');
