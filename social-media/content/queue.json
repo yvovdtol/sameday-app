@@ -110,20 +110,26 @@
       "approvedBy": "eigenaar"
     },
     "P03": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-14"
+        },
+        {
+          "at": "2026-12-11T11:31:48.524Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P03",
       "date": "2026-12-14",
       "time": "15:00Z",
       "kind": "image",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P07": {
       "status": "pending",
