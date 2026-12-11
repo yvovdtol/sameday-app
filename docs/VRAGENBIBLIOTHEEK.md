@@ -1,0 +1,430 @@
+# Vragenbibliotheek
+
+> Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
+
+101 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+
+Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
+
+## Dankbaarheid (`gratitude`, 5)
+
+_Stilstaan bij kleine en grote dingen waar je blij mee bent._
+
+- **Voor wie ben je dankbaar, en waarom?** `q-grateful-person` · vanaf 4
+  - jong: Van wie hou je heel veel?
+  - vervolg (3+): Hoe zou je dat aan diegene kunnen laten merken?
+  - vervolg (6+): Wat deed die persoon dat je nooit vergeet?
+  - vervolg (10+): Wie zou er dankbaar voor jou kunnen zijn?
+- **Welk klein ding maakte je vandaag blij?** `q-small-thing` · vanaf 4
+  - jong: Waar moest je vandaag om lachen?
+  - vervolg (3+): Wie was er toen bij jou?
+  - vervolg (6+): Hoe zou je dat morgen weer kunnen laten gebeuren?
+- **Wie zou je eigenlijk eens moeten bedanken?** `q-thank-someone` · vanaf 6
+  - vervolg (6+): Waarvoor zou je diegene willen bedanken?
+  - vervolg (8+): Hoe zou je dat kunnen doen, met woorden of met iets anders?
+- **Welk deel van je lijf wil je vandaag bedanken, en waarvoor?** `q-grateful-body` · vanaf 3
+  - jong: Wat kon jouw lijf vandaag goed?
+  - vervolg (3+): Wat kon je lijf vandaag dat je fijn vond?
+  - vervolg (7+): Hoe kun jij goed voor je lijf zorgen?
+- **Wat vind je het fijnst aan ons huis?** `q-grateful-home` · vanaf 5
+  - vervolg (4+): Welke plek in huis is van jou?
+  - vervolg (7+): Wat maakt een huis een thuis?
+
+## Gevoelens (`feelings`, 5)
+
+_Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
+
+- **Wanneer voelde je je de laatste tijd echt dapper?** `q-brave` · vanaf 4
+  - jong: Wanneer was jij dapper?
+  - vervolg (3+): Hoe voelde je lijf zich toen?
+  - vervolg (5+): Wat hielp je om het toch te doen?
+  - vervolg (9+): Wat zou je hierna nog eens willen durven?
+- **Als je gevoel van vandaag een soort weer was, wat zou het dan zijn?** `q-weather` · vanaf 3
+  - jong: Was je vandaag een zonnetje, een wolkje of een regenbui?
+  - vervolg (3+): Wat zou er een zonnetje van kunnen maken?
+  - vervolg (7+): Wanneer veranderde het weer vandaag?
+- **Wat houdt je hoofd de laatste tijd bezig?** `q-worry` · vanaf 10
+  - vervolg (10+): Is er iets waarmee wij je kunnen helpen?
+  - vervolg (12+): Wat helpt jou om je hoofd even leeg te maken?
+- **Wat helpt jou als je verdrietig bent?** `q-comfort` · vanaf 4
+  - vervolg (3+): Bij wie ga je dan graag naartoe?
+  - vervolg (7+): Hoe kunnen wij jou beter helpen als je verdrietig bent?
+- **Waar voel jij je helemaal rustig en blij?** `q-happy-place` · vanaf 3
+  - jong: Waar ben jij het liefst?
+  - vervolg (3+): Wat hoor of ruik je daar?
+  - vervolg (6+): Hoe kun je dat gevoel meenemen als je er niet bent?
+
+## Dromen (`dreams`, 5)
+
+_Wensen, plannen en wat je later wilt worden._
+
+- **Welke superkracht zou je willen hebben, en wat zou je ermee doen?** `q-superpower` · vanaf 3
+  - jong: Welke superkracht wil jij?
+  - vervolg (3+): Wat zou je er als eerste mee doen?
+  - vervolg (5+): Wie zou je ermee helpen?
+  - vervolg (9+): Zou die kracht ook een nadeel hebben?
+- **Wat wil je later worden, of wat wil je nog leren?** `q-grow-up` · vanaf 4
+  - jong: Wat wil jij later worden?
+  - vervolg (4+): Waarom lijkt je dat zo leuk?
+  - vervolg (5+): Wie zou je daarbij kunnen helpen?
+  - vervolg (7+): Wat zou je morgen al kunnen doen om dat te leren?
+- **Hoe ziet jouw perfecte dag eruit, van ontbijt tot bedtijd?** `q-perfect-day` · vanaf 5
+  - jong: Wat zou je de hele dag willen doen?
+  - vervolg (4+): Wie zou er bij je zijn?
+  - vervolg (8+): Welk stukje daarvan kunnen we dit weekend al doen?
+- **Als je morgen overal heen kon reizen, waar zou je dan heen gaan?** `q-dream-trip` · vanaf 4
+  - jong: Waar wil jij een keer naartoe?
+  - vervolg (4+): Wat zou je als eerste inpakken?
+  - vervolg (7+): Wat zou je daar willen zien of proeven?
+- **Hoe ziet jouw droomhuis eruit?** `q-dream-house` · vanaf 4
+  - vervolg (4+): Welke kamer zou het leukst zijn?
+  - vervolg (7+): Wie zou er bij je komen wonen of logeren?
+
+## Gezin (`family`, 5)
+
+_Wat jullie samen bijzonder maakt._
+
+- **Wat vind je typisch iets voor ons gezin?** `q-family-trait` · vanaf 5
+  - jong: Wat doen wij samen het liefst?
+  - vervolg (5+): Wanneer merkte je dat voor het laatst?
+  - vervolg (9+): Wat zou je willen dat we als gezin altijd blijven doen?
+- **Wat heb je van iemand aan deze tafel geleerd?** `q-learn-from` · vanaf 7
+  - vervolg (7+): Hoe heeft diegene je dat geleerd?
+  - vervolg (9+): Wat zou jij iemand aan tafel willen leren?
+- **Wat is je favoriete herinnering aan iets wat we samen deden?** `q-favorite-together` · vanaf 3
+  - jong: Wat vond je leuk om samen te doen?
+  - vervolg (3+): Hoe rook of klonk het toen?
+  - vervolg (6+): Zullen we dat nog eens doen? Wanneer?
+- **Welk eten hoort echt bij ons gezin?** `q-family-recipe` · vanaf 4
+  - vervolg (4+): Wie maakt het het lekkerst?
+  - vervolg (6+): Zullen we het binnenkort samen maken?
+- **Waar zijn wij als gezin samen goed in?** `q-family-strength` · vanaf 8
+  - vervolg (8+): Wanneer merkten we dat het laatst?
+  - vervolg (10+): Waar zouden we samen nog beter in willen worden?
+
+## Fantasie (`imagination`, 5)
+
+_Speelse wat-als-vragen waar iedereen op los kan gaan._
+
+- **Als je een dier kon zijn, welk dier zou je dan zijn?** `q-animal` · vanaf 3
+  - jong: Welk dier wil jij zijn?
+  - vervolg (3+): Welk geluid zou je maken?
+  - vervolg (5+): Waar zou je wonen?
+  - vervolg (8+): Wat heb jij gemeen met dat dier?
+- **Welke uitvinding zou het leven van iedereen beter maken?** `q-invent` · vanaf 5
+  - jong: Wat zou jij willen uitvinden?
+  - vervolg (5+): Hoe zou je uitvinding eruitzien?
+  - vervolg (8+): Wie zou je er als eerste mee helpen?
+- **Als je één dag kon tijdreizen, waar en wanneer zou je heen gaan?** `q-time-travel` · vanaf 7
+  - vervolg (7+): Wie zou je meenemen?
+  - vervolg (9+): Wat zou je meenemen terug naar nu?
+- **Wat zou je doen als je een dag onzichtbaar was?** `q-invisible` · vanaf 4
+  - vervolg (4+): Waar zou je als eerste naartoe gaan?
+  - vervolg (8+): Zou je het iemand vertellen?
+- **Als dieren konden praten, wat zou jij ze vragen?** `q-talk-animals` · vanaf 3
+  - vervolg (3+): Welk dier zou je als eerste iets vragen?
+  - vervolg (6+): Wat denk je dat ons huisdier (of een dier buiten) over ons zou zeggen?
+
+## Waarden (`values`, 5)
+
+_Vriendschap, eerlijkheid en wat je belangrijk vindt._
+
+- **Wat was het liefste dat iemand deze week voor je deed?** `q-kindness` · vanaf 4
+  - jong: Wie was er lief voor jou?
+  - vervolg (3+): Hoe voelde jij je daardoor?
+  - vervolg (6+): Voor wie zou jij morgen iets liefs kunnen doen?
+- **Wat maakt iemand een goede vriend?** `q-friend` · vanaf 5
+  - jong: Waarom is je vriendje of vriendinnetje leuk?
+  - vervolg (4+): Wat doen jullie graag samen?
+  - vervolg (8+): Wat voor vriend ben jij zelf?
+- **Als je één ding aan de wereld mocht veranderen, wat zou dat zijn?** `q-change-world` · vanaf 9
+  - vervolg (6+): Wie zou je daarbij willen helpen?
+  - vervolg (9+): Wat is een klein stapje dat wij zelf al kunnen zetten?
+- **Waar ben je trots op?** `q-proud` · vanaf 4
+  - vervolg (3+): Aan wie heb je het laten zien?
+  - vervolg (7+): Wat was er moeilijk aan?
+- **Wanneer vond je iets oneerlijk, en wat deed je toen?** `q-fair` · vanaf 6
+  - vervolg (6+): Hoe voelde dat?
+  - vervolg (9+): Wat zou er eerlijker zijn geweest?
+
+## Herinneringen (`memories`, 5)
+
+_Terugblikken op momenten die je niet wilt vergeten._
+
+- **Wat is je allereerste herinnering?** `q-earliest` · vanaf 6
+  - vervolg (6+): Hoe oud was je toen, denk je?
+  - vervolg (8+): Wie weet er aan tafel nog meer over?
+- **Wat was het mooiste moment van het afgelopen jaar?** `q-best-year` · vanaf 7
+  - vervolg (7+): Waarom juist dat moment?
+  - vervolg (9+): Wat zou je volgend jaar nog eens willen beleven?
+- **Wat is het grappigste dat je ooit hebt meegemaakt?** `q-funny` · vanaf 4
+  - jong: Wat was er ooit heel grappig?
+  - vervolg (3+): Kun je het voordoen?
+  - vervolg (6+): Wie moest er het hardst lachen?
+- **Wat is (of was) jouw allerliefste speelgoed?** `q-favorite-toy` · vanaf 4
+  - vervolg (3+): Hoe speel je er het liefst mee?
+  - vervolg (7+): Met welk speelgoed speelden de groten aan tafel vroeger?
+- **Welke vakantie of welk uitje herinner je je het best?** `q-holiday-memory` · vanaf 5
+  - vervolg (5+): Wat deden jullie daar het liefst?
+  - vervolg (7+): Wat ging er onverwacht anders dan gepland?
+
+## Toekomst (`future`, 5)
+
+_Vooruitkijken: morgen, volgend jaar en verder._
+
+- **Wat hoop je dat er volgend jaar gebeurt?** `q-next-year` · vanaf 6
+  - vervolg (6+): Wat kun je zelf doen om dat te laten gebeuren?
+  - vervolg (8+): Wat hoop je juist dat hetzelfde blijft?
+- **Wat wil je dit jaar nog leren?** `q-learn-skill` · vanaf 5
+  - vervolg (5+): Wie kan je het leren?
+  - vervolg (8+): Wat is de eerste stap?
+- **Wat zou je tegen jezelf over tien jaar willen zeggen?** `q-letter-future` · vanaf 10
+  - vervolg (10+): Wat hoop je dat je dan nog steeds hetzelfde vindt?
+  - vervolg (12+): Welke vraag zou je jezelf dan willen stellen?
+- **Waar kijk je morgen naar uit?** `q-tomorrow` · vanaf 3
+  - vervolg (3+): Met wie ga je dat doen?
+  - vervolg (6+): Is er ook iets waar je een beetje tegen opziet?
+- **Hoe ziet de wereld eruit als jij zo oud bent als opa of oma?** `q-future-world` · vanaf 8
+  - vervolg (8+): Wat hoop je dat er dan nog precies zo is?
+  - vervolg (10+): Welke uitvinding bestaat er dan, denk je?
+
+## Humor (`humor`, 6)
+
+_Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lachen is ook een herinnering._
+
+- **Wat is het gekste dat iemand uit ons gezin ooit heeft gedaan?** `q-craziest-family` · vanaf 3
+  - jong: Wie van ons deed ooit iets heel geks?
+  - vervolg (3+): Kun je het nadoen?
+  - vervolg (6+): Wie moest er toen het hardst lachen?
+- **Welke gekke naam zou je jezelf geven?** `q-silly-name` · vanaf 3
+  - vervolg (3+): En welke gekke naam past bij iemand anders aan tafel?
+  - vervolg (6+): Wat zou je met die naam als beroep doen?
+- **Welk grappig talent heb jij, of zou je willen hebben?** `q-funny-talent` · vanaf 3
+  - vervolg (3+): Laat eens zien!
+  - vervolg (7+): Wie aan tafel heeft het grappigste talent?
+- **Welk dier kun jij het best nadoen?** `q-animal-sound` · vanaf 3
+  - vervolg (3+): Laat eens horen!
+  - vervolg (5+): Wie raadt welk dier iemand anders nadoet?
+- **Wat vind jij het grappigste woord dat er bestaat?** `q-funniest-word` · vanaf 4
+  - vervolg (4+): Kun je er een zin mee maken?
+  - vervolg (7+): Welk woord zou jij uitvinden, en wat betekent het?
+- **Welke mop of grap kun jij vertellen?** `q-joke` · vanaf 4
+  - jong: Vertel eens een mop!
+  - vervolg (4+): Van wie heb je die geleerd?
+  - vervolg (8+): Waarom vinden we sommige dingen zo grappig, denk je?
+
+## Dilemma’s (`dilemmas`, 6)
+
+_Zou je liever…? Twee keuzes, en dan uitleggen waarom. Er is geen goed of fout antwoord._
+
+- **Zou je liever kunnen vliegen of onzichtbaar zijn?** `q-fly-invisible` · vanaf 3
+  - vervolg (3+): Wat zou je als eerste doen?
+  - vervolg (7+): Wat zou het lastigste eraan zijn?
+- **Zou je liever onder water of in de ruimte wonen?** `q-water-space` · vanaf 4
+  - vervolg (4+): Wie zouden je buren zijn?
+  - vervolg (7+): Wat zou je het meest missen van thuis?
+- **Zou je liever een dag naar het verleden of naar de toekomst reizen?** `q-past-future` · vanaf 7
+  - vervolg (7+): Wat zou je daar willen zien?
+  - vervolg (10+): Wat zou je meenemen terug naar vandaag?
+- **Zou je de rest van je leven liever alleen zoet of alleen hartig eten?** `q-sweet-salty` · vanaf 3
+  - jong: Wat vind je lekkerder: zoet of zout?
+  - vervolg (3+): Wat zou je dan als eerste eten?
+  - vervolg (6+): Welk gerecht zou je het meest missen?
+- **Zou je liever zo klein als een muis of zo groot als een reus zijn?** `q-small-giant` · vanaf 3
+  - vervolg (3+): Waar zou je je verstoppen of overheen stappen?
+  - vervolg (6+): Hoe zou ons huis er dan uitzien?
+- **Zou je liever met dieren kunnen praten of alle talen van de wereld spreken?** `q-animals-languages` · vanaf 5
+  - vervolg (5+): Met wie zou je als eerste een gesprek beginnen?
+  - vervolg (8+): Wat zou je ermee kunnen doen om anderen te helpen?
+
+## Favorieten (`favorites`, 6)
+
+_Lievelingsliedjes, eten, spelletjes en hobby’s. Gewone antwoorden die later juist bijzonder zijn om terug te lezen._
+
+- **Wat is op dit moment je favoriete liedje?** `q-fav-song` · vanaf 3
+  - vervolg (3+): Kun je een stukje zingen of neuriën?
+  - vervolg (6+): Waar moet je aan denken als je het hoort?
+- **Wat zou je iedere dag kunnen eten?** `q-eat-every-day` · vanaf 3
+  - vervolg (3+): Wie maakt het het lekkerst?
+  - vervolg (7+): Wat at je vroeger het liefst, toen je kleiner was?
+- **Welk spel speel je op dit moment het liefst?** `q-fav-game` · vanaf 3
+  - vervolg (3+): Met wie speel je het het liefst?
+  - vervolg (6+): Zullen we het deze week samen spelen?
+- **Wat is je lievelingsplek in huis?** `q-fav-spot-home` · vanaf 3
+  - vervolg (3+): Wat doe je daar het liefst?
+  - vervolg (7+): Hoe zou je die plek nog fijner kunnen maken?
+- **Welk boek, welke film of welke serie vind je nu het leukst?** `q-fav-story` · vanaf 3
+  - vervolg (4+): Wie zou je daarin willen zijn?
+  - vervolg (8+): Hoe zou jij het verhaal laten eindigen?
+- **Waar zou je een hele middag mee bezig kunnen zijn zonder op de klok te kijken?** `q-fav-hobby` · vanaf 6
+  - jong: Wat doe je het allerliefst?
+  - vervolg (3+): Wie doet het met je mee?
+  - vervolg (8+): Hoe ben je daarmee begonnen?
+
+## Elkaar leren kennen (`knowing`, 6)
+
+_Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardeert._
+
+- **Waar is iemand anders aan tafel heel goed in?** `q-good-at-other` · vanaf 3
+  - jong: Wat kan iemand anders hier heel goed?
+  - vervolg (3+): Wanneer zag je dat voor het laatst?
+  - vervolg (7+): Wat zou je van diegene willen leren?
+- **Wat maakt ons gezin bijzonder?** `q-special-family` · vanaf 5
+  - vervolg (4+): Wat doen wij anders dan andere gezinnen?
+  - vervolg (8+): Wat zou je nooit willen veranderen?
+- **Wat weten de anderen aan tafel misschien nog niet over jou?** `q-dont-know-me` · vanaf 6
+  - vervolg (5+): Wie had dat kunnen raden?
+  - vervolg (8+): Waarom heb je het nog niet eerder verteld?
+- **Waarin lijk jij op iemand anders aan tafel?** `q-same-as` · vanaf 3
+  - jong: Wat vind jij net zo leuk als iemand anders hier?
+  - vervolg (3+): En waarin ben je juist anders?
+  - vervolg (7+): Vind je het fijn om op diegene te lijken?
+- **Wat zou je vaker tegen iemand aan tafel willen zeggen?** `q-say-to-someone` · vanaf 5
+  - vervolg (4+): Wil je het nu zeggen?
+  - vervolg (8+): Wat maakt het soms lastig om dat te zeggen?
+- **Hoe was jij toen je klein was, denk je?** `q-little-you` · vanaf 6
+  - vervolg (5+): Wie aan tafel weet daar iets over te vertellen?
+  - vervolg (8+): Wat is hetzelfde gebleven?
+
+## De wereld (`world`, 5)
+
+_Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij anders zou doen._
+
+- **Als je één regel voor de hele wereld mocht maken, welke zou dat zijn?** `q-one-rule` · vanaf 6
+  - jong: Welke regel zou jij voor iedereen maken?
+  - vervolg (4+): Wie zou daar het blijst mee zijn?
+  - vervolg (8+): Wat zou er lastig aan zijn?
+- **Welk land zou je graag eens bezoeken, en waarom?** `q-visit-country` · vanaf 3
+  - jong: Waar in de wereld wil jij eens naartoe?
+  - vervolg (3+): Wat zouden de mensen daar eten?
+  - vervolg (7+): Welk woord in die taal zou je willen leren?
+- **Wat vind jij het mooiste in de natuur?** `q-nature-wonder` · vanaf 3
+  - vervolg (3+): Waar heb je dat gezien?
+  - vervolg (6+): Hoe kunnen we daar samen goed voor zorgen?
+- **Wat kunnen wij als gezin doen om iemand anders te helpen?** `q-help-world` · vanaf 5
+  - jong: Wie zouden wij samen kunnen helpen?
+  - vervolg (4+): Wanneer zouden we dat kunnen doen?
+  - vervolg (8+): Hoe denk je dat diegene zich daardoor zou voelen?
+- **Hoe zou een dag eruitzien voor een kind aan de andere kant van de wereld?** `q-other-child` · vanaf 6
+  - vervolg (5+): Wat zou hetzelfde zijn als bij ons?
+  - vervolg (8+): Wat zou je dat kind willen vragen?
+
+## Stellingen (`statements`, 6)
+
+_Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen mag van mening verschillen._
+
+- **Stelling: kinderen mogen zelf weten wanneer ze naar bed gaan. Eens of oneens?** `q-st-bedtime` · vanaf 5
+  - vervolg (4+): Wat zou er gebeuren als het echt zo was?
+  - vervolg (8+): Kun je ook bedenken waarom iemand het oneens is?
+- **Stelling: aardig zijn is belangrijker dan slim zijn. Eens of oneens?** `q-st-kindness` · vanaf 5
+  - vervolg (4+): Wie ken jij die heel aardig is?
+  - vervolg (8+): Kun je allebei tegelijk zijn?
+- **Stelling: huiswerk zou verboden moeten worden. Eens of oneens?** `q-st-homework` · vanaf 7
+  - vervolg (6+): Wat zou je dan met die tijd doen?
+  - vervolg (9+): Wat leer je van huiswerk dat je niet op school leert?
+- **Stelling: elk gezin zou een huisdier moeten hebben. Eens of oneens?** `q-st-pets` · vanaf 3
+  - jong: Wil jij een huisdier, of vind je het niet nodig?
+  - vervolg (3+): Welk dier zou bij ons passen?
+  - vervolg (7+): Wie zou er het meest voor zorgen?
+- **Stelling: zonder telefoons en schermen zouden we gelukkiger zijn. Eens of oneens?** `q-st-screens` · vanaf 8
+  - vervolg (6+): Wat zou je het meest missen?
+  - vervolg (9+): Wat zouden we dan vaker samen doen?
+- **Stelling: een toetje is het belangrijkste deel van het eten. Eens of oneens?** `q-st-dessert` · vanaf 3
+  - jong: Is het toetje het lekkerste van het eten?
+  - vervolg (3+): Wat is jouw lievelingstoetje?
+  - vervolg (6+): Welk toetje zouden we samen kunnen maken?
+
+## Feestdagen (`holidays`, 21)
+
+_Een passende vraag rond feestdagen uit jullie land en tradities._
+
+- **Waar kijk je het meest naar uit in het nieuwe jaar?** `h-newyear` · vanaf 4 · dag
+  - vervolg (4+): Wat wil je dit jaar voor het eerst doen?
+  - vervolg (7+): Wat neem je mee uit het afgelopen jaar?
+- **Als jij een cadeau mocht brengen naar iemand ver weg, wat zou het zijn?** `h-epiphany` · vanaf 4 · dag
+  - vervolg (4+): Hoe zou je het cadeau inpakken?
+  - vervolg (7+): Wat is het mooiste cadeau dat je ooit hebt gekregen zonder dat het iets kostte?
+- **Als jij één dag koning(in) was, wat zou je dan doen?** `h-kingsday` · vanaf 4 · dag
+  - vervolg (4+): Wat zou je als eerste afschaffen of invoeren?
+  - vervolg (7+): Wie zou je meenemen naar het paleis?
+- **Wat zou jij veranderen als kinderen een dag de baas waren?** `h-childrens-day` · vanaf 3 · dag
+  - vervolg (3+): Wat zouden de groten dan moeten doen?
+  - vervolg (7+): Welke regel zou je houden zoals hij is?
+- **Wat betekent vrijheid voor jou?** `h-keti-koti` · vanaf 6 · dag
+  - vervolg (6+): Wanneer voel jij je echt vrij?
+  - vervolg (9+): Wat weten we over de geschiedenis van deze dag?
+- **Met wie zou jij iets willen delen, zoals Sint-Maarten zijn mantel deelde?** `h-sint-maarten` · vanaf 3 · dag
+  - vervolg (3+): Welk liedje zing je het liefst?
+  - vervolg (6+): Wat heb jij weleens gedeeld dat best moeilijk was?
+- **Welk cadeau of gedicht van Sinterklaas vergeet je nooit?** `h-sinterklaas` · vanaf 3 · dag
+  - vervolg (3+): Wat zet je in je schoen?
+  - vervolg (7+): Over wie zou jij een gedichtje willen maken?
+- **Aan wie denk je vandaag met liefde terug?** `h-muertos` · vanaf 4 · dag
+  - vervolg (4+): Wat deed je graag samen met diegene?
+  - vervolg (8+): Welk verhaal over diegene willen we blijven vertellen?
+- **Wat is iets wat mama (of een andere moederfiguur) heel goed kan?** `h-mothers` · vanaf 3 · dag
+  - vervolg (3+): Wat doe je het liefst samen met haar?
+  - vervolg (7+): Wat heeft ze jou geleerd?
+- **Wat is iets wat papa (of een andere vaderfiguur) heel goed kan?** `h-fathers` · vanaf 3 · dag
+  - vervolg (3+): Wat doe je het liefst samen met hem?
+  - vervolg (7+): Wat heeft hij jou geleerd?
+- **Waar ben je dit jaar het meest dankbaar voor?** `h-thanksgiving` · vanaf 3 · dag
+  - vervolg (3+): Wie wil je vandaag bedanken?
+  - vervolg (8+): Waar ben je dankbaar voor dat je vorig jaar nog niet had?
+- **Wat heb je dit jaar zien groeien of veranderen?** `h-easter` · vanaf 3 · dag
+  - vervolg (3+): Wat groeit er nu buiten?
+  - vervolg (7+): Wat is er aan jou veranderd sinds vorig voorjaar?
+- **Welke kersttraditie mag van jou nooit verdwijnen?** `h-christmas` · vanaf 3 · dag
+  - jong: Wat vind je het leukst aan kerst?
+  - vervolg (3+): Wat vind je het lekkerst met kerst?
+  - vervolg (7+): Welke nieuwe traditie zouden we kunnen beginnen?
+- **Met wie zou je het Suikerfeest het liefst willen vieren?** `h-eid-fitr` · vanaf 3 · dag
+  - vervolg (3+): Wat vind je het fijnst aan het feest?
+  - vervolg (7+): Wat heb je geleerd van de afgelopen maand?
+- **Hoe kunnen wij iets delen met mensen die het minder hebben?** `h-eid-adha` · vanaf 4 · dag
+  - vervolg (4+): Met wie zou jij iets willen delen?
+  - vervolg (8+): Wat betekent delen voor jou?
+- **Wat wil je dit nieuwe jaar anders of beter doen?** `h-rosh` · vanaf 5 · dag
+  - vervolg (5+): Wat was het zoetste moment van het afgelopen jaar?
+  - vervolg (9+): Bij wie zou je iets willen goedmaken?
+- **Wat brengt voor jou licht in een donkere tijd?** `h-hanukkah` · vanaf 3 · dag
+  - jong: Waar word jij vrolijk van als het donker is?
+  - vervolg (3+): Wat zie je graag als de kaarsjes branden?
+  - vervolg (8+): Voor wie zou jij een lichtje kunnen zijn?
+- **Welke kleur past bij jou vandaag, en waarom?** `h-holi` · vanaf 3 · dag
+  - vervolg (3+): Welke kleur zou je naar iemand gooien, en waarom?
+  - vervolg (7+): Welke kleur past bij ons gezin?
+- **Wie is voor jou een lichtje in je leven?** `h-diwali` · vanaf 3 · dag
+  - vervolg (3+): Hoe laat diegene jou stralen?
+  - vervolg (7+): Wat zou je dit nieuwe jaar willen laten groeien?
+- **Welk geluk wens je ons gezin voor het nieuwe jaar?** `h-lunar` · vanaf 4 · dag
+  - vervolg (4+): Welk dier van de dierenriem zou jij zijn?
+  - vervolg (7+): Wat wil je dit jaar samen met ons doen?
+- **Aan wie denk je als je naar de volle maan kijkt?** `h-midautumn` · vanaf 4 · dag
+  - vervolg (4+): Wat zou je die persoon willen vertellen?
+  - vervolg (7+): Wat zie jij in de maan?
+
+## Bijzondere dagen (`special`, 5)
+
+_Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea en dagen die jullie zelf toevoegen._
+
+- **Wat wens je de jarige voor het komende jaar?** `q-birthday` · vanaf 3 · dag
+  - jong: Wat wens jij de jarige toe?
+  - vervolg (3+): Wat vind je het leukst aan de jarige?
+  - vervolg (7+): Wat was het mooiste moment met de jarige dit jaar?
+- **Wat was tot nu toe het mooiste moment van deze vakantie?** `q-vacation-best` · vanaf 3 · dag
+  - jong: Wat was vandaag het leukst op vakantie?
+  - vervolg (3+): Wat wil je morgen nog een keer doen?
+  - vervolg (7+): Wat wil je onthouden als we weer thuis zijn?
+- **Wat heb je deze vakantie voor het eerst gezien, geproefd of gedaan?** `q-vacation-new` · vanaf 4 · dag
+  - jong: Wat was nieuw voor jou op vakantie?
+  - vervolg (3+): Vond je het lekker, leuk of gek?
+  - vervolg (7+): Wat zou je thuis ook willen proberen?
+- **Vandaag vieren we iets samen. Wat betekent deze dag voor jou?** `q-anniversary` · vanaf 4 · dag
+  - jong: Waarom is vandaag een feestdag voor ons?
+  - vervolg (3+): Hoe zouden we het kunnen vieren?
+  - vervolg (7+): Welk verhaal over deze dag wil je nog eens horen?
+- **Vandaag is een bijzondere dag. Wat maakt hem voor jou bijzonder?** `q-special-day` · vanaf 3 · dag
+  - jong: Wat is er vandaag zo bijzonder?
+  - vervolg (3+): Hoe voel je je vandaag?
+  - vervolg (7+): Wat wil je over een jaar nog weten van vandaag?

@@ -1,0 +1,277 @@
+import { useEffect, useState } from 'react';
+import Animated from 'react-native-reanimated';
+import { router, useLocalSearchParams } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { Avatar } from '@/components/avatars/Avatar';
+import { FadeIn } from '@/components/FadeIn';
+import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
+import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { QUESTIONS_BY_ID } from '@/content/questions';
+import { entriesForQuestion, questionText } from '@/domain/questionEngine';
+import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { ShareSheet } from '@/components/share/ShareSheet';
+import { useApp } from '@/state/AppProvider';
+import { useToday } from '@/state/useToday';
+import { revealSubtitle } from '@/domain/reveal';
+import { fadeIn, useCrossfade, useReducedMotion } from '@/theme/motion';
+import { colors, radii, spacing } from '@/theme/tokens';
+import { ageOn, formatDate } from '@/utils/date';
+import { goBack } from '@/utils/navigation';
+
+/** Reveal mode: a calm pause, then one earlier answer at a time. */
+const REVEAL_START = 900;
+const REVEAL_STEP = 1100;
+
+/** 7. Then and now – answers from now and a year ago side by side. */
+export default function CompareScreen() {
+  const { questionId, reveal } = useLocalSearchParams<{ questionId: string; reveal?: string }>();
+  const revealing = reveal === '1';
+  const [sharing, setSharing] = useState<string | null>(null);
+  const { data, t, locale, dateLocale } = useApp();
+  const today = useToday();
+  const members = data.family?.members ?? [];
+  const question = QUESTIONS_BY_ID[questionId ?? ''];
+  const all = question ? entriesForQuestion(question.id, data.entries) : [];
+
+  // "Now" is tonight when this is tonight's question, otherwise the latest time it was asked.
+  const isTonight = question?.id === today.questionId;
+  const now: Entry | undefined = isTonight ? all.find((e) => e.date === today.today) : all[0];
+  const nowDate = now?.date ?? (isTonight ? today.today : undefined);
+  const earlier = all.filter((e) => !nowDate || e.date < nowDate);
+  const then = earlier[0];
+  const older = earlier.slice(1);
+
+  if (!question) {
+    return (
+      <Screen>
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
+      </Screen>
+    );
+  }
+
+  // Answers are shown exactly as written; say so when they were written in another language.
+  const otherLanguage = [now, ...earlier].some((e) => e?.locale && e.locale !== locale);
+  const answerFor = (e: Entry | undefined, id: string) => e?.answers.find((a) => a.memberId === id);
+  const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
+  // Tonight's family answers first: earlier answers stay hidden until everyone had their turn.
+  const hidden = isTonight && !today.complete;
+
+  return (
+    <Screen>
+      <View style={styles.topBar}>
+        <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
+        <AppText variant="label" color={colors.inkMuted}>
+          {t('compare.title')}
+        </AppText>
+        <IconButton icon="share" label={t('share.button')} onPress={() => setSharing(question.id)} tone="clear" />
+      </View>
+      <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
+
+      {revealing && then && nowDate ? (
+        <FadeIn index={0} style={{ gap: spacing.xs }}>
+          <AppText variant="title">{t('reveal.title')}</AppText>
+          <AppText color={colors.inkSoft}>{revealSubtitle(t, then.date, nowDate)}</AppText>
+        </FadeIn>
+      ) : null}
+
+      <FadeIn index={0} style={{ gap: spacing.sm }}>
+        <AppText variant="overline" color={colors.terracotta}>
+          {t(`categories.${question.category}`)}
+        </AppText>
+        <AppText variant="question">{questionText(question, locale)}</AppText>
+        <Squiggle width={96} />
+      </FadeIn>
+
+      {then && hidden ? (
+        <FadeIn index={1}>
+          <Card tone="muted" style={{ gap: spacing.md }}>
+            <AppText color={colors.inkSoft}>{t('today.returning', { date: formatDate(then.date, dateLocale) })}</AppText>
+            <Button
+              label={today.started ? t('today.continueAnswering') : t('today.start')}
+              icon="arrowRight"
+              onPress={() => router.push('/answer')}
+            />
+          </Card>
+        </FadeIn>
+      ) : then ? (
+        <>
+          {otherLanguage ? (
+            <FadeIn index={1} style={styles.verbatim}>
+              <SameDayIcon name="globe" size={18} variant="duo" />
+              <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
+                {t('compare.verbatim')}
+              </AppText>
+            </FadeIn>
+          ) : null}
+          <FadeIn index={1} style={styles.columnsHeader}>
+            <ColumnLabel title={t('compare.then')} date={formatDate(then.date, dateLocale)} tone="then" />
+            <ColumnLabel
+              title={t('compare.now')}
+              date={nowDate ? formatDate(nowDate, dateLocale) : '—'}
+              tone="now"
+            />
+          </FadeIn>
+
+          {rowMembers.map((m, i) => (
+            <FadeIn key={m.id} index={2 + i}>
+              <CompareRow
+                member={m}
+                then={answerFor(then, m.id)}
+                now={answerFor(now, m.id)}
+                nowAge={now ? undefined : ageOn(m.birthDate)}
+                revealAfter={revealing ? REVEAL_START + i * REVEAL_STEP : undefined}
+              />
+            </FadeIn>
+          ))}
+
+          {revealing ? (
+            <Animated.View
+              entering={fadeIn(REVEAL_START + rowMembers.length * REVEAL_STEP)}
+              style={styles.closing}
+            >
+              <HeartTrail scale={0.6} />
+              <AppText variant="quote" color={colors.terracotta} align="center">
+                Same table. Same question. A little older.
+              </AppText>
+            </Animated.View>
+          ) : null}
+        </>
+      ) : (
+        <FadeIn index={1}>
+          <Card tone="muted">
+            <AppText color={colors.inkSoft}>{t('compare.notEnough')}</AppText>
+          </Card>
+        </FadeIn>
+      )}
+
+      {older.length > 0 && !hidden ? (
+        <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+          <AppText variant="overline" color={colors.inkMuted}>
+            {t('compare.older')}
+          </AppText>
+          {older.map((e) => (
+            <Card key={e.id} tone="muted" style={{ gap: spacing.sm }}>
+              <AppText variant="caption" color={colors.inkMuted}>
+                {formatDate(e.date, dateLocale)}
+              </AppText>
+              {e.answers
+                .filter((a) => a.answer)
+                .map((a) => {
+                  const m = members.find((x) => x.id === a.memberId);
+                  return m ? (
+                    <AppText key={a.memberId} variant="body">
+                      <AppText variant="bodyStrong">{m.firstName}: </AppText>
+                      {a.answer}
+                    </AppText>
+                  ) : null;
+                })}
+            </Card>
+          ))}
+        </View>
+      ) : null}
+    </Screen>
+  );
+}
+
+function ColumnLabel({ title, date, tone }: { title: string; date: string; tone: 'then' | 'now' }) {
+  return (
+    <View style={[styles.columnLabel, tone === 'now' && { backgroundColor: colors.ink }]}>
+      <AppText variant="overline" color={tone === 'now' ? colors.ochre : colors.inkMuted}>
+        {title}
+      </AppText>
+      <AppText variant="caption" color={tone === 'now' ? colors.onAccent : colors.inkSoft} numberOfLines={1}>
+        {date}
+      </AppText>
+    </View>
+  );
+}
+
+function CompareRow({
+  member,
+  then,
+  now,
+  nowAge,
+  revealAfter,
+}: {
+  member: FamilyMember;
+  then?: Answer;
+  now?: Answer;
+  nowAge?: number;
+  /** Reveal mode: the earlier answer appears after this many milliseconds. */
+  revealAfter?: number;
+}) {
+  const { t } = useApp();
+  const reduce = useReducedMotion();
+  const [revealed, setRevealed] = useState(revealAfter === undefined);
+  useEffect(() => {
+    if (revealAfter === undefined) return;
+    const timer = setTimeout(() => setRevealed(true), reduce ? 0 : revealAfter);
+    return () => clearTimeout(timer);
+  }, [revealAfter, reduce]);
+  const thenFade = useCrossfade(revealed);
+  const ageThen = then?.ageAtAnswer;
+  const ageNow = now?.ageAtAnswer ?? nowAge;
+  return (
+    <Card style={{ gap: spacing.md, padding: spacing.lg }}>
+      <View style={styles.memberRow}>
+        <Avatar member={member} size={36} />
+        <AppText variant="bodyStrong" style={{ flex: 1 }}>
+          {member.firstName}
+        </AppText>
+        {ageThen !== undefined && ageNow !== undefined ? (
+          <View style={styles.agePill}>
+            <AppText variant="caption" color={colors.inkSoft}>
+              {t('compare.ageThenNow', { then: ageThen, now: ageNow })}
+            </AppText>
+          </View>
+        ) : null}
+      </View>
+      <View style={styles.columns}>
+        <Animated.View style={[styles.cell, styles.cellThen, thenFade.style]} accessibilityLiveRegion="polite">
+          {thenFade.shown ? (
+            <AppText variant="quote" color={then?.answer ? colors.inkSoft : colors.inkFaint}>
+              {then?.answer ? `“${then.answer}”` : t('compare.noAnswer')}
+            </AppText>
+          ) : (
+            <View style={styles.veiled} accessibilityLabel={t('reveal.waiting')}>
+              <SameDayIcon name="heart" size={18} variant="duo" />
+            </View>
+          )}
+        </Animated.View>
+        <View style={[styles.cell, styles.cellNow]}>
+          <AppText variant="quote" color={now?.answer ? colors.ink : colors.inkFaint}>
+            {now?.answer ? `“${now.answer}”` : t('compare.noAnswer')}
+          </AppText>
+        </View>
+      </View>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  verbatim: { flexDirection: 'row', gap: spacing.xs, alignItems: 'flex-start' },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  columnsHeader: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
+  columnLabel: {
+    flex: 1,
+    backgroundColor: colors.backgroundDeep,
+    borderRadius: radii.md,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    gap: 2,
+  },
+  memberRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  agePill: {
+    backgroundColor: colors.ochreSoft,
+    borderRadius: radii.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  columns: { flexDirection: 'row', gap: spacing.sm },
+  cell: { flex: 1, borderRadius: radii.md, padding: spacing.md, minHeight: 72 },
+  cellThen: { backgroundColor: colors.surfaceMuted },
+  veiled: { flex: 1, alignItems: 'center', justifyContent: 'center', opacity: 0.6 },
+  closing: { alignItems: 'center', gap: spacing.sm, marginTop: spacing.lg },
+  cellNow: { backgroundColor: colors.terracottaSoft },
+});

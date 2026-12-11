@@ -1,0 +1,90 @@
+# Actuele appfunctionaliteiten
+
+> Gedeeld document. De app-sessie werkt dit bij zodra een functie verandert (zie `CLAUDE.md`). Stand: 9 december 2026.
+>
+> **Status:**
+> - ✅ = beschikbaar in de preview-app (Expo Go)
+> - 🟡 = deels / alleen voorbereid
+> - ⛔ = nog niet gebouwd
+>
+> **Controle:** "Niet gecontroleerd" betekent: nog niet technisch of juridisch gecontroleerd voor publicatie.
+>
+> De app is **nog niet gepubliceerd** in de App Store of Google Play. Er is alleen een interne preview via Expo Go.
+
+## Basis
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Platforms | ✅ | iOS en Android (React Native + Expo SDK 58), en een webversie voor ontwikkeling |
+| Talen | ✅ | 8 talen (nl, en, de, fr, es, it, pt, tr), inclusief alle vragen en vervolgvragen; enkelvoud en meervoud kloppen per taal. Engels is de standaard- en terugvaltaal; de toesteltaal wordt voorgesteld en is altijd te wijzigen. Datums en tijden volgen taal en land |
+| Landen en feestdagen | ✅ | 33 landen, 21 feestdagen; het gezin kiest zelf zijn tradities (nooit afgeleid uit het land) |
+| Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
+| Opslag | ✅ | Alleen lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
+| Account en cloudkopie | ⛔ niet beschikbaar | Alleen in testbuilds voor het staging-project: ouders loggen in met een e-mailcode, zetten een kopie in de cloud, herstellen op een nieuwe telefoon, loggen uit of verwijderen hun account. Getest met nepdiensten; inloggen en de eerste cloudkopie ook op de echte testdatabase (alleen fictieve gegevens, in een apart testprofiel). Niet aanprijzen |
+| Versleutelde opslag op het toestel | 🟡 | Gebouwd en getest in unittests (iOS en Android; niet in de webvoorvertoning). ⛔ Nog niet op echte toestellen gecontroleerd en niet extern beoordeeld: niet als functie aanprijzen |
+| Instellingen | ✅ | Inklapbare secties met een korte samenvatting per onderdeel |
+| Toegankelijkheid | ✅ | Respecteert "Beweging verminderen"; rustige overgangen; voldoende contrast voor tekst |
+
+## Vandaag
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Vraag van de dag | ✅ | Eén vraag per vraagdag, met een eenvoudiger formulering voor jonge kinderen |
+| Andere vraag | ✅ | Subtiele optie om een andere vraag te kiezen, zolang het gesprek nog niet begonnen is |
+| Spreekvolgorde | ✅ | Elke vraagdag begint iemand anders; volgorde opnieuw schudden kan |
+| Niet aan tafel | ✅ | Gezinsleden kun je voor die avond overslaan |
+| Antwoorden invullen | ✅ | Rustige stap-voor-stap invoer; tussendoor bewaard |
+| Praat nog even verder | ✅ | 2–3 vervolgvragen per vraag, afgestemd op leeftijd, niet opgeslagen en niet verplicht |
+| Hoogtepunten van vandaag | ✅ | Los van de vraag, vrijwillig, één per gezinslid per dag |
+| Begroeting | ✅ | Hangt af van het tijdstip; het aantal gedeelde momenten staat onderaan |
+| Feestdagvragen | ✅ | Een passende vraag rond feestdagen die het gezin viert |
+| Bijzondere dagen (verjaardag, vakantie, jubileum, eigen dag) | ✅ | Het gezin kiest zelf welke dagen bijzonder zijn en krijgt dan een passende vraag. Bij verjaardagen alleen dag en maand, geen geboortejaar |
+| Jaarlijkse leeftijdscheck | ✅ | Eén keer per jaar een rustige vraag of de leeftijden nog kloppen, met "Klopt" of "Aanpassen" |
+| Vraagdagen | ✅ | Kies de weekdagen; snelkeuzes elke dag / doordeweeks / 3× per week / weekend |
+| Herinneringsmeldingen | 🟡 | Standaard uit. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
+
+## Vragen
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Vragenbibliotheek | ✅ | 101 vragen in 16 categorieën (`docs/VRAGENBIBLIOTHEEK.md`) |
+| Categorieën aan/uit | ✅ | Elke categorie heeft een beschrijving, voorbeelden en een schakelaar |
+| Terugkerende vragen | ✅ | Een beantwoorde vraag komt terug na een jaar, of na een halfjaar (keuze in Instellingen) |
+| Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |
+| Ontwikkeltest terugkerende vragen | 🟡 | Alleen in de ontwikkelomgeving en in test-updates: "tijdreizen" naar een halfjaar of jaar later. Niet in de publieke app |
+| Duimpjes op vragen | ✅ | Optioneel en wijzigbaar. Ze sturen de vraagkeuze een beetje bij, zonder categorieën uit te zetten |
+| Anonieme vraagstatistiek | 🟡 | Alleen totalen per vraag. Standaard uit (opt-in); wordt pas verstuurd als de cloud actief is. ⛔ niet juridisch gecontroleerd |
+
+## Herinneringen en Mijn gezin
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Herinneringen | ✅ | Per dag de antwoorden en hoogtepunten, duidelijk gescheiden; "Op deze dag"; blijft snel bij duizenden antwoorden |
+| Toen en nu | ✅ | Antwoorden van vorig jaar naast die van nu |
+| Zoeken en filters | ✅ | Zoeken op woorden (ook zonder accenten); filters op gezinslid, soort (antwoorden/hoogtepunten), categorie, jaar en maand, en favorieten |
+| Favorieten | ✅ | Een hartje bij elk antwoord en hoogtepunt |
+| Antwoorden aanpassen en aanvullen | ✅ | Eerdere antwoorden en hoogtepunten wijzigen, vergeten antwoorden toevoegen, of een vergeten avond (tot 30 dagen terug) toevoegen. De leeftijd van toen blijft bewaard |
+| Mijn gezin | ✅ | Gezinsleden, "samen sinds", gedeelde momenten, antwoorden, hoogtepunten, favorieten, terugkerende vragen |
+| Mijlpalen | ✅ | Rustig gevierd (eerste moment, 10/25/50/100 momenten, half jaar, jaar, ...); geen streaks of punten |
+| Jullie jaar in woorden | ✅ | Jaaroverzicht onder Mijn gezin: momenten, antwoorden, hoogtepunten, favoriete herinneringen, wat er veranderde, mijlpalen en per gezinslid. Werkt ook als het gezin nog geen jaar meedoet |
+| Persoonlijke tekens (avatars) | ✅ | 73 eigen pictogrammen in 6 groepen (onder meer dieren, eten, spelen) plus "eigen letter", in 6 kleuren |
+| Gezinsleden verwijderen | ✅ | Wie niet meer aan tafel zit, wordt gearchiveerd: antwoorden en hoogtepunten blijven bewaard. Terugzetten kan in Instellingen |
+
+## Delen
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Vraag delen als tekst | ✅ | Via het deelmenu van iOS/Android. Alleen de vraag en een uitnodiging, nooit antwoorden of namen |
+| Vraag delen als kaart (9:16) | ✅ | Kaart in de huisstijl voor Stories/status. Nog niet op een echt toestel getest |
+| Downloadlink in gedeelde berichten | ⛔ | Leeg tot de app gepubliceerd is (`src/config/links.ts`) |
+
+## Account, privacy en publicatie
+
+| Functie | Status | Toelichting |
+|--------|--------|-------------|
+| Account voor ouders, één gezinsaccount, sync, herstel op nieuwe telefoon | ⛔ | Database-opzet met Row Level Security en een veilige overzetfunctie (lokaal → cloud) zijn voorbereid, maar niet actief en niet gecontroleerd. Zie `docs/ARCHITECTURE.md → "Supabase activeren"` |
+| Exporteren | ✅ | Alles als bestand (JSON) of de herinneringen als leesbare tekst, via het deelmenu. Nog niet op een echt toestel getest |
+| Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist alles van dit toestel |
+| Account verwijderen | ⛔ | Volgt samen met het account |
+| Privacyverklaring en voorwaarden | 🟡 | Conceptteksten in de app, duidelijk gemarkeerd. ⛔ niet juridisch gecontroleerd |
+| Publicatie in App Store / Google Play | ⛔ | Fase 4 |

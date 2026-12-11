@@ -1,0 +1,1278 @@
+{
+  "$comment": "Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).",
+  "count": 212,
+  "icons": [
+    {
+      "name": "today",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "sun",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "book",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "sliders",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "chevronRight",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "chevronLeft",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "chevronUp",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "chevronDown",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "arrowRight",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "arrowLeft",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "close",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "plus",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "minus",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "check",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "shuffle",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "sparkle",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "sparkles",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "calendar",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "compare",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "lock",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "globe",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "bell",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "edit",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "trash",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "search",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "share",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "info",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "home",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "user",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "family",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "thumbUp",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "thumbDown",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "heart",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "hearts",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "star",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "clock",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "refresh",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "eye",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "mic",
+      "group": "interface",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "photo",
+      "group": "interface",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "chat",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "question",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "turn",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "order",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "more",
+      "group": "interface",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "quote",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "journal",
+      "group": "interface",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "listen",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "pin",
+      "group": "interface",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "flag",
+      "group": "interface",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "moon",
+      "group": "moods",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "cloud",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "rain",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "storm",
+      "group": "moods",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "snow",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "sunCloud",
+      "group": "moods",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "wind",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "rainbow",
+      "group": "moods",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "umbrella",
+      "group": "moods",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "snowflake",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "smile",
+      "group": "moods",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "laugh",
+      "group": "moods",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "sad",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "calm",
+      "group": "moods",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "surprised",
+      "group": "moods",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "sleepy",
+      "group": "moods",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "thinking",
+      "group": "moods",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "wink",
+      "group": "moods",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "silly",
+      "group": "moods",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "grumpy",
+      "group": "moods",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "proud",
+      "group": "moods",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "brave",
+      "group": "moods",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "shy",
+      "group": "moods",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "love",
+      "group": "moods",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "sameTable",
+      "group": "table",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "dinner",
+      "group": "table",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "cutlery",
+      "group": "table",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "table",
+      "group": "table",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "cup",
+      "group": "table",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "teapot",
+      "group": "table",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "soup",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "bread",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "apple",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "pancakes",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "cake",
+      "group": "table",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "pizza",
+      "group": "table",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "carrot",
+      "group": "table",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "cookie",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "iceCream",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "glass",
+      "group": "table",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "strawberry",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "pear",
+      "group": "table",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "banana",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "cherry",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "avocado",
+      "group": "table",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "donut",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "lemon",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "watermelon",
+      "group": "table",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "croissant",
+      "group": "table",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "broccoli",
+      "group": "table",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "leaf",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "flower",
+      "group": "nature",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "tree",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "sprout",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "mushroom",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "mountain",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "waves",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "shell",
+      "group": "nature",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "butterfly",
+      "group": "nature",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "bird",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "cat",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "dog",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "fish",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "snail",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "bee",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "cactus",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "feather",
+      "group": "nature",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "acorn",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "sunflower",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "rabbit",
+      "group": "nature",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "fox",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "owl",
+      "group": "nature",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "turtle",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "whale",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "hedgehog",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "frog",
+      "group": "nature",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "ladybug",
+      "group": "nature",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "penguin",
+      "group": "nature",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "duck",
+      "group": "nature",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "ball",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "bike",
+      "group": "play",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "music",
+      "group": "play",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "palette",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "brush",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "kite",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "tent",
+      "group": "play",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "backpack",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "guitar",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "camera",
+      "group": "play",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "game",
+      "group": "play",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "puzzle",
+      "group": "play",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "rocket",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "crown",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "balloon",
+      "group": "play",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "idea",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "glasses",
+      "group": "play",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "key",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "letter",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "map",
+      "group": "play",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "compass",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "telescope",
+      "group": "play",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "hourglass",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "car",
+      "group": "play",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "paperPlane",
+      "group": "play",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "boat",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "trophy",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "shield",
+      "group": "play",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "dice",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "teddy",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "school",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "work",
+      "group": "play",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "bed",
+      "group": "play",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "phoneAway",
+      "group": "play",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "wand",
+      "group": "play",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "hug",
+      "group": "play",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "candle",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "racket",
+      "group": "play",
+      "tone": "sage",
+      "avatar": true
+    },
+    {
+      "name": "drum",
+      "group": "play",
+      "tone": "terracotta",
+      "avatar": true
+    },
+    {
+      "name": "blocks",
+      "group": "play",
+      "tone": "sky",
+      "avatar": true
+    },
+    {
+      "name": "crayon",
+      "group": "play",
+      "tone": "plum",
+      "avatar": true
+    },
+    {
+      "name": "yoyo",
+      "group": "play",
+      "tone": "ochre",
+      "avatar": true
+    },
+    {
+      "name": "gift",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "christmasTree",
+      "group": "occasions",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "ornament",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "snowman",
+      "group": "occasions",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "mitre",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "menorah",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "crescentStar",
+      "group": "occasions",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "lantern",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "paperLantern",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "diya",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "colorSplash",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "easterEgg",
+      "group": "occasions",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "tulip",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": true
+    },
+    {
+      "name": "fireworks",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "honeyPot",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "pumpkin",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "mooncake",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "bouquet",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "mugHeart",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "party",
+      "group": "occasions",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "card",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "gratitude",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "feelings",
+      "group": "occasions",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "dreams",
+      "group": "occasions",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "growth",
+      "group": "occasions",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "yearLoop",
+      "group": "occasions",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "candleTable",
+      "group": "occasions",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "suitcase",
+      "group": "moments",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "rings",
+      "group": "moments",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "partyHat",
+      "group": "moments",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "calendarHeart",
+      "group": "moments",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "cloudCheck",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "download",
+      "group": "moments",
+      "tone": "sage",
+      "avatar": false
+    },
+    {
+      "name": "bellOff",
+      "group": "moments",
+      "tone": "ochre",
+      "avatar": false
+    },
+    {
+      "name": "eyeOff",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "filter",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "link",
+      "group": "moments",
+      "tone": "sky",
+      "avatar": false
+    },
+    {
+      "name": "userAway",
+      "group": "moments",
+      "tone": "rose",
+      "avatar": false
+    },
+    {
+      "name": "door",
+      "group": "moments",
+      "tone": "terracotta",
+      "avatar": false
+    },
+    {
+      "name": "photoAlbum",
+      "group": "moments",
+      "tone": "plum",
+      "avatar": false
+    },
+    {
+      "name": "sunrise",
+      "group": "moments",
+      "tone": "ochre",
+      "avatar": false
+    }
+  ]
+}

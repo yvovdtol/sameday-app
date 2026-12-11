@@ -1,0 +1,822 @@
+{
+  "$comment": "Gegenereerd door generator/planner.mjs. Status staat in content/queue.json; niets wordt gepubliceerd zonder goedkeuring én PUBLISHING_ENABLED.",
+  "posts": [
+    {
+      "pillar": "humor",
+      "formatName": "pickOne",
+      "hook": "Every family table, somewhere tonight.",
+      "format": "carousel",
+      "bankIds": [
+        "po-01"
+      ],
+      "slides": [
+        {
+          "type": "pickOne",
+          "title": "Which dinner would you pick tonight?",
+          "options": [
+            {
+              "label": "Pancakes",
+              "icon": "pancakes"
+            },
+            {
+              "label": "Soup",
+              "icon": "soup"
+            },
+            {
+              "label": "Pizza",
+              "icon": "pizza"
+            },
+            {
+              "label": "Something new",
+              "icon": "sparkle"
+            }
+          ],
+          "footer": "Ask everyone at the table to choose, and why.",
+          "design": "grid",
+          "v": {
+            "accent": "ochre",
+            "logo": "tr",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Save it for dinner.",
+          "body": "One question is enough for a whole evening."
+        }
+      ],
+      "caption": "Every family table, somewhere tonight.\n\nWhich dinner would you pick tonight?\n\nPancakes, Soup, Pizza, Something new.\n\nAsk everyone at the table to choose, and why.\n\nSwipe to the end, then save it for dinner.\n\nTell us below what your table picked.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#MomLife",
+        "#DadLife",
+        "#FamilyDinner"
+      ],
+      "alt": "A card with four choices. Which dinner would you pick tonight? Pancakes, Soup, Pizza, Something new. Followed by a closing slide: Save it for dinner.",
+      "id": "A270102b",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "humor",
+      "formatName": "funny",
+      "hook": "Put this one on the table tonight.",
+      "title": "If you could time travel for one day, where and when would you go?",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-time-travel",
+          "label": "A silly one for tonight",
+          "design": "circle",
+          "v": {
+            "accent": "plum",
+            "logo": "bc",
+            "bg": "surface",
+            "deco": "SunCorner"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-time-travel"
+        },
+        {
+          "type": "end",
+          "title": "Save it for dinner.",
+          "body": "One question is enough for a whole evening.",
+          "design": "endSave"
+        }
+      ],
+      "caption": "Put this one on the table tonight.\n\nIf you could time travel for one day, where and when would you go?\n\nThen keep talking: \"Who would you take with you?\"\n\nSwipe for the follow-up questions.\n\nSave it for dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingHumor",
+        "#FamilyLife",
+        "#DinnerTableTalk"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: If you could time travel for one day, where and when would you go? Followed by two follow-up questions, and a closing slide: Save it for dinner.",
+      "id": "A270105b",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "interactive",
+      "formatName": "challenge",
+      "hook": "Everyone plays. Nobody loses.",
+      "format": "carousel",
+      "bankIds": [
+        "ch-02"
+      ],
+      "slides": [
+        {
+          "type": "challenge",
+          "title": "Three words only",
+          "rules": [
+            "Describe your day in exactly three words.",
+            "The others guess what happened.",
+            "Then tell the real story."
+          ],
+          "footer": "Which three words won tonight?",
+          "design": "rules",
+          "v": {
+            "accent": "rose",
+            "logo": "tl",
+            "bg": "surface"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do.",
+          "design": "endSave"
+        }
+      ],
+      "caption": "Everyone plays. Nobody loses.\n\nThree words only.\n\n1. Describe your day in exactly three words.\n2. The others guess what happened.\n3. Then tell the real story.\n\nWhich three words won tonight?\n\nSwipe to the end, then save it for dinner.\n\nSend this to the person you have dinner with.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#WouldYouRather",
+        "#FamilyGames",
+        "#FamilyDinner"
+      ],
+      "alt": "A dinner table challenge card titled Three words only, with the rules: Describe your day in exactly three words. The others guess what happened. Then tell the real story. Followed by a closing slide: Send it to your table.",
+      "id": "A270107b",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "weekend",
+      "hook": "For a lazy weekend lunch.",
+      "title": "What might a day look like for a child on the other side of the world?",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-other-child",
+          "label": "For the weekend",
+          "design": "split",
+          "v": {
+            "accent": "sky",
+            "logo": "tr",
+            "bg": "skySoft"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-other-child"
+        },
+        {
+          "type": "end",
+          "title": "Your turn tonight.",
+          "body": "Ask it at the table, and let everyone answer in their own way.",
+          "design": "endSave"
+        }
+      ],
+      "caption": "For a lazy weekend lunch.\n\nWhat might a day look like for a child on the other side of the world?\n\nThen keep talking: \"What would be the same as for us?\"\n\nSwipe for the follow-up questions.\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: What might a day look like for a child on the other side of the world? Followed by two follow-up questions, and a closing slide: Your turn tonight.",
+      "id": "A270109b",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "humor",
+      "formatName": "pickOne",
+      "hook": "Some evenings are just like this.",
+      "format": "carousel",
+      "bankIds": [
+        "po-06"
+      ],
+      "slides": [
+        {
+          "type": "pickOne",
+          "title": "Your family as a band. You play:",
+          "options": [
+            {
+              "label": "Guitar",
+              "icon": "guitar"
+            },
+            {
+              "label": "Singing",
+              "icon": "music"
+            },
+            {
+              "label": "Drums, obviously",
+              "icon": "ball"
+            },
+            {
+              "label": "The manager",
+              "icon": "crown"
+            }
+          ],
+          "footer": "Who plays what at your table?",
+          "design": "grid",
+          "v": {
+            "accent": "terracotta",
+            "logo": "tl",
+            "bg": "surface"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do."
+        }
+      ],
+      "caption": "Some evenings are just like this.\n\nYour family as a band. You play:\n\nGuitar, Singing, Drums, obviously, The manager.\n\nWho plays what at your table?\n\nSwipe to the end, then save it for dinner.\n\nTell us below what your table picked.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingHumor",
+        "#FamilyLife",
+        "#DinnerTableTalk"
+      ],
+      "alt": "A card with four choices. Your family as a band. You play: Guitar, Singing, Drums, obviously, The manager. Followed by a closing slide: Send it to your table.",
+      "id": "A270112b",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "emotional",
+      "formatName": "quote",
+      "hook": "A small thought for a busy week.",
+      "format": "carousel",
+      "bankIds": [
+        "qt-14"
+      ],
+      "slides": [
+        {
+          "type": "quote",
+          "text": "The answers change every year. That is exactly why we ask again.",
+          "design": "dark",
+          "v": {
+            "accent": "sage",
+            "logo": "br",
+            "bg": "ink"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do."
+        }
+      ],
+      "caption": "The answers change every year. That is exactly why we ask again.\n\nA small thought for a busy week.\n\nSwipe to the end, then save it for dinner.\n\nTry it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#GentleParenting",
+        "#FamilyMemories",
+        "#Connection"
+      ],
+      "alt": "A quote card: The answers change every year. That is exactly why we ask again. Followed by a closing slide: Send it to your table.",
+      "id": "A270114b",
+      "status": "auto-concept"
+    }
+  ],
+  "reels": [
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Save this for the next three dinners.",
+      "title": "Three questions: Favourites",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Favourites",
+          "text": "Save this for the next three dinners.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-hobby",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-spot-home",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-story",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Favourites set.\n\nWhat could you spend a whole afternoon on without looking at the clock?\n\nWhat is your favourite spot at home?\n\nWhich book, film or series do you like best right now?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "id": "A261220",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "keepTalking",
+      "hook": "This question opens the door. These keep it open.",
+      "title": "Keep talking a little longer",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "This question opens the door. These keep it open.",
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-tomorrow",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-tomorrow",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-tomorrow",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "What are you looking forward to tomorrow?\n\nThat is where it starts. Then keep going:\n\n\"Who will you do it with?\"\n\"Is there also something you're a bit nervous about?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyConversations",
+        "#ParentingTips"
+      ],
+      "id": "A261227b",
+      "status": "auto-concept",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions, one evening.",
+      "title": "Three questions: Memories",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Memories",
+          "text": "Three questions, one evening.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-earliest",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-favorite-toy",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-holiday-memory",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Memories set.\n\nWhat is your very first memory?\n\nWhat is (or was) your very favourite toy?\n\nWhich holiday or day out do you remember best?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyConversations",
+        "#ParentingTips"
+      ],
+      "id": "A270103b",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "interactive",
+      "formatName": "challengeReel",
+      "hook": "Try this at dinner tonight.",
+      "title": "Grown-ups go first",
+      "cover": 1,
+      "bankIds": [
+        "ch-05"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "dice",
+          "accent": "sky",
+          "overline": "Grown-ups go first",
+          "text": "Try this at dinner tonight.",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "title": "Grown-ups go first",
+          "numbered": true,
+          "lines": [
+            "Tonight the grown-ups answer first.",
+            "The kids may ask one follow-up question.",
+            "No dodging allowed."
+          ],
+          "duration": 5.5
+        },
+        {
+          "type": "hook",
+          "text": "What did the kids ask you?",
+          "doodle": "StarScatter",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save it for dinner.",
+          "duration": 3
+        }
+      ],
+      "caption": "Try this at dinner tonight.\n\nGrown-ups go first.\n\n1. Tonight the grown-ups answer first.\n2. The kids may ask one follow-up question.\n3. No dodging allowed.\n\nWhat did the kids ask you?\n\nTell us below how it went at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyGames",
+        "#DinnerTableTalk",
+        "#FamilyFun"
+      ],
+      "id": "A270104b",
+      "status": "auto-concept",
+      "audio": "Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op \"upbeat happy instrumental\" of \"game show light\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "keepTalking",
+      "hook": "Did your child just say “fine”? Try this.",
+      "title": "Keep talking a little longer",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Did your child just say “fine”? Try this.",
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-funny",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-funny",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-funny",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "What's the funniest thing that ever happened to you?\n\nThat is where it starts. Then keep going:\n\n\"Can you act it out?\"\n\"Who laughed the loudest?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "id": "A270106b",
+      "status": "auto-concept",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "humor",
+      "formatName": "momentReel",
+      "hook": "Signs it was a good dinner:",
+      "title": "Signs it was a good dinner",
+      "cover": 1,
+      "bankIds": [
+        "mo-13"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "family",
+          "accent": "ochre",
+          "text": "Signs it was a good dinner:",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "overline": "Family life",
+          "title": "Signs it was a good dinner:",
+          "lines": [
+            "Nobody checked the time.",
+            "Someone laughed with their mouth full.",
+            "The talking lasted longer than the food."
+          ],
+          "punch": "Someone asked for one more question.",
+          "duration": 6.5
+        },
+        {
+          "type": "hook",
+          "text": "Tell us we are not the only ones.",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to someone at your table.",
+          "duration": 3
+        }
+      ],
+      "caption": "Signs it was a good dinner:\n\nNobody checked the time.\nSomeone laughed with their mouth full.\nThe talking lasted longer than the food.\nSomeone asked for one more question.\n\nTell us below which one happens at your table.\n\nSend this to someone who gets it.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#MomLife",
+        "#DadLife",
+        "#FamilyDinner"
+      ],
+      "id": "A270108b",
+      "status": "auto-concept",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions. Pick one tonight.",
+      "title": "Three questions: The world",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "The world",
+          "text": "Three questions. Pick one tonight.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-visit-country",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-one-rule",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-nature-wonder",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the world set.\n\nWhich country would you like to visit, and why?\n\nIf you could make one rule for the whole world, what would it be?\n\nWhat do you find most beautiful in nature?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "id": "A270110b",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "interactive",
+      "formatName": "challengeReel",
+      "hook": "A small game for tonight’s table.",
+      "title": "No “fine”, no “good”",
+      "cover": 1,
+      "bankIds": [
+        "ch-01"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "dice",
+          "accent": "sky",
+          "overline": "No “fine”, no “good”",
+          "text": "A small game for tonight’s table.",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "title": "No “fine”, no “good”",
+          "numbered": true,
+          "lines": [
+            "Ask everyone: how was your day?",
+            "Nobody may answer “fine” or “good”.",
+            "Use a word nobody expects."
+          ],
+          "duration": 5.5
+        },
+        {
+          "type": "hook",
+          "text": "Who found the best word?",
+          "doodle": "StarScatter",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save it for dinner.",
+          "duration": 3
+        }
+      ],
+      "caption": "A small game for tonight’s table.\n\nNo “fine”, no “good”.\n\n1. Ask everyone: how was your day?\n2. Nobody may answer “fine” or “good”.\n3. Use a word nobody expects.\n\nWho found the best word?\n\nTell us below how it went at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyGames",
+        "#DinnerTableTalk",
+        "#FamilyFun"
+      ],
+      "id": "A270111b",
+      "status": "auto-concept",
+      "audio": "Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op \"upbeat happy instrumental\" of \"game show light\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "keepTalking",
+      "hook": "One question is the start, not the end.",
+      "title": "Keep talking a little longer",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "One question is the start, not the end.",
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-dream-trip",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-dream-trip",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-dream-trip",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "If you could travel anywhere tomorrow, where would you go?\n\nThat is where it starts. Then keep going:\n\n\"What would you pack first?\"\n\"What would you like to see or taste there?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "id": "A270113b",
+      "status": "auto-concept",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "humor",
+      "formatName": "momentReel",
+      "hook": "Every family has one:",
+      "title": "Every family has one",
+      "cover": 1,
+      "bankIds": [
+        "mo-08"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "family",
+          "accent": "ochre",
+          "text": "Every family has one:",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "overline": "Family life",
+          "title": "Every family has one:",
+          "lines": [
+            "The one who answers first.",
+            "The one who needs to think.",
+            "The one who changes the question."
+          ],
+          "punch": "Make room for all of them.",
+          "duration": 6.5
+        },
+        {
+          "type": "hook",
+          "text": "Tell us we are not the only ones.",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to someone at your table.",
+          "duration": 3
+        }
+      ],
+      "caption": "Every family has one:\n\nThe one who answers first.\nThe one who needs to think.\nThe one who changes the question.\nMake room for all of them.\n\nTell us below which one happens at your table.\n\nSend this to someone who gets it.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingLife",
+        "#FamilyFun",
+        "#FamilyDinner"
+      ],
+      "id": "A270115b",
+      "status": "auto-concept",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    }
+  ]
+}

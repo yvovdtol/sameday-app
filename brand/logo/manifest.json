@@ -1,0 +1,453 @@
+{
+  "$comment": "Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).",
+  "clearSpacePerMarkWidth": 0.18243243243243243,
+  "pngCommand": "npm run brand:png",
+  "variants": [
+    {
+      "name": "sameday-full-on-light",
+      "svg": "brand/logo/svg/sameday-full-on-light.svg",
+      "use": "Volledig logo met merknaam en slogan · Kleur, transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-on-light.png",
+          "width": 3000,
+          "height": 2896
+        }
+      ],
+      "svgHash": "ce9497f0fa1c5ccd"
+    },
+    {
+      "name": "sameday-full-on-light-bg",
+      "svg": "brand/logo/svg/sameday-full-on-light-bg.svg",
+      "use": "Volledig logo met merknaam en slogan · Kleur op crème achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-on-light-bg.png",
+          "width": 3000,
+          "height": 2916
+        }
+      ],
+      "svgHash": "2b20644bc0e554f3"
+    },
+    {
+      "name": "sameday-full-on-dark",
+      "svg": "brand/logo/svg/sameday-full-on-dark.svg",
+      "use": "Volledig logo met merknaam en slogan · Kleur, transparant, voor donkere achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-on-dark.png",
+          "width": 3000,
+          "height": 2896
+        }
+      ],
+      "svgHash": "ab2f34b215021ae8"
+    },
+    {
+      "name": "sameday-full-on-dark-bg",
+      "svg": "brand/logo/svg/sameday-full-on-dark-bg.svg",
+      "use": "Volledig logo met merknaam en slogan · Kleur op donkere achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-on-dark-bg.png",
+          "width": 3000,
+          "height": 2916
+        }
+      ],
+      "svgHash": "34a2af40df522179"
+    },
+    {
+      "name": "sameday-full-mono-dark",
+      "svg": "brand/logo/svg/sameday-full-mono-dark.svg",
+      "use": "Volledig logo met merknaam en slogan · Eén kleur (#2C2622), transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-mono-dark.png",
+          "width": 3000,
+          "height": 2896
+        }
+      ],
+      "svgHash": "6142fe4693ad0d63"
+    },
+    {
+      "name": "sameday-full-mono-light",
+      "svg": "brand/logo/svg/sameday-full-mono-light.svg",
+      "use": "Volledig logo met merknaam en slogan · Eén kleur (#FFFBF5), transparant, voor donkere achtergronden en foto's",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-full-mono-light.png",
+          "width": 3000,
+          "height": 2896
+        }
+      ],
+      "svgHash": "67fac67d481ed091"
+    },
+    {
+      "name": "sameday-name-on-light",
+      "svg": "brand/logo/svg/sameday-name-on-light.svg",
+      "use": "Logo met merknaam, zonder slogan · Kleur, transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-on-light.png",
+          "width": 3000,
+          "height": 2633
+        }
+      ],
+      "svgHash": "6b38413ea24dabd0"
+    },
+    {
+      "name": "sameday-name-on-light-bg",
+      "svg": "brand/logo/svg/sameday-name-on-light-bg.svg",
+      "use": "Logo met merknaam, zonder slogan · Kleur op crème achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-on-light-bg.png",
+          "width": 3000,
+          "height": 2703
+        }
+      ],
+      "svgHash": "eada211fb5b96769"
+    },
+    {
+      "name": "sameday-name-on-dark",
+      "svg": "brand/logo/svg/sameday-name-on-dark.svg",
+      "use": "Logo met merknaam, zonder slogan · Kleur, transparant, voor donkere achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-on-dark.png",
+          "width": 3000,
+          "height": 2633
+        }
+      ],
+      "svgHash": "28bd498a57a83129"
+    },
+    {
+      "name": "sameday-name-on-dark-bg",
+      "svg": "brand/logo/svg/sameday-name-on-dark-bg.svg",
+      "use": "Logo met merknaam, zonder slogan · Kleur op donkere achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-on-dark-bg.png",
+          "width": 3000,
+          "height": 2703
+        }
+      ],
+      "svgHash": "70f5757f4ff4d199"
+    },
+    {
+      "name": "sameday-name-mono-dark",
+      "svg": "brand/logo/svg/sameday-name-mono-dark.svg",
+      "use": "Logo met merknaam, zonder slogan · Eén kleur (#2C2622), transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-mono-dark.png",
+          "width": 3000,
+          "height": 2633
+        }
+      ],
+      "svgHash": "b196f828c5153590"
+    },
+    {
+      "name": "sameday-name-mono-light",
+      "svg": "brand/logo/svg/sameday-name-mono-light.svg",
+      "use": "Logo met merknaam, zonder slogan · Eén kleur (#FFFBF5), transparant, voor donkere achtergronden en foto's",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-name-mono-light.png",
+          "width": 3000,
+          "height": 2633
+        }
+      ],
+      "svgHash": "3990525e196f9cce"
+    },
+    {
+      "name": "sameday-horizontal-on-light",
+      "svg": "brand/logo/svg/sameday-horizontal-on-light.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Kleur, transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-on-light.png",
+          "width": 3000,
+          "height": 782
+        }
+      ],
+      "svgHash": "6f780075213a2707"
+    },
+    {
+      "name": "sameday-horizontal-on-light-bg",
+      "svg": "brand/logo/svg/sameday-horizontal-on-light-bg.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Kleur op crème achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-on-light-bg.png",
+          "width": 3000,
+          "height": 974
+        }
+      ],
+      "svgHash": "4858d294b9c30a10"
+    },
+    {
+      "name": "sameday-horizontal-on-dark",
+      "svg": "brand/logo/svg/sameday-horizontal-on-dark.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Kleur, transparant, voor donkere achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-on-dark.png",
+          "width": 3000,
+          "height": 782
+        }
+      ],
+      "svgHash": "6101cdf77849b147"
+    },
+    {
+      "name": "sameday-horizontal-on-dark-bg",
+      "svg": "brand/logo/svg/sameday-horizontal-on-dark-bg.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Kleur op donkere achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-on-dark-bg.png",
+          "width": 3000,
+          "height": 974
+        }
+      ],
+      "svgHash": "51efe0b0081cb283"
+    },
+    {
+      "name": "sameday-horizontal-mono-dark",
+      "svg": "brand/logo/svg/sameday-horizontal-mono-dark.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Eén kleur (#2C2622), transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-mono-dark.png",
+          "width": 3000,
+          "height": 782
+        }
+      ],
+      "svgHash": "ab0164aaa7166330"
+    },
+    {
+      "name": "sameday-horizontal-mono-light",
+      "svg": "brand/logo/svg/sameday-horizontal-mono-light.svg",
+      "use": "Beeldmerk naast de merknaam, voor smalle plekken · Eén kleur (#FFFBF5), transparant, voor donkere achtergronden en foto's",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-horizontal-mono-light.png",
+          "width": 3000,
+          "height": 782
+        }
+      ],
+      "svgHash": "a5ccb83dad7f30c1"
+    },
+    {
+      "name": "sameday-mark-on-light",
+      "svg": "brand/logo/svg/sameday-mark-on-light.svg",
+      "use": "Los beeldmerk · Kleur, transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-on-light.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "9653895712a06585"
+    },
+    {
+      "name": "sameday-mark-on-light-bg",
+      "svg": "brand/logo/svg/sameday-mark-on-light-bg.svg",
+      "use": "Los beeldmerk · Kleur op crème achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-on-light-bg.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "d3bfe778c08213d1"
+    },
+    {
+      "name": "sameday-mark-on-dark",
+      "svg": "brand/logo/svg/sameday-mark-on-dark.svg",
+      "use": "Los beeldmerk · Kleur, transparant, voor donkere achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-on-dark.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "1a1d4b79333a1ef5"
+    },
+    {
+      "name": "sameday-mark-on-dark-bg",
+      "svg": "brand/logo/svg/sameday-mark-on-dark-bg.svg",
+      "use": "Los beeldmerk · Kleur op donkere achtergrond",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-on-dark-bg.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "edfd52420ad72d76"
+    },
+    {
+      "name": "sameday-mark-mono-dark",
+      "svg": "brand/logo/svg/sameday-mark-mono-dark.svg",
+      "use": "Los beeldmerk · Eén kleur (#2C2622), transparant, voor lichte achtergronden",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-mono-dark.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "dbd387fc4013d548"
+    },
+    {
+      "name": "sameday-mark-mono-light",
+      "svg": "brand/logo/svg/sameday-mark-mono-light.svg",
+      "use": "Los beeldmerk · Eén kleur (#FFFBF5), transparant, voor donkere achtergronden en foto's",
+      "png": [
+        {
+          "file": "brand/logo/png/sameday-mark-mono-light.png",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "svgHash": "a28af7216da8345b"
+    },
+    {
+      "name": "app-icon-ios",
+      "svg": "brand/logo/svg/app-icon-ios.svg",
+      "use": "App-icoon iOS (1024×1024, zonder transparantie; iOS rondt de hoeken zelf af)",
+      "png": [
+        {
+          "file": "assets/icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "file": "brand/logo/png/app-icon-ios.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "svgHash": "6364349ce93bc9e4"
+    },
+    {
+      "name": "app-icon-android-foreground",
+      "svg": "brand/logo/svg/app-icon-android-foreground.svg",
+      "use": "Android adaptive icon, voorgrond (binnen de veilige zone van 66%)",
+      "png": [
+        {
+          "file": "assets/android-icon-foreground.png",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "file": "brand/logo/png/app-icon-android-foreground.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "svgHash": "9f26406715fe9916"
+    },
+    {
+      "name": "app-icon-android-background",
+      "svg": "brand/logo/svg/app-icon-android-background.svg",
+      "use": "Android adaptive icon, achtergrond (crème)",
+      "png": [
+        {
+          "file": "assets/android-icon-background.png",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "file": "brand/logo/png/app-icon-android-background.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "svgHash": "e419044d31d3ebe5"
+    },
+    {
+      "name": "app-icon-android-monochrome",
+      "svg": "brand/logo/svg/app-icon-android-monochrome.svg",
+      "use": "Android 13+ thema-icoon (één kleur)",
+      "png": [
+        {
+          "file": "assets/android-icon-monochrome.png",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "file": "brand/logo/png/app-icon-android-monochrome.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "svgHash": "e3ce02665e0c1cbe"
+    },
+    {
+      "name": "splash-icon",
+      "svg": "brand/logo/svg/splash-icon.svg",
+      "use": "Opstartscherm (op crème #F6EFE4)",
+      "png": [
+        {
+          "file": "assets/splash-icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "file": "brand/logo/png/splash-icon.png",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "svgHash": "13d49f51513cd752"
+    },
+    {
+      "name": "favicon",
+      "svg": "brand/logo/svg/favicon.svg",
+      "use": "Favicon voor de webversie",
+      "png": [
+        {
+          "file": "assets/favicon.png",
+          "width": 48,
+          "height": 48
+        },
+        {
+          "file": "brand/logo/png/favicon-192.png",
+          "width": 192,
+          "height": 192
+        }
+      ],
+      "svgHash": "f68f20f2d9362603"
+    },
+    {
+      "name": "instagram-profile-light",
+      "svg": "brand/logo/svg/instagram-profile-light.svg",
+      "use": "Instagram-profielfoto (1080×1080; Instagram snijdt rond bij)",
+      "png": [
+        {
+          "file": "brand/logo/png/instagram-profile-light.png",
+          "width": 1080,
+          "height": 1080
+        }
+      ],
+      "svgHash": "7ef82ce8e17ca7ea"
+    },
+    {
+      "name": "instagram-profile-dark",
+      "svg": "brand/logo/svg/instagram-profile-dark.svg",
+      "use": "Instagram-profielfoto, donkere variant",
+      "png": [
+        {
+          "file": "brand/logo/png/instagram-profile-dark.png",
+          "width": 1080,
+          "height": 1080
+        }
+      ],
+      "svgHash": "25c067784e62e710"
+    }
+  ]
+}

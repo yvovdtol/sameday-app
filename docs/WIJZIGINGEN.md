@@ -1,0 +1,142 @@
+# Wijzigingen in huisstijl en functies
+
+> Gedeeld logboek, nieuwste bovenaan.
+> - De app-sessie voegt hier een regel toe bij elke wijziging aan de huisstijl of aan functies.
+> - De Social Media Manager leest dit na elke `sync-brand.sh`.
+>
+> Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
+
+## 2026-12-10 – Eerste Android-testversies
+- **Wat:**
+  - Een installeerbare Android-app (APK) voor de eigenaar, met het testprofiel voor de cloudtest.
+  - Een aparte bètaversie voor een paar testgezinnen: zonder testprofiel, account of cloud. Alle gegevens blijven op de telefoon van het gezin.
+  - Nog geen iPhone-versie en niets in de Play Store of App Store.
+- **Gevolg voor social media:** geen. De app is niet gepubliceerd; gebruik geen downloadlinks en roep niet op tot testen.
+
+## 2026-12-10 – Roadmap: één telefoon per gezin in de bèta
+- **Wat:** in de bèta gebruikt een gezin één account op één telefoon; de cloud is back-up en herstel. "Twee telefoons per gezin" staat op de roadmap voor na de bèta.
+- **Gevolg voor social media:** geen. Noem geen accounts, cloud of meerdere telefoons: dat is nog niet beschikbaar.
+
+## 2026-12-10 – Testprofiel voor de cloudtest
+- **Wat:**
+  - Testbuilds hebben een schakelaar *Testprofiel met fictieve gegevens*: een apart profiel, bijvoorbeeld met het voorbeeldgezin. Het eigen gezin blijft onaangeraakt.
+  - Account en cloud zijn alleen in het testprofiel te gebruiken; vóór een cloudkopie bevestigt de ouder dat het om fictieve gegevens gaat.
+  - Aanleiding: bij een test kwam een echt gezin in de testdatabase. Dat is direct verwijderd en gecontroleerd (0 rijen over).
+- **Gevolg voor social media:**
+  - Geen. Testfunctie, niet beschikbaar voor gebruikers.
+
+## 2026-12-10 – Account en cloudkopie (alleen in testbuilds)
+- **Wat:**
+  - Nieuw scherm *Instellingen → Account en cloud (test)*: inloggen met een e-mailcode, een kopie in de cloud zetten, herstellen op een nieuwe telefoon, uitloggen en het account verwijderen.
+  - Alleen zichtbaar in testbuilds die met het staging-project zijn verbonden. In gewone builds verandert niets.
+  - De telefoon blijft de hoofdopslag; zonder verbinding wacht de cloudkopie tot er weer verbinding is.
+- **Gevolg voor social media:**
+  - Geen. Accounts en cloudopslag zijn **niet beschikbaar** voor gebruikers en mogen niet worden genoemd.
+
+## 2026-12-10 – Database-staging ingericht en getest
+- **Wat:**
+  - Een apart Supabase-project "SameDay staging" (EU) bevat nu alle tabellen en beveiligingsregels, alleen voor fictieve testgegevens.
+  - De scheiding tussen gezinnen is daar met fictieve accounts getest: 32 van 32 controles geslaagd.
+  - De app gebruikt de cloud nog niet; alles staat nog alleen op het toestel.
+- **Gevolg voor social media:**
+  - Geen. Cloudopslag, synchronisatie en inloggen zijn **nog niet beschikbaar**.
+- **Aanvulling:** op staging is inloggen met een e-mailcode ingesteld en met een testaccount gecontroleerd. In de app zit dit nog niet.
+
+## 2026-12-09 – Versleutelde opslag op het toestel en databasetests
+- **Wat:**
+  - Op iOS en Android worden de gezinsgegevens op het toestel versleuteld opgeslagen, met een sleutel in de Keychain/Keystore. Bestaande gegevens worden bij de volgende opslag automatisch omgezet.
+  - Android maakt geen app-back-up meer van de gegevens (die zou zonder sleutel onleesbaar zijn). Vereist een nieuwe build.
+  - `npm run test:db` test alle databasemigraties en de scheiding tussen gezinnen op een lokale testdatabase met fictieve accounts.
+  - Niets verandert aan het uiterlijk of de schermen.
+- **Gevolg voor social media:**
+  - Geen. Noem de versleuteling **nog niet** in content: ze is nog niet op echte toestellen gecontroleerd (zie `docs/APP-FUNCTIONALITEITEN.md`).
+
+## 2026-12-09 – Merkstrategie bijgewerkt: alleen het familietafel-logo
+- **Wat:**
+  - `docs/MERKSTRATEGIE.md` beschrijft nu het familietafel-logo als enige merkbeeld, op verzoek van de eigenaar.
+  - De oude tafelscène (`TableScene`) is vervallen. Ze stond al niet meer in de app of in `brand/doodles/`.
+  - Er zijn 8 doodles in de Brand Kit.
+- **Gevolg voor social media (actie):**
+  - Draai `bash social-media/sync-brand.sh` en lees dit logboek.
+  - Vervang in alle sjablonen en concepten de tafelscène door het logo uit `brand/logo/`. Kies de variant volgens `brand/README.md` → Logo.
+  - Controleer `brand/overview.html` voor het actuele overzicht.
+
+## 2026-12-09 – Privacy en voorbereiding op de bèta
+- **Wat:**
+  - "Help de vragen verbeteren" (anonieme duimpjes-totalen) staat nu standaard uit. Bestaande installaties zijn eenmalig teruggezet; er werd nog nooit iets verstuurd.
+  - Engels is de standaardtaal; de toesteltaal wordt voorgesteld.
+  - Databasemigratie `0006` (concept): strengere scheiding tussen gezinnen en een functie om een account te verwijderen.
+  - Nieuw: `docs/PRIVACY-EN-JURIDISCH.md` (privacy- en juridische eisen per markt) en de bèta-voorbereiding in `docs/TESTPLAN.md`.
+  - Bijzondere momenten (feestdagthema's, verjaardagsfelicitatie, Nieuwjaar en voornemens, kwartaal- en jaarterugblik) staan gepland voor versie 1.1/1.2 in `docs/ROADMAP.md`.
+- **Gevolg voor social media:**
+  - Bijzondere momenten en feestdagthema's zijn **nog niet beschikbaar**.
+  - Maak geen privacyclaims buiten wat in `docs/PRIVACY-EN-JURIDISCH.md` als ✅ staat. Ook "veilig in de cloud" of "versleuteld" mag niet: er is nog geen cloud en de lokale opslag is niet versleuteld.
+
+## 2026-12-09 – Oude tafelillustratie vervangen door het logo
+- **Wat:**
+  - De oude tafelillustratie (`TableScene`: een ovale tafel met vijf stoelen) stond nog onder Herinneringen, Mijn gezin, de onboarding, het jaaroverzicht en op de deelkaart. Overal staat nu het officiële beeldmerk.
+  - `TableScene` is uit de app en uit de Brand Kit verwijderd (`brand/doodles/TableScene.svg` bestaat niet meer).
+  - De onderkant van de deelkaart toont nu de slogan en `HeartTrail`; het logo staat al bovenaan.
+  - Rustiger wisselen tussen gezinsleden: het antwoordveld blijft staan en alleen de naam vervaagt (480 ms in plaats van 380 ms).
+  - Tijden volgen nu taal en land (bijvoorbeeld 6:00 PM in de VS, 18:00 in Nederland).
+- **Gevolg voor social media:**
+  - Gebruik `TableScene` niet meer en vervang die in bestaande ontwerpen door het logo uit `brand/logo/`.
+  - `docs/MERKSTRATEGIE.md` noemt de tafelscène nog als merkillustratie. Dat document past de app-sessie alleen op verzoek van de eigenaar aan; volg tot die tijd `brand/README.md`.
+
+## 2026-12-09 – Fase 3: Techniek (instellingen, bijzondere dagen, gegevens)
+- **Wat:**
+  - 31 nieuwe pictogrammen (onder meer eten, extra dieren, speelgoed, koffer, ringen, kalender met hart, download, meldingen uit) en hertekende duim omhoog en omlaag. Alles staat in `brand/icons/`.
+  - 23 nieuwe persoonlijke tekens, waaronder een nieuwe groep "Eten" (73 in totaal).
+  - Bijzondere dagen: verjaardagen (alleen dag en maand), vakanties, jubilea en eigen dagen, elk met een passende vraag.
+  - Herinneringsmeldingen op vraagdagen: standaard uit, zonder namen of antwoorden, volledig uit te zetten.
+  - Instellingen met inklapbare secties; gearchiveerde gezinsleden terugzetten; jaarlijkse leeftijdscheck.
+  - Exporteren (bestand of tekst) en "Alle gegevens verwijderen" met een apart bevestigingsscherm.
+  - Conceptteksten voor privacyverklaring en voorwaarden, gemarkeerd als niet juridisch gecontroleerd.
+  - Kopjes in hoofdletters volgen nu de taal (Turks: "TARİH" in plaats van "TARIH").
+  - Testplan voor publicatie: `docs/TESTPLAN.md`.
+- **Gevolg voor social media:**
+  - De nieuwe pictogrammen mogen gebruikt worden.
+  - Bijzondere dagen, export en de inklapbare instellingen mogen genoemd worden.
+  - Herinneringsmeldingen staan als 🟡: noem ze niet als beschikbaar.
+  - Account, cloud en synchronisatie bestaan nog niet.
+  - Maak geen privacyclaims op basis van de conceptteksten.
+
+## 2026-12-09 – Fase 2: Herinneringen
+- **Wat:**
+  - "Een beetje ouder.": na een terugkerende vraag verschijnen de antwoorden van toen rustig één voor één naast die van nu. Daarvoor blijven ze verborgen.
+  - Keuze in Instellingen: een vraag komt terug na een halfjaar of na een jaar.
+  - Herinneringen: zoeken, filters (gezinslid, soort, categorie, jaar en maand, favorieten), een hartje voor favorieten, antwoorden aanpassen en aanvullen, en een vergeten avond toevoegen.
+  - "Jullie jaar in woorden": een jaaroverzicht onder Mijn gezin.
+- **Gevolg voor social media:** deze functies staan nu als ✅ in `docs/APP-FUNCTIONALITEITEN.md` en mogen genoemd worden. Gebruik nooit echte of voorbeeldantwoorden in content.
+
+## 2026-12-09 – Nieuw logo
+- **Wat:**
+  - Het goedgekeurde logo is uitgewerkt: vier gezinsleden rond een tafel met een hart, het woordmerk "SameDay" met een terracotta stip, en de slogan.
+  - Varianten in `brand/logo/svg/` en `brand/logo/png/`: volledig, met naam, horizontaal en los beeldmerk. Elk in kleur (licht en donker, transparant en met achtergrond) en in één kleur.
+  - Ook: app-iconen voor iOS en Android, opstartscherm, favicon en Instagram-profielfoto.
+  - Nieuwe logokleuren (`logoColors` in `tokens.json` → `logo`). De overige huiskleuren blijven gelijk.
+  - In de app: welkomstscherm, deelkaart en onder aan Instellingen.
+  - Het oude beeldmerk (`brand/logo/sameday-mark.svg`) en de PNG-kopieën in `brand/logo/` zijn vervangen.
+- **Gevolg voor social media:** gebruik alleen nog het nieuwe logo. De regels staan in `brand/README.md` → Logo. Voor de profielfoto: `brand/logo/png/instagram-profile-light.png`.
+
+## 2026-12-09 – Brand Kit en samenwerking opgezet
+- **Wat:**
+  - Centrale Brand Kit in `brand/`, gegenereerd uit de app: tokens, typografie, 181 pictogrammen, 9 doodles, logo en app-iconen.
+  - Vragenbibliotheek in `docs/content/questions.json` (101 vragen, 8 talen).
+  - Gedeelde documentatie, plus `CLAUDE.md` met de werkafspraken.
+- **Gevolg voor social media:** dit is het startpunt. Gebruik uitsluitend deze bestanden.
+
+## 2026-12-09 – Vragen delen en duimpjes
+- **Wat:**
+  - Een vraag delen als tekst of als 9:16-deelkaart in de huisstijl (logo, vraag, slogan, uitnodiging).
+  - Optionele duimpjes op vragen.
+  - Pictogrammen `thumbUp` en `thumbDown` toegevoegd.
+- **Gevolg voor social media:** de deelkaart is de visuele basis voor Stories en posts (zie `brand/README.md`). Er is nog geen downloadlink.
+
+## 2026-12-09 – Fase 1: gebruikservaring
+- **Wat:**
+  - Tabblad "Mijn gezin" met gedeelde momenten en mijlpalen.
+  - "Praat nog even verder" bij elke vraag.
+  - 40 nieuwe vragen in de nieuwe categorieën Humor, Dilemma's, Favorieten, Elkaar leren kennen, De wereld, Stellingen en Bijzondere dagen.
+  - Een iets donkerder grijs voor tekst (`inkMuted #74695F`, `inkFaint #9A8E82`).
+- **Gevolg voor social media:** er zijn meer vraagcategorieën om uit te putten. Gebruik de nieuwe grijswaarden.

@@ -1,0 +1,11 @@
+{
+  "stopped": true,
+  "log": [
+    {
+      "at": "2026-12-10T10:57:57.299Z",
+      "by": "eigenaar",
+      "action": "stop",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "SameDay",
+    "slug": "sameday",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.sameday.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F6EFE4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.sameday.mobile",
+      "allowBackup": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F6EFE4",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#5D6A4C",
+          "defaultChannel": "reminders"
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "scheme": "sameday",
+    "description": "Same table. Same question. A little older.",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "owner": "samedayapp",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/49adea5d-ef53-46d0-891d-e0cfc229fa3d"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "49adea5d-ef53-46d0-891d-e0cfc229fa3d"
+      }
+    }
+  }
+}

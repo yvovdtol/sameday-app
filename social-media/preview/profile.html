@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SameDay – Instagram profile preview</title>
+<style>:root {
+  --sd-color-background: #F6EFE4;
+  --sd-color-backgroundDeep: #EFE5D6;
+  --sd-color-surface: #FFFBF5;
+  --sd-color-surfaceMuted: #FAF4EB;
+  --sd-color-line: #E7DCCC;
+  --sd-color-lineStrong: #D8CAB6;
+  --sd-color-ink: #2C2622;
+  --sd-color-inkSoft: #5B514A;
+  --sd-color-inkMuted: #74695F;
+  --sd-color-inkFaint: #9A8E82;
+  --sd-color-onAccent: #FFFBF5;
+  --sd-color-terracotta: #C47A5A;
+  --sd-color-terracottaSoft: #F1DDD2;
+  --sd-color-sage: #7F9A7A;
+  --sd-color-sageSoft: #DFE8DA;
+  --sd-color-ochre: #D4A24C;
+  --sd-color-ochreSoft: #F5E6C6;
+  --sd-color-sky: #7D9AB2;
+  --sd-color-skySoft: #DCE6EE;
+  --sd-color-rose: #D49A93;
+  --sd-color-roseSoft: #F4E0DC;
+  --sd-color-plum: #8E7393;
+  --sd-color-plumSoft: #E8DEEA;
+  --sd-color-danger: #B5584A;
+  --sd-color-overlay: rgba(44, 38, 34, 0.35);
+  --sd-spot-terracotta: #d59e85;
+  --sd-spot-ochre: #e1bd7f;
+  --sd-spot-sage: #a5b79f;
+  --sd-spot-sky: #a9bbc9;
+  --sd-spot-rose: #ddada7;
+  --sd-spot-plum: #b4a1b4;
+  --sd-space-xxs: 4px;
+  --sd-space-xs: 8px;
+  --sd-space-sm: 12px;
+  --sd-space-md: 16px;
+  --sd-space-lg: 20px;
+  --sd-space-xl: 24px;
+  --sd-space-xxl: 32px;
+  --sd-space-xxxl: 48px;
+  --sd-radius-sm: 10px;
+  --sd-radius-md: 16px;
+  --sd-radius-lg: 22px;
+  --sd-radius-xl: 28px;
+  --sd-radius-pill: 999px;
+  --sd-font-display: 'Fraunces', Georgia, serif;
+  --sd-font-body: 'Inter', system-ui, sans-serif;
+}
+@font-face { font-family: 'Fraunces'; font-weight: 500; font-style: normal; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/fraunces/500Medium/Fraunces_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Fraunces'; font-weight: 400; font-style: italic; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/fraunces/400Regular_Italic/Fraunces_400Regular_Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Fraunces'; font-weight: 600; font-style: normal; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; src: url('file:///home/user/sameday-app/node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf') format('truetype'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--sd-color-backgroundDeep); font-family: var(--sd-font-body); color: var(--sd-color-ink); display: flex; justify-content: center; }
+.phone { width: 430px; background: var(--sd-color-surface); min-height: 100vh; }
+.note { background: var(--sd-color-ochreSoft); color: var(--sd-color-inkSoft); font-size: 11.5px; line-height: 16px; padding: 8px 16px; text-align: center; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; }
+.handle { font-weight: 600; font-size: 19px; letter-spacing: -0.2px; }
+.head { display: flex; align-items: center; gap: 22px; padding: 10px 16px 4px; }
+.avatar { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--sd-color-background);
+  flex: none; }
+.avatar img { width: 100%; height: 100%; display: block; }
+.stats { display: flex; flex: 1; justify-content: space-around; text-align: center; }
+.stats b { display: block; font-weight: 600; font-size: 17px; }
+.stats span { font-size: 13px; color: var(--sd-color-inkSoft); }
+.bio { padding: 10px 16px 0; font-size: 14px; line-height: 19px; }
+.bio .name { font-weight: 600; }
+.bio .cat { color: var(--sd-color-inkMuted); }
+.bio .slogan { font-family: var(--sd-font-display); font-style: italic; }
+.buttons { display: flex; gap: 6px; padding: 14px 16px 4px; }
+.btn { flex: 1; text-align: center; font-weight: 600; font-size: 14px; padding: 8px 0; border-radius: 9px; background: var(--sd-color-surfaceMuted); box-shadow: inset 0 0 0 1px var(--sd-color-line); }
+.btn.primary { background: var(--sd-color-terracotta); color: var(--sd-color-onAccent); box-shadow: none; }
+.hl { display: flex; gap: 16px; padding: 14px 16px 10px; overflow: hidden; }
+.hl figure { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; }
+.hl .ring { width: 64px; height: 64px; border-radius: 50%; background: var(--sd-color-background); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--sd-color-lineStrong); }
+.hl figcaption { font-size: 12px; white-space: nowrap; }
+.tabs { display: flex; border-top: 1px solid var(--sd-color-line); margin-top: 6px; }
+.tabs span { flex: 1; text-align: center; padding: 10px 0; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sd-color-inkMuted); }
+.tabs span.on { color: var(--sd-color-ink); box-shadow: inset 0 -1.5px 0 var(--sd-color-ink); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--sd-color-background); }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile figcaption { position: absolute; left: 4px; bottom: 4px; font-size: 9.5px; padding: 1px 5px; border-radius: 6px; background: var(--sd-color-surface); color: var(--sd-color-inkMuted); opacity: 0.92; }
+.badge { position: absolute; top: 6px; right: 6px; }
+.badge.multi { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--sd-color-ink), 3px -3px 0 -1px var(--sd-color-surface), 3px -3px 0 0.5px var(--sd-color-ink); }
+.badge.play { width: 22px; height: 22px; border-radius: 50%; background: var(--sd-color-surface); display: flex; align-items: center; justify-content: center; }
+</style></head><body><main class="phone">
+<div class="note">Preview in SameDay style. Not the real Instagram interface. Nothing is published.</div>
+<div class="top"><span class="handle">sameday_app</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></g><path d="M7.4 12C7.4 12.77 6.77 13.4 6 13.4C5.23 13.4 4.6 12.77 4.6 12C4.6 11.23 5.23 10.6 6 10.6C6.77 10.6 7.4 11.23 7.4 12Z" fill="#2C2622"></path><path d="M13.4 12C13.4 12.77 12.77 13.4 12 13.4C11.23 13.4 10.6 12.77 10.6 12C10.6 11.23 11.23 10.6 12 10.6C12.77 10.6 13.4 11.23 13.4 12Z" fill="#2C2622"></path><path d="M19.4 12C19.4 12.77 18.77 13.4 18 13.4C17.23 13.4 16.6 12.77 16.6 12C16.6 11.23 17.23 10.6 18 10.6C18.77 10.6 19.4 11.23 19.4 12Z" fill="#2C2622"></path></svg>
+</div>
+<div class="head"><div class="avatar"><img src="../output/profile/instagram-profile-name-light.png" alt="SameDay profile picture"></div>
+  <div class="stats"><div><b>15</b><span>posts</span></div><div><b>0</b><span>followers</span></div><div><b>0</b><span>following</span></div></div></div>
+<div class="bio"><div class="name">SameDay</div><div class="cat">Family app · in development</div>
+  <div>A question for your dinner table, every day.</div><div>Small conversations. Big memories.</div><div class="slogan">Same table. Same question. A little older.</div></div>
+<div class="buttons"><span class="btn primary">Follow</span><span class="btn">Message</span></div>
+<div class="hl"><figure><span class="ring"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><g transform="translate(0.7 0.8)"><path d="M5 6.5Q5 4.5 7 4.5H17Q19 4.5 19 6.5V13.5Q19 15.5 17 15.5H11L7 19V15.5Q5 15.5 5 13.5Z" fill="#d59e85"></path></g><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5Q5 4.5 7 4.5H17Q19 4.5 19 6.5V13.5Q19 15.5 17 15.5H11L7 19V15.5Q5 15.5 5 13.5Z"></path><path d="M10.2 8.2Q10.2 6.7 12 6.7Q13.8 6.7 13.8 8.2Q13.8 9.4 12 10V11"></path></g><path d="M12.85 13.1C12.85 13.57 12.47 13.95 12 13.95C11.53 13.95 11.15 13.57 11.15 13.1C11.15 12.63 11.53 12.25 12 12.25C12.47 12.25 12.85 12.63 12.85 13.1Z" fill="#2C2622"></path></svg>
+</span><figcaption>Tonight</figcaption></figure><figure><span class="ring"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><g transform="translate(0.7 0.8)"><path d="M16.76 12C16.76 14.49 14.63 16.5 12 16.5C9.42 16.5 7.34 14.49 7.34 12C7.34 9.55 9.42 7.56 12 7.56C14.63 7.56 16.76 9.51 16.76 12Z" fill="#d59e85"></path></g><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.76 12C16.76 14.49 14.63 16.5 12 16.5C9.42 16.5 7.34 14.49 7.34 12C7.34 9.55 9.42 7.56 12 7.56C14.63 7.56 16.76 9.51 16.76 12Z"></path><path d="M13.66 3.8C13.66 4.67 12.91 5.37 12 5.37C11.1 5.37 10.38 4.67 10.38 3.8C10.38 2.95 11.1 2.26 12 2.26C12.91 2.26 13.66 2.93 13.66 3.8Z"></path><path d="M21.45 9.47C21.45 10.33 20.71 11.03 19.8 11.03C18.9 11.03 18.18 10.33 18.18 9.47C18.18 8.61 18.9 7.92 19.8 7.92C20.71 7.92 21.45 8.6 21.45 9.47Z"></path><path d="M18.48 18.63C18.48 19.5 17.73 20.2 16.82 20.2C15.92 20.2 15.2 19.5 15.2 18.63C15.2 17.78 15.92 17.09 16.82 17.09C17.73 17.09 18.48 17.77 18.48 18.63Z"></path><path d="M8.84 18.63C8.84 19.5 8.09 20.2 7.18 20.2C6.28 20.2 5.56 19.5 5.56 18.63C5.56 17.78 6.28 17.09 7.18 17.09C8.09 17.09 8.84 17.77 8.84 18.63Z"></path><path d="M5.86 9.47C5.86 10.33 5.12 11.03 4.2 11.03C3.31 11.03 2.58 10.33 2.58 9.47C2.58 8.61 3.31 7.92 4.2 7.92C5.12 7.92 5.86 8.6 5.86 9.47Z"></path></g></svg>
+</span><figcaption>How it works</figcaption></figure><figure><span class="ring"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><g transform="translate(0.7 0.8)"><path d="M15.2 5H18.3Q20.5 5 20.5 7.2V16.8Q20.5 19 18.3 19H15.2Q13 19 13 16.8V7.2Q13 5 15.2 5Z" fill="#d59e85"></path></g><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.7 5H8.8Q11 5 11 7.2V16.8Q11 19 8.8 19H5.7Q3.5 19 3.5 16.8V7.2Q3.5 5 5.7 5Z"></path><path d="M15.2 5H18.3Q20.5 5 20.5 7.2V16.8Q20.5 19 18.3 19H15.2Q13 19 13 16.8V7.2Q13 5 15.2 5Z"></path><path d="M6 9.5Q7.25 9.59 8.5 9.5"></path><path d="M6 12.5Q7 12.57 8 12.5"></path><path d="M15.5 9.5Q16.75 9.59 18 9.5"></path><path d="M15.5 12.5Q16.5 12.57 17.5 12.5"></path></g></svg>
+</span><figcaption>Would you…</figcaption></figure><figure><span class="ring"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><g transform="translate(0.7 0.8)"><path d="M9.18 7.5C9.18 8.74 8.11 9.75 6.8 9.75C5.51 9.75 4.47 8.74 4.47 7.5C4.47 6.27 5.51 5.28 6.8 5.28C8.11 5.28 9.18 6.26 9.18 7.5Z" fill="#e1bd7f"></path><path d="M19.58 7.5C19.58 8.74 18.51 9.75 17.2 9.75C15.91 9.75 14.87 8.74 14.87 7.5C14.87 6.27 15.91 5.28 17.2 5.28C18.51 5.28 19.58 6.26 19.58 7.5Z" fill="#e1bd7f"></path></g><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.18 7.5C9.18 8.74 8.11 9.75 6.8 9.75C5.51 9.75 4.47 8.74 4.47 7.5C4.47 6.27 5.51 5.28 6.8 5.28C8.11 5.28 9.18 6.26 9.18 7.5Z"></path><path d="M19.58 7.5C19.58 8.74 18.51 9.75 17.2 9.75C15.91 9.75 14.87 8.74 14.87 7.5C14.87 6.27 15.91 5.28 17.2 5.28C18.51 5.28 19.58 6.26 19.58 7.5Z"></path><path d="M18.42 13C18.42 16.35 15.54 19.07 12 19.07C8.53 19.07 5.71 16.35 5.71 13C5.71 9.7 8.53 7.02 12 7.02C15.54 7.02 18.42 9.65 18.42 13Z"></path><path d="M14.68 15.4C14.68 16.48 13.48 17.36 12 17.36C10.55 17.36 9.37 16.48 9.37 15.4C9.37 14.33 10.55 13.46 12 13.46C13.48 13.46 14.68 14.32 14.68 15.4Z"></path></g><path d="M10.75 11.8C10.75 12.32 10.32 12.75 9.8 12.75C9.28 12.75 8.85 12.32 8.85 11.8C8.85 11.28 9.28 10.85 9.8 10.85C10.32 10.85 10.75 11.28 10.75 11.8Z" fill="#2C2622"></path><path d="M15.15 11.8C15.15 12.32 14.72 12.75 14.2 12.75C13.68 12.75 13.25 12.32 13.25 11.8C13.25 11.28 13.68 10.85 14.2 10.85C14.72 10.85 15.15 11.28 15.15 11.8Z" fill="#2C2622"></path><path d="M12.8 14.7C12.8 15.14 12.44 15.5 12 15.5C11.56 15.5 11.2 15.14 11.2 14.7C11.2 14.26 11.56 13.9 12 13.9C12.44 13.9 12.8 14.26 12.8 14.7Z" fill="#2C2622"></path></svg>
+</span><figcaption>Little ones</figcaption></figure><figure><span class="ring"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><g transform="translate(0.7 0.8)"><path d="M8.5 9.5Q6.36 7.97 8.5 6.1Q10.64 7.97 8.5 9.5Z" fill="#e1bd7f"></path><path d="M15.5 7.5Q13.36 5.97 15.5 4.1Q17.64 5.97 15.5 7.5Z" fill="#e1bd7f"></path></g><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18Q12 18.35 21 18"></path><path d="M7.8 10.5H9.2Q10 10.5 10 11.3V17.2Q10 18 9.2 18H7.8Q7 18 7 17.2V11.3Q7 10.5 7.8 10.5Z"></path><path d="M14.8 8.5H16.2Q17 8.5 17 9.3V17.2Q17 18 16.2 18H14.8Q14 18 14 17.2V9.3Q14 8.5 14.8 8.5Z"></path><path d="M8.5 9.5Q6.36 7.97 8.5 6.1Q10.64 7.97 8.5 9.5Z"></path><path d="M15.5 7.5Q13.36 5.97 15.5 4.1Q17.64 5.97 15.5 7.5Z"></path></g></svg>
+</span><figcaption>Moments</figcaption></figure></div>
+<div class="tabs"><span class="on">Posts</span><span>Reels</span><span>Tagged</span></div>
+<section class="grid"><figure class="tile"><img src="../output/posts/P09/01-question.png" alt="P09">
+      
+      <figcaption>P09 · 12-31</figcaption></figure><figure class="tile"><img src="../output/posts/P12/01-manifest.png" alt="P12">
+      
+      <figcaption>P12 · 12-30</figcaption></figure><figure class="tile reel"><img src="../output/reels/R3/frames/02-question.png" alt="R3">
+      <span class="badge play"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12Q11.75 12.35 19 12"></path><path d="M13.5 6.5Q16.41 9.09 19 12Q16.09 14.59 13.5 17.5"></path></g></svg>
+</span>
+      <figcaption>R3 · 12-29</figcaption></figure><figure class="tile"><img src="../output/posts/P11/01-question.png" alt="P11">
+      <span class="badge multi"></span>
+      <figcaption>P11 · 12-28</figcaption></figure><figure class="tile"><img src="../output/posts/P10/01-cover.png" alt="P10">
+      <span class="badge multi"></span>
+      <figcaption>P10 · 12-27</figcaption></figure><figure class="tile"><img src="../output/posts/P08/01-question.png" alt="P08">
+      <span class="badge multi"></span>
+      <figcaption>P08 · 12-26</figcaption></figure><figure class="tile reel"><img src="../output/reels/R1/frames/02-question.png" alt="R1">
+      <span class="badge play"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12Q11.75 12.35 19 12"></path><path d="M13.5 6.5Q16.41 9.09 19 12Q16.09 14.59 13.5 17.5"></path></g></svg>
+</span>
+      <figcaption>R1 · 12-25</figcaption></figure><figure class="tile"><img src="../output/posts/P06/01-slogan.png" alt="P06">
+      
+      <figcaption>P06 · 12-24</figcaption></figure><figure class="tile"><img src="../output/posts/P05/01-statement.png" alt="P05">
+      
+      <figcaption>P05 · 12-23</figcaption></figure><figure class="tile"><img src="../output/posts/P07/01-cover.png" alt="P07">
+      <span class="badge multi"></span>
+      <figcaption>P07 · 12-22</figcaption></figure><figure class="tile"><img src="../output/posts/P03/01-dilemma.png" alt="P03">
+      
+      <figcaption>P03 · 12-21</figcaption></figure><figure class="tile"><img src="../output/posts/P04/01-cover.png" alt="P04">
+      <span class="badge multi"></span>
+      <figcaption>P04 · 12-20</figcaption></figure><figure class="tile"><img src="../output/posts/P02/01-question.png" alt="P02">
+      
+      <figcaption>P02 · 12-19</figcaption></figure><figure class="tile reel"><img src="../output/reels/R2/frames/01-title.png" alt="R2">
+      <span class="badge play"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><g fill="none" stroke="#2C2622" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12Q11.75 12.35 19 12"></path><path d="M13.5 6.5Q16.41 9.09 19 12Q16.09 14.59 13.5 17.5"></path></g></svg>
+</span>
+      <figcaption>R2 · 12-18</figcaption></figure><figure class="tile"><img src="../output/posts/P01/01-cover.png" alt="P01">
+      <span class="badge multi"></span>
+      <figcaption>P01 · 12-17</figcaption></figure></section>
+</main></body></html>
