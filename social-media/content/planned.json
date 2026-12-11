@@ -524,6 +524,36 @@
       "alt": "A checklist card titled Every family has one: The one who answers first. The one who needs to think. The one who changes the question. Make room for all of them.",
       "id": "A270113",
       "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "question",
+      "hook": "A question for tonight’s table.",
+      "title": "If you could time travel for one day, where and when would you go?",
+      "format": "image",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-time-travel",
+          "label": "A question for the table",
+          "design": "stack",
+          "v": {
+            "accent": "plum",
+            "logo": "tl",
+            "bg": "surface"
+          }
+        }
+      ],
+      "caption": "A question for tonight’s table.\n\nIf you could time travel for one day, where and when would you go?\n\nThen keep talking: \"Who would you take with you?\"\n\nAsk it tonight and listen.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: If you could time travel for one day, where and when would you go?",
+      "id": "A270114",
+      "status": "auto-concept"
     }
   ],
   "reels": [
@@ -805,6 +835,62 @@
         "#ParentingTips"
       ],
       "id": "A270112",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions, one evening.",
+      "title": "Three questions: Special days",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Special days",
+          "text": "Three questions, one evening.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-vacation-new",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-special-day",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-anniversary",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Special days set.\n\nWhat did you see, taste or do for the first time this holiday?\n\nToday is a special day. What makes it special for you?\n\nToday we are celebrating something together. What does this day mean to you?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyConversations",
+        "#ParentingTips"
+      ],
+      "id": "A270115",
       "status": "auto-concept"
     }
   ]

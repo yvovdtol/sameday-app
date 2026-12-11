@@ -16,7 +16,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Hello, we are SameDay.",
-      "status": "pending",
+      "status": "published",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -35,7 +35,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Five dilemmas for dinner. Pause, pick a side, and then the most important part: ask why.",
-      "status": "pending",
+      "status": "published",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -56,7 +56,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Tonight's question is a small one, on purpose.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -81,7 +81,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Some days are loud. These five questions make room for a quieter conversation.",
-      "status": "pending",
+      "status": "rejected",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -695,6 +695,44 @@
       "firstLine": "Every family table, somewhere tonight.",
       "status": "pending",
       "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "A270114",
+      "date": "2027-01-14",
+      "pillar": "conversation",
+      "format": "question",
+      "look": {
+        "design": "stack",
+        "accent": "plum",
+        "bg": "surface",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [
+        "q-time-travel"
+      ],
+      "bankIds": [],
+      "hook": "A question for tonight’s table.",
+      "firstLine": "A question for tonight’s table.",
+      "status": "pending",
+      "createdAt": "2026-12-11T11:30:14.229Z"
+    },
+    {
+      "id": "A270115",
+      "date": "2027-01-15",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-vacation-new",
+        "q-special-day",
+        "q-anniversary"
+      ],
+      "bankIds": [],
+      "hook": "Three questions, one evening.",
+      "firstLine": "Three questions for your table, from the Special days set.",
+      "status": "pending",
+      "createdAt": "2026-12-11T11:30:14.230Z"
     }
   ]
 }

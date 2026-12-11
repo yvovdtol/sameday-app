@@ -82,7 +82,7 @@
       "approvedBy": "eigenaar"
     },
     "P04": {
-      "status": "approved",
+      "status": "rejected",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -94,6 +94,12 @@
           "at": "2026-12-11T07:08:58.658Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-11T11:30:14.020Z",
+          "by": "eigenaar",
+          "action": "rejected",
+          "note": "ik vind deze vraag niet echt leuk"
         }
       ],
       "id": "P04",
@@ -597,6 +603,38 @@
       "date": "2027-01-13",
       "time": "15:00Z",
       "kind": "image",
+      "story": false
+    },
+    "A270114": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-11T11:30:14.229Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-14"
+        }
+      ],
+      "id": "A270114",
+      "date": "2027-01-14",
+      "time": "15:00Z",
+      "kind": "image",
+      "story": true
+    },
+    "A270115": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-11T11:30:14.230Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-15"
+        }
+      ],
+      "id": "A270115",
+      "date": "2027-01-15",
+      "time": "15:00Z",
+      "kind": "reel",
       "story": false
     }
   }

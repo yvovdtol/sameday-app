@@ -12,7 +12,7 @@
       "title": "Hello, we are SameDay.",
       "story": false,
       "source": "fixed",
-      "status": "pending"
+      "status": "published"
     },
     {
       "date": "2026-12-11",
@@ -24,7 +24,7 @@
       "title": "Would you rather: dinner edition",
       "story": false,
       "source": "fixed",
-      "status": "pending"
+      "status": "published"
     },
     {
       "date": "2026-12-12",
@@ -36,19 +36,7 @@
       "title": "Tonight's question is a small one, on purpose.",
       "story": true,
       "source": "fixed",
-      "status": "pending"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "15:00Z",
-      "id": "P04",
-      "kind": "carousel",
-      "pillar": "conversation",
-      "format": "carousel",
-      "title": "Some days are loud. These five questions make room for a quieter conversation.",
-      "story": true,
-      "source": "fixed",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "date": "2026-12-14",
@@ -418,6 +406,30 @@
       "pillar": "humor",
       "format": "moment",
       "title": "Every family table, somewhere tonight.",
+      "story": false,
+      "source": "auto",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "15:00Z",
+      "id": "A270114",
+      "kind": "image",
+      "pillar": "conversation",
+      "format": "question",
+      "title": "If you could time travel for one day, where and when would you go?",
+      "story": true,
+      "source": "auto",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "15:00Z",
+      "id": "A270115",
+      "kind": "reel",
+      "pillar": "conversation",
+      "format": "round",
+      "title": "Three questions: Special days",
       "story": false,
       "source": "auto",
       "status": "pending"
