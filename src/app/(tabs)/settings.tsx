@@ -27,6 +27,7 @@ import {
 import { activeMembers, archivedMembers } from '@/domain/family';
 import { CATEGORIES, toggle, TRADITIONS } from '@/domain/options';
 import { QuestionDays } from '@/components/QuestionDays';
+import { testProfileAvailable } from '@/services/profile';
 import { clearFeedbackOutbox } from '@/services/feedback';
 import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
@@ -35,7 +36,7 @@ import { formatTime } from '@/utils/date';
 
 /** 8. Settings – ages, question categories, language, frequency and culture. */
 export default function SettingsScreen() {
-  const { data, t, actions, dateLocale } = useApp();
+  const { data, t, actions, dateLocale, profile } = useApp();
   const s = data.settings;
   const family = data.family!;
   const [familyName, setFamilyName] = useState(family.name);
@@ -230,6 +231,40 @@ export default function SettingsScreen() {
       <FadeIn index={6}>
         <Card style={styles.sectionCard}>
           <CollapsibleSection icon="lock" title={t('settings.data')} summary={t('settings.dataSummary')}>
+            {testProfileAvailable() ? (
+              <>
+                <View style={styles.feedbackRow}>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <AppText variant="bodyStrong">{t('profile.testTitle')}</AppText>
+                    <AppText variant="caption" color={colors.inkMuted}>
+                      {t('profile.testBody')}
+                    </AppText>
+                  </View>
+                  <Switch
+                    value={profile === 'test'}
+                    onValueChange={(v) => {
+                      void actions.setProfile(v ? 'test' : 'main').then(() => {
+                        if (router.canDismiss()) router.dismissAll();
+                        router.replace('/');
+                      });
+                    }}
+                    trackColor={{ false: colors.line, true: colors.sage }}
+                    thumbColor={colors.surface}
+                    ios_backgroundColor={colors.line}
+                    accessibilityLabel={t('profile.testTitle')}
+                  />
+                </View>
+                {profile === 'test' ? (
+                  <>
+                    <ListRow icon="user" title={t('account.title')} onPress={() => router.push('/account')} />
+                    <AppText variant="caption" color={colors.inkMuted}>
+                      {t('account.rowSummary')}
+                    </AppText>
+                  </>
+                ) : null}
+                <Divider />
+              </>
+            ) : null}
             <View style={styles.privacy}>
               <Icon name="lock" size={18} color={colors.sage} />
               <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>

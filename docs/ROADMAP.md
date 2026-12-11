@@ -3,11 +3,10 @@
 > Gedeeld document. Alles hieronder is **nog niet beschikbaar**: presenteer het nergens als bestaande functie. De app-sessie werkt dit bij.
 
 ## Fase 3: Techniek (nog open)
-- **Account en cloud:**
-  - een account voor ouders, één gezinsaccount met meerdere profielen;
-  - cloudopslag (Supabase, met Row Level Security), synchronisatie, offline werken en herstel op een nieuwe telefoon;
-  - lokale herinneringen veilig overzetten (de logica is voorbereid en getest, maar nog niet gekoppeld).
-- **Account verwijderen** met bevestiging, zodra er een account is.
+- **Account en cloud:** gebouwd en op de testdatabase getest (inloggen met e-mailcode, cloudkopie, offline wachten, herstel op een nieuwe telefoon, account verwijderen), maar alleen in testbuilds met fictieve gegevens. Nog nodig vóór echte gezinnen:
+  - een apart Supabase-project voor echte gegevens (EU) en een eigen domein voor de afzender van de e-mails;
+  - de koppeling in de gewone app (nu alleen in het testprofiel).
+- **Bèta-afspraak:** één account en één telefoon per gezin. De cloud dient als back-up en voor herstel op een nieuwe telefoon.
 - **Juridisch:** de conceptteksten voor privacy en voorwaarden laten controleren.
 
 ## Fase 4: Bèta en publicatie
@@ -37,5 +36,6 @@ Gepland:
 - **Jaarafsluiting (31 december):** een optionele terugblik op bijzondere antwoorden, hoogtepunten en voornemens, voortbouwend op "Jullie jaar in woorden".
 
 ## Later
+- **Twee telefoons per gezin:** beide ouders gebruiken SameDay op hun eigen telefoon en zien elkaars wijzigingen. Pas na de bèta, als testgezinnen dit missen. Vraagt wijzigingen ontvangen en een regel voor gelijktijdige wijzigingen.
 - **Social Media Manager:** een aparte contentgenerator in `social-media/`, gebouwd door een tweede Claude-sessie (zie `CLAUDE.md`).
 - **Fotoalbum:** een digitaal of gedrukt album van het jaar om te bestellen. De gegevensstructuur staat klaar (`src/domain/yearReview.ts`, versie 1); de verkoop is niet gebouwd.

@@ -28,8 +28,8 @@
 
 | Onderwerp | Stand | Toelichting |
 |-----------|-------|-------------|
-| Authenticatie | ⛔ niet gebouwd | Voorstel: Supabase Auth met e-mail (magic link) en Sign in with Apple/Google, alleen voor ouders. Sessietokens in de Keychain/Keystore (`expo-secure-store`, al voorbereid) |
-| Scheiding tussen gezinnen | 🟡 voorbereid | Row Level Security op alle tabellen (`0001`–`0005`). `0006` voegt samengestelde sleutels toe, zodat een rij nooit naar een avond of gezinslid van een ander gezin kan wijzen. Nog niet getest op een echt project |
+| Authenticatie | 🟡 gebouwd, alleen in testbuilds | Voorstel: Supabase Auth met e-mail (magic link) en Sign in with Apple/Google, alleen voor ouders. Sessietokens in de Keychain/Keystore (`expo-secure-store`, al voorbereid) |
+| Scheiding tussen gezinnen | 🟡 getest op staging, app nog niet gekoppeld | Row Level Security op alle tabellen (`0001`–`0005`). `0006` voegt samengestelde sleutels toe, zodat een rij nooit naar een avond of gezinslid van een ander gezin kan wijzen. Op 2026-12-10 op het echte Supabase-project "SameDay staging" getest met fictieve accounts: alle 32 controles geslaagd (`supabase/tests/isolation.test.sql`). Nog niet via de app en inlog getest |
 | Opslag op het toestel | 🟡 gebouwd, nog niet op een toestel gecontroleerd | Op iOS en Android worden de gezinsgegevens versleuteld opgeslagen (XChaCha20-Poly1305, `@noble/ciphers`). De sleutel (256 bit) wordt op het toestel gemaakt en staat alleen in de Keychain/Keystore (`expo-secure-store`), nooit naast de gegevens. Gegevens van oudere versies worden gelezen en bij de volgende opslag versleuteld. Gewijzigde of onleesbare gegevens worden herkend, bewaard en gemeld (unittests). In de webvoorvertoning is er geen sleutelopslag: daar blijft het onversleuteld. Android-back-up van app-gegevens staat uit (`allowBackup: false`), omdat de sleutel niet mee gaat in die back-up. Nog niet extern beoordeeld: geen claim "versleuteld" in communicatie tot dit op echte toestellen is gecontroleerd |
 | Onleesbare opslag | ✅ | Wordt bewaard als kopie (`sameday:data:v1:unreadable`) en gemeld; nooit overschreven (getest) |
 | API-sleutels | ✅ | Alleen de publieke *anon key* hoort in de app (via `EXPO_PUBLIC_…`). `.env` staat in `.gitignore`; er staan geen sleutels in de repository (gecontroleerd). De *service-role key* komt nooit in de app. Het Expo-token staat alleen als netwerkgeheim in de cloudomgeving |
@@ -43,14 +43,19 @@
 
 ### Controle database (vóór de bèta, op een staging-project)
 
+> **Staging-project (2026-12-10):** een leeg Supabase-project "SameDay staging" (gratis plan, regio West EU/Ierland), alleen voor fictieve testgegevens. De eigenaar voert de migraties zelf uit in de SQL Editor met het script van `bash supabase/tests/bundle-staging.sh` (één transactie). Er staan geen databasesleutels in de repository of in de cloudomgeving. Voor echte gezinnen komt later een apart project.
+
 > **Lokaal al gecontroleerd (2026-12-09):** `npm run test:db` zet een tijdelijke PostgreSQL 16-database op met een nagebootste Supabase-`auth`, voert `0001`–`0006` uit (en `0002`–`0006` nog een keer, om te zien dat ze herhaalbaar zijn) en test met fictieve accounts van twee gezinnen, een buitenstaander en een niet-ingelogde gebruiker. Alle pogingen tot inzage, wijziging of overname bij een ander gezin worden geweigerd; `delete_my_account()` en het verwijderen van een gezin laten geen rijen achter. Dit vervangt de controle op een echt Supabase-project niet: daar gelden de echte rollen, standaardrechten en Auth.
 
-- [ ] Twee testgezinnen aanmaken en met elk account proberen de rijen van het andere gezin te lezen, wijzigen en verwijderen. Dat moet steeds mislukken.
-- [ ] Een antwoord invoegen met een `entry_id` van het andere gezin. `0006` moet dat weigeren.
-- [ ] Eén gezinslid met herinneringen verwijderen moet geweigerd worden. Het hele gezin verwijderen moet slagen.
-- [ ] `delete_my_account()`: daarna zijn er geen rijen meer, de inlog werkt niet meer, en een medebeheerder van een ander gezin behoudt diens gezin.
+- [x] Migraties `0001`–`0006` op staging uitgevoerd (2026-12-10, in één transactie, zonder fouten).
+- [x] Twee testgezinnen aanmaken en met elk account proberen de rijen van het andere gezin te lezen, wijzigen en verwijderen. Dat mislukt steeds (staging, 2026-12-10).
+- [x] Een antwoord invoegen met een `entry_id` van het andere gezin: geweigerd door `0006` (staging).
+- [x] Eén gezinslid met herinneringen verwijderen: geweigerd. Het hele gezin verwijderen: geslaagd, zonder achtergebleven rijen (staging).
+- [ ] `delete_my_account()`: geen rijen en geen account meer over (staging ✅). Nog testen: dat inloggen daarna echt niet meer lukt (via de app) en dat een medebeheerder van een ander gezin diens gezin behoudt.
+- [x] Inloggen op staging ingesteld (2026-12-10): e-mail met een code van 6 cijfers, 10 minuten geldig; minimale wachtwoordlengte 12 (wachtwoorden worden niet gebruikt). E-mails gaan voorlopig via een apart Gmail-account van SameDay (SMTP met app-wachtwoord, alleen opgeslagen in Supabase). Test: code komt aan.
+- [ ] Vóór de lancering: eigen domein voor de afzender, en Google (Gmail) of de opvolger als verwerker in de privacyverklaring.
 - [ ] Back-ups: hoe lang bewaart Supabase back-ups na verwijdering? Vermeld dat in de privacyverklaring.
-- [ ] Datalocatie: kies een EU-regio (bijvoorbeeld Frankfurt) voor Europese gezinnen.
+- [x] Datalocatie: staging staat in een EU-regio (West EU/Ierland). Het latere project voor echte gezinnen ook in de EU.
 
 ## 3. Juridische vereisten per markt (in kaart, niet gecontroleerd)
 

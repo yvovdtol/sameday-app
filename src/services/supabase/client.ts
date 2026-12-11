@@ -1,4 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { AppState, Platform } from 'react-native';
 import { isSupabaseConfigured, supabaseConfig } from './config';
 import { secureSessionStorage } from './secureStorage';
 
@@ -10,11 +12,17 @@ export function getSupabase(): SupabaseClient | null {
   if (!client) {
     client = createClient(supabaseConfig.url, supabaseConfig.anonKey, {
       auth: {
-        storage: secureSessionStorage,
+        // Keychain/Keystore on phones; the web preview (testing only) has none.
+        storage: Platform.OS === 'web' ? AsyncStorage : secureSessionStorage,
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,
       },
+    });
+    // Refresh the session only while the app is in use (Expo guide).
+    AppState.addEventListener('change', (state) => {
+      if (state === 'active') client?.auth.startAutoRefresh();
+      else client?.auth.stopAutoRefresh();
     });
   }
   return client;

@@ -40,7 +40,7 @@ function greetingKey(): GreetingKey {
 
 /** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
-  const { data, t, locale, dateLocale, actions } = useApp();
+  const { data, t, locale, dateLocale, actions, profile } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
@@ -113,6 +113,11 @@ export default function TodayScreen() {
     <Screen>
       {/* Header */}
       <FadeIn index={0} style={{ gap: spacing.xs }}>
+        {profile === 'test' ? (
+          <AppText variant="caption" color={colors.plum} accessibilityRole="text">
+            {t('profile.badge')}
+          </AppText>
+        ) : null}
         <View style={styles.header}>
           <AppText variant="overline" color={colors.terracotta}>
             {formatWeekday(today.today, dateLocale)}

@@ -6,6 +6,42 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-10 – Eerste Android-testversies
+- **Wat:**
+  - Een installeerbare Android-app (APK) voor de eigenaar, met het testprofiel voor de cloudtest.
+  - Een aparte bètaversie voor een paar testgezinnen: zonder testprofiel, account of cloud. Alle gegevens blijven op de telefoon van het gezin.
+  - Nog geen iPhone-versie en niets in de Play Store of App Store.
+- **Gevolg voor social media:** geen. De app is niet gepubliceerd; gebruik geen downloadlinks en roep niet op tot testen.
+
+## 2026-12-10 – Roadmap: één telefoon per gezin in de bèta
+- **Wat:** in de bèta gebruikt een gezin één account op één telefoon; de cloud is back-up en herstel. "Twee telefoons per gezin" staat op de roadmap voor na de bèta.
+- **Gevolg voor social media:** geen. Noem geen accounts, cloud of meerdere telefoons: dat is nog niet beschikbaar.
+
+## 2026-12-10 – Testprofiel voor de cloudtest
+- **Wat:**
+  - Testbuilds hebben een schakelaar *Testprofiel met fictieve gegevens*: een apart profiel, bijvoorbeeld met het voorbeeldgezin. Het eigen gezin blijft onaangeraakt.
+  - Account en cloud zijn alleen in het testprofiel te gebruiken; vóór een cloudkopie bevestigt de ouder dat het om fictieve gegevens gaat.
+  - Aanleiding: bij een test kwam een echt gezin in de testdatabase. Dat is direct verwijderd en gecontroleerd (0 rijen over).
+- **Gevolg voor social media:**
+  - Geen. Testfunctie, niet beschikbaar voor gebruikers.
+
+## 2026-12-10 – Account en cloudkopie (alleen in testbuilds)
+- **Wat:**
+  - Nieuw scherm *Instellingen → Account en cloud (test)*: inloggen met een e-mailcode, een kopie in de cloud zetten, herstellen op een nieuwe telefoon, uitloggen en het account verwijderen.
+  - Alleen zichtbaar in testbuilds die met het staging-project zijn verbonden. In gewone builds verandert niets.
+  - De telefoon blijft de hoofdopslag; zonder verbinding wacht de cloudkopie tot er weer verbinding is.
+- **Gevolg voor social media:**
+  - Geen. Accounts en cloudopslag zijn **niet beschikbaar** voor gebruikers en mogen niet worden genoemd.
+
+## 2026-12-10 – Database-staging ingericht en getest
+- **Wat:**
+  - Een apart Supabase-project "SameDay staging" (EU) bevat nu alle tabellen en beveiligingsregels, alleen voor fictieve testgegevens.
+  - De scheiding tussen gezinnen is daar met fictieve accounts getest: 32 van 32 controles geslaagd.
+  - De app gebruikt de cloud nog niet; alles staat nog alleen op het toestel.
+- **Gevolg voor social media:**
+  - Geen. Cloudopslag, synchronisatie en inloggen zijn **nog niet beschikbaar**.
+- **Aanvulling:** op staging is inloggen met een e-mailcode ingesteld en met een testaccount gecontroleerd. In de app zit dit nog niet.
+
 ## 2026-12-09 – Versleutelde opslag op het toestel en databasetests
 - **Wat:**
   - Op iOS en Android worden de gezinsgegevens op het toestel versleuteld opgeslagen, met een sleutel in de Keychain/Keystore. Bestaande gegevens worden bij de volgende opslag automatisch omgezet.

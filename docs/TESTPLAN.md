@@ -6,13 +6,13 @@
 
 | Controle | Commando | Wat het dekt |
 |----------|----------|--------------|
-| Unittests | `npm test` | Opslag (ook onleesbare gegevens), versleuteling (geen namen of antwoorden leesbaar, oude gegevens overzetten, wijzigingen herkennen, ontbrekende sleutel), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), snelheid bij 7.300 antwoorden |
+| Unittests | `npm test` | Opslag (ook onleesbare gegevens), versleuteling (geen namen of antwoorden leesbaar, oude gegevens overzetten, wijzigingen herkennen, ontbrekende sleutel), privacy-standaarden (delen standaard uit, meldingen zonder namen), vraagkeuze, terugkerende vragen, hoogtepunten, delen (alleen de vraag), zoeken en filters, jaaroverzicht, bijzondere dagen, leeftijdscheck, export, overzetten naar de cloud (met een nep-database), gescheiden testprofiel, inloggen met een code, cloudkopie met offline wachtrij, herstel op een nieuwe telefoon, uitloggen en account verwijderen (met nepdiensten), snelheid bij 7.300 antwoorden |
 | Typen | `npx tsc --noEmit` | Hele app |
 | Lint | `npx expo lint` | Hele app |
 | Vertalingen | `npm run check:i18n` | Elke tekst, vraag, vervolgvraag en feestdag bestaat in alle 8 talen |
 | Brand Kit | `npm run brand:check` | `brand/` en `docs/content/` kloppen met de app |
 | End-to-end (web) | `npm run test:e2e` (met de webserver aan) | Onboarding, pictogrammen kiezen, beantwoorden en meteen doortypen bij een beurtwissel, duimpjes, hoogtepunten toevoegen en overslaan, herinneringen zoeken, gegevens na herladen, taalwissel, onleesbare opslag |
-| Database (lokaal) | `npm run test:db` | Alle migraties `0001`–`0006` (en herhaald), scheiding tussen twee fictieve gezinnen, een buitenstaander en een niet-ingelogde gebruiker: lezen, wijzigen, overnemen en koppelen aan een ander gezin worden geweigerd; accountverwijdering en gezinsverwijdering laten niets achter. Lokaal nagebootst, nog niet op een echt Supabase-project |
+| Database (lokaal) | `npm run test:db` (voert precies het staging-script uit `supabase/tests/bundle-staging.sh` uit) | Alle migraties `0001`–`0006` (en herhaald), scheiding tussen twee fictieve gezinnen, een buitenstaander en een niet-ingelogde gebruiker: lezen, wijzigen, overnemen en koppelen aan een ander gezin worden geweigerd; accountverwijdering en gezinsverwijdering laten niets achter. Lokaal nagebootst, nog niet op een echt Supabase-project |
 | Native bundel | `npx expo export --platform ios --platform android` | De app bundelt voor iOS en Android |
 
 ## Handmatig in de browser getest (ontwikkelserver)
@@ -78,6 +78,20 @@ De preview draait in Expo Go. Daarin zitten alleen de standaardmodules van Expo,
 | Prestaties | Ontwikkelmodus, trager | Productiebuild is representatief |
 | Versleutelde opslag | Werkt (Keychain/Keystore van Expo Go) | Eigen sleutel per app pas in een eigen build; Android zonder app-back-up (`allowBackup: false`) alleen in een eigen build |
 
+## Cloudtest op staging (2026-12-10, iPhone, Expo Go, testprofiel)
+
+Alleen met het fictieve voorbeeldgezin in het testprofiel.
+
+| Test | Resultaat |
+|------|-----------|
+| Inloggen met e-mailcode (eigen SMTP via Gmail) | ✅ |
+| Cloudkopie maken en teruglezen ter controle | ✅ (na herstel van een dubbelzinnige koppeling answers–entries) |
+| Wijziging gaat automatisch mee | ✅ |
+| Offline: wijziging wacht, wordt later verstuurd | ✅ |
+| Account verwijderen: account en cloudgezin weg, telefoon houdt gegevens | ✅ |
+| Herstel op een leeg toestel (testprofiel gewist, gezin teruggezet) | ✅ |
+| Twee telefoons tegelijk (medeouder) | ⛔ nog niet gebouwd |
+
 ## Bèta met testgezinnen (voorbereiding)
 
 1. **Vóór de bèta:**
@@ -88,6 +102,9 @@ De preview draait in Expo Go. Daarin zitten alleen de standaardmodules van Expo,
    - `eas build --profile preview --platform all` maakt een interne build (`preview`-kanaal);
    - iOS via TestFlight vraagt een Apple Developer-account (€ 99/jaar), Android via interne tests in Google Play (eenmalig $ 25).
    - Android kan eerst zonder Google Play-account: de `preview`-build is een APK die testers via een link van EAS installeren (het gratis EAS-plan heeft een beperkt aantal builds per maand).
+   - **Testers buiten het team krijgen de `beta`-build:** `eas build --profile beta --platform android`. Die gebruikt de lege EAS-omgeving `production` en zet `EXPO_PUBLIC_CLOUD_OFF=1`: geen testprofiel, geen account, geen cloud. Alles blijft op de telefoon van het gezin. Updates voor deze build altijd met `--channel beta --environment production` en `EXPO_PUBLIC_CLOUD_OFF=1`.
+   - De `preview`-build (met testprofiel en staging-cloud) is alleen voor de eigenaar en het team, met fictieve gegevens.
+   - Android waarschuwt bij elke APK buiten de Play Store; via interne tests in Google Play verdwijnen die meldingen.
    - Voor iOS is ook een interne build alleen mogelijk met een betaald Apple Developer-account; er wordt niets aangeschaft zonder toestemming van de eigenaar.
    - Bij de eerste iOS-upload vraagt Apple naar exportregels voor versleuteling. De app versleutelt alleen eigen gegevens op het toestel met een standaardalgoritme; laat het antwoord (en of `ITSAppUsesNonExemptEncryption` in `app.json` op `false` mag) bevestigen voordat het wordt ingevuld.
 3. **Testgezinnen:**
