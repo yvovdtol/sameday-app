@@ -60,36 +60,48 @@
       "manual": true
     },
     "P02": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-12"
+        },
+        {
+          "at": "2026-12-11T07:08:58.652Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P02",
       "date": "2026-12-12",
       "time": "15:00Z",
       "kind": "image",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P04": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-13"
+        },
+        {
+          "at": "2026-12-11T07:08:58.658Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P04",
       "date": "2026-12-13",
       "time": "15:00Z",
       "kind": "carousel",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P03": {
       "status": "pending",
