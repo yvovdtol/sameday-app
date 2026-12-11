@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
   progress: { paddingHorizontal: spacing.xl },
   scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xl, gap: spacing.lg },
   question: { gap: spacing.xs },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  rowBetween: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   orderRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   orderNumber: {
     width: 28,

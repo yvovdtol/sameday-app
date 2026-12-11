@@ -1,0 +1,136 @@
+# Google Play: gesloten test
+
+> Stand: 11 december 2026. Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
+
+## 1. Wat in de app al klaar is
+
+| Onderdeel | Stand |
+|-----------|-------|
+| Pakketnaam | `app.sameday.mobile`. Kan na de eerste upload nooit meer veranderen |
+| Build voor Google Play | `eas build --profile production --platform android` maakt een app-bundel (AAB) |
+| Inhoud van die build | EAS-omgeving `production` (geen variabelen) en `EXPO_PUBLIC_CLOUD_OFF=1`: geen testprofiel, geen account, geen cloud. Gezinsgegevens blijven op de telefoon |
+| Versienummers | Het versienummer voor Google (`versionCode`) beheert EAS en verhoogt het bij elke build (`autoIncrement`). De getoonde versie staat in `app.json` (`1.0.0`) |
+| Ondertekening | De uploadsleutel staat bij Expo (EAS-credentials). Google Play beheert de definitieve sleutel (*Play App Signing*) |
+| Android-rechten | Internet, trillen, meldingen (`POST_NOTIFICATIONS`) en meldingen na herstart (`RECEIVE_BOOT_COMPLETED`). Niet nodig en daarom geblokkeerd in `app.json`: over andere apps tekenen (`SYSTEM_ALERT_WINDOW`) en de oude opslagrechten |
+| Back-up van Android | Uit (`allowBackup: false`) |
+| Uploaden | `eas.json` → `submit.production.android`: spoor `alpha` (= gesloten test), status `draft` |
+| Afbeeldingen | `store/google-play/`: pictogram 512×512, banner 1024×500 (nl, en), 5 telefoonschermen 1080×1920 (nl, en), allemaal met het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/google-play.cjs` (met de webpreview aan) |
+
+**De link van de gesloten test komt nooit in `src/config/links.ts`.** Die link is alleen voor testers. De Social Media Manager plaatst wat daar staat publiekelijk.
+
+## 2. Stappen voor de eigenaar in de Play Console
+
+We doen dit samen, één handeling per keer.
+
+1. **Ontwikkelaarsaccount.**
+   - Een persoonlijk account op play.google.com/console, eenmalig ongeveer $25 (alleen met akkoord van de eigenaar).
+   - Daarna volgt de identiteitscontrole.
+2. **App aanmaken.**
+   - Naam *SameDay*.
+   - Standaardtaal Nederlands, of Engels als je internationaal begint.
+   - Soort: app. Gratis.
+3. **Privacyverklaring online.** ⛔ Dit blokkeert nog.
+   - Google vraagt een openbare URL.
+   - De tekst moet eerst juridisch nagekeken zijn.
+   - Een eenvoudige gratis webpagina volstaat. Een eigen domein kan later.
+4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
+   - privacyverklaring;
+   - advertenties;
+   - toegang tot de app;
+   - inhoudsclassificatie;
+   - doelgroep;
+   - gegevensveiligheid;
+   - overheids-, financiële en gezondheidsapp: nee.
+5. **Store-vermelding.**
+   - De teksten staan in §3.
+   - De afbeeldingen staan in `store/google-play/`.
+   - Contactadres: het e-mailadres van SameDay.
+6. **Testers.**
+   - Maak een Google Groep (bijvoorbeeld *SameDay-testers*) of een e-maillijst in de Play Console.
+   - Testers hebben een Google-account nodig.
+7. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
+   - Ik maak de AAB via EAS.
+   - Jij downloadt hem op expo.dev en uploadt hem bij *Testen → Gesloten testen → Release maken*.
+8. **Ter beoordeling indienen.**
+   - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
+9. **Daarna automatisch.**
+   - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
+   - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
+
+### Regels van Google voor nieuwe persoonlijke accounts
+
+- Je mag pas officieel publiceren als een gesloten test **minstens 12 testers** heeft die **14 dagen achter elkaar** zijn aangemeld.
+- Daarna vraagt Google naar de test, bijvoorbeeld wat je met de feedback hebt gedaan. Houd dus bij wat testers melden en wat er veranderde.
+
+## 3. Store-teksten (concept)
+
+Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Noem geen versleuteling, cloud of accounts.
+
+### Nederlands
+
+- **Naam:** SameDay
+- **Korte beschrijving** (max. 80 tekens): Elke dag één vraag aan tafel. Bewaar wat je gezin zegt, jaar na jaar.
+- **Volledige beschrijving:**
+
+> SameDay brengt elke vraagdag één vraag op tafel, voor het hele gezin. Iedereen geeft antwoord, om de beurt. Wat jullie zeggen, bewaart SameDay.
+>
+> Een jaar later komt dezelfde vraag terug. Eerst antwoordt iedereen opnieuw. Daarna zie je de antwoorden van toen naast die van nu. Same table. Same question. A little older.
+>
+> • 101 vragen in 16 categorieën, met een eenvoudiger versie voor jonge kinderen
+> • Elke vraagdag begint iemand anders
+> • Vervolgvragen als je nog even wilt doorpraten
+> • Hoogtepunten van de dag, los van de vraag
+> • Herinneringen met zoeken, filters, favorieten en "Op deze dag"
+> • Jullie jaar in woorden: een rustig jaaroverzicht
+> • Vragen rond feestdagen en jullie eigen bijzondere dagen
+> • In 8 talen
+>
+> Geen account nodig. Geen streaks, punten of advertenties.
+>
+> Dit is een testversie. Laat ons weten wat je opvalt.
+
+### English
+
+- **Name:** SameDay
+- **Short description:** One question at the table each day. Keep what your family says, year by year.
+- **Full description:**
+
+> SameDay brings one question to the table on each question day, for the whole family. Everyone answers, one at a time. SameDay keeps what you say.
+>
+> A year later the same question comes back. First everyone answers again. Then you see the answers from back then next to today's. Same table. Same question. A little older.
+>
+> • 101 questions in 16 categories, with a simpler version for young children
+> • A different person starts each question day
+> • Follow-up questions when you want to keep talking
+> • Highlights of the day, separate from the question
+> • Memories with search, filters, favourites and "On this day"
+> • Your year in words: a calm look back
+> • Questions around holidays and your own special days
+> • In 8 languages
+>
+> No account needed. No streaks, points or ads.
+>
+> This is a test version. Let us know what you notice.
+
+## 4. Vragenlijsten (concept, laten controleren)
+
+| Vragenlijst | Conceptantwoord | Toelichting |
+|-------------|-----------------|-------------|
+| Advertenties | Nee | |
+| Toegang tot de app | Alle functies zijn beschikbaar zonder inloggen | De bèta heeft geen account |
+| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Laat dit meenemen in de juridische controle |
+| Inhoudsclassificatie (IARC) | Geen geweld, seks, grof taalgebruik, gokken of drugs. Gebruikers kunnen binnen de app geen contact met elkaar hebben. Delen gaat alleen via het deelmenu van de telefoon, en alleen de vraag | |
+| Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
+| Gegevensveiligheid: app-updates | **Laten controleren.** De app vraagt bij Expo (EAS Update) naar nieuwe versies. Daarbij gaan technische gegevens mee: platform, app-versie, updatekanaal en een willekeurig installatie-ID | Waarschijnlijk invullen als *Apparaat- of andere ID's*: verzameld voor app-functionaliteit, niet gedeeld, niet gekoppeld aan een persoon. Laat bevestigen |
+| Gegevensveiligheid: versleuteling onderweg | Ja, voor het contact met Expo (HTTPS) | |
+| Gegevens verwijderen | Er is geen account. Alle gegevens zijn in de app te wissen (*Instellingen → Jullie gegevens*) | |
+
+## 5. Aanmelden als testgezin
+
+De eigenaar beslist hoe gezinnen zich aanmelden.
+
+- Voor de gesloten test heeft Google per tester een **Google-account (e-mailadres)** nodig.
+- Wie dat verzamelt, verwerkt persoonsgegevens. Het eenvoudigst is een Google Groep waar testers zichzelf aanmelden, plus de aanmeldlink van de test.
+- Zo hoeft niemand van SameDay een lijst met e-mailadressen bij te houden.
+- De Social Media Manager verzamelt zelf geen gegevens (zie het verzoek van 11 december 2026).

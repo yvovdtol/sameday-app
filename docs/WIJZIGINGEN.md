@@ -6,6 +6,20 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-11 – Voorbereiding gesloten test in Google Play
+- **Wat:**
+  - De build voor Google Play staat klaar. Het is een app-bundel zonder testprofiel, account of cloud.
+  - Android-rechten die de app niet gebruikt, zijn geblokkeerd: over andere apps tekenen en de oude opslagrechten.
+  - Er zijn conceptteksten en -afbeeldingen voor de Play Store, met het fictieve voorbeeldgezin. Ze staan in `store/google-play/`.
+  - Het draaiboek staat in `docs/GOOGLE-PLAY.md`.
+  - Kleine verbetering: op smalle telefoons staat de knop *Andere volgorde* nu onder de titel in plaats van buiten het kaartje.
+  - Nog niet gestart, omdat de eigenaar eerst het ontwikkelaarsaccount en een online privacyverklaring regelt.
+- **Gevolg voor social media:**
+  - Nog geen.
+  - Er is geen lanceringsdatum en nog geen downloadlink; `src/config/links.ts` blijft leeg.
+  - Hoe testgezinnen zich aanmelden, beslist de eigenaar nog (zie `docs/GOOGLE-PLAY.md` §5).
+  - De afbeeldingen in `store/google-play/` zijn alleen voor de Play Store en geen Brand Kit-bestanden; gebruik ze niet voor social media.
+
 ## 2026-12-10 – Eerste Android-testversies
 - **Wat:**
   - Een installeerbare Android-app (APK) voor de eigenaar, met het testprofiel voor de cloudtest.
