@@ -23,6 +23,7 @@ export function reelCss() {
 .sc.dark { background:var(--sd-color-ink); }
 .sc.dark .fr, .sc.dark .fr6 { color:var(--sd-color-onAccent); }
 .sc.dark .in { color:var(--sd-color-line); }
+.sc.dark .it { color:var(--sd-color-onAccent); }
 .sc.dark .ov { color:var(--sd-color-ochre); }
 .w { display:inline-block; white-space:pre; }
 .bar { height:6px; border-radius:3px; background:var(--sd-color-line); overflow:hidden; }
