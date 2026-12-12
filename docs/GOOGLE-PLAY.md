@@ -173,7 +173,7 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 - **Advies:** testgezinnen met een APK van 12-12-2026 of later maken eerst een back-up (*Instellingen → Back-up en herstel*), verwijderen de APK, installeren via Google Play en zetten de back-up terug op het welkomstscherm. Oudere APK's hebben nog geen back-up: die eerst bijwerken naar een nieuwe bèta-APK. Laat nieuwe testgezinnen meteen via Google Play beginnen.
 - **Vooraf melden (verplicht in onze afspraak met testers):** stuur het bericht uit `docs/TESTAFSPRAAK.md` §3 vóór de overstap. Herstel kan alleen met een eigen back-up en de herstelcode; beloof niets daarbuiten. Zie de voorwaarden (versie 1.2, "Back-up en herstel").
 
-## 8. Android-rechten (bèta-build e47b44c1, statisch gecontroleerd; nieuwe build volgt)
+## 8. Android-rechten (bèta-build 19d0a212 van 12-12-2026, statisch gecontroleerd)
 
 | Recht | Waarvoor | Besluit |
 |---|---|---|
@@ -185,7 +185,7 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 | `BIND_GET_INSTALL_REFERRER_SERVICE` | Install-referrer van Google Play (herkomst van een installatie); niet gebruikt | Geblokkeerd |
 | `SYSTEM_ALERT_WINDOW`, `READ/WRITE_EXTERNAL_STORAGE` | Niet nodig | Geblokkeerd |
 
-Controleer na de volgende build met de APK-analyse dat alleen de zes nodige rechten over zijn.
+**Uitkomst build 19d0a212 (met back-up en herstel):** alleen de zes nodige rechten plus het interne `app.sameday.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` van Android zelf. Het kiezen van een back-upbestand (expo-document-picker) gebruikt de bestandskiezer van het systeem en voegt **geen** opslagrechten toe. `allowBackup=false`, `expo.modules.updates.ENABLED=false`, alle providers `exported=false`. Controleer dit na elke nieuwe build opnieuw.
 
 ## 9. Handelaarsstatus (Digital Services Act en consumentenrecht)
 
