@@ -112,7 +112,7 @@
       "slot": "story"
     },
     "P07": {
-      "status": "approved",
+      "status": "failed",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -124,6 +124,17 @@
           "at": "2026-12-11T11:32:00.790Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-12T16:06:41.175Z",
+          "by": "publisher",
+          "action": "publishing"
+        },
+        {
+          "at": "2026-12-12T16:06:41.827Z",
+          "by": "publisher",
+          "action": "failed",
+          "note": "upload P07-P07-01-cover.jpg mislukt"
         }
       ],
       "id": "P07",
@@ -132,7 +143,14 @@
       "kind": "carousel",
       "story": true,
       "approvedBy": "eigenaar",
-      "slot": "feed"
+      "slot": "feed",
+      "publish": {},
+      "errors": [
+        {
+          "at": "2026-12-12T16:06:41.827Z",
+          "message": "upload P07-P07-01-cover.jpg mislukt"
+        }
+      ]
     },
     "P04": {
       "status": "rejected",
