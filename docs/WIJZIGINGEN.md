@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Privacyverklaring als webpagina
+- **Wat:**
+  - De privacyverklaring en de voorwaarden staan klaar als openbare webpagina in 8 talen (`site/`). De pagina wordt gemaakt uit dezelfde teksten als de app.
+  - De privacytekst in de app en op de pagina vermeldt nu ook dat de app bij Expo naar updates vraagt, met welke technische gegevens daarbij meegaan. Gezinsgegevens gaan niet mee.
+  - Nog niet online, nog als concept gemarkeerd, en verantwoordelijke en contact ontbreken nog.
+- **Gevolg voor social media:**
+  - Nog geen. Verwijs pas naar de privacypagina als die online staat en juridisch gecontroleerd is (dat komt in dit logboek).
+  - Doe geen uitspraken over privacy op basis van deze conceptteksten.
+
 ## 2026-12-12 – Roadmap: abonnement
 - **Wat:**
   - Op de roadmap staat een abonnement voor de officiële lancering: twee weken gratis proberen, daarna maandelijks.

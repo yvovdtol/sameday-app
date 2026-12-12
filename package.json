@@ -55,7 +55,9 @@
     "brand:png": "node scripts/brand/render-logo-png.mjs",
     "test": "node --no-warnings --import ./tests/register.mjs --test tests/*.test.mts",
     "test:e2e": "node tests/e2e/web-flow.cjs",
-    "test:db": "bash supabase/tests/run-local.sh"
+    "test:db": "bash supabase/tests/run-local.sh",
+    "site:build": "node --no-warnings --import ./tests/register.mjs scripts/site/build.mts",
+    "site:check": "node --no-warnings --import ./tests/register.mjs scripts/site/build.mts --check"
   },
   "private": true
 }

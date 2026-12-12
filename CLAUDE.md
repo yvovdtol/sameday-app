@@ -24,9 +24,11 @@ Aan deze repository werken **twee Claude Code-sessies** naast elkaar, elk op een
 | Doodles | `src/components/icons/Doodles.tsx` | `brand/doodles/*.svg` |
 | Logo en app-iconen | `src/components/Logo.tsx`, `assets/` | `brand/logo/` |
 | Vragen, categorieën, feestdagen | `src/content/`, `src/i18n/dictionaries/` | `docs/content/questions.json`, `docs/VRAGENBIBLIOTHEEK.md` |
+| Openbare privacyverklaring en voorwaarden | `src/i18n/dictionaries/` (`legal.*`), `site/site.config.json` | `site/privacy/`, `site/terms/` |
 | Overzicht van alles | – | `brand/overview.html` |
 
-- Bestanden in `brand/`, `docs/content/` en `docs/VRAGENBIBLIOTHEEK.md` zijn **gegenereerd**: pas ze nooit met de hand aan.
+- Bestanden in `brand/`, `docs/content/`, `docs/VRAGENBIBLIOTHEEK.md` en `site/` (behalve `site/site.config.json`) zijn **gegenereerd**: pas ze nooit met de hand aan.
+- `npm run site:build` maakt `site/` opnieuw; `npm test` faalt als die niet meer klopt met de app.
 - `npm run brand:build` maakt ze opnieuw.
 - `npm run brand:check` faalt als ze niet meer kloppen met de app.
 

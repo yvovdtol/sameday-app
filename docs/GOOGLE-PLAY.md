@@ -32,8 +32,9 @@ We doen dit samen, één handeling per keer.
    - Soort: app. Gratis.
 3. **Privacyverklaring online.** ⛔ Dit blokkeert nog.
    - Google vraagt een openbare URL.
-   - De tekst moet eerst juridisch nagekeken zijn.
-   - Een eenvoudige gratis webpagina volstaat. Een eigen domein kan later.
+   - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
+   - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`. Eenmalig: *Settings → Pages → Source: GitHub Actions*. Het adres wordt dan `https://<github-gebruikersnaam>.github.io/sameday-app/privacy/`. Een eigen domein kan later.
+   - **Nog nodig:** verantwoordelijke en contactadres in `site/site.config.json`, en de juridische controle. Tot die controle blijft de tekst als concept gemarkeerd.
 4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
    - privacyverklaring;
    - advertenties;

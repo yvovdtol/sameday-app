@@ -7,7 +7,7 @@ import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { goBack } from '@/utils/navigation';
 
-const PRIVACY = ['p1', 'p2', 'p3', 'p4', 'p5'] as const;
+const PRIVACY = ['p1', 'p2', 'p3', 'p6', 'p4', 'p5'] as const;
 const TERMS = ['t1', 't2', 't3', 't4'] as const;
 
 /**
