@@ -37,7 +37,13 @@ const results = []; const ok = (name, cond, extra = '') => results.push(`${cond 
   ok('recovery code made (25 characters)', !!code && code.length === 25);
   const make = p.getByText('Back-up maken', { exact: true }).last();
   ok('button waits for "written down"', (await make.evaluate((el) => el.closest('[aria-disabled]')?.getAttribute('aria-disabled'))) === 'true');
-  await btn('Ik heb de herstelcode opgeschreven').click(); await p.waitForTimeout(300);
+  // "Mail the code to myself" opens the family's own mail app with the code; nothing is sent by SameDay.
+  await p.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
+  await btn('Mail de code naar mezelf').click(); await p.waitForTimeout(400);
+  const mailUrl = await p.evaluate(() => window.__opened[0] || '');
+  const mailBody = decodeURIComponent((mailUrl.split('body=')[1] || ''));
+  ok('mail opens with the code and no recipient', mailUrl.startsWith('mailto:?') && mailBody.replace(/-/g, '').includes(code) && !/Sanne|Ruben|Noor|Daan|Lieke/.test(mailBody));
+  await btn('Ik heb de herstelcode opgeschreven of bewaard').click(); await p.waitForTimeout(300);
   const [download] = await Promise.all([p.waitForEvent('download', { timeout: 30000 }), make.click()]);
   const file = path.join(dir, download.suggestedFilename());
   await download.saveAs(file); await p.waitForTimeout(800);

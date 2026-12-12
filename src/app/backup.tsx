@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Share, StyleSheet, View } from 'react-native';
 import { CheckRow } from '@/components/CheckRow';
 import { FadeIn } from '@/components/FadeIn';
 import { RecoveryCode } from '@/components/RecoveryCode';
 import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { formatRecoveryCode } from '@/domain/backup';
 import { getOrCreateRecoveryCode } from '@/services/backup';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
@@ -49,6 +50,27 @@ export default function BackupScreen() {
     } catch (err) {
       devWarn('Could not make a backup', err);
       setStatus('failed');
+    }
+  };
+
+  /**
+   * Open the family's own mail app with the code filled in; they choose the
+   * address. Without a mail app, fall back to the share sheet. SameDay never
+   * sends or receives the code.
+   */
+  const mailCode = async () => {
+    if (!code) return;
+    const subject = t('backup.mailSubject');
+    const body = t('backup.mailBody', { code: formatRecoveryCode(code) });
+    try {
+      await Linking.openURL(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    } catch (err) {
+      devWarn('No mail app, using the share sheet', err);
+      try {
+        await Share.share({ title: subject, message: body });
+      } catch (shareErr) {
+        devWarn('Could not share the recovery code', shareErr);
+      }
     }
   };
 
@@ -98,6 +120,14 @@ export default function BackupScreen() {
           <AppText variant="caption" color={colors.inkSoft}>
             {t('backup.codeBody')}
           </AppText>
+          {code ? (
+            <View style={{ gap: spacing.xs }}>
+              <Button small variant="secondary" icon="letter" iconPosition="left" label={t('backup.mailCode')} onPress={() => void mailCode()} />
+              <AppText variant="caption" color={colors.inkMuted}>
+                {t('backup.mailHint')}
+              </AppText>
+            </View>
+          ) : null}
           {first ? <CheckRow checked={noted} onChange={setNoted} label={t('backup.codeNoted')} /> : null}
         </Card>
       </FadeIn>
