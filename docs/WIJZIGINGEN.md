@@ -6,6 +6,22 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Knop "Kopieer code" bij de herstelcode
+- **Wat:** op *Back-up maken* staat boven de mailknop "Kopieer code". De code gaat gemarkeerd als gevoelig naar het klembord (Android 13+: niet in de klembordvoorvertoning en een signaal aan toetsenborden om hem niet te tonen; iOS: alleen op dit toestel, na 10 minuten gewist). Nieuw onderdeel: `expo-clipboard` (MIT). Aanleiding: bij de telefoontest raakte een testback-up onbruikbaar omdat de code niet was bewaard.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-12 – Back-up maken en terugzetten ongeveer twee keer zo snel
+- **Wat:** de sleutelberekening van de back-up kost nu de helft (scrypt N = 2^14 in plaats van 2^15). Op de testtelefoon duurde een back-up ongeveer 10 seconden; met build `08f7bcae` merkbaar sneller (bevestigd door de eigenaar). De beveiliging hangt vooral af van de herstelcode (120 willekeurige bits uit de app). Oudere back-upbestanden blijven gewoon te openen.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-12 – Back-up getest op een echte Android-telefoon
+- **Wat:** de eigenaar heeft met build `6e9612f0` en fictieve gegevens een back-up gemaakt, de code gemaild, alles gewist en de back-up teruggezet: alles kwam terug. Het maken duurde ongeveer 10 seconden. Nog niet getest: iOS en overzetten tussen Android en iOS.
+- **Gevolg voor social media:** back-up en herstel werken op Android. Nog steeds geen claims als "veilig" of "onkraakbaar".
+
+## 2026-12-12 – Privacyverklaring en voorwaarden online
+- **Wat:** `site/` staat via GitHub Pages online: https://yvovdtol.github.io/sameday-app/privacy/ en https://yvovdtol.github.io/sameday-app/terms/ (versie 1.2, concept). Wordt bijgewerkt bij elke samenvoeging in main die `site/` wijzigt.
+- **Gevolg voor social media:** je mag naar deze pagina's verwijzen (bijv. in een profiel). Noem ze geen definitieve of juridisch gecontroleerde teksten.
+
 ## 2026-12-12 – Besluiten verdienmodel: € 3,99 per maand, eigen proef, geen gezinsdeling
 - **Wat:** besluiten van de eigenaar, vastgelegd in `docs/PROJECTBESLUITEN.md` §5: eigen proef van 14 dagen vanaf het eerste gebruik; daarna één maandabonnement van € 3,99 (geen jaarabonnement); geen Apple Family Sharing; tijdens de bèta niet-handelaar in Google Play. **Nog niets hiervan staat aan in de app.**
 - **Gevolg voor social media:** noem **geen** prijs, proef of abonnement zolang `docs/APP-FUNCTIONALITEITEN.md` het niet als beschikbaar noemt.
@@ -15,7 +31,7 @@
 - **Gevolg voor social media:** richt content op ouders en gezinnen; geen content die kinderen zelf aanspoort de app te downloaden.
 
 ## 2026-12-12 – Herstelcode mailen naar jezelf
-- **Wat:** op het scherm *Back-up maken* staat onder de herstelcode de knop "Mail de code naar mezelf". Die opent de eigen mailapp met de code al ingevuld; het gezin vult zelf het adres in. Zonder mailapp verschijnt het deelmenu. SameDay verstuurt en ontvangt niets. Een korte tip: bewaar de back-up liefst niet in hetzelfde account als je mail. Het vinkje heet nu "Ik heb de herstelcode opgeschreven of bewaard". De privacyverklaring (1.2) noemt dit in "Back-up en herstel".
+- **Wat:** (in bèta-build `6e9612f0`, statisch gecontroleerd: geen nieuwe Android-rechten) op het scherm *Back-up maken* staat onder de herstelcode de knop "Mail de code naar mezelf". Die opent de eigen mailapp met de code al ingevuld; het gezin vult zelf het adres in. Zonder mailapp verschijnt het deelmenu. SameDay verstuurt en ontvangt niets. Een korte tip: bewaar de back-up liefst niet in hetzelfde account als je mail. Het vinkje heet nu "Ik heb de herstelcode opgeschreven of bewaard". De privacyverklaring (1.2) noemt dit in "Back-up en herstel".
 - **Gevolg voor social media:** geen. Noem het mailen van de code niet als veiligheidsvoordeel.
 
 ## 2026-12-12 – Back-up en herstel, leeftijdscategorieën, juridische versie 1.2 en verdienmodel (besluit)

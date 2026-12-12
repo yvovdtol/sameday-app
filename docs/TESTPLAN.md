@@ -39,7 +39,7 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
 
 ## Privacycontrole op een echt Android-toestel (vóór de eerste externe testgezinnen)
 
-Gebruik **de bèta-APK van build `19d0a212`** (12-12-2026: back-up en herstel, leeftijdscategorieën, teksten versie 1.2). Oudere APK's hebben geen back-upfunctie. Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
+Gebruik **de bèta-APK van build `08f7bcae`** (12-12-2026: snellere back-up, kopieer- en mailknop voor de herstelcode, leeftijdscategorieën, teksten versie 1.2). Oudere APK's hebben geen back-upfunctie. Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
 
 Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit, `allowBackup=false`, back-upregels zonder database en sleutel, geen `AD_ID`, geen Firebase-configuratie, geen Supabase-adres in de bundel. Dat bewijst nog niet wat er op een toestel gebeurt; daarvoor zijn de stappen hieronder.
 
@@ -63,7 +63,7 @@ Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit,
 - [ ] **Back-up.** *Instellingen → Google → Back-up → Nu back-up maken*. Verwijder de app, installeer opnieuw: er komt geen gezin terug.
 - [ ] **Overzetten naar een ander toestel (als er een tweede Android-toestel is).** Na overzetten met de Android-overzetfunctie: geen gezin in SameDay. Een ingeplande herinnering mag meekomen.
 - [ ] **Tijdelijke bestanden.** Deel een vraag als afbeelding en maak een export. Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json`, `sameday-*.txt` of `ReactNative-snapshot-image*` meer staat. Wat via het deelmenu naar een andere app ging, blijft daar.
-- [ ] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).**
+- [x] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).** *Getest door de eigenaar op 12-12-2026 op een Android-telefoon met build `6e9612f0` en fictieve gegevens: bijwerken over de vorige APK, back-up gemaakt (ongeveer 10 seconden tot het deelmenu), code gemaild, alles gewist, teruggezet via het welkomstscherm: alles terug. Verkeerde code op het toestel: te korte code en een code met één ander teken worden geweigerd met de juiste melding; gegevens bleven staan. Nog niet getest op het toestel: beschadigd bestand, onderbreken, Android ↔ iOS.*
   - Maak een back-up, bewaar die in Drive of *Bestanden*. Noteer hoe lang het maken duurt (de sleutelafleiding is bewust traag; verwacht enkele seconden).
   - Wis alle gegevens en zet de back-up terug via het welkomstscherm. Controleer gezinsleden, antwoorden, hoogtepunten, bijzondere dagen en instellingen.
   - Probeer een verkeerde code en een beschadigd bestand: de app meldt dat en wijzigt niets.

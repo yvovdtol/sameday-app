@@ -572,6 +572,8 @@ export const en: Dictionary = {
     codeBody: 'Without this code nobody can open the backup, not even SameDay. If you lose the code, the backup can no longer be restored. Write it down and keep it somewhere other than the file. As long as the app is on this phone, you can find it here.',
     codeNoted: 'I have written down or saved the recovery code',
     codeFailed: 'The recovery code could not be prepared. Please try again later.',
+    copyCode: 'Copy code',
+    copied: 'Copied',
     mailCode: 'Email the code to myself',
     mailSubject: 'Recovery code for your SameDay backup',
     mailBody: 'This is the recovery code for your SameDay backup:\n\n{code}\n\nWithout this code the backup cannot be opened. Keep this email safe.',

@@ -1,3 +1,4 @@
+import * as Clipboard from 'expo-clipboard';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Share, StyleSheet, View } from 'react-native';
 import { CheckRow } from '@/components/CheckRow';
@@ -25,6 +26,7 @@ export default function BackupScreen() {
   const [codeFailed, setCodeFailed] = useState(false);
   const [noted, setNoted] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+  const [copied, setCopied] = useState(false);
   const first = !data.settings.lastBackupAt;
 
   useEffect(() => {
@@ -71,6 +73,24 @@ export default function BackupScreen() {
       } catch (shareErr) {
         devWarn('Could not share the recovery code', shareErr);
       }
+    }
+  };
+
+  /**
+   * Copy the code, marked as sensitive: Android 13+ then hides it from the
+   * clipboard preview and keyboards; on iOS it stays on this device and is
+   * cleared from the clipboard after ten minutes.
+   */
+  const copyCode = async () => {
+    if (!code) return;
+    try {
+      await Clipboard.setStringAsync(formatRecoveryCode(code), {
+        android: { isSensitive: true },
+        ios: { localOnly: true, expiresAt: new Date(Date.now() + 10 * 60 * 1000) },
+      });
+      setCopied(true);
+    } catch (err) {
+      devWarn('Could not copy the recovery code', err);
     }
   };
 
@@ -122,6 +142,14 @@ export default function BackupScreen() {
           </AppText>
           {code ? (
             <View style={{ gap: spacing.xs }}>
+              <Button
+                small
+                variant="secondary"
+                icon={copied ? 'check' : undefined}
+                iconPosition="left"
+                label={copied ? t('backup.copied') : t('backup.copyCode')}
+                onPress={() => void copyCode()}
+              />
               <Button small variant="secondary" icon="letter" iconPosition="left" label={t('backup.mailCode')} onPress={() => void mailCode()} />
               <AppText variant="caption" color={colors.inkMuted}>
                 {t('backup.mailHint')}

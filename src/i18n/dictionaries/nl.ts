@@ -574,6 +574,8 @@ export const nl = {
     codeBody: 'Zonder deze code kan niemand de back-up openen, ook SameDay niet. Ben je de code kwijt, dan is de back-up niet meer te herstellen. Schrijf hem op en bewaar hem op een andere plek dan het bestand. Zolang de app op deze telefoon staat, vind je hem hier terug.',
     codeNoted: 'Ik heb de herstelcode opgeschreven of bewaard',
     codeFailed: 'De herstelcode kon niet worden klaargezet. Probeer het later nog eens.',
+    copyCode: 'Kopieer code',
+    copied: 'Gekopieerd',
     mailCode: 'Mail de code naar mezelf',
     mailSubject: 'Herstelcode voor je SameDay-back-up',
     mailBody: 'Dit is de herstelcode voor je SameDay-back-up:\n\n{code}\n\nZonder deze code is de back-up niet te openen. Bewaar deze mail goed.',
