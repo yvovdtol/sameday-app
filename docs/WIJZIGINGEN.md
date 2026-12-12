@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Roadmap: abonnement
+- **Wat:**
+  - Op de roadmap staat een abonnement voor de officiële lancering: twee weken gratis proberen, daarna maandelijks.
+  - Herinneringen blijven ook na het stoppen leesbaar en exporteerbaar.
+  - De bèta blijft gratis.
+- **Gevolg voor social media:**
+  - Noem nog geen prijzen, proefperiode of abonnement. Het is niet gebouwd en de details liggen nog niet vast.
+  - Een bèta-oproep mag wel zeggen dat meedoen gratis is.
+
 ## 2026-12-11 – Voorbereiding gesloten test in Google Play
 - **Wat:**
   - De build voor Google Play staat klaar. Het is een app-bundel zonder testprofiel, account of cloud.
