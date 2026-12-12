@@ -24,7 +24,8 @@ export const tr: Dictionary = {
     start: 'Aileni oluştur',
     demo: 'Örnek aileye göz at',
     privacy: 'Cevaplarınız bu cihazda kalır.',
-    agree: 'Devam ederek [kullanım koşullarını] kabul etmiş olursunuz. Lütfen [gizlilik bildirimini] de okuyun.',
+    agree: 'Aşağıdaki düğmeyle [kullanım koşullarını] kabul edersiniz. Verileri nasıl işlediğimizi [gizlilik bildiriminde] okuyabilirsiniz.',
+    accept: 'Kabul ediyorum ve devam ediyorum',
   },
   onboarding: {
     step: 'Adım {current} / {total}',
@@ -485,9 +486,9 @@ export const tr: Dictionary = {
   },
   legalUpdate: {
     title: 'Güncellenen koşullar ve gizlilik bildirimi',
-    body: 'Kullanım koşulları ve gizlilik bildirimi güncellendi (sürüm {version}). Acele etmeden okuyun. SameDay’i kullanmaya devam ederek yeni koşulları kabul etmiş olursunuz.',
+    body: 'Kullanım koşulları ve gizlilik bildirimi güncellendi (sürüm {version}). Acele etmeden okuyun, ardından kullanım koşullarını kabul ettiğinizi onaylayın.',
     read: 'Oku',
-    ok: 'Anladım',
+    ok: 'Kabul ediyorum',
   },
   ageCheck: {
     title: 'Yaşlar hâlâ doğru mu?',

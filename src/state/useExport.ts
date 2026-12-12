@@ -1,3 +1,4 @@
+import { devWarn } from '@/utils/log';
 import { useCallback, useState } from 'react';
 import { exportJson, exportText } from '@/domain/exportData';
 import { shareTextFile } from '@/services/exportFile';
@@ -25,7 +26,7 @@ export function useExport() {
           await shareTextFile(`sameday-${stamp}.txt`, text, 'text/plain', t('settings.exportText'));
         }
       } catch (err) {
-        console.warn('[SameDay] Export failed', err);
+        devWarn('Export failed', err);
         setFailed(true);
       }
     },

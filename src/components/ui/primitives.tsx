@@ -162,6 +162,7 @@ export function TextField({ label, style, multiline, ...rest }: TextFieldProps) 
         </AppText>
       ) : null}
       <TextInput
+        importantForAutofill="no"
         placeholderTextColor={colors.inkFaint}
         selectionColor={colors.terracotta}
         multiline={multiline}

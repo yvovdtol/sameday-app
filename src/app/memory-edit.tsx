@@ -194,6 +194,7 @@ export default function MemoryEditScreen() {
                   </AppText>
                 </View>
                 <TextInput
+                  importantForAutofill="no"
                   value={answerOf(m.id)}
                   onChangeText={(v) => setAnswers((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('answer.answerPlaceholder', { name: m.firstName })}
@@ -206,6 +207,7 @@ export default function MemoryEditScreen() {
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
                 <TextInput
+                  importantForAutofill="no"
                   value={highlightOf(m.id)}
                   onChangeText={(v) => setHighlights((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('memoryEdit.highlightOf', { name: m.firstName })}

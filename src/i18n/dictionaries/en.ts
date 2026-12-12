@@ -24,7 +24,8 @@ export const en: Dictionary = {
     start: 'Set up your family',
     demo: 'See the sample family',
     privacy: 'Your answers stay on this device.',
-    agree: 'By continuing, you agree to the [terms of use]. Please also read the [privacy statement].',
+    agree: 'With the button below, you agree to the [terms of use]. The [privacy statement] explains how we handle data.',
+    accept: 'I agree and continue',
   },
   onboarding: {
     step: 'Step {current} of {total}',
@@ -485,9 +486,9 @@ export const en: Dictionary = {
   },
   legalUpdate: {
     title: 'Updated terms and privacy statement',
-    body: 'The terms of use and the privacy statement have been updated (version {version}). Take your time to read them. By continuing to use SameDay, you agree to the new terms.',
+    body: 'The terms of use and the privacy statement have been updated (version {version}). Take your time to read them, then confirm that you agree to the terms of use.',
     read: 'Read',
-    ok: 'Got it',
+    ok: 'I agree',
   },
   ageCheck: {
     title: 'Are the ages still right?',

@@ -26,7 +26,8 @@ export const nl = {
     start: 'Stel je gezin samen',
     demo: 'Bekijk het voorbeeldgezin',
     privacy: 'Jullie antwoorden blijven op dit toestel.',
-    agree: 'Door verder te gaan, ga je akkoord met de [gebruiksvoorwaarden]. Lees ook de [privacyverklaring].',
+    agree: 'Met de knop hieronder ga je akkoord met de [gebruiksvoorwaarden]. In de [privacyverklaring] lees je hoe we met gegevens omgaan.',
+    accept: 'Ik ga akkoord en ga verder',
   },
   onboarding: {
     step: 'Stap {current} van {total}',
@@ -487,9 +488,9 @@ export const nl = {
   },
   legalUpdate: {
     title: 'Bijgewerkte voorwaarden en privacyverklaring',
-    body: 'De gebruiksvoorwaarden en de privacyverklaring zijn bijgewerkt (versie {version}). Lees ze rustig door. Door SameDay te blijven gebruiken, ga je akkoord met de nieuwe voorwaarden.',
+    body: 'De gebruiksvoorwaarden en de privacyverklaring zijn bijgewerkt (versie {version}). Lees ze rustig door en bevestig daarna dat je akkoord gaat met de gebruiksvoorwaarden.',
     read: 'Lezen',
-    ok: 'Begrepen',
+    ok: 'Ik ga akkoord',
   },
   ageCheck: {
     title: 'Kloppen de leeftijden nog?',

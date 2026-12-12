@@ -59,6 +59,7 @@ export default function HighlightsScreen() {
               <AppText variant="bodyStrong">{m.firstName}</AppText>
             </View>
             <TextInput
+              importantForAutofill="no"
               value={texts[m.id] ?? ''}
               onChangeText={(v) => setTexts((x) => ({ ...x, [m.id]: v }))}
               placeholder={t('highlights.placeholder', { name: m.firstName })}

@@ -24,7 +24,8 @@ export const pt: Dictionary = {
     start: 'Criar a tua família',
     demo: 'Ver a família de exemplo',
     privacy: 'As vossas respostas ficam neste dispositivo.',
-    agree: 'Ao continuar, aceitam os [termos de utilização]. Leiam também a [declaração de privacidade].',
+    agree: 'Com o botão abaixo, aceitam os [termos de utilização]. Na [declaração de privacidade] explicamos como tratamos os dados.',
+    accept: 'Aceito e continuo',
   },
   onboarding: {
     step: 'Passo {current} de {total}',
@@ -485,9 +486,9 @@ export const pt: Dictionary = {
   },
   legalUpdate: {
     title: 'Termos e privacidade atualizados',
-    body: 'Os termos de utilização e a declaração de privacidade foram atualizados (versão {version}). Leiam-nos com calma. Ao continuarem a usar o SameDay, aceitam os novos termos.',
+    body: 'Os termos de utilização e a declaração de privacidade foram atualizados (versão {version}). Leiam-nos com calma e depois confirmem que aceitam os termos de utilização.',
     read: 'Ler',
-    ok: 'Entendido',
+    ok: 'Aceito',
   },
   ageCheck: {
     title: 'As idades ainda estão certas?',

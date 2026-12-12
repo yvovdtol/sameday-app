@@ -9,6 +9,7 @@ import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
 import { LEGAL } from '@/config/legal';
+import { termsCurrent } from '@/services/terms';
 import { activeMembers, ageCheckDue } from '@/domain/family';
 import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
@@ -41,7 +42,7 @@ function greetingKey(): GreetingKey {
 
 /** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
-  const { data, t, locale, dateLocale, actions, profile } = useApp();
+  const { data, t, locale, dateLocale, actions, profile, terms } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
@@ -280,8 +281,8 @@ export default function TodayScreen() {
         </Card>
       </FadeIn>
 
-      {/* Updated terms or privacy statement: shown once until read or acknowledged. */}
-      {data.settings.termsVersion !== LEGAL.version ? (
+      {/* Updated terms: shown until the new version is explicitly accepted (stored on this device only). */}
+      {terms !== undefined && !termsCurrent(terms, LEGAL.version) ? (
         <FadeIn index={4}>
           <Card tone="muted" style={{ gap: spacing.sm }}>
             <AppText variant="bodyStrong">{t('legalUpdate.title')}</AppText>
@@ -299,7 +300,7 @@ export default function TodayScreen() {
                 small
                 icon="check"
                 label={t('legalUpdate.ok')}
-                onPress={() => actions.updateSettings({ termsVersion: LEGAL.version })}
+                onPress={() => void actions.acceptTerms()}
               />
             </View>
           </Card>

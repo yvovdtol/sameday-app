@@ -4,6 +4,8 @@ import { FadeIn } from '@/components/FadeIn';
 import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
+import { LEGAL } from '@/config/legal';
+import { termsCurrent } from '@/services/terms';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -23,11 +25,13 @@ function linkParts(text: string): { text: string; link: number | null }[] {
 
 /** 1. Welcome screen */
 export default function WelcomeScreen() {
-  const { data, t, actions, profile } = useApp();
+  const { data, t, actions, profile, terms } = useApp();
 
   if (data.onboarded) return <Redirect href="/today" />;
 
   const hasDraft = !!data.family;
+  // Explicit acceptance of the terms (not a GDPR consent): version and date are kept on this device only.
+  const accepted = termsCurrent(terms, LEGAL.version);
 
   return (
     <Screen
@@ -35,22 +39,53 @@ export default function WelcomeScreen() {
       contentStyle={styles.content}
       footer={
         <FadeIn index={4} style={{ gap: spacing.sm }}>
-          <Button
-            label={t('welcome.start')}
-            icon="arrowRight"
-            onPress={() => {
-              if (!hasDraft) actions.startOnboarding();
-              router.push('/onboarding');
-            }}
-          />
-          <Button
-            label={t('welcome.demo')}
-            variant="ghost"
-            onPress={() => {
-              actions.loadDemo();
-              router.replace('/today');
-            }}
-          />
+          {accepted ? (
+            <>
+              <Button
+                label={t('welcome.start')}
+                icon="arrowRight"
+                onPress={() => {
+                  if (!hasDraft) actions.startOnboarding();
+                  router.push('/onboarding');
+                }}
+              />
+              <Button
+                label={t('welcome.demo')}
+                variant="ghost"
+                onPress={() => {
+                  actions.loadDemo();
+                  router.replace('/today');
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <AppText variant="caption" color={colors.inkMuted} align="center">
+                {linkParts(t('welcome.agree')).map((part, i) =>
+                  part.link === null ? (
+                    part.text
+                  ) : (
+                    <AppText
+                      key={i}
+                      variant="caption"
+                      color={colors.inkSoft}
+                      style={{ textDecorationLine: 'underline' }}
+                      accessibilityRole="link"
+                      onPress={() => router.push({ pathname: '/legal', params: { doc: part.link === 0 ? 'terms' : 'privacy' } })}
+                    >
+                      {part.text}
+                    </AppText>
+                  ),
+                )}
+              </AppText>
+              <Button
+                label={t('welcome.accept')}
+                icon="arrowRight"
+                disabled={terms === undefined}
+                onPress={() => void actions.acceptTerms()}
+              />
+            </>
+          )}
           {profile === 'test' ? (
             <Button small variant="secondary" icon="user" iconPosition="left" label={t('account.title')} onPress={() => router.push('/account')} />
           ) : null}
@@ -68,24 +103,6 @@ export default function WelcomeScreen() {
               {t('welcome.privacy')}
             </AppText>
           </View>
-          <AppText variant="caption" color={colors.inkMuted} align="center">
-            {linkParts(t('welcome.agree')).map((part, i) =>
-              part.link === null ? (
-                part.text
-              ) : (
-                <AppText
-                  key={i}
-                  variant="caption"
-                  color={colors.inkSoft}
-                  style={{ textDecorationLine: 'underline' }}
-                  accessibilityRole="link"
-                  onPress={() => router.push({ pathname: '/legal', params: { doc: part.link === 0 ? 'terms' : 'privacy' } })}
-                >
-                  {part.text}
-                </AppText>
-              ),
-            )}
-          </AppText>
         </FadeIn>
       }
     >
