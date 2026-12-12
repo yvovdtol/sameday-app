@@ -33,6 +33,7 @@
     "expo-asset",
     "expo-constants",
     "expo-crypto",
+    "expo-clipboard",
     "expo-document-picker",
     "expo-eas-client",
     "expo-file-system",

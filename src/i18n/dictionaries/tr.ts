@@ -572,6 +572,8 @@ export const tr: Dictionary = {
     codeBody: 'Bu kod olmadan kimse yedeği açamaz, SameDay da açamaz. Kodu kaybederseniz yedek artık geri yüklenemez. Kodu yazın ve dosyadan farklı bir yerde saklayın. Uygulama bu telefonda olduğu sürece kodu burada bulabilirsiniz.',
     codeNoted: 'Kurtarma kodunu yazdım veya sakladım',
     codeFailed: 'Kurtarma kodu hazırlanamadı. Lütfen daha sonra tekrar deneyin.',
+    copyCode: 'Kodu kopyala',
+    copied: 'Kopyalandı',
     mailCode: 'Kodu kendime e-postayla gönder',
     mailSubject: 'SameDay yedeğin için kurtarma kodu',
     mailBody: 'SameDay yedeğinin kurtarma kodu:\n\n{code}\n\nBu kod olmadan yedek açılamaz. Bu e-postayı iyi sakla.',

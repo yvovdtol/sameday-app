@@ -572,6 +572,8 @@ export const es: Dictionary = {
     codeBody: 'Sin este código nadie puede abrir la copia de seguridad, ni siquiera SameDay. Si perdéis el código, la copia ya no se puede restaurar. Apuntadlo y guardadlo en un lugar distinto del archivo. Mientras la app esté en este teléfono, lo encontraréis aquí.',
     codeNoted: 'He apuntado o guardado el código de recuperación',
     codeFailed: 'No se ha podido preparar el código de recuperación. Inténtalo de nuevo más tarde.',
+    copyCode: 'Copiar código',
+    copied: 'Copiado',
     mailCode: 'Enviarme el código por correo',
     mailSubject: 'Código de recuperación de tu copia de seguridad de SameDay',
     mailBody: 'Este es el código de recuperación de tu copia de seguridad de SameDay:\n\n{code}\n\nSin este código, la copia de seguridad no se puede abrir. Guarda bien este correo.',

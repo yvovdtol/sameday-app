@@ -37,6 +37,11 @@ const results = []; const ok = (name, cond, extra = '') => results.push(`${cond 
   ok('recovery code made (25 characters)', !!code && code.length === 25);
   const make = p.getByText('Back-up maken', { exact: true }).last();
   ok('button waits for "written down"', (await make.evaluate((el) => el.closest('[aria-disabled]')?.getAttribute('aria-disabled'))) === 'true');
+  // "Copy code" puts the formatted code on the clipboard.
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  await btn('Kopieer code').click(); await p.waitForTimeout(400);
+  const clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => '');
+  ok('copy puts the code on the clipboard', clip.replace(/-/g, '') === code && (await p.getByText('Gekopieerd', { exact: true }).count()) > 0, clip);
   // "Mail the code to myself" opens the family's own mail app with the code; nothing is sent by SameDay.
   await p.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
   await btn('Mail de code naar mezelf').click(); await p.waitForTimeout(400);

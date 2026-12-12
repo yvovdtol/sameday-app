@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Knop "Kopieer code" bij de herstelcode
+- **Wat:** op *Back-up maken* staat boven de mailknop "Kopieer code". De code gaat gemarkeerd als gevoelig naar het klembord (Android 13+: niet in de klembordvoorvertoning en een signaal aan toetsenborden om hem niet te tonen; iOS: alleen op dit toestel, na 10 minuten gewist). Nieuw onderdeel: `expo-clipboard` (MIT). Aanleiding: bij de telefoontest raakte een testback-up onbruikbaar omdat de code niet was bewaard.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-12 – Back-up maken en terugzetten ongeveer twee keer zo snel
 - **Wat:** de sleutelberekening van de back-up kost nu de helft (scrypt N = 2^14 in plaats van 2^15). Op de testtelefoon duurde een back-up ongeveer 10 seconden; verwacht nu ongeveer de helft. De beveiliging hangt vooral af van de herstelcode (120 willekeurige bits uit de app). Oudere back-upbestanden blijven gewoon te openen.
 - **Gevolg voor social media:** geen.

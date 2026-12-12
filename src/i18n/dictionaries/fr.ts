@@ -572,6 +572,8 @@ export const fr: Dictionary = {
     codeBody: 'Sans ce code, personne ne peut ouvrir la sauvegarde, pas même SameDay. Si vous perdez le code, la sauvegarde ne peut plus être restaurée. Notez-le et gardez-le ailleurs que le fichier. Tant que l’application est sur ce téléphone, vous le retrouvez ici.',
     codeNoted: 'J’ai noté ou conservé le code de récupération',
     codeFailed: 'Le code de récupération n’a pas pu être préparé. Réessayez plus tard.',
+    copyCode: 'Copier le code',
+    copied: 'Copié',
     mailCode: 'M’envoyer le code par e-mail',
     mailSubject: 'Code de récupération de ta sauvegarde SameDay',
     mailBody: 'Voici le code de récupération de ta sauvegarde SameDay :\n\n{code}\n\nSans ce code, la sauvegarde ne peut pas être ouverte. Conserve bien cet e-mail.',
