@@ -209,13 +209,18 @@
       "slot": "feed"
     },
     "R4": {
-      "status": "pending",
+      "status": "rejected",
       "log": [
         {
           "at": "2026-12-11T19:02:33.716Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-14"
+        },
+        {
+          "at": "2026-12-12T09:00:14.182Z",
+          "by": "eigenaar (lokaal)",
+          "action": "rejected"
         }
       ],
       "id": "R4",
