@@ -149,3 +149,33 @@ test('juiste officiële API per type token (Instagram-login of system-user token
   assert.match(seen[3][0], /\/123\/insights$/);
   assert.throws(() => makeClient({ token: 'EAAtest', igUserId: '' }), /IG_USER_ID/);
 });
+
+test('mediahost-controle: schrijft een tekstbestand en ruimt het op; meldt een geweigerde token duidelijk', async () => {
+  const { makeHost } = await import('../generator/publish.mjs');
+  const calls = [];
+  const ok = (json) => ({ ok: true, status: 200, json: async () => json });
+  const good = makeHost({ repo: 'o/m', token: 't', base: 'https://x', fetchImpl: async (url, o) => { calls.push([o.method, url]); return o.method === 'PUT' ? ok({ content: { sha: 'abc' } }) : ok({}); } });
+  assert.match(await good.check(), /gelukt/);
+  assert.deepEqual(calls.map((c) => c[0]), ['PUT', 'DELETE']);
+  assert.ok(calls.every((c) => /\/repos\/o\/m\/contents\/media\/check-\d+\.txt$/.test(c[1])));
+  const bad = makeHost({ repo: 'o/m', token: 't', base: 'https://x', fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({ message: 'Resource not accessible by personal access token' }) }) });
+  await assert.rejects(bad.check(), /HTTP 403: Resource not accessible/);
+});
+
+test('proef zonder publiceren: zet dia\'s klaar, roept media_publish nooit aan en laat de wachtrij ongemoeid', async () => {
+  const { saveQueue } = await import('../generator/queue.mjs');
+  const { verifyItem } = await import('../generator/publish.mjs');
+  const q = loadQueue();
+  const id = Object.values(q.items).find((i) => i.kind === 'carousel' && i.status === 'approved' && i.date > '2026-12-12')?.id;
+  assert.ok(id, 'er is een goedgekeurde carrousel om mee te testen');
+  const before = JSON.stringify(loadQueue().items[id]);
+  const { client, host } = fakes();
+  const lines = [];
+  const r = await verifyItem(id, { env: { PUBLISHING_ENABLED: 'true' }, client, host, log: (l) => lines.push(l) });
+  assert.ok(r.ok && r.children > 1);
+  assert.ok(!client.calls.some(([, path]) => path.includes('media_publish')), 'nooit publiceren');
+  assert.equal(JSON.stringify(loadQueue().items[id]), before);
+  assert.ok(lines.some((l) => /NIET gepubliceerd/.test(l)));
+  await assert.rejects(verifyItem(id, { env: { PUBLISHING_ENABLED: 'false' }, client, host }), /PUBLISHING_ENABLED/);
+  saveQueue(q);
+});
