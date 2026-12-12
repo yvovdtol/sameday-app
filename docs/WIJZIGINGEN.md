@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Besluiten verdienmodel: € 3,99 per maand, eigen proef, geen gezinsdeling
+- **Wat:** besluiten van de eigenaar, vastgelegd in `docs/PROJECTBESLUITEN.md` §5: eigen proef van 14 dagen vanaf het eerste gebruik; daarna één maandabonnement van € 3,99 (geen jaarabonnement); geen Apple Family Sharing; tijdens de bèta niet-handelaar in Google Play. **Nog niets hiervan staat aan in de app.**
+- **Gevolg voor social media:** noem **geen** prijs, proef of abonnement zolang `docs/APP-FUNCTIONALITEITEN.md` het niet als beschikbaar noemt.
+
 ## 2026-12-12 – Doelgroep Google Play: gemengd
 - **Wat:** de eigenaar kiest in Google Play een gemengde doelgroep (volwassenen en kinderen); het gezinsbeleid van Google geldt. Zie `docs/GOOGLE-PLAY.md` §4 en §6.
 - **Gevolg voor social media:** richt content op ouders en gezinnen; geen content die kinderen zelf aanspoort de app te downloaden.
