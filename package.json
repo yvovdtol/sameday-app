@@ -57,6 +57,8 @@
     "test:e2e": "node tests/e2e/web-flow.cjs",
     "test:db": "bash supabase/tests/run-local.sh",
     "site:build": "node --no-warnings --import ./tests/register.mjs scripts/site/build.mts",
+    "licenses:build": "node --no-warnings scripts/licenses/build.mts",
+    "licenses:check": "node --no-warnings scripts/licenses/build.mts --check",
     "site:check": "node --no-warnings --import ./tests/register.mjs scripts/site/build.mts --check"
   },
   "private": true
