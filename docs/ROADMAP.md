@@ -7,7 +7,9 @@
   - een apart Supabase-project voor echte gegevens (EU) en een eigen domein voor de afzender van de e-mails;
   - de koppeling in de gewone app (nu alleen in het testprofiel).
 - **Bèta-afspraak:** één account en één telefoon per gezin. De cloud dient als back-up en voor herstel op een nieuwe telefoon.
-- **Juridisch:** de conceptteksten voor privacy en voorwaarden laten controleren.
+- **Juridisch (besluit eigenaar, 12 december 2026):**
+  - **Bèta zonder cloud:** geen betaalde juridische controle. De eigenaar maakt de teksten definitief, met zijn naam en een contactadres, nadat hij ze heeft goedgekeurd. Daarna mag "concept" eraf, maar "juridisch gecontroleerd" niet.
+  - **Vóór cloud voor echte gezinnen en vóór het abonnement:** één gerichte toets door een privacyjurist op kinderen, cloud (verwerkers) en abonnement (proefperiode, verlengen, opzeggen). Pas als het abonnement wat oplevert of vlak voor die stap.
 
 ## Fase 4: Bèta en publicatie
 - **Bèta met echte testgezinnen** via TestFlight (iOS) en een gesloten test in Google Play, zie `docs/TESTPLAN.md` → "Bèta".

@@ -6,6 +6,12 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Besluit over juridische controle
+- **Wat:**
+  - Voor de bèta zonder cloud komt er geen betaalde juridische controle. De eigenaar keurt de privacyverklaring en de voorwaarden zelf goed.
+  - Vóór cloud voor echte gezinnen en vóór het abonnement volgt één gerichte toets door een privacyjurist.
+- **Gevolg voor social media:** noem de privacyteksten nooit "juridisch gecontroleerd" of "gecontroleerd door een jurist". Dat zijn ze niet.
+
 ## 2026-12-12 – Privacyverklaring als webpagina
 - **Wat:**
   - De privacyverklaring en de voorwaarden staan klaar als openbare webpagina in 8 talen (`site/`). De pagina wordt gemaakt uit dezelfde teksten als de app.
