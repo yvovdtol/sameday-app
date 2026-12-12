@@ -12,6 +12,7 @@
 // - Media staan alleen tijdens het publiceren openbaar (MEDIA_BASE_URL) en worden daarna verwijderd.
 // Zie strategie/AUTOMATISERING.md voor wat geverifieerd is en wat nog getest moet worden (⚠).
 // Gebruik: node social-media/generator/publish.mjs [--live] [--now 2026-12-10T15:10:00Z] [--only P01]
+//         node social-media/generator/publish.mjs --check-host  (alleen de schrijfrechten op de mediahost testen)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
@@ -98,11 +99,11 @@ export function makeHost({ fetchImpl = fetch, base = process.env.MEDIA_BASE_URL,
   const gh = (method, path, body) =>
     fetchImpl(`https://api.github.com/repos/${repo}/contents/${path}`, {
       method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body),
-    }).then(async (r) => ({ ok: r.ok, json: await r.json().catch(() => ({})) }));
+    }).then(async (r) => ({ ok: r.ok, status: r.status, json: await r.json().catch(() => ({})) }));
   return {
     async put(file, name) {
       const r = await gh('PUT', `media/${name}`, { message: `tijdelijk: ${name}`, content: readFileSync(file).toString('base64') });
-      if (!r.ok) throw new Error(`upload ${name} mislukt`);
+      if (!r.ok) throw new Error(`upload ${name} mislukt (HTTP ${r.status ?? '?'}${r.json?.message ? `: ${r.json.message}` : ''})`);
       const url = `${base.replace(/\/$/, '')}/media/${name}`;
       // Wachten tot de URL openbaar bereikbaar is (GitHub Pages bouwt even).
       for (let k = 0; k < 30; k++) {
@@ -111,6 +112,16 @@ export function makeHost({ fetchImpl = fetch, base = process.env.MEDIA_BASE_URL,
         await (sleep ?? ((ms) => new Promise((res) => setTimeout(res, ms))))(10000);
       }
       throw new Error(`${url} niet bereikbaar`);
+    },
+    /** Controle zonder publiceren: zet een klein tekstbestand in de mediarepository en haalt het meteen weer weg. */
+    async check() {
+      if (!repo || !token) throw new Error('MEDIA_REPO of MEDIA_REPO_TOKEN ontbreekt');
+      const name = `check-${Date.now()}.txt`;
+      const put = await gh('PUT', `media/${name}`, { message: `controle: ${name}`, content: Buffer.from('SameDay mediahost-controle\n').toString('base64') });
+      if (!put.ok) throw new Error(`schrijven in ${repo} mislukt (HTTP ${put.status}${put.json?.message ? `: ${put.json.message}` : ''}). Controleer MEDIA_REPO_TOKEN: alleen ${repo}, Contents: Read and write, niet verlopen.`);
+      const del = await gh('DELETE', `media/${name}`, { message: `opruimen: ${name}`, sha: put.json.content.sha });
+      if (!del.ok) throw new Error(`opruimen van media/${name} mislukt (HTTP ${del.status}); verwijder het bestand met de hand`);
+      return `${repo}: schrijven en opruimen gelukt`;
     },
     async remove(name) {
       const meta = await gh('GET', `media/${name}`);
@@ -260,6 +271,11 @@ export async function run({ live = false, now = new Date(), only = null, env = p
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (existsSync(META_FREEZE)) { console.log('Meta-stop actief (content/meta-freeze.json): niets gedaan.'); process.exit(0); }
+  if (process.argv.includes('--check-host')) {
+    try { console.log(`Mediahost-controle: ${await makeHost().check()}`); }
+    catch (e) { console.log(`Mediahost-controle MISLUKT: ${e.message}`); process.exit(1); }
+    process.exit(0);
+  }
   const arg = (k) => (process.argv.indexOf(k) > -1 ? process.argv[process.argv.indexOf(k) + 1] : undefined);
   const res = await run({ live: process.argv.includes('--live'), now: arg('--now') ? new Date(arg('--now')) : new Date(), only: arg('--only')?.split(',') });
   if (res.published.length) console.log(`Gepubliceerd: ${res.published.join(', ')}`);

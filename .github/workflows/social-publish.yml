@@ -3,7 +3,7 @@
 # SameDay Social Media – publiceren van GOEDGEKEURDE content naar Instagram.
 # Publiceert alleen als: repovariabele PUBLISHING_ENABLED == 'true', de noodstop uit staat
 # (social-media/content/control.json) en het item 'approved' is met een bereikte datum/tijd.
-# Handmatig starten doet standaard een droge run.
+# Handmatig starten doet standaard een droge run, met een controle van de schrijfrechten op de mediahost.
 # Noodstop: zet PUBLISHING_ENABLED op false, of open een issue "Social review: stop" met /stop,
 # of schakel deze workflow uit (Actions → social-publish → Disable workflow).
 name: social-publish
@@ -49,6 +49,8 @@ jobs:
           LIVE: ${{ github.event_name == 'schedule' || inputs.live }}
         run: |
           if [ "$LIVE" = "true" ]; then node social-media/generator/publish.mjs --live; else node social-media/generator/publish.mjs; fi
+          # Droge run: test ook de schrijfrechten op de mediahost (klein tekstbestand, meteen weer verwijderd). Geen Meta-aanroep.
+          if [ "$LIVE" != "true" ]; then node social-media/generator/publish.mjs --check-host; fi
       - name: Resultaat vastleggen
         if: always()
         run: |
