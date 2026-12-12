@@ -37,6 +37,39 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
   - door een moedertaalspreker nalezen (toon: warm, eenvoudig, geen druk);
   - lange woorden in knoppen en tabbalk, bijvoorbeeld "Einstellungen" in de tabbalk wordt afgekapt.
 
+## Privacycontrole op een echt Android-toestel (vóór de eerste externe testgezinnen)
+
+Gebruik de nieuwe bèta-APK (build `e47b44c1`, 12-12-2026) op het toestel van Tanita. Gebruik alleen fictieve gegevens. Noteer per stap: geslaagd of niet, met de datum en de Android-versie.
+
+- [ ] **Bijwerken zonder verlies.**
+  - Zet in de bestaande installatie een fictief gezin met een paar antwoorden.
+  - Installeer daarna de nieuwe APK eroverheen.
+  - Verwacht: Android biedt "Bijwerken" aan, de antwoorden zijn er nog en de melding "Bijgewerkte voorwaarden" verschijnt één keer.
+  - Let op: deze installatie is nog een preview-build. Die heeft een testprofiel; kies na de update het eigen profiel.
+- [ ] **Netwerkverkeer.**
+  - Installeer PCAPdroid (gratis, zonder root) uit Google Play.
+  - Kies "alleen app: SameDay" en start de opname.
+  - Open de app, beantwoord een vraag, zet een herinnering aan, exporteer en deel een vraag. Sluit de app en open hem opnieuw.
+  - Verwacht: geen verbindingen naar `u.expo.dev`, `exp.host`, `*.supabase.co` of andere servers. Verbindingen van het deelmenu horen bij de gekozen app.
+  - Bewaar een schermafbeelding van de verbindingenlijst (zonder gezinsgegevens).
+- [ ] **Versleuteling en sleutel.**
+  - Zonder root kan de opslag niet worden ingezien. Controleer daarom het gedrag:
+    - Na "Alle gegevens verwijderen" begint de app opnieuw.
+    - Na verwijderen en opnieuw installeren is er geen oud gezin.
+  - Met een development build en `adb` (optioneel) kun je de opslag inzien: de waarden beginnen met `sdenc1:` en er staat geen leesbare tekst in.
+- [ ] **Back-up.**
+  - *Instellingen → Google → Back-up → Nu back-up maken*.
+  - Verwijder de app, installeer hem opnieuw en controleer dat er geen gezin terugkomt (`allowBackup: false`).
+- [ ] **Verwijderen.**
+  - Verwijder één antwoord (leegmaken) en één gezinslid (eerst archiveren, dan definitief verwijderen). Controleer dat ze ook in een nieuwe export ontbreken.
+  - Doe daarna "Alle gegevens verwijderen" en controleer dat de app opnieuw begint.
+- [ ] **Exportbestanden.**
+  - Maak een export.
+  - Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json` meer staat. Wat via het deelmenu naar Drive of WhatsApp is gegaan, blijft daar.
+- [ ] **Voorwaarden.** Op het welkomstscherm openen beide links de juiste tekst, in de taal van het toestel.
+
+Uitkomsten noteren in `docs/WIJZIGINGEN.md` en in de privacyverklaring alleen aanpassen wat dan echt bewezen is.
+
 ## Nog te bouwen of te controleren vóór publicatie
 
 - [ ] **Account en cloud:**

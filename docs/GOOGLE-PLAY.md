@@ -33,8 +33,11 @@ We doen dit samen, één handeling per keer.
 3. **Privacyverklaring online.** ⛔ Dit blokkeert nog.
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
-   - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`. Eenmalig: *Settings → Pages → Source: GitHub Actions*. Het adres wordt dan `https://<github-gebruikersnaam>.github.io/sameday-app/privacy/`. Een eigen domein kan later.
-   - **Nog nodig:** de goedkeuring van de eigenaar. Voor de bèta zonder cloud komt er geen betaalde juridische controle (zie `docs/ROADMAP.md`). Tot de goedkeuring blijft de tekst als concept gemarkeerd.
+   - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`.
+     - Eenmalig instellen: *Settings → Pages → Source: GitHub Actions*.
+     - De adressen worden dan `https://yvovdtol.github.io/sameday-app/privacy/` en `https://yvovdtol.github.io/sameday-app/terms/`. Een eigen domein kan later.
+     - Alle links op de pagina's (taalkeuze, naar de voorwaarden, het lettertype) worden lokaal gecontroleerd. Na publicatie controleer je ze één keer online.
+   - **Stand:** versie 1.0 ter eindcontrole. Het label "concept" blijft staan tot de open punten in `docs/PRIVACY-VERWERKINGEN.md` en het opleverdocument zijn opgelost. Presenteer de tekst niet als juridisch goedgekeurd.
 4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
    - privacyverklaring;
    - advertenties;
@@ -47,15 +50,16 @@ We doen dit samen, één handeling per keer.
    - De teksten staan in §3.
    - De afbeeldingen staan in `store/google-play/`.
    - Contactadres: sameday.familyapp@gmail.com.
-6. **Testers.**
+6. **Landen.** Beperk de gesloten test en de eerste release tot Nederland, of hooguit de EU-landen (*Testen → Gesloten testen → Landen/regio's*, later *Productie → Landen/regio's*). Andere rechtsgebieden (Turkije, Brazilië, VS) zijn juridisch nog niet beoordeeld. De app blijft wel 8 talen hebben.
+7. **Testers.**
    - Maak een Google Groep (bijvoorbeeld *SameDay-testers*) of een e-maillijst in de Play Console.
    - Testers hebben een Google-account nodig.
-7. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
+8. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
    - Ik maak de AAB via EAS.
    - Jij downloadt hem op expo.dev en uploadt hem bij *Testen → Gesloten testen → Release maken*.
-8. **Ter beoordeling indienen.**
+9. **Ter beoordeling indienen.**
    - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
-9. **Daarna automatisch.**
+10. **Daarna automatisch.**
    - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
    - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
 
@@ -120,13 +124,14 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 |-------------|-----------------|-------------|
 | Advertenties | Nee | |
 | Toegang tot de app | Alle functies zijn beschikbaar zonder inloggen | De bèta heeft geen account |
-| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Ook met 18+ kan Google de app als aantrekkelijk voor kinderen beoordelen door de vormgeving; zet dan in de winkeltekst duidelijk dat een ouder de app bedient. Neem dit mee in de gerichte juridische toets vóór cloud en abonnement |
+| Doelgroep | **Besluit eigenaar, niet automatisch 18+.** Advies: kies de leeftijdsgroepen waarvoor de app echt bedoeld is. Kinderen doen mee aan tafel (vragen vanaf 4 jaar), dus de eerlijkste keuze is een gemengde doelgroep: volwassenen plus de kinderleeftijden. Dan geldt het gezinsbeleid (*Families*). Zie §6 | Kies je alleen 18+, dan moet de app en de winkeltekst duidelijk niet op kinderen gericht zijn. Door de vormgeving en de kindervragen is de kans groot dat Google dat anders ziet |
 | Inhoudsclassificatie (IARC) | Geen geweld, seks, grof taalgebruik, gokken of drugs. Gebruikers kunnen binnen de app geen contact met elkaar hebben. Delen gaat alleen via het deelmenu van de telefoon, en alleen de vraag | |
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
 | Gegevensveiligheid: app-updates | Niet van toepassing: de build voor Google Play vraagt niet bij Expo naar updates (`SAMEDAY_UPDATES=off`, gecontroleerd in het Android-manifest na `expo prebuild`) | Nog niet gemeten met netwerkverkeer op een echt toestel. Doe dat vóór je het formulier indient |
 | Gegevensveiligheid: samenvatting | Voorstel: *Er worden geen gebruikersgegevens verzameld of gedeeld*. **Laten controleren** | Google telt gegevens die alleen op het toestel blijven niet als verzameld. Wat Google Play zelf verzamelt (crashgegevens, installaties), valt onder Google. Opnieuw invullen zodra cloud, feedback of updates aangaan |
 | Gegevensveiligheid: versleuteling onderweg | Niet van toepassing als er geen gegevens worden verzonden | |
 | Gegevens verwijderen | Er is geen account. Alle gegevens zijn in de app te wissen (*Instellingen → Jullie gegevens*), gezinsleden ook los | |
+| Handelaarsstatus | Niet-handelaar (zo ingevuld) | Klopt zolang SameDay gratis is en geen onderneming is. Met het abonnement of een KvK-inschrijving wordt het *handelaar*; dan toont Google adres, telefoon en e-mail openbaar. Gebruik dan een zakelijk adres (bijvoorbeeld via de KvK-inschrijving), geen privéadres zonder overleg. Controleer in de Play Console welke gegevens nu openbaar zijn |
 | Privacybeleid-URL | De openbare pagina uit `site/privacy/` (GitHub Pages), zodra de eigenaar die online zet | Verplicht voor elke app in Google Play |
 
 ## 5. Aanmelden als testgezin
@@ -137,3 +142,32 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 - Wie dat verzamelt, verwerkt persoonsgegevens. Het eenvoudigst is een Google Groep waar testers zichzelf aanmelden, plus de aanmeldlink van de test.
 - Zo hoeft niemand van SameDay een lijst met e-mailadressen bij te houden.
 - De Social Media Manager verzamelt zelf geen gegevens (zie het verzoek van 11 december 2026).
+
+## 6. Doelgroep en gezinsbeleid (*Families*)
+
+**Feiten:**
+
+- SameDay wordt geïnstalleerd en beheerd door een volwassene en samen met het gezin gebruikt.
+- Kinderen beantwoorden vragen. Er zijn aparte varianten voor jonge kinderen, vanaf 4 jaar.
+- De app verzamelt en deelt geen gegevens. Er zijn geen advertenties, geen analyse-SDK's, geen account en geen locatie.
+
+**Wat het gezinsbeleid vraagt** (alleen gelden als kinderen tot de doelgroep horen):
+
+- **Een privacybeleid.** Klaar.
+- **Geen advertenties, of alleen via gecertificeerde advertentie-SDK's.** Niet van toepassing: er zijn geen advertenties.
+- **Geen gegevens van kinderen verzamelen zonder de juiste grondslag, geen advertentie-ID en geen precieze locatie.** Klopt voor de build zonder cloud. Nog te meten op een echt toestel, zie `docs/TESTPLAN.md`.
+- **Inhoud geschikt voor kinderen.** De vragen zijn daarvoor gemaakt.
+- **Gegevensveiligheid en doelgroep naar waarheid invullen.**
+
+**Advies:** een gemengde doelgroep (volwassenen plus de kinderleeftijden).
+
+- Met de huidige privacyarchitectuur is aan het gezinsbeleid te voldoen, en de app vraagt geen gegevens van kinderen.
+- Alleen 18+ is alleen verdedigbaar als kinderen de app nooit zelf bedienen en de winkeltekst en vormgeving duidelijk op ouders zijn gericht.
+- De eigenaar beslist.
+- Laat de keuze meenemen in de juridische toets, omdat ze ook bepaalt wat later met cloud en abonnement mag.
+
+## 7. Overstap van de bèta-APK naar Google Play
+
+- **Waarom dit belangrijk is:** de APK's via de downloadlink zijn ondertekend met de EAS-sleutel. Een versie uit Google Play wordt ondertekend met de sleutel van Google (*Play App Signing*). Android staat niet toe dat de ene versie de andere bijwerkt: wie overstapt, moet de APK eerst verwijderen. Dan zijn de gegevens weg.
+- **Bèta-APK naar een nieuwere bèta-APK:** werkt als een gewone update, met dezelfde sleutel. Herinneringen blijven bewaard.
+- **Advies:** laat testgezinnen die met de APK zijn begonnen, pas overstappen nadat er een importfunctie is (een export terugzetten, zie `docs/ROADMAP.md`). Laat nieuwe testgezinnen meteen via Google Play beginnen.
