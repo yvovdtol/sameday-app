@@ -67,8 +67,8 @@ Nagelezen op 12 december 2026 (officiële pagina's). Wat niet bereikbaar was, st
 
 ## 6. Open vragen vóór de lancering
 
-1. Mag een eigen proef van 14 dagen vóór een abonnement bij Apple (3.1.1 / 3.1.2) en Google? Zo niet: de winkelproef gebruiken, waarbij de proef pas start bij het afsluiten.
-2. Delen met gezin (Apple Family Sharing) aanzetten? Onomkeerbaar per abonnement.
+1. Mag een eigen proef van 14 dagen vóór een abonnement bij Apple (3.1.1 / 3.1.2) en Google? **De eigenaar kiest de eigen proef** (12-12-2026); dit moet nog worden nagevraagd. Mag het niet, dan beslist de eigenaar opnieuw.
+2. ~~Delen met gezin aanzetten?~~ **Besloten: nee** (12-12-2026).
 3. Een kleine controlefunctie voor Google-aankopen, zonder opslag van gegevens, of het risico aanvaarden?
 4. Rol van Apple en Google als verkoper per land, en wat dat betekent voor het herroepingsrecht en terugbetalingen.
-5. Prijs, periodes (maand, jaar) en een eventuele korting.
+5. ~~Prijs en periodes~~ **Besloten: € 3,99 per maand, geen jaarabonnement** (12-12-2026).

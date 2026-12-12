@@ -15,7 +15,7 @@ SameDay helpt gezinnen om aan tafel met elkaar te praten. Een volwassene install
 - *Te controleren:* of Apple en Google een eigen proef buiten de winkel toestaan. Zo niet, dan wordt dit artikel aangepast aan de proef van de winkel. De proef begint dan bij het afsluiten, en daarvoor zijn betaalgegevens nodig.
 
 ## 3. Het abonnement
-- Na de proef is er één abonnement voor de hele app: **[prijs] per [periode]**, inclusief btw. Er zijn geen losse onderdelen, niveaus of advertenties.
+- Na de proef is er één abonnement voor de hele app: **€ 3,99 per maand**, inclusief btw (besluit eigenaar 12-12-2026; er is geen jaarabonnement). Er zijn geen losse onderdelen, niveaus of advertenties.
 - Jullie sluiten het abonnement af in de app, via de App Store (Apple) of Google Play (Google). Vóór het afsluiten tonen wij de prijs, de periode, hoe verlengen werkt en hoe jullie opzeggen. Jullie betalen pas nadat jullie dat uitdrukkelijk hebben bevestigd.
 - Betalen, facturen en het beheer van het abonnement lopen via Apple of Google, onder hun voorwaarden. *Te controleren:* de rol van Apple en Google als verkoper of tussenpersoon per land.
 

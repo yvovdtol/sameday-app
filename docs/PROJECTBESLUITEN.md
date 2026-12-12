@@ -68,6 +68,16 @@
 | Aangepaste back-up | Het tijdstip zit versleuteld en geauthenticeerd in de back-up, met de herstelcode van het gezin. Wie de code heeft, kan in theorie een eigen back-up maken met een latere startdatum | Dat levert hooguit een nieuwe proef op, net als een schone installatie (P4). Geen extra maatregel |
 | Proef via de winkel | Niet gebruikt: de proef begint bij het eerste gebruik, zonder betaalgegevens. Een gratis proef van Apple of Google zou pas starten bij het afsluiten van een abonnement | **Open vraag:** Apple-richtlijn 3.1.1 noemt een gratis proefperiode in de app alleen voor apps *zonder* abonnement; 3.1.2 kent voor abonnementen de gratis proef via de App Store. Of een eigen proef van 14 dagen vóór een abonnement mag, moet vóór de lancering worden nagevraagd (zie `docs/ABONNEMENT-EN-WINKELS.md` §2). De Google-beleidspagina's waren niet bereikbaar |
 
+### Besluiten van de eigenaar (12 december 2026, avond)
+
+| Onderwerp | Besluit | Gevolg |
+|---|---|---|
+| Proefperiode | **Eigen proef van 14 dagen vanaf het eerste gebruik**, zonder betaalgegevens (zoals P1–P4). Daarna een melding dat verder gaan een abonnement van € 3,99 per maand vraagt | Er wordt **nooit automatisch** betaald: de melding biedt het abonnement aan; betalen gebeurt pas na uitdrukkelijke bevestiging in de winkel (V5). Herinneringen blijven zichtbaar (V6). Open vraag Apple 3.1.1/3.1.2 blijft: vóór de lancering navragen. Mag het niet, dan komt dit besluit terug bij de eigenaar |
+| Prijs en periode | **€ 3,99 per maand, inclusief btw. Alleen een maandabonnement, geen jaarabonnement** | Bedrag in de winkels per land instellen; Apple en Google rekenen btw af |
+| Delen met gezin (Apple Family Sharing) | **Nee** | Elk Apple ID een eigen abonnement. Uitleggen in de winkeltekst en de voorwaarden |
+| Handelaarsstatus Google Play | **Tijdens de gratis bèta: niet-handelaar. Vóór betalingen een zakelijk adres regelen** (geen privéadres publiceren) | Zie `docs/GOOGLE-PLAY.md` §9 |
+| Doelgroep Google Play | **Gemengd** (volwassenen en kinderen); gezinsbeleid van Google | Zie `docs/GOOGLE-PLAY.md` §4 |
+
 ## 6. Implementatieplan (deze ronde)
 
 1. Besluiten vastleggen (dit document) en verwijzen vanuit `CLAUDE.md`.
