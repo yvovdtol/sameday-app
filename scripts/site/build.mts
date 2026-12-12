@@ -4,7 +4,7 @@
  *
  *   site/privacy/index.html   privacy statement, 8 languages
  *   site/terms/index.html     terms of use, 8 languages
- *   site/fonts/*.ttf          brand fonts
+ *   site/fonts/*.ttf          brand fonts, with their licence (OFL-*.txt)
  *
  *   npm run site:build        write the files
  *   npm run site:check        fail if they are out of date (also part of npm test)
@@ -121,6 +121,7 @@ a { color: ${colors.ink}; }
   <header>${logo}</header>
   <nav>${ORDER.map((l) => `<a href="#${l}" lang="${l}">${NATIVE[l]}</a>`).join('')}</nav>
 ${sections}
+  <footer class="other">Fonts: Fraunces (<a href="../fonts/OFL-fraunces.txt">SIL Open Font License 1.1</a>) · Inter (<a href="../fonts/OFL-inter.txt">SIL Open Font License 1.1</a>)</footer>
 </main>
 </body>
 </html>
@@ -134,6 +135,9 @@ export function render(): Record<string, string | Buffer> {
     'site/terms/index.html': page('terms', cfg),
   };
   for (const [name, src] of Object.entries(FONTS)) files[`site/fonts/${name}`] = fs.readFileSync(path.join(root, src));
+  // The SIL OFL asks for the copyright notice and licence to travel with the fonts.
+  for (const family of ['fraunces', 'inter'])
+    files[`site/fonts/OFL-${family}.txt`] = fs.readFileSync(path.join(root, `node_modules/@expo-google-fonts/${family}/LICENSE_FONT`));
   return files;
 }
 

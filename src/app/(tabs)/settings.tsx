@@ -315,6 +315,7 @@ export default function SettingsScreen() {
             <Divider />
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
+            <ListRow icon="sparkle" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
             <AppText variant="caption" color={colors.inkMuted}>
               {t('settings.concept')}
             </AppText>
