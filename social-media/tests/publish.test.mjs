@@ -149,3 +149,15 @@ test('juiste officiële API per type token (Instagram-login of system-user token
   assert.match(seen[3][0], /\/123\/insights$/);
   assert.throws(() => makeClient({ token: 'EAAtest', igUserId: '' }), /IG_USER_ID/);
 });
+
+test('mediahost-controle: schrijft een tekstbestand en ruimt het op; meldt een geweigerde token duidelijk', async () => {
+  const { makeHost } = await import('../generator/publish.mjs');
+  const calls = [];
+  const ok = (json) => ({ ok: true, status: 200, json: async () => json });
+  const good = makeHost({ repo: 'o/m', token: 't', base: 'https://x', fetchImpl: async (url, o) => { calls.push([o.method, url]); return o.method === 'PUT' ? ok({ content: { sha: 'abc' } }) : ok({}); } });
+  assert.match(await good.check(), /gelukt/);
+  assert.deepEqual(calls.map((c) => c[0]), ['PUT', 'DELETE']);
+  assert.ok(calls.every((c) => /\/repos\/o\/m\/contents\/media\/check-\d+\.txt$/.test(c[1])));
+  const bad = makeHost({ repo: 'o/m', token: 't', base: 'https://x', fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({ message: 'Resource not accessible by personal access token' }) }) });
+  await assert.rejects(bad.check(), /HTTP 403: Resource not accessible/);
+});
