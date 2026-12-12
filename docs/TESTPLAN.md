@@ -63,7 +63,7 @@ Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit,
 - [ ] **Back-up.** *Instellingen → Google → Back-up → Nu back-up maken*. Verwijder de app, installeer opnieuw: er komt geen gezin terug.
 - [ ] **Overzetten naar een ander toestel (als er een tweede Android-toestel is).** Na overzetten met de Android-overzetfunctie: geen gezin in SameDay. Een ingeplande herinnering mag meekomen.
 - [ ] **Tijdelijke bestanden.** Deel een vraag als afbeelding en maak een export. Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json`, `sameday-*.txt` of `ReactNative-snapshot-image*` meer staat. Wat via het deelmenu naar een andere app ging, blijft daar.
-- [ ] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).**
+- [x] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).** *Getest door de eigenaar op 12-12-2026 op een Android-telefoon met build `6e9612f0` en fictieve gegevens: bijwerken over de vorige APK, back-up gemaakt (ongeveer 10 seconden tot het deelmenu), code gemaild, alles gewist, teruggezet via het welkomstscherm: alles terug. Nog niet getest: verkeerde code en beschadigd bestand op het toestel, onderbreken, Android ↔ iOS.*
   - Maak een back-up, bewaar die in Drive of *Bestanden*. Noteer hoe lang het maken duurt (de sleutelafleiding is bewust traag; verwacht enkele seconden).
   - Wis alle gegevens en zet de back-up terug via het welkomstscherm. Controleer gezinsleden, antwoorden, hoogtepunten, bijzondere dagen en instellingen.
   - Probeer een verkeerde code en een beschadigd bestand: de app meldt dat en wijzigt niets.

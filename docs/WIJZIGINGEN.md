@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Back-up getest op een echte Android-telefoon
+- **Wat:** de eigenaar heeft met build `6e9612f0` en fictieve gegevens een back-up gemaakt, de code gemaild, alles gewist en de back-up teruggezet: alles kwam terug. Het maken duurde ongeveer 10 seconden. Nog niet getest: iOS en overzetten tussen Android en iOS.
+- **Gevolg voor social media:** back-up en herstel werken op Android. Nog steeds geen claims als "veilig" of "onkraakbaar".
+
 ## 2026-12-12 – Privacyverklaring en voorwaarden online
 - **Wat:** `site/` staat via GitHub Pages online: https://yvovdtol.github.io/sameday-app/privacy/ en https://yvovdtol.github.io/sameday-app/terms/ (versie 1.2, concept). Wordt bijgewerkt bij elke samenvoeging in main die `site/` wijzigt.
 - **Gevolg voor social media:** je mag naar deze pagina's verwijzen (bijv. in een profiel). Noem ze geen definitieve of juridisch gecontroleerde teksten.
