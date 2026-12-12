@@ -6,6 +6,20 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Juridische versie 1.1, akkoordknop en licentieoverzicht
+- **Wat:**
+  - **Welkomstscherm:** nieuwe knop "Ik ga akkoord en ga verder" (in 8 talen). Pas daarna verschijnen "Stel je gezin samen" en het voorbeeldgezin. Versie en datum van het akkoord blijven op het toestel.
+  - **Vandaag:** bij een nieuwe versie van de voorwaarden een kaart met "Lezen" en "Ik ga akkoord".
+  - **Instellingen → Licenties:** nieuw scherm met de open-sourceonderdelen en lettertypen.
+  - **Privacyverklaring 1.1:** geen grondslag meer voor gegevens op het toestel (rol nog te beoordelen); oude testversies blijven bij Expo naar updates vragen tot ze zijn bijgewerkt; nieuw: "Verplicht of vrijwillig" en "Deze website"; kinderen mogen zelf contact opnemen; toetsenborden en systeemdiensten vallen buiten SameDay.
+  - **Voorwaarden 1.1:** de akkoordknop; overstap van downloadlink naar Google Play wist de gegevens, zonder herstelbelofte; licenties.
+  - **Techniek:** deelafbeeldingen worden na het delen verwijderd; geen automatisch invullen in tekstvelden; overbodige Android-rechten geblokkeerd; geen app-waarschuwingen in het logboek van de releasebuild.
+  - **Documenten:** `docs/DATALEK-PROTOCOL.md`, `docs/DPIA-TOETS.md`, `docs/TESTAFSPRAAK.md`, `docs/LICENTIES.md`; `docs/PRIVACY-VERWERKINGEN.md` en `docs/GOOGLE-PLAY.md` herzien.
+- **Gevolg voor social media:**
+  - Nieuwe schermen (welkomstscherm met akkoordknop) wijken af van oudere schermafbeeldingen; gebruik geen oude schermafbeeldingen van het welkomstscherm.
+  - Noem SameDay niet "juridisch gecontroleerd" of "AVG-proof": de teksten zijn een concept.
+  - Geen nieuwe claims over privacy of veiligheid: de controles op een echt toestel moeten nog gebeuren.
+
 ## 2026-12-12 – Juridische teksten versie 1.0 (ter eindcontrole) en nieuwe bèta-build
 - **Wat:**
   - **Privacyverklaring:**

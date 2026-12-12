@@ -39,36 +39,38 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
 
 ## Privacycontrole op een echt Android-toestel (vóór de eerste externe testgezinnen)
 
-Gebruik de nieuwe bèta-APK (build `e47b44c1`, 12-12-2026) op het toestel van Tanita. Gebruik alleen fictieve gegevens. Noteer per stap: geslaagd of niet, met de datum en de Android-versie.
+Gebruik **de nieuwe bèta-APK met versie 1.1 van de teksten** (build volgt na deze wijziging; de vorige build `e47b44c1` is vervangen). Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
+
+Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit, `allowBackup=false`, back-upregels zonder database en sleutel, geen `AD_ID`, geen Firebase-configuratie, geen Supabase-adres in de bundel. Dat bewijst nog niet wat er op een toestel gebeurt; daarvoor zijn de stappen hieronder.
 
 - [ ] **Bijwerken zonder verlies.**
   - Zet in de bestaande installatie een fictief gezin met een paar antwoorden.
   - Installeer daarna de nieuwe APK eroverheen.
-  - Verwacht: Android biedt "Bijwerken" aan, de antwoorden zijn er nog en de melding "Bijgewerkte voorwaarden" verschijnt één keer.
-  - Let op: deze installatie is nog een preview-build. Die heeft een testprofiel; kies na de update het eigen profiel.
+  - Verwacht: Android biedt "Bijwerken" aan, de antwoorden zijn er nog, en op Vandaag verschijnt de kaart "Bijgewerkte voorwaarden" met "Ik ga akkoord". Na de knop verdwijnt de kaart.
+  - Let op: een preview-build heeft een testprofiel; kies na de update het eigen profiel.
+- [ ] **Oude versies.** Houd per testtoestel bij of de oude versie (van vóór 12-12-2026) is bijgewerkt of verwijderd. Pas dan stopt de update-controle bij Expo.
+- [ ] **Akkoord.** Na "Alle gegevens verwijderen" toont het welkomstscherm de tekst met links en de knop "Ik ga akkoord en ga verder". Pas daarna verschijnen "Stel je gezin samen" en het voorbeeldgezin. Beide links openen de juiste tekst in de taal van het toestel.
 - [ ] **Netwerkverkeer.**
   - Installeer PCAPdroid (gratis, zonder root) uit Google Play.
   - Kies "alleen app: SameDay" en start de opname.
-  - Open de app, beantwoord een vraag, zet een herinnering aan, exporteer en deel een vraag. Sluit de app en open hem opnieuw.
-  - Verwacht: geen verbindingen naar `u.expo.dev`, `exp.host`, `*.supabase.co` of andere servers. Verbindingen van het deelmenu horen bij de gekozen app.
+  - Open de app, beantwoord een vraag, zet een herinnering aan, exporteer en deel een vraag. Sluit de app en open hem opnieuw. Herstart ook het toestel eenmaal.
+  - Verwacht: **geen** verbindingen. Ook niet naar `u.expo.dev`, `exp.host`, `*.supabase.co`, `firebaseinstallations.googleapis.com` of `firebaselogging-pa.googleapis.com`. Verbindingen van het deelmenu horen bij de gekozen app.
   - Bewaar een schermafbeelding van de verbindingenlijst (zonder gezinsgegevens).
 - [ ] **Versleuteling en sleutel.**
-  - Zonder root kan de opslag niet worden ingezien. Controleer daarom het gedrag:
-    - Na "Alle gegevens verwijderen" begint de app opnieuw.
-    - Na verwijderen en opnieuw installeren is er geen oud gezin.
-  - Met een development build en `adb` (optioneel) kun je de opslag inzien: de waarden beginnen met `sdenc1:` en er staat geen leesbare tekst in.
-- [ ] **Back-up.**
-  - *Instellingen → Google → Back-up → Nu back-up maken*.
-  - Verwijder de app, installeer hem opnieuw en controleer dat er geen gezin terugkomt (`allowBackup: false`).
+  - Zonder root kan de opslag niet worden ingezien. Controleer het gedrag: na "Alle gegevens verwijderen" begint de app opnieuw; na verwijderen en opnieuw installeren is er geen oud gezin.
+  - Optioneel met een computer en `adb`: de releasebuild staat inzien van de opslag niet toe (`run-as` werkt alleen bij debugbuilds). Dat is op zich een goed teken; noteer het.
+- [ ] **Logboek (optioneel, met computer).** `adb logcat --pid=$(adb shell pidof app.sameday.mobile)` tijdens gebruik. Verwacht: geen namen, antwoorden of hoogtepunten in de log.
+- [ ] **Back-up.** *Instellingen → Google → Back-up → Nu back-up maken*. Verwijder de app, installeer opnieuw: er komt geen gezin terug.
+- [ ] **Overzetten naar een ander toestel (als er een tweede Android-toestel is).** Na overzetten met de Android-overzetfunctie: geen gezin in SameDay. Een ingeplande herinnering mag meekomen.
+- [ ] **Tijdelijke bestanden.** Deel een vraag als afbeelding en maak een export. Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json`, `sameday-*.txt` of `ReactNative-snapshot-image*` meer staat. Wat via het deelmenu naar een andere app ging, blijft daar.
+- [ ] **Automatisch invullen.** Tik in een antwoordveld: Android biedt geen opgeslagen gegevens aan en vraagt na het opslaan niet om de tekst te bewaren.
+- [ ] **Toetsenbord.** Noteer welk toetsenbord het toestel gebruikt (bijv. Gboard, Samsung) en of "Persoonlijke resultaten" of cloud-spraak aan staat. Dat valt buiten SameDay, maar hoort in de testnotities.
 - [ ] **Verwijderen.**
   - Verwijder één antwoord (leegmaken) en één gezinslid (eerst archiveren, dan definitief verwijderen). Controleer dat ze ook in een nieuwe export ontbreken.
-  - Doe daarna "Alle gegevens verwijderen" en controleer dat de app opnieuw begint.
-- [ ] **Exportbestanden.**
-  - Maak een export.
-  - Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json` meer staat. Wat via het deelmenu naar Drive of WhatsApp is gegaan, blijft daar.
-- [ ] **Voorwaarden.** Op het welkomstscherm openen beide links de juiste tekst, in de taal van het toestel.
+  - Doe daarna "Alle gegevens verwijderen" en controleer dat de app opnieuw begint, met de akkoordknop.
+- [ ] **Licenties.** *Instellingen → Licenties* opent en toont de lijst en de teksten.
 
-Uitkomsten noteren in `docs/WIJZIGINGEN.md` en in de privacyverklaring alleen aanpassen wat dan echt bewezen is.
+Uitkomsten noteren in `docs/WIJZIGINGEN.md`. Pas in de privacyverklaring alleen aan wat dan echt bewezen is, en haal "nog te bevestigen" alleen weg bij wat getest is.
 
 ## Nog te bouwen of te controleren vóór publicatie
 
