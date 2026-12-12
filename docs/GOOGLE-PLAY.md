@@ -34,7 +34,7 @@ We doen dit samen, één handeling per keer.
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
    - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`. Eenmalig: *Settings → Pages → Source: GitHub Actions*. Het adres wordt dan `https://<github-gebruikersnaam>.github.io/sameday-app/privacy/`. Een eigen domein kan later.
-   - **Nog nodig:** verantwoordelijke en contactadres in `site/site.config.json`, en de juridische controle. Tot die controle blijft de tekst als concept gemarkeerd.
+   - **Nog nodig:** verantwoordelijke en contactadres in `site/site.config.json`, en de goedkeuring van de eigenaar. Voor de bèta zonder cloud komt er geen betaalde juridische controle (zie `docs/ROADMAP.md`). Tot de goedkeuring blijft de tekst als concept gemarkeerd.
 4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
    - privacyverklaring;
    - advertenties;
@@ -120,7 +120,7 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 |-------------|-----------------|-------------|
 | Advertenties | Nee | |
 | Toegang tot de app | Alle functies zijn beschikbaar zonder inloggen | De bèta heeft geen account |
-| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Laat dit meenemen in de juridische controle |
+| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Neem dit mee in de gerichte juridische toets vóór cloud en abonnement |
 | Inhoudsclassificatie (IARC) | Geen geweld, seks, grof taalgebruik, gokken of drugs. Gebruikers kunnen binnen de app geen contact met elkaar hebben. Delen gaat alleen via het deelmenu van de telefoon, en alleen de vraag | |
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
 | Gegevensveiligheid: app-updates | **Laten controleren.** De app vraagt bij Expo (EAS Update) naar nieuwe versies. Daarbij gaan technische gegevens mee: platform, app-versie, updatekanaal en een willekeurig installatie-ID | Waarschijnlijk invullen als *Apparaat- of andere ID's*: verzameld voor app-functionaliteit, niet gedeeld, niet gekoppeld aan een persoon. Laat bevestigen |
