@@ -1,4 +1,5 @@
 import type { AppData, Family, FamilyMember } from './types';
+import { daysBetween, toISODate } from '@/utils/date';
 
 /** Members currently at the table (archived members keep their memories but get no turns). */
 export function activeMembers(family: Family | null | undefined): FamilyMember[] {
@@ -50,4 +51,21 @@ export function ageCheckDue(family: Family | null | undefined, lastAgeCheck: str
   const since = lastAgeCheck ?? family.createdAt.slice(0, 10);
   const next = `${Number(since.slice(0, 4)) + 1}${since.slice(4, 10)}`;
   return today >= next;
+}
+
+/** Days without a backup before Today shows a quiet suggestion. */
+export const BACKUP_NUDGE_DAYS = 60;
+
+/**
+ * A subtle "no backup for a while" card on Today: only once there are some
+ * memories worth keeping, after 60 days without a backup, and never again
+ * within 30 days after "later".
+ */
+export function backupNudgeDue(data: AppData, today: string): boolean {
+  if (!data.onboarded || data.entries.length < 5) return false;
+  const { lastBackupAt, backupNudgeAfter } = data.settings;
+  if (backupNudgeAfter && today < backupNudgeAfter) return false;
+  const first = data.entries.reduce((min, e) => (e.date < min ? e.date : min), today);
+  const since = lastBackupAt ? toISODate(new Date(lastBackupAt)) : first;
+  return daysBetween(since, today) >= BACKUP_NUDGE_DAYS;
 }

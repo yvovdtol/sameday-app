@@ -195,6 +195,12 @@ export interface Settings {
   /** When true, questions are filtered and phrased for the youngest member. */
   ageAdaptive: boolean;
   reminderTime: string; // HH:mm
+  /** Last time a backup file was made on this device (ISO date-time). */
+  lastBackupAt?: string;
+  /** Monthly backup reminder: the day it was switched on (yyyy-mm-dd); absent when off. */
+  backupReminderSince?: string;
+  /** The "no backup for a while" card on Today stays away until this day (yyyy-mm-dd). */
+  backupNudgeAfter?: string;
 }
 
 export interface Answer {

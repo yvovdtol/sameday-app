@@ -2,19 +2,24 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { LEGAL } from '@/config/legal';
 import { loadTermsAcceptance, saveTermsAcceptance, type TermsAcceptance } from '@/services/terms';
 import { devWarn } from '@/utils/log';
+import Constants from 'expo-constants';
+import { accessState, mergeAccess, touchAccess, type AccessRecord, type AccessState } from '@/domain/access';
+import type { OpenedBackup } from '@/domain/backup';
+import { loadAccess, saveAccess } from '@/services/access';
+import { finishInterruptedRestore, replaceDataSafely, restoreCopyKey, setRecoveryCode, shareBackup } from '@/services/backup';
 import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
 import { hasMemories, withoutMember } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
-import { loadProfile, saveProfile, type Profile } from '@/services/profile';
+import { loadProfile, PROFILE_STORAGE, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
-import { syncReminders } from '@/services/reminders';
+import { nextBackupReminder, syncReminders } from '@/services/reminders';
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
-import { ageOn, dateLocaleTag, todayISO } from '@/utils/date';
+import { ageOn, dateLocaleTag, todayISO, toISODate } from '@/utils/date';
 
 export type AppError = 'loadFailed' | 'saveFailed';
 
@@ -32,7 +37,15 @@ interface AppContextValue {
   profile: Profile;
   /** Accepted terms on this device; undefined while loading. */
   terms: TermsAcceptance | null | undefined;
+  /** Beta, trial, subscription or expired. Always 'freeBeta' while payments are off. */
+  access: AccessState;
   actions: {
+    /** Encrypt everything into a backup file and open the share sheet. */
+    createBackup(code: string, dialogTitle: string): Promise<void>;
+    /** Replace the data on this device with an opened backup (safe: rolls back on failure). */
+    restoreBackup(backup: OpenedBackup, code: string): Promise<void>;
+    /** Hide the "no backup for a while" card for 30 days. */
+    snoozeBackupNudge(): void;
     /** "Ik ga akkoord en ga verder": stores the current terms version and today's date. */
     acceptTerms(): void;
     startOnboarding(): void;
@@ -84,14 +97,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // First start: language and country suggested from the device settings.
   const [data, setData] = useState<AppData>(() => createEmptyData(deviceLocale(), deviceCountry()));
   const [error, setError] = useState<AppError | null>(null);
+  // Trial bookkeeping (nothing is recorded while payments are off).
+  const [accessRecord, setAccessRecord] = useState<AccessRecord>({});
+  const accessRef = useRef(accessRecord);
+  useEffect(() => {
+    void loadAccess().then((stored) => {
+      const next = touchAccess(stored, new Date());
+      accessRef.current = next;
+      setAccessRecord(next);
+      if (next !== stored) void saveAccess(next).catch((err) => devWarn('Could not store access record', err));
+    });
+  }, []);
   // Latest state for actions, so they never act on a stale closure.
   const dataRef = useRef(data);
 
   useEffect(() => {
     if (!profile) return;
     let alive = true;
-    repo
-      .load()
+    const copyKey = restoreCopyKey(PROFILE_STORAGE[profile].data);
+    // A restore that stopped halfway is finished or undone first.
+    (repo.kind === 'local' ? finishInterruptedRestore(repo, copyKey).catch(() => 'none') : Promise.resolve())
+      .then(() => repo.load())
       .then((stored) => {
         if (!alive || !stored) return;
         const { data: current, changed } = migrateData(stored);
@@ -142,6 +168,49 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo<AppContextValue['actions']>(
     () => ({
+      async createBackup(code, dialogTitle) {
+        const now = new Date();
+        await shareBackup(
+          {
+            data: dataRef.current,
+            access: accessRef.current,
+            appVersion: Constants.expoConfig?.version ?? '1.0.0',
+            now,
+            date: todayISO(),
+          },
+          code,
+          dialogTitle,
+        );
+        // The share sheet closed: remember the moment (the file itself is the family's).
+        const cur = dataRef.current;
+        const settings = { ...cur.settings, lastBackupAt: now.toISOString() };
+        delete settings.backupNudgeAfter;
+        commit({ ...cur, settings });
+        persist(repo.saveSettings(cur.family?.id ?? null, settings));
+      },
+      async restoreBackup(backup, code) {
+        const settings = { ...backup.data.settings, lastBackupAt: backup.createdAt || backup.data.settings.lastBackupAt };
+        if (!settings.lastBackupAt) delete settings.lastBackupAt;
+        const next: AppData = { ...backup.data, settings };
+        await replaceDataSafely(repo, next, restoreCopyKey(PROFILE_STORAGE[profile ?? 'main'].data));
+        commit(next);
+        setError(null);
+        // Later backups on this phone use the same code the family already keeps.
+        await setRecoveryCode(code).catch((err) => devWarn('Could not keep the recovery code', err));
+        // The earliest trial start wins: a backup never restarts or extends a trial.
+        const merged = mergeAccess(accessRef.current, backup.access);
+        accessRef.current = merged;
+        setAccessRecord(merged);
+        await saveAccess(merged).catch((err) => devWarn('Could not store access record', err));
+      },
+      snoozeBackupNudge() {
+        const cur = dataRef.current;
+        const until = new Date();
+        until.setDate(until.getDate() + 30);
+        const settings = { ...cur.settings, backupNudgeAfter: toISODate(until) };
+        commit({ ...cur, settings });
+        persist(repo.saveSettings(cur.family?.id ?? null, settings));
+      },
       acceptTerms() {
         const acceptance = { version: LEGAL.version, date: todayISO() };
         setTerms(acceptance);
@@ -355,10 +424,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const next = createEmptyData(locale, country, traditions);
         commit(next);
         setTerms(null);
+        accessRef.current = {};
+        setAccessRecord({});
         persist(repo.clear().then(wipeDeviceExtras));
       },
     }),
-    [commit, persist, repo],
+    [commit, persist, repo, profile],
   );
 
   const { locale, country } = data.settings;
@@ -372,9 +443,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const { notifications, reminderTime } = data.settings;
   const daysKey = data.settings.days.join(',');
   const onboarded = data.onboarded;
+  const { lastBackupAt, backupReminderSince } = data.settings;
   useEffect(() => {
     if (!ready) return;
     void syncReminders({
+      backup:
+        onboarded && backupReminderSince
+          ? {
+              at: nextBackupReminder(lastBackupAt, backupReminderSince, reminderTime, new Date()),
+              title: t('backup.reminderTitle'),
+              body: t('backup.reminderBody'),
+            }
+          : null,
       enabled: notifications && onboarded,
       days: daysKey ? daysKey.split(',').map(Number) : [],
       time: reminderTime,
@@ -382,10 +462,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       body: t('notifications.reminderBody'),
       channelName: t('notifications.channel'),
     });
-  }, [ready, notifications, onboarded, reminderTime, daysKey, t]);
+  }, [ready, notifications, onboarded, reminderTime, daysKey, t, lastBackupAt, backupReminderSince]);
+  const access = useMemo(() => accessState(accessRecord, null, new Date()), [accessRecord]);
   const value = useMemo(
-    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, actions }),
-    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, actions],
+    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, actions }),
+    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, actions],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

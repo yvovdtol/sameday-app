@@ -6,6 +6,7 @@ import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { ReminderSettings } from '@/components/ReminderSettings';
+import { BackupSettings } from '@/components/BackupSettings';
 import { Avatar } from '@/components/avatars/Avatar';
 import { LanguageCountry } from '@/components/LanguageCountry';
 import { LogoMark } from '@/components/Logo';
@@ -237,6 +238,15 @@ export default function SettingsScreen() {
                 />
               ))}
             </ChipGroup>
+          </CollapsibleSection>
+        </Card>
+      </FadeIn>
+
+      {/* Backup & restore */}
+      <FadeIn index={6}>
+        <Card style={styles.sectionCard}>
+          <CollapsibleSection icon="cloudCheck" title={t('backup.section')} summary={t('backup.sectionSummary')}>
+            <BackupSettings />
           </CollapsibleSection>
         </Card>
       </FadeIn>

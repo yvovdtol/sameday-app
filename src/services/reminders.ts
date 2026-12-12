@@ -1,6 +1,9 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance, IosAuthorizationStatus } from 'expo-notifications';
+import { parseTime } from '@/utils/time';
+
+export { nextBackupReminder, parseTime } from '@/utils/time';
 
 /**
  * Local reminders on question days. Only local notifications are used: no
@@ -80,30 +83,38 @@ export interface ReminderPlan {
   title: string;
   body: string;
   channelName: string;
+  /**
+   * Optional monthly backup reminder: one notification at this moment (only
+   * scheduled when it lies in the future). General text only.
+   */
+  backup?: { at: Date; title: string; body: string } | null;
 }
 
-export function parseTime(time: string): { hour: number; minute: number } {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(time);
-  const hour = m ? Math.min(23, Number(m[1])) : 18;
-  const minute = m ? Math.min(59, Number(m[2])) : 0;
-  return { hour, minute };
-}
 
 /** expo-notifications counts weekdays 1 = Sunday … 7 = Saturday. */
 export const toTriggerWeekday = (day: number) => (((day % 7) + 7) % 7) + 1;
 
 /**
- * Replace all scheduled reminders with the given plan. Switching reminders
- * off cancels everything. Safe to call often; it never asks for permission.
+ * Replace all scheduled reminders with the given plan (question days and the
+ * optional backup reminder). Switching both off cancels everything. Safe to call often; it never asks for permission.
  */
 export async function syncReminders(plan: ReminderPlan): Promise<'scheduled' | 'off' | 'noPermission' | 'unsupported'> {
   if (!supported) return 'unsupported';
   try {
     ensureHandler();
     await Notifications.cancelAllScheduledNotificationsAsync();
-    if (!plan.enabled || plan.days.length === 0) return 'off';
+    const questions = plan.enabled && plan.days.length > 0;
+    const backup = plan.backup && plan.backup.at.getTime() > Date.now() ? plan.backup : null;
+    if (!questions && !backup) return 'off';
     if ((await reminderPermission()) !== 'granted') return 'noPermission';
     await ensureChannel(plan.channelName);
+    if (backup) {
+      await Notifications.scheduleNotificationAsync({
+        content: { title: backup.title, body: backup.body },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: backup.at, channelId: CHANNEL_ID },
+      });
+    }
+    if (!questions) return 'scheduled';
     const { hour, minute } = parseTime(plan.time);
     for (const day of [...new Set(plan.days)]) {
       await Notifications.scheduleNotificationAsync({

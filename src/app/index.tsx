@@ -57,6 +57,7 @@ export default function WelcomeScreen() {
                   router.replace('/today');
                 }}
               />
+              <Button small variant="ghost" label={t('welcome.restore')} onPress={() => router.push('/restore')} />
             </>
           ) : (
             <>

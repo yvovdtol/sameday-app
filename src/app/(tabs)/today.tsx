@@ -10,7 +10,7 @@ import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
 import { LEGAL } from '@/config/legal';
 import { termsCurrent } from '@/services/terms';
-import { activeMembers, ageCheckDue } from '@/domain/family';
+import { activeMembers, ageCheckDue, backupNudgeDue } from '@/domain/family';
 import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
@@ -87,6 +87,9 @@ export default function TodayScreen() {
 
   const stats = useMemo(() => familyStats(data), [data]);
   const ageCheck = ageCheckDue(family, data.settings.lastAgeCheck, today.today);
+  // One quiet card at a time: the backup suggestion waits for the others.
+  const termsOutdated = terms !== undefined && !termsCurrent(terms, LEGAL.version);
+  const backupNudge = !ageCheck && !termsOutdated && backupNudgeDue(data, today.today);
   const freshMilestone = useMemo(
     () => milestones(data).find((m) => m.date && daysBetween(m.date, today.today) <= 2),
     [data, today.today],
@@ -333,6 +336,22 @@ export default function TodayScreen() {
                 label={t('ageCheck.ok')}
                 onPress={() => actions.updateSettings({ lastAgeCheck: today.today })}
               />
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
+
+      {/* After a long time without a backup: a calm suggestion, easy to put off. */}
+      {backupNudge ? (
+        <FadeIn index={4}>
+          <Card tone="muted" style={{ gap: spacing.sm }}>
+            <AppText variant="bodyStrong">{t('backup.nudgeTitle')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('backup.nudgeBody')}
+            </AppText>
+            <View style={styles.ageCheckActions}>
+              <Button small variant="secondary" label={t('backup.later')} onPress={() => actions.snoozeBackupNudge()} />
+              <Button small icon="download" label={t('backup.make')} onPress={() => router.push('/backup')} />
             </View>
           </Card>
         </FadeIn>
