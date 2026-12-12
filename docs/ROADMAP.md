@@ -16,6 +16,15 @@
   - Google eist voor nieuwe persoonlijke accounts 12 testers gedurende 14 dagen, voordat de app gepubliceerd mag worden.
   - iOS wacht op het Apple Developer-account.
 - Testen op verschillende toestellen, schermformaten en talen.
+- **Abonnement (voor de officiële lancering):** twee weken gratis proberen, daarna een maandabonnement.
+  - **Betalen:** via Google Play Billing en Apple (StoreKit), eventueel met een koppeldienst zoals RevenueCat. Die maken we alleen aan met akkoord van de eigenaar.
+  - **Herinneringen blijven van het gezin:** wat een gezin heeft opgeschreven, blijft na het stoppen altijd leesbaar en exporteerbaar. Het abonnement geeft toegang tot nieuwe vragen en de bijbehorende functies. De precieze verdeling bepaalt de eigenaar.
+  - **Testgezinnen:** de bèta is gratis. Het abonnement wordt tijdens de bèta gebouwd en getest met testbetalingen, waarbij niemand echt betaalt.
+  - **Eerst nodig (eigenaar):**
+    - waarschijnlijk een KvK-inschrijving (bijvoorbeeld via Wanderpret);
+    - de handelaarsstatus in Google Play omzetten naar handelaar;
+    - betaalprofielen bij Google en Apple, met de overeenkomst voor betaalde apps;
+    - prijs, en de voorwaarden voor proefperiode en opzeggen, juridisch gecontroleerd.
 - Publicatie in de App Store en Google Play, alleen met toestemming van de eigenaar. Pas daarna komt er een echte downloadlink.
 
 ## Versie 1.1 / 1.2: Bijzondere momenten
