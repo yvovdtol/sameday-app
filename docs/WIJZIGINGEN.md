@@ -13,6 +13,7 @@
   - **Leeftijden:** volwassenen hoeven geen leeftijd meer in te vullen; tieners (13–17) zijn een categorie; alleen bij kinderen (tot en met 12) vraagt de app de leeftijd in jaren. Bestaande herinneringen blijven bewaard.
   - **Architectuur (besluit):** alles blijft lokaal en versleuteld op het toestel; geen account, geen centrale database met gezinsgegevens. De cloudkoppeling is bevroren. Zie `docs/PROJECTBESLUITEN.md`.
   - **Verdienmodel (besluit, nog niet actief):** gratis bèta; na de lancering 14 dagen proef en daarna één abonnement via Apple of Google. Herinneringen blijven altijd zichtbaar; back-up en herstel blijven gratis. **In de app staat dit uit.**
+  - **Nieuwe bèta-APK:** build `19d0a212` met al het bovenstaande. Statisch gecontroleerd: geen nieuwe Android-rechten.
   - **Privacyverklaring en voorwaarden 1.2:** nieuw hoofdstuk "Back-up en herstel"; leeftijden aangepast.
 - **Gevolg voor social media:**
   - Back-up en herstel en de leeftijdscategorieën zijn beschikbaar in de app (bèta). Je mag ze rustig noemen ("maak zelf een back-up en bewaar die waar je wilt").
