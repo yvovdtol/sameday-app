@@ -3,11 +3,8 @@
 > Gedeeld document. Alles hieronder is **nog niet beschikbaar**: presenteer het nergens als bestaande functie. De app-sessie werkt dit bij.
 
 ## Fase 3: Techniek (nog open)
-- **Account en cloud:** gebouwd en op de testdatabase getest (inloggen met e-mailcode, cloudkopie, offline wachten, herstel op een nieuwe telefoon, account verwijderen), maar alleen in testbuilds met fictieve gegevens. Nog nodig vóór echte gezinnen:
-  - een apart Supabase-project voor echte gegevens (EU) en een eigen domein voor de afzender van de e-mails;
-  - de koppeling in de gewone app (nu alleen in het testprofiel).
-- **Bèta-afspraak:** één account en één telefoon per gezin. De cloud dient als back-up en voor herstel op een nieuwe telefoon.
-- **Verwijderen in de cloud (vóór cloud voor echte gezinnen):** "Alle gegevens verwijderen" en "Account verwijderen" moeten ook de cloudkopie wissen, met een vaste termijn voor back-ups bij Supabase. Verwerkersovereenkomst met Supabase, DPIA en een nieuwe privacyverklaring vooraf (`docs/DPIA-TOETS.md`).
+- **Account en cloud: bevroren (besluit A3, 12-12-2026).** Er komt geen centrale database met gezinsgegevens en geen verplicht account. De bestaande cloudcode blijft alleen voor het testprofiel met fictieve gegevens en wordt niet verder ontwikkeld. Herstel op een nieuwe telefoon gaat via de versleutelde back-up.
+- **Automatische back-ups naar de eigen opslag van het gezin** (iCloud Drive, Google Drive): onderzoeken na de lancering. Vraagt per platform een eigen koppeling, extra toestemmingen en een juridische toets (`docs/ARCHITECTURE.md` → "Back-up en herstel").
 - **Juridisch (besluit eigenaar, 12 december 2026):**
   - **Bèta zonder cloud:** geen betaalde juridische controle. De eigenaar maakt de teksten definitief, met zijn naam en een contactadres, nadat hij ze heeft goedgekeurd. Daarna mag "concept" eraf, maar "juridisch gecontroleerd" niet.
   - **Vóór cloud voor echte gezinnen en vóór het abonnement:** één gerichte toets door een privacyjurist op kinderen, cloud (verwerkers) en abonnement (proefperiode, verlengen, opzeggen). Pas als het abonnement wat oplevert of vlak voor die stap.
@@ -26,16 +23,13 @@
   - handelaarsstatus en een adres dat openbaar mag (`docs/GOOGLE-PLAY.md` §9);
   - licenties van de native Android-bibliotheken in het licentieoverzicht (`docs/LICENTIES.md`);
   - vertalingen van de juridische teksten laten nakijken.
-- **Export terugzetten (import).** Nodig vóór de openbare lancering, en voordat testgezinnen overstappen van de bèta-APK naar Google Play: die versies hebben een andere ondertekening, dus Android kan de ene niet over de andere installeren (zie `docs/GOOGLE-PLAY.md` §7). Ook nuttig bij een nieuwe telefoon.
-- **Abonnement (voor de officiële lancering):** twee weken gratis proberen, daarna een maandabonnement.
-  - **Betalen:** via Google Play Billing en Apple (StoreKit), eventueel met een koppeldienst zoals RevenueCat. Die maken we alleen aan met akkoord van de eigenaar.
-  - **Herinneringen blijven van het gezin:** wat een gezin heeft opgeschreven, blijft na het stoppen altijd leesbaar en exporteerbaar. Het abonnement geeft toegang tot nieuwe vragen en de bijbehorende functies. De precieze verdeling bepaalt de eigenaar.
-  - **Testgezinnen:** de bèta is gratis. Het abonnement wordt tijdens de bèta gebouwd en getest met testbetalingen, waarbij niemand echt betaalt.
-  - **Eerst nodig (eigenaar):**
-    - waarschijnlijk een KvK-inschrijving (bijvoorbeeld via Wanderpret);
-    - de handelaarsstatus in Google Play omzetten naar handelaar;
-    - betaalprofielen bij Google en Apple, met de overeenkomst voor betaalde apps;
-    - prijs, en de voorwaarden voor proefperiode en opzeggen, juridisch gecontroleerd.
+- **Back-up op echte toestellen testen** (gebouwd, zie `docs/APP-FUNCTIONALITEITEN.md`): back-up maken op Android en terugzetten op een iPhone en andersom, opslaan in Google Drive, iCloud Drive en OneDrive, de snelheid van de sleutelafleiding op een oudere telefoon, en de maandelijkse melding. Let op: de bèta-APK's van vóór 12 december 2026 hebben nog geen back-up, dus wie daarvan overstapt naar Google Play verliest zijn gegevens nog steeds (`docs/GOOGLE-PLAY.md` §7).
+- **Proefperiode en abonnement (voor de officiële lancering, besluiten V1–V7 en P1–P6 in `docs/PROJECTBESLUITEN.md`):**
+  - 14 dagen gratis met de volledige app vanaf het eerste gebruik, daarna één abonnement voor de hele app. Geen freemium, bundels, niveaus, advertenties of account. Prijs en periodes bepaalt de eigenaar later.
+  - Betalen en beheren alleen via Apple en Google. Herinneringen blijven na afloop altijd te bekijken, exporteren, back-uppen en verwijderen; voor nieuwe momenten is een abonnement nodig. Back-up en herstel blijven gratis.
+  - **Voorbereid, uitgeschakeld:** `src/config/commerce.ts`, `src/domain/access.ts` (zie `docs/ARCHITECTURE.md`). Nog te bouwen: een betaalbibliotheek (StoreKit / Play Billing, eventueel RevenueCat alleen met akkoord), de abonnementsschermen, "Aankopen herstellen", de commerciële voorwaarden (concept: `docs/VOORWAARDEN-COMMERCIEEL-CONCEPT.md`) en een nieuwe privacyverklaring.
+  - **Open vragen en beperkingen:** zie `docs/ABONNEMENT-EN-WINKELS.md` (o.a. of Apple een proefperiode buiten StoreKit toestaat, geen abonnement over iOS en Android heen zonder account).
+  - **Eerst nodig (eigenaar):** waarschijnlijk een KvK-inschrijving; handelaarsstatus in Google Play; betaalprofielen en de overeenkomst voor betaalde apps bij Google en Apple; prijs en periodes; juridische toets van de commerciële voorwaarden.
 - Publicatie in de App Store en Google Play, alleen met toestemming van de eigenaar. Pas daarna komt er een echte downloadlink.
 
 ## Versie 1.1 / 1.2: Bijzondere momenten

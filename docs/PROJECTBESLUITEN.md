@@ -66,7 +66,7 @@
 | Proef na een schone installatie | Opnieuw 14 dagen | Aanvaard (P4) |
 | Klok terugzetten | De app onthoudt het laatst geziene tijdstip en rekent nooit met een eerder tijdstip | Klok vooruit zetten vóór het eerste gebruik kan de proef niet verlengen; wel verkorten |
 | Aangepaste back-up | Het tijdstip zit versleuteld en geauthenticeerd in de back-up, met de herstelcode van het gezin. Wie de code heeft, kan in theorie een eigen back-up maken met een latere startdatum | Dat levert hooguit een nieuwe proef op, net als een schone installatie (P4). Geen extra maatregel |
-| Proef via de winkel | Niet gebruikt: de proef begint bij het eerste gebruik, zonder betaalgegevens. Een gratis proef van Apple of Google zou pas starten bij het afsluiten van een abonnement | Apple-richtlijn 3.1.2 en de regels voor proefperiodes zonder winkelproef nog nalezen (sites niet bereikbaar vanuit de ontwikkelomgeving) |
+| Proef via de winkel | Niet gebruikt: de proef begint bij het eerste gebruik, zonder betaalgegevens. Een gratis proef van Apple of Google zou pas starten bij het afsluiten van een abonnement | **Open vraag:** Apple-richtlijn 3.1.1 noemt een gratis proefperiode in de app alleen voor apps *zonder* abonnement; 3.1.2 kent voor abonnementen de gratis proef via de App Store. Of een eigen proef van 14 dagen vóór een abonnement mag, moet vóór de lancering worden nagevraagd (zie `docs/ABONNEMENT-EN-WINKELS.md` §2). De Google-beleidspagina's waren niet bereikbaar |
 
 ## 6. Implementatieplan (deze ronde)
 
