@@ -209,13 +209,18 @@
       "slot": "feed"
     },
     "A261214": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-12T09:00:56.144Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-14"
+        },
+        {
+          "at": "2026-12-12T09:10:14.166Z",
+          "by": "eigenaar (lokaal)",
+          "action": "approved"
         }
       ],
       "id": "A261214",
@@ -223,7 +228,8 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar (lokaal)"
     },
     "R4": {
       "status": "rejected",
