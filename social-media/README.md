@@ -1,53 +1,48 @@
 # SameDay Social Media Manager
 
-Deze map is van de **Social Media Manager**: een contentgenerator die SameDay-content maakt voor sociale media, volledig in de huisstijl van de app. Een aparte Claude Code-sessie bouwt en beheert de generator, op branch `social-media`. De werkafspraken staan in `../CLAUDE.md` en `./CLAUDE.md`.
+Deze map is van de **Social Media Manager**: de contentgenerator en het Instagram-werk van SameDay, volledig in de huisstijl van de app. Werkafspraken: `../CLAUDE.md` en `./CLAUDE.md`.
 
-> **Status:** nog niet gebouwd. Deze map bevat alleen de voorbereiding.
+> **Status (9 december 2026):** fase 1–3 gebouwd: templates, variatie, geanimeerde Reels, planner, wachtrij, beheerpagina, publisher, statistieken en workflows. **Er is niets gepubliceerd**; publiceren staat uit. Volgende stap: de instellingen in `strategie/AUTOMATISERING.md` §9 (eigenaar).
 
-## Wat de generator straks doet (startopdracht voor de tweede sessie)
+## Snel bekijken
 
-1. **Content op basis van echte SameDay-vragen** uit `../docs/content/questions.json`, in alle 8 talen:
-   - "Vraag van de week" voor aan tafel;
-   - carrousels per categorie;
-   - Stories met een vraag;
-   - korte teksten met een vervolgvraag.
-2. **Beeld uitsluitend uit de Brand Kit** (`../brand/`):
-   - tokens, lettertypen, pictogrammen, doodles en logo;
-   - de deelkaart van de app (9:16, zie `../brand/README.md`) als basis;
-   - daarnaast vierkante (1:1) en staande (4:5) feedposts.
-3. **Teksten in de toon van `../docs/MERKSTRATEGIE.md`:** warm, eenvoudig, uitnodigend, zonder claims. Met bijschrift en hashtag-voorstellen per taal.
-4. **Een contentkalender** die rekening houdt met de feestdagen uit `questions.json` → `holidays`, zonder een geloof te veronderstellen.
-5. **Alleen lokaal:** de output komt in deze map, ter beoordeling door de eigenaar. Er wordt **niets automatisch gepubliceerd**.
+| Wat | Waar |
+|-----|------|
+| **Beheerpagina** (beoordelen, goedkeuren, kalender, posts, Stories, Reels, statistieken) | `preview/index.html`, of één los bestand: `node social-media/generator/preview.mjs --embed` |
+| Strategie | `strategie/INSTAGRAM-STRATEGIE.md` |
+| Automatisering, kosten, API, stappenplan | `strategie/AUTOMATISERING.md` |
+| Status per item | `content/queue.json` |
+| Kalender (35 dagen) | `content/calendar.json` |
+| Weekrapporten | `rapporten/` (zodra de koppeling actief is) |
 
-Keuzes zoals programmeertaal, renderer (bijvoorbeeld HTML naar PNG met de geïnstalleerde Playwright/Chromium) en mapindeling maakt de tweede sessie, binnen deze map.
+## Werken met de generator
 
-## Wat je mag gebruiken
-
-| Bron | Gebruik |
-|------|---------|
-| `../brand/tokens.json`, `../brand/tokens.css` | Kleuren, lettertypen (paden naar de fontbestanden), tekststijlen, maten |
-| `../brand/icons/`, `../brand/doodles/`, `../brand/logo/` | Alle beeldelementen |
-| `../docs/content/questions.json` | Vragen, vervolgvragen, categorieën en feestdagen in 8 talen |
-| `../docs/MERKSTRATEGIE.md` | Toon, waarden, wat SameDay níet is |
-| `../docs/APP-FUNCTIONALITEITEN.md` | Welke functies je mag noemen (alleen ✅) |
-| `../docs/WIJZIGINGEN.md` | Wat er recent is veranderd |
-
-## Wat nooit mag
-
-- **Persoonlijke gegevens:** geen namen, antwoorden, leeftijden, hoogtepunten of andere gezinsgegevens. Ook niet die van het fictieve voorbeeldgezin in de app.
-- **Geheimen en accounts:**
-  - geen geheimen, tokens of sleutels;
-  - geen verbinding met Supabase, Expo/EAS of andere accounts van SameDay;
-  - geen plaatsing op sociale media zonder uitdrukkelijke toestemming van de eigenaar.
-- **Andere stijlen:** geen emoji, iconenbibliotheken, stockfoto's of illustraties, gradients of eigen kleuren en lettertypen.
-- **Links en claims:**
-  - geen downloadlinks zolang de app niet gepubliceerd is;
-  - geen beweringen over functies die nog in `../docs/ROADMAP.md` staan;
-  - geen onbewezen privacy- of veiligheidsclaims.
-- **Andere mappen:** wijzig niets buiten `social-media/`. Wensen voor de app of de huisstijl gaan naar `verzoeken/`.
-
-## Huisstijl actueel houden
+Zie de tabel *Werkwijze* in `CLAUDE.md`. Kort:
 
 ```bash
-bash social-media/sync-brand.sh   # voegt de app-branch samen; daarna docs/WIJZIGINGEN.md lezen
+bash social-media/werksessie.sh                     # begin van elke sessie
+node social-media/generator/planner.mjs             # kalender bijwerken
+node social-media/generator/render.mjs all --missing
+node social-media/generator/preview.mjs
+node --test 'social-media/tests/*.test.mjs'
 ```
+
+## Mappen
+
+| Map | Inhoud |
+|-----|--------|
+| `strategie/` | Strategie en automatisering |
+| `content/` | Uitgewerkte posts en Reels, voorraad (`bank.json`), momenten, planning, wachtrij, geschiedenis, statistieken |
+| `generator/` | `brand`, `templates`, `designs` (22 templates), `variety`, `reelfx`, `planner`, `queue`, `render`, `validate`, `preview`, `publish`, `insights` |
+| `output/` | Gegenereerde beelden en video's; niet met de hand aanpassen |
+| `preview/` | Beheerpagina en profielpreview |
+| `tests/` | Tests voor publiceren en wachtrij (zonder netwerk) |
+| `verzoeken/` | Vragen en wensen aan de app-sessie |
+| `../.github/workflows/social-*.yml` | Workflows: genereren, beoordelen, publiceren, token en statistieken |
+
+## Regels in het kort
+
+- Alleen de Brand Kit (`../brand/`): geen emoji, iconenbibliotheken, stockbeeld, eigen kleuren, gradients of 3D.
+- Vragen letterlijk uit `../docs/content/questions.json`; alleen ✅-functies uit `../docs/APP-FUNCTIONALITEITEN.md`.
+- Geen namen, antwoorden of andere gezinsgegevens; geen downloadlinks zolang de app niet gepubliceerd is; geen privacyclaims.
+- Niets publiceren, plannen of versturen zonder uitdrukkelijke toestemming van de eigenaar.

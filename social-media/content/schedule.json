@@ -1,0 +1,31 @@
+{
+  "$comment": "Redactieplanning voor uitgewerkte content (posts.json, reels.json). Groeifase vanaf 11 december 2026: 4 Reels (zo, ma, wo, vr) en 3 carrousels (di, do, za) per week, elke dag een Story. slot feed = de post van die dag; slot story = een los beeld dat als Story van die dag dient (anders is de Story afgeleid van de post). Lege dagen vult de planner. Niets wordt gepubliceerd zonder goedkeuring van de eigenaar; plaatsen gebeurt voorlopig handmatig.",
+  "timezone": "UTC",
+  "items": [
+    {"date": "2026-12-10", "id": "P01", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-10", "id": "R2", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-11", "id": "P02", "slot": "feed", "note": "geplaatst"},
+    {"date": "2026-12-12", "id": "P07", "slot": "feed"},
+    {"date": "2026-12-12", "id": "P03", "slot": "story"},
+    {"date": "2026-12-13", "id": "R1", "slot": "feed"},
+    {"date": "2026-12-13", "id": "P05", "slot": "story"},
+    {"date": "2026-12-15", "id": "P08", "slot": "feed"},
+    {"date": "2026-12-15", "id": "P06", "slot": "story"},
+    {"date": "2026-12-16", "id": "R3", "slot": "feed"},
+    {"date": "2026-12-17", "id": "P13", "slot": "feed"},
+    {"date": "2026-12-18", "id": "R5", "slot": "feed"},
+    {"date": "2026-12-19", "id": "P10", "slot": "feed"},
+    {"date": "2026-12-19", "id": "P12", "slot": "story"},
+    {"date": "2026-12-21", "id": "R6", "slot": "feed"},
+    {"date": "2026-12-22", "id": "P11", "slot": "feed"},
+    {"date": "2026-12-23", "id": "R7", "slot": "feed"},
+    {"date": "2026-12-24", "id": "P14", "slot": "feed"},
+    {"date": "2026-12-25", "id": "R8", "slot": "feed"},
+    {"date": "2026-12-26", "id": "P15", "slot": "feed"},
+    {"date": "2026-12-28", "id": "R9", "slot": "feed"},
+    {"date": "2026-12-29", "id": "P16", "slot": "feed"},
+    {"date": "2026-12-30", "id": "R10", "slot": "feed"},
+    {"date": "2026-12-31", "id": "P09", "slot": "feed"},
+    {"date": "2027-01-01", "id": "R11", "slot": "feed"}
+  ]
+}

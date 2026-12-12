@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+// Publiceert goedgekeurde content naar Instagram via de officiële API: graph.instagram.com (Instagram-login-token)
+// of graph.facebook.com (system-user token uit Meta's Unified Login), zie apiFor().
+// VEILIGHEID
+// - Standaard een droge run: er gaat niets naar Instagram. Echt publiceren alleen als ALLE drie gelden:
+//   1. vlag --live, 2. omgevingsvariabele PUBLISHING_ENABLED=true (GitHub-repovariabele), 3. noodstop uit
+//   (content/control.json). Alleen items met status 'approved' en een datum/tijd die bereikt is.
+// - Draait alleen in GitHub Actions met de geheimen van de eigenaar; de Social Media Manager-sessie roept
+//   deze API nooit zelf aan.
+// - Geen dubbele publicaties: status 'publishing' + containerId worden vastgelegd vóór het publiceren; een
+//   herhaalde run hervat of slaat over in plaats van opnieuw te posten. 'failed' wordt nooit automatisch herhaald.
+// - Media staan alleen tijdens het publiceren openbaar (MEDIA_BASE_URL) en worden daarna verwijderd.
+// Zie strategie/AUTOMATISERING.md voor wat geverifieerd is en wat nog getest moet worden (⚠).
+// Gebruik: node social-media/generator/publish.mjs [--live] [--now 2026-12-10T15:10:00Z] [--only P01]
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SM_DIR } from './brand.mjs';
+import { loadControl, loadQueue, saveQueue } from './queue.mjs';
+
+// Meta-stop: zolang content/meta-freeze.json bestaat, gaat er geen enkele aanroep naar Meta de deur uit.
+export const META_FREEZE = join(SM_DIR, 'content/meta-freeze.json');
+export function assertMetaAllowed() {
+  if (existsSync(META_FREEZE)) throw new Error('Meta-stop actief (social-media/content/meta-freeze.json): geen aanroepen naar Instagram/Facebook/Meta.');
+}
+const API_VERSION = process.env.IG_API_VERSION ?? 'v23.0'; // ⚠ versie bij eerste test controleren
+
+/**
+ * Welke officiële Instagram-API bij het token hoort.
+ * - Token begint met "IG": Instagram API with Instagram Login, graph.instagram.com, paden via /me.
+ * - Anders (bijv. "EAA…", system-user token uit Meta's Unified Login-configuratie): Instagram Graph API via
+ *   graph.facebook.com; /me wordt dan /{IG_USER_ID} (het Instagram-account-ID, repovariabele IG_USER_ID).
+ */
+export function apiFor(token = '', igUserId = '') {
+  if (token.startsWith('IG')) return { base: `https://graph.instagram.com/${API_VERSION}`, path: (p) => p };
+  if (!/^\d+$/.test(igUserId)) throw new Error('Dit token hoort bij graph.facebook.com: zet de variabele IG_USER_ID (het Instagram-account-ID, alleen cijfers).');
+  return { base: `https://graph.facebook.com/${API_VERSION}`, path: (p) => p.replace(/^\/me(?=\/|$)/, `/${igUserId}`) };
+}
+const OUT = join(SM_DIR, 'output');
+const TMP = join(SM_DIR, 'tmp/publish');
+
+export function dueItems(queue, now) {
+  return Object.values(queue.items)
+    .filter((i) => (i.status === 'approved' || i.status === 'publishing') && new Date(`${i.date}T${(i.time ?? '15:00Z').replace('Z', ':00Z')}`) <= now)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Welke bestanden horen bij een item (feed + eventuele Story). */
+export function mediaFor(item) {
+  const curated = /^[PR]\d+$/.test(item.id);
+  if (item.kind === 'reel') {
+    const dir = join(OUT, curated ? 'reels' : 'planned', item.id);
+    return { video: join(dir, `${item.id}.mp4`), caption: join(dir, 'caption.txt') };
+  }
+  const dir = join(OUT, curated ? 'posts' : 'planned', item.id);
+  const slides = readdirSync(dir).filter((f) => /^\d\d-.*\.png$/.test(f)).sort().map((f) => join(dir, f));
+  const story = curated ? join(OUT, 'stories', `${item.id}-story.png`) : join(dir, `${item.id}-story.png`);
+  // Automatische Story zonder sticker alleen als AUTO_STORY=true; standaard plaatst de eigenaar de Story met sticker zelf.
+  return { slides, caption: join(dir, 'caption.txt'), alt: join(dir, 'alt.txt'), story: item.story && autoStory && existsSync(story) ? story : null };
+}
+
+/** PNG → JPEG (Instagram accepteert voor afbeeldingen alleen JPEG). */
+function toJpeg(png) {
+  mkdirSync(TMP, { recursive: true });
+  const out = join(TMP, png.split('/').slice(-2).join('-').replace(/\.png$/, '.jpg'));
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '2', out]);
+  return out;
+}
+
+export function makeClient({ token, igUserId = process.env.IG_USER_ID, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+  const api = apiFor(token, igUserId);
+  const call = async (method, path, params = {}) => {
+    if (fetchImpl === fetch) assertMetaAllowed(); // echte netwerkaanroep: Meta-stop respecteren (tests gebruiken een nep-fetch)
+    const url = new URL(api.base + api.path(path));
+    const body = new URLSearchParams({ ...params, access_token: token });
+    const res = method === 'GET' ? await fetchImpl(`${url}?${body}`) : await fetchImpl(url, { method, body });
+    const json = await res.json();
+    if (!res.ok || json.error) throw new Error(`${method} ${path}: ${json.error?.message ?? res.status}`);
+    return json;
+  };
+  return {
+    call,
+    async waitReady(id, tries = 40) {
+      for (let k = 0; k < tries; k++) {
+        const { status_code } = await call('GET', `/${id}`, { fields: 'status_code' });
+        if (status_code === 'FINISHED') return;
+        if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`container ${id}: ${status_code}`);
+        await sleep(15000);
+      }
+      throw new Error(`container ${id}: niet klaar na ${tries} pogingen`);
+    },
+  };
+}
+
+/** Tijdelijke openbare hosting: de workflow zet bestanden klaar via host.put en verwijdert ze met host.remove. */
+export function makeHost({ fetchImpl = fetch, base = process.env.MEDIA_BASE_URL, repo = process.env.MEDIA_REPO, token = process.env.MEDIA_REPO_TOKEN, sleep } = {}) {
+  const gh = (method, path, body) =>
+    fetchImpl(`https://api.github.com/repos/${repo}/contents/${path}`, {
+      method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body),
+    }).then(async (r) => ({ ok: r.ok, json: await r.json().catch(() => ({})) }));
+  return {
+    async put(file, name) {
+      const r = await gh('PUT', `media/${name}`, { message: `tijdelijk: ${name}`, content: readFileSync(file).toString('base64') });
+      if (!r.ok) throw new Error(`upload ${name} mislukt`);
+      const url = `${base.replace(/\/$/, '')}/media/${name}`;
+      // Wachten tot de URL openbaar bereikbaar is (GitHub Pages bouwt even).
+      for (let k = 0; k < 30; k++) {
+        const head = await fetchImpl(url, { method: 'HEAD' }).catch(() => null);
+        if (head?.ok) return url;
+        await (sleep ?? ((ms) => new Promise((res) => setTimeout(res, ms))))(10000);
+      }
+      throw new Error(`${url} niet bereikbaar`);
+    },
+    async remove(name) {
+      const meta = await gh('GET', `media/${name}`);
+      if (meta.ok) await gh('DELETE', `media/${name}`, { message: `opruimen: ${name}`, sha: meta.json.sha });
+    },
+  };
+}
+
+/**
+ * Poortwachter voor de openbare mediarepository: alleen goedgekeurde items,
+ * en alleen bestanden uit social-media/output/ of de tijdelijke JPEG-map.
+ */
+export function assertUploadable(item, file) {
+  if (!['approved', 'publishing'].includes(item.status)) throw new Error(`${item.id}: status ${item.status} – niet goedgekeurd, upload geweigerd`);
+  const abs = resolve(file);
+  if (![OUT, TMP].some((d) => abs.startsWith(resolve(d) + sep))) throw new Error(`${item.id}: ${file} valt buiten output/ – upload geweigerd`);
+  if (!/\.(jpe?g|mp4)$/i.test(abs)) throw new Error(`${item.id}: alleen JPEG of MP4 mag naar de mediahost`);
+}
+
+async function publishItem(item, { client, host, log }) {
+  const m = mediaFor(item);
+  const caption = readFileSync(m.caption, 'utf8').trim();
+  const uploaded = [];
+  const up = async (file) => {
+    assertUploadable(item, file);
+    const name = `${item.id}-${file.split('/').pop()}`;
+    uploaded.push(name);
+    return host.put(file, name);
+  };
+  try {
+    item.publish ??= {};
+    if (!item.publish.containerId) {
+      let creation;
+      if (item.kind === 'reel') {
+        // ⚠ share_to_feed en cover-keuze testen; muziek uit de Instagram-bibliotheek kan niet via de API.
+        creation = await client.call('POST', '/me/media', { media_type: 'REELS', video_url: await up(m.video), caption, share_to_feed: 'true' });
+      } else if (m.slides.length === 1) {
+        const alt = existsSync(m.alt) ? readFileSync(m.alt, 'utf8').trim() : '';
+        creation = await client.call('POST', '/me/media', { image_url: await up(toJpeg(m.slides[0])), caption, ...(alt ? { alt_text: alt } : {}) }); // ⚠ alt_text testen
+      } else {
+        const children = [];
+        for (const s of m.slides.slice(0, 10)) children.push((await client.call('POST', '/me/media', { image_url: await up(toJpeg(s)), is_carousel_item: 'true' })).id);
+        for (const c of children) await client.waitReady(c);
+        creation = await client.call('POST', '/me/media', { media_type: 'CAROUSEL', children: children.join(','), caption });
+      }
+      item.publish.containerId = creation.id;
+      log(`${item.id}: container ${creation.id}`);
+      saveQueueNow();
+    }
+    await client.waitReady(item.publish.containerId);
+    const pub = await client.call('POST', '/me/media_publish', { creation_id: item.publish.containerId });
+    const info = await client.call('GET', `/${pub.id}`, { fields: 'permalink,timestamp' });
+    Object.assign(item.publish, { mediaId: pub.id, permalink: info.permalink, publishedAt: info.timestamp ?? new Date().toISOString() });
+    log(`${item.id}: gepubliceerd ${info.permalink}`);
+    // Story los daarna; een mislukte Story maakt de feedpost niet ongedaan.
+    if (m.story && !item.publish.storyId) {
+      try {
+        const sc = await client.call('POST', '/me/media', { media_type: 'STORIES', image_url: await up(toJpeg(m.story)) });
+        await client.waitReady(sc.id);
+        item.publish.storyId = (await client.call('POST', '/me/media_publish', { creation_id: sc.id })).id;
+        log(`${item.id}: Story gepubliceerd`);
+      } catch (e) {
+        (item.errors ??= []).push({ at: new Date().toISOString(), message: `Story: ${e.message}` });
+      }
+    }
+    return true;
+  } finally {
+    for (const n of uploaded) await host.remove(n).catch(() => {});
+  }
+}
+
+let saveQueueNow = () => {};
+let autoStory = false;
+
+export async function run({ live = false, now = new Date(), only = null, env = process.env, client, host, log = console.log } = {}) {
+  const queue = loadQueue();
+  const control = loadControl();
+  const enabled = env.PUBLISHING_ENABLED === 'true';
+  autoStory = env.AUTO_STORY === 'true';
+  // Reels met "manual": true plaats je zelf in de Instagram-app (bijv. met muziek uit de bibliotheek).
+  const specs = ['reels.json', 'planned.json'].flatMap((f) => (existsSync(join(SM_DIR, 'content', f)) ? JSON.parse(readFileSync(join(SM_DIR, 'content', f), 'utf8')).reels ?? [] : []));
+  const manual = new Set(specs.filter((r) => r.manual).map((r) => r.id));
+  for (const i of dueItems(queue, now)) if (manual.has(i.id)) log(`${i.id}: handmatig te plaatsen (manual), overgeslagen`);
+  // Wat automatisch mag (besluit eigenaar 11 december 2026): standaard alleen carrousels. Reels (muziek uit de
+  // Instagram-bibliotheek kan niet via de API) en Stories (stickers kunnen niet via de API) blijven handwerk.
+  // Repovariabele AUTO_KINDS (bijv. "carousel,reel") verruimt dit. Losse Story-beelden (slot 'story') nooit.
+  const kinds = new Set((env.AUTO_KINDS || 'carousel').split(',').map((k) => k.trim()).filter((k) => ['carousel', 'reel', 'image'].includes(k)));
+  for (const i of dueItems(queue, now)) if (i.slot === 'story' || !kinds.has(i.kind)) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
+  // Te laat (meer dan een dag na de geplande datum)? Dan niet alsnog automatisch: misschien is hij al met de hand geplaatst.
+  const lateLimit = new Date(now.getTime() - 36 * 3600 * 1000).toISOString().slice(0, 10);
+  for (const i of dueItems(queue, now)) if (i.status === 'approved' && i.date < lateLimit) log(`${i.id}: gepland op ${i.date}, te laat voor automatisch plaatsen; overgeslagen (meld /posted of plan opnieuw)`);
+  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && i.slot !== 'story' && kinds.has(i.kind) && (i.status === 'publishing' || i.date >= lateLimit));
+  log(`Te publiceren: ${due.map((i) => i.id).join(', ') || 'niets'} (live=${live}, PUBLISHING_ENABLED=${enabled}, noodstop=${!!control.stopped})`);
+  if (!due.length) return { published: [] };
+  if (!live || !enabled || control.stopped) {
+    for (const i of due) {
+      const m = mediaFor(i);
+      log(`[droge run] ${i.id} ${i.kind}: ${i.kind === 'reel' ? m.video : m.slides.length + ' slide(s)'}${m.story ? ' + Story' : ''}`);
+    }
+    return { published: [], dryRun: true };
+  }
+  client ??= makeClient({ token: env.IG_ACCESS_TOKEN });
+  host ??= makeHost();
+  saveQueueNow = () => saveQueue(queue);
+  // Limiet van Instagram (aantal posts per 24 uur) eerst opvragen.
+  const lim = await client.call('GET', '/me/content_publishing_limit', { fields: 'quota_usage,config' }).catch(() => null);
+  const quota = lim?.data?.[0];
+  if (quota && quota.quota_usage >= (quota.config?.quota_total ?? 50)) {
+    log(`Publicatielimiet bereikt (${quota.quota_usage}); niets gedaan.`);
+    return { published: [] };
+  }
+  const published = [];
+  for (const item of due) {
+    if (item.publish?.mediaId) { item.status = 'published'; continue; } // al gepubliceerd: nooit opnieuw
+    if (item.status === 'publishing') {
+      // Vorige run brak af: eerst kijken of de post toch al online staat (zelfde caption), dan niet opnieuw.
+      const caption = readFileSync(mediaFor(item).caption, 'utf8').trim();
+      const recent = await client.call('GET', '/me/media', { fields: 'id,caption,permalink,timestamp', limit: '15' }).catch(() => ({ data: [] }));
+      const hit = recent.data?.find((x) => (x.caption ?? '').trim() === caption);
+      if (hit) {
+        Object.assign((item.publish ??= {}), { mediaId: hit.id, permalink: hit.permalink, publishedAt: hit.timestamp });
+        item.status = 'published';
+        item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'published', note: `teruggevonden na afgebroken run: ${hit.permalink}` });
+        saveQueue(queue);
+        continue;
+      }
+    }
+    item.status = 'publishing';
+    item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'publishing' });
+    saveQueue(queue);
+    try {
+      await publishItem(item, { client, host, log });
+      item.status = 'published';
+      item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'published', note: item.publish.permalink });
+      published.push(item.id);
+    } catch (e) {
+      item.status = 'failed';
+      (item.errors ??= []).push({ at: new Date().toISOString(), message: e.message });
+      item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'failed', note: e.message });
+      log(`${item.id}: MISLUKT – ${e.message}`);
+    }
+    saveQueue(queue);
+  }
+  rmSync(TMP, { recursive: true, force: true });
+  return { published };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (existsSync(META_FREEZE)) { console.log('Meta-stop actief (content/meta-freeze.json): niets gedaan.'); process.exit(0); }
+  const arg = (k) => (process.argv.indexOf(k) > -1 ? process.argv[process.argv.indexOf(k) + 1] : undefined);
+  const res = await run({ live: process.argv.includes('--live'), now: arg('--now') ? new Date(arg('--now')) : new Date(), only: arg('--only')?.split(',') });
+  if (res.published.length) console.log(`Gepubliceerd: ${res.published.join(', ')}`);
+}

@@ -1,0 +1,151 @@
+// Test van de publicatielogica zonder netwerk: nep-API en nep-hosting.
+// node --test 'social-media/tests/*.test.mjs'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SM = join(fileURLToPath(import.meta.url), '../..');
+const dir = mkdtempSync(join(tmpdir(), 'smq-'));
+// Eigen uitgangssituatie, los van de echte wachtrij: P01 wacht nog (in werkelijkheid is hij al handmatig geplaatst)
+// en R2 wacht op 11 december; niets anders staat op of vóór 11 december klaar.
+const real = JSON.parse(readFileSync(join(SM, 'content/queue.json'), 'utf8'));
+const items = Object.fromEntries(Object.entries(real.items).filter(([id, it]) => !['P01', 'R2'].includes(id) && it.date > '2026-12-11'));
+items.P01 = { id: 'P01', date: '2026-12-10', time: '15:00Z', kind: 'carousel', status: 'pending', log: [] };
+items.R2 = { id: 'R2', date: '2026-12-11', time: '15:00Z', kind: 'reel', status: 'pending', log: [] };
+writeFileSync(join(dir, 'queue.json'), JSON.stringify({ items }));
+process.env.SM_STATE_DIR = dir;
+const { applyCommands, loadQueue } = await import('../generator/queue.mjs');
+const { run } = await import('../generator/publish.mjs');
+
+function fakes({ failOn = null } = {}) {
+  const calls = [];
+  let n = 0;
+  const client = {
+    calls,
+    async call(method, path, params = {}) {
+      calls.push([method, path, params]);
+      if (failOn && path.includes(failOn)) throw new Error('nep-fout');
+      if (path === '/me/content_publishing_limit') return { data: [{ quota_usage: 0, config: { quota_total: 50 } }] };
+      if (path === '/me/media' && method === 'GET') return { data: [] };
+      if (path === '/me/media') return { id: `c${++n}` };
+      if (path === '/me/media_publish') return { id: `m${++n}` };
+      if (method === 'GET') return { permalink: `https://instagram.example/p/${n}`, timestamp: '2026-12-10T15:00:00Z' };
+      return {};
+    },
+    async waitReady() {},
+  };
+  const host = { put: async (f, name) => `https://media.example/${name}`, remove: async () => {} };
+  return { client, host };
+}
+const P01 = () => loadQueue().items.P01;
+
+test('droge run zonder PUBLISHING_ENABLED: niets verstuurd', async () => {
+  applyCommands('/approve P01', 'test');
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: {}, client, host, log: () => {} });
+  assert.equal(r.dryRun, true);
+  assert.equal(client.calls.length, 0);
+  assert.equal(P01().status, 'approved');
+});
+
+test('noodstop blokkeert publiceren', async () => {
+  applyCommands('/stop', 'test');
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.equal(r.dryRun, true);
+  assert.equal(client.calls.length, 0);
+  applyCommands('/resume', 'test');
+});
+
+test('niet goedgekeurd of nog niet aan de beurt: niets', async () => {
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T14:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.deepEqual(r.published, []);
+  assert.equal(client.calls.length, 0);
+});
+
+test('carrousel publiceren, en een tweede run publiceert niet opnieuw', async () => {
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-10T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+  assert.deepEqual(r.published, ['P01']);
+  assert.equal(P01().status, 'published');
+  assert.ok(P01().publish.permalink);
+  assert.ok(client.calls.some(([, , p]) => p.media_type === 'CAROUSEL'));
+  const again = fakes();
+  const r2 = await run({ live: true, now: new Date('2026-12-10T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true' }, ...again, log: () => {} });
+  assert.deepEqual(r2.published, []);
+  assert.equal(again.client.calls.filter(([m, p]) => p === '/me/media_publish').length, 0);
+});
+
+test('fout wordt vastgelegd als failed en niet automatisch herhaald', async () => {
+  applyCommands('/approve R2', 'test');
+  const { client, host } = fakes({ failOn: 'media_publish' });
+  await run({ live: true, now: new Date('2026-12-11T16:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: 'carousel,reel' }, client, host, log: () => {} });
+  const r2 = loadQueue().items.R2;
+  assert.equal(r2.status, 'failed');
+  assert.match(r2.errors.at(-1).message, /nep-fout/);
+  const again = fakes();
+  await run({ live: true, now: new Date('2026-12-11T17:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: 'carousel,reel' }, ...again, log: () => {} });
+  assert.equal(again.client.calls.length, 0);
+});
+
+test('alleen commando’s, geen andere tekst; onbekende id wordt gemeld', () => {
+  const rep = applyCommands('hallo\n/approve ZZZ\nrm -rf /', 'test');
+  assert.deepEqual(rep, ['ZZZ: onbekend, niets gedaan']);
+});
+
+test('mediahost: alleen goedgekeurde items en alleen bestanden uit output/', async () => {
+  const { assertUploadable } = await import('../generator/publish.mjs');
+  const ok = join(SM, 'output/posts/P01/01-cover.jpg');
+  assert.throws(() => assertUploadable({ id: 'X', status: 'pending' }, ok), /niet goedgekeurd/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'rejected' }, ok), /niet goedgekeurd/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'content/queue.json')), /buiten output/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'output/../../.env')), /buiten output/);
+  assert.throws(() => assertUploadable({ id: 'X', status: 'approved' }, join(SM, 'output/manifest.json')), /JPEG of MP4/);
+  assert.doesNotThrow(() => assertUploadable({ id: 'X', status: 'approved' }, ok));
+});
+
+test('voorraadteller telt aaneengesloten goedgekeurde dagen', async () => {
+  const { stockDays } = await import('../generator/queue.mjs');
+  const it = (date, status) => ({ date, status });
+  const items = { a: it('2026-12-10', 'approved'), b: it('2026-12-11', 'approved'), c: it('2026-12-12', 'pending'), d: it('2026-12-13', 'approved') };
+  assert.equal(stockDays(items, '2026-12-10'), 2);
+  assert.equal(stockDays(items, '2026-12-09'), 0);
+});
+
+test('standaard alleen carrousels: Reels, Story-beelden en te late items blijven handwerk', async () => {
+  const { saveQueue } = await import('../generator/queue.mjs');
+  const q = loadQueue();
+  // Alleen de testitems: echte goedkeuringen rond deze datum mogen de uitkomst niet beïnvloeden.
+  for (const id of Object.keys(q.items)) if (q.items[id].date >= '2026-12-16' && q.items[id].date <= '2026-12-21') delete q.items[id];
+  q.items.T1 = { id: 'T1', date: '2026-12-20', time: '19:00Z', kind: 'reel', status: 'approved', log: [] };
+  q.items.T2 = { id: 'T2', date: '2026-12-20', time: '16:00Z', kind: 'story', slot: 'story', status: 'approved', log: [] };
+  q.items.T3 = { id: 'T3', date: '2026-12-17', time: '15:00Z', kind: 'carousel', status: 'approved', log: [] };
+  saveQueue(q);
+  const lines = [];
+  const { client, host } = fakes();
+  const r = await run({ live: true, now: new Date('2026-12-20T20:00:00Z'), env: { PUBLISHING_ENABLED: 'true', AUTO_KINDS: '' }, client, host, log: (l) => lines.push(l) });
+  assert.deepEqual(r.published, []);
+  assert.equal(client.calls.length, 0);
+  assert.ok(lines.some((l) => /T1: reel wordt met de hand/.test(l)));
+  assert.ok(lines.some((l) => /T2: Story wordt met de hand/.test(l)));
+  assert.ok(lines.some((l) => /T3: gepland op 2026-12-17, te laat/.test(l)));
+});
+
+test('juiste officiële API per type token (Instagram-login of system-user token)', async () => {
+  const { makeClient } = await import('../generator/publish.mjs');
+  const seen = [];
+  const fetchImpl = async (url, opts) => { seen.push([String(url).split('?')[0], opts?.method ?? 'GET']); return { ok: true, json: async () => ({ id: 'x' }) }; };
+  await makeClient({ token: 'IGtest', fetchImpl }).call('POST', '/me/media', { caption: 'a' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('POST', '/me/media_publish', { creation_id: '1' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('GET', '/me', { fields: 'username' });
+  await makeClient({ token: 'EAAtest', igUserId: '17841400000000000', fetchImpl }).call('GET', '/123/insights', { metric: 'reach' });
+  assert.match(seen[0][0], /^https:\/\/graph\.instagram\.com\/v[\d.]+\/me\/media$/);
+  assert.match(seen[1][0], /^https:\/\/graph\.facebook\.com\/v[\d.]+\/17841400000000000\/media_publish$/);
+  assert.match(seen[2][0], /^https:\/\/graph\.facebook\.com\/v[\d.]+\/17841400000000000$/);
+  assert.match(seen[3][0], /\/123\/insights$/);
+  assert.throws(() => makeClient({ token: 'EAAtest', igUserId: '' }), /IG_USER_ID/);
+});

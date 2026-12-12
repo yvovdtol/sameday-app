@@ -1,0 +1,44 @@
+# Meta-stop opgeheven door de eigenaar op 11 december 2026. Hoofdschakelaar blijft de repovariabele
+# META_ACTIVITY_ALLOWED == 'true' (uit = deze workflow doet niets). Zie social-media/CLAUDE.md.
+# SameDay Social Media – statistieken ophalen (dagelijks) en weekrapport (maandag).
+# Alleen officiële metrics van de Instagram API. Commit content/insights*.json en social-media/rapporten/.
+name: social-insights
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+permissions: {} # standaard geen rechten; per job het minimum
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+jobs:
+  insights:
+    if: vars.META_ACTIVITY_ALLOWED == 'true' && github.ref == 'refs/heads/main' # Meta-stop; nooit met geheimen vanaf een andere branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # alleen commits op de branch social-media
+    environment: instagram # geheimen alleen in deze omgeving; alleen vanaf main
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: social-media
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Statistieken
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: |
+          [ -n "$IG_ACCESS_TOKEN" ] || { echo "Nog geen koppeling (IG_ACCESS_TOKEN ontbreekt)."; exit 0; }
+          node social-media/generator/insights.mjs collect
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then node social-media/generator/insights.mjs report; fi
+      - name: Vastleggen
+        run: |
+          git config user.name "sameday-social-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social-media/content/insights.json social-media/content/insights-history.json social-media/rapporten 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Social insights $(date -u +%F)"
+          for i in 1 2 3 4; do git pull --rebase origin social-media && git push origin HEAD:social-media && break; sleep $((i * 5)); done

@@ -7,3 +7,8 @@
 tmp/
 .cache/
 node_modules/
+# Ingebakken previewpagina (± 14 MB): lokaal genereren met generator/preview.mjs --embed.
+preview/sameday-preview.html
+
+# Pakketten voor handmatig plaatsen (generator/manual.mjs): lokale kopieën van output/, niet committen
+output/handmatig/

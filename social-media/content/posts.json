@@ -1,0 +1,699 @@
+{
+  "$comment": "Uitgewerkte (curated) posts. Vragen via questionId uit docs/content/questions.json. 'design' kiest een template uit generator/designs.mjs (zonder design: de klassieke compositie); 'v' = variatie (bg, accent, logo, deco). pillar: conversation | humor | emotional | interactive | app. 'pinDate': vaste datum (bijv. feestdag). Status en planning staan in content/queue.json.",
+  "locale": "en",
+  "posts": [
+    {
+      "id": "P01",
+      "pillar": "app",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "terracotta",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Hello, we are SameDay",
+          "title": "One question at the table. Every evening.",
+          "design": "coverArch",
+          "v": {
+            "logo": "tl"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "question",
+          "title": "One question",
+          "body": "Not a quiz, not a lesson. One open question that everyone at the table can answer, young or old."
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "listen",
+          "title": "Everyone gets a turn",
+          "body": "Someone different starts each time. You listen, you laugh, you ask a little more."
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "yearLoop",
+          "title": "A year later, the same question",
+          "body": "The question comes back. Same table, same question, and everyone is a little older."
+        },
+        {
+          "type": "slogan"
+        }
+      ],
+      "caption": "Hello, we are SameDay.\n\nWe believe the best conversations are small ones. One question at the dinner table, a turn for everyone, and a little time to listen.\n\nA year later, the same question comes back. Same table. Same question. A little older.\n\nWe are building a calm family app around that idea. Until it is ready, we will share a question for your table here every day.\n\nFollow along and try one tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "alt": "Five slides in cream and terracotta introducing SameDay: one question at the table every evening, everyone gets a turn, and a year later the same question returns. Ends with the slogan Same table. Same question. A little older."
+    },
+    {
+      "id": "P02",
+      "pillar": "conversation",
+      "format": "image",
+      "status": "concept",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-small-thing",
+          "label": "A question for the table",
+          "design": "giant",
+          "v": {
+            "bg": "ochreSoft",
+            "logo": "bl"
+          }
+        }
+      ],
+      "caption": "Tonight's question is a small one, on purpose.\n\nWhat small thing made you happy today?\n\nTip: let the youngest go first. For little ones, try: \"What made you laugh today?\"\n\nSave it for dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#Gratitude",
+        "#QuestionsForKids"
+      ],
+      "alt": "A cream card with the SameDay logo and the question: What small thing made you happy today?"
+    },
+    {
+      "id": "P03",
+      "pillar": "interactive",
+      "format": "image",
+      "status": "concept",
+      "slides": [
+        {
+          "type": "dilemma",
+          "questionId": "q-fly-invisible",
+          "options": [
+            {
+              "label": "Fly",
+              "icon": "bird",
+              "accent": "sky"
+            },
+            {
+              "label": "Be invisible",
+              "icon": "eye",
+              "accent": "plum"
+            }
+          ],
+          "design": "versus",
+          "v": {}
+        }
+      ],
+      "caption": "A classic for a reason.\n\nWould you rather be able to fly or be invisible?\n\nAsk the follow-up too: \"What would you do first?\" That is usually where the best stories start.\n\nTell us in the comments which side wins at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#WouldYouRather",
+        "#FamilyGames",
+        "#DinnerTableTalk"
+      ],
+      "alt": "Two cards side by side under the question Would you rather be able to fly or be invisible? Left: a bird icon with the word Fly. Right: an eye icon with the words Be invisible."
+    },
+    {
+      "id": "P04",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set",
+          "title": "Five questions for a calmer dinner",
+          "doodle": "LeafSprig",
+          "design": "coverGiant",
+          "v": {
+            "bg": "sageSoft"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-weather",
+          "design": "itemNumber",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-happy-place",
+          "design": "itemNumber",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-brave",
+          "design": "itemNumber",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-comfort",
+          "design": "itemNumber",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 5,
+          "questionId": "q-small-thing",
+          "design": "itemNumber",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save this set for the days that feel a bit busy.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Some days are loud. These five questions make room for a quieter conversation.\n\nYou do not need all five. Pick one, ask it, and give everyone time to answer. Silence is allowed too.\n\nSave this for a busy week.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#Feelings",
+        "#ConversationStarters"
+      ],
+      "alt": "Seven slides with five calm questions about feelings, such as: If today's mood were a kind of weather, what would it be? Ends with the advice to pick just one."
+    },
+    {
+      "id": "P05",
+      "pillar": "interactive",
+      "format": "image",
+      "status": "concept",
+      "slides": [
+        {
+          "type": "statement",
+          "questionId": "q-st-dessert",
+          "icons": [
+            "cake",
+            "iceCream"
+          ],
+          "design": "meter",
+          "v": {
+            "bg": "surface"
+          }
+        }
+      ],
+      "caption": "A serious debate for your table tonight.\n\nStatement: dessert is the most important part of a meal. Agree or disagree?\n\nEveryone picks a side and gets one minute to convince the others. Changing sides is allowed.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyGames",
+        "#QuestionsForKids"
+      ],
+      "alt": "An ochre card with a cake and an ice cream icon and the statement: Dessert is the most important part of a meal. Below it two buttons: Agree and Disagree."
+    },
+    {
+      "id": "P06",
+      "pillar": "emotional",
+      "format": "image",
+      "status": "concept",
+      "slides": [
+        {
+          "type": "slogan"
+        }
+      ],
+      "caption": "Same table. Same question. A little older.\n\nAsk a question tonight. Ask it again next year. The question stays the same, the answers grow up.\n\nThat is the whole idea behind SameDay.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#FamilyTime"
+      ],
+      "alt": "The SameDay table illustration seen from above, with the slogan Same table. Same question. A little older."
+    },
+    {
+      "id": "P07",
+      "pillar": "app",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "How it works",
+          "title": "An evening with SameDay",
+          "doodle": "EveningCloud"
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "today",
+          "title": "A question for today",
+          "body": "One question per question day, with a simpler version for young children."
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "order",
+          "title": "Someone else starts",
+          "body": "The speaking order changes every time. Not at the table tonight? You can skip someone."
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "chat",
+          "title": "Keep talking a little longer",
+          "body": "Two or three follow-up questions, if you feel like it. Never required."
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "sparkle",
+          "title": "Highlights of today",
+          "body": "Separate from the question and entirely optional: everyone's best moment of the day."
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "compare",
+          "title": "Then and now",
+          "body": "After a year, the question returns. Last year's answers sit next to this year's."
+        },
+        {
+          "type": "end",
+          "title": "No streaks. No points.",
+          "body": "Milestones are celebrated quietly, in their own time. SameDay supports the conversation. It never takes it over."
+        }
+      ],
+      "caption": "What does an evening with SameDay look like?\n\nOne question. A different person starts each time. Follow-up questions if you feel like it. And a year later, the same question comes back, so you can see how everyone has grown.\n\nNo streaks, no points, no pressure.\n\nThe app is still in development. We will let you know here when it is ready.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#FamilyTime",
+        "#ConversationStarters"
+      ],
+      "alt": "Seven slides explaining an evening with SameDay: a question for today, a rotating speaking order, follow-up questions, optional highlights of today, and Then and now after a year. Ends with No streaks. No points."
+    },
+    {
+      "id": "P08",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-superpower",
+          "label": "A question for the table",
+          "design": "bubble",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "young",
+          "questionId": "q-superpower"
+        }
+      ],
+      "caption": "One question, two sizes.\n\nWhich superpower would you like, and what would you do with it?\n\nFor the youngest at the table, keep it simple: \"Which superpower do you want?\" Swipe for the short version.\n\nThen ask the follow-up: \"Would there be a downside to that power?\" You might be surprised.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#QuestionsForKids",
+        "#Imagination",
+        "#DinnerTableTalk"
+      ],
+      "alt": "Two slides. The first shows the question Which superpower would you like, and what would you do with it? The second shows the version for young children: Which superpower do you want?"
+    },
+    {
+      "id": "P09",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "holidayId": "new-year",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "h-newyear",
+          "label": "For the last dinner of the year",
+          "doodle": "StarScatter",
+          "background": "ochreSoft",
+          "design": "stamp",
+          "v": {
+            "bg": "ochreSoft"
+          },
+          "stamp": "New Year",
+          "stampTop": "A question for"
+        },
+        {
+          "type": "followups",
+          "questionId": "h-newyear"
+        },
+        {
+          "type": "end",
+          "title": "Write the answers down.",
+          "body": "Next New Year’s Eve, ask the same question again. See what changed.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "For the last dinner of the year, or the first one of the next.\n\nWhat are you most looking forward to in the new year?\n\nSwipe for two follow-up questions, for when the first answer is just the start.\n\nWrite the answers down somewhere. Next year, ask the same question again.\n\nSave this for New Year’s Eve.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#NewYear",
+        "#FamilyDinner",
+        "#FamilyMemories"
+      ],
+      "alt": "Three slides. A warm ochre card with small stars and the question: What are you most looking forward to in the new year? Then two follow-up questions, and a closing slide: Write the answers down.",
+      "pinDate": "2026-12-31"
+    },
+    {
+      "id": "P10",
+      "pillar": "humor",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "rose",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · age 3+",
+          "title": "Silly questions for little ones",
+          "doodle": "SparkleCluster",
+          "design": "coverArch",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-silly-name"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-animal-sound"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-funniest-word"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-funny-talent"
+        },
+        {
+          "type": "end",
+          "title": "Laughing counts too.",
+          "body": "Not every evening has to be serious. Laughing together is a memory too.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Not every evening has to be serious. Laughing together is a memory too.\n\nFour silly questions that work from about age three. Warning: question two gets loud.\n\nSave it for the next dinner that needs a giggle.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#QuestionsForKids",
+        "#Toddlers",
+        "#FamilyGames"
+      ],
+      "alt": "Six slides with four funny questions for young children, such as Which animal can you imitate best? Ends with Laughing counts too."
+    },
+    {
+      "id": "P11",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sky",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-perfect-day",
+          "label": "A question for the table",
+          "design": "arch",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-perfect-day"
+        }
+      ],
+      "caption": "The first answer is rarely the whole story.\n\nWhat does your perfect day look like, from breakfast to bedtime?\n\nSwipe for two follow-up questions to keep talking a little longer. The second one might even give you a plan for the weekend.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyTime",
+        "#Weekend"
+      ],
+      "alt": "Two slides. The first shows the question What does your perfect day look like, from breakfast to bedtime? The second shows two follow-up questions: Who would be with you? and Which part of it could we do this weekend?"
+    },
+    {
+      "id": "P12",
+      "pillar": "emotional",
+      "format": "image",
+      "status": "concept",
+      "slides": [
+        {
+          "type": "manifest",
+          "overline": "What SameDay is not",
+          "lines": [
+            "No streaks.",
+            "No points.",
+            "No leaderboards.",
+            "No pressure."
+          ],
+          "closing": "Just one question at the table."
+        }
+      ],
+      "caption": "Family time is not a competition.\n\nSameDay has no streaks, no points and no leaderboards. Skipped a few evenings? That is fine. Good to have you back.\n\nJust one question at the table, whenever it suits you.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyTime",
+        "#SlowLiving",
+        "#FamilyDinner"
+      ],
+      "alt": "A cream card listing No streaks. No points. No leaderboards. No pressure. Closing with: Just one question at the table."
+    },
+    {
+      "id": "P13",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "terracotta",
+      "pinDate": "2026-12-17",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "For the holiday table",
+          "title": "Four questions for the holiday table",
+          "doodle": "StarScatter",
+          "design": "coverArch",
+          "v": {}
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-family-recipe"
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "h-epiphany"
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-grateful-home"
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-special-family"
+        },
+        {
+          "type": "end",
+          "title": "One is enough.",
+          "body": "Pick one for the big dinner. Save the others for the quiet days after.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "The holiday table is full. Of food, of people, of noise.\n\nHere are four questions that work for every age at that table:\n\nWhich food really belongs to our family?\nIf you could bring a gift to someone far away, what would it be?\nWhat do you like best about our home?\nWhat makes our family special?\n\nYou only need one. Save this for the big dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyChristmas",
+        "#ConversationStarters",
+        "#FamilyDinner"
+      ],
+      "alt": "Six slides titled Four questions for the holiday table: Which food really belongs to our family? If you could bring a gift to someone far away, what would it be? What do you like best about our home? What makes our family special? The last slide says: One is enough."
+    },
+    {
+      "id": "P14",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sage",
+      "pinDate": "2026-12-24",
+      "holidayId": "christmas",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "h-christmas",
+          "label": "Christmas Eve",
+          "doodle": "StarScatter",
+          "background": "sageSoft",
+          "design": "stamp",
+          "v": {
+            "bg": "sageSoft"
+          },
+          "stamp": "Christmas",
+          "stampTop": "A question for"
+        },
+        {
+          "type": "young",
+          "questionId": "h-christmas"
+        },
+        {
+          "type": "followups",
+          "questionId": "h-christmas"
+        },
+        {
+          "type": "end",
+          "title": "Everyone gets a turn.",
+          "body": "The youngest too. Then listen, and let the answers be different.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Christmas Eve.\n\nFor everyone celebrating Christmas, and anyone who wants to join in.\n\nWhich Christmas tradition should never disappear?\n\nFor the youngest, swipe for the short version: \"What do you like most about Christmas?\"\n\nThen keep talking: \"What new tradition could we start?\"\n\nOne question, everyone gets a turn. Save it for tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ChristmasEve",
+        "#ChristmasTraditions",
+        "#FamilyChristmas"
+      ],
+      "alt": "Four slides. A green card with a Christmas stamp and the question: Which Christmas tradition should never disappear? Then the version for young children: What do you like most about Christmas? Then two follow-up questions, and a closing slide: Everyone gets a turn."
+    },
+    {
+      "id": "P15",
+      "pillar": "humor",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "pinDate": "2026-12-26",
+      "slides": [
+        {
+          "type": "moment",
+          "overline": "The days after Christmas",
+          "title": "Between Christmas and New Year, a summary:",
+          "lines": [
+            "Nobody knows what day it is.",
+            "Leftovers for breakfast.",
+            "Someone is still in pyjamas at four.",
+            "And the best talks happen at the table."
+          ],
+          "punchline": true,
+          "design": "checklist",
+          "v": {
+            "bg": "ochreSoft"
+          }
+        },
+        {
+          "type": "question",
+          "questionId": "q-fav-game",
+          "label": "For a slow afternoon",
+          "design": "bubble",
+          "v": {
+            "accent": "ochre"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-fav-game"
+        },
+        {
+          "type": "end",
+          "title": "No plans needed.",
+          "body": "One question and a slow afternoon. That is enough.",
+          "design": "endSave",
+          "v": {}
+        }
+      ],
+      "caption": "Between Christmas and New Year. Nobody knows what day it is, and that is fine.\n\nA question for these slow days: Which game do you like playing most right now?\n\nThen ask: \"Shall we play it together this week?\"\n\nSend this to someone who is also still in pyjamas.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyLife",
+        "#ParentingHumor",
+        "#FamilyTime"
+      ],
+      "alt": "Four slides. A checklist titled Between Christmas and New Year, a summary: Nobody knows what day it is. Leftovers for breakfast. Someone is still in pyjamas at four. And the best talks happen at the table. Then the question: Which game do you like playing most right now? Then two follow-up questions, and a closing slide: No plans needed."
+    },
+    {
+      "id": "P16",
+      "pillar": "emotional",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "pinDate": "2026-12-29",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Before the year ends",
+          "title": "Four questions to close the year",
+          "doodle": "EveningCloud",
+          "design": "coverGiant",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-learn-from",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-thank-someone",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-favorite-together",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-next-year",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Same questions, next year.",
+          "body": "Ask them again in twelve months. The answers will have grown up a little."
+        }
+      ],
+      "caption": "The year is almost over. Before it goes, ask your table:\n\nWhat have you learned from someone at this table?\nWho should you actually thank sometime?\nWhat's your favourite memory of something we did together?\nWhat do you hope will happen next year?\n\nOne question per evening is plenty. Save this for the last days of the year.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#EndOfYear",
+        "#FamilyMemories",
+        "#ConversationStarters"
+      ],
+      "alt": "Six slides titled Four questions to close the year: What have you learned from someone at this table? Who should you actually thank sometime? What's your favourite memory of something we did together? What do you hope will happen next year? The last slide says: Same questions, next year."
+    }
+  ]
+}
