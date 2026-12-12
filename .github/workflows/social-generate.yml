@@ -38,9 +38,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           bash social-media/sync-brand.sh
       - name: Plannen, controleren, renderen
-        env:
-          NODE_PATH: /usr/local/lib/node_modules
         run: |
+          export NODE_PATH="$(npm root -g)" # setup-node zet globale pakketten in de toolcache, niet in /usr/local
           node social-media/generator/planner.mjs
           node social-media/generator/validate.mjs
           node social-media/generator/render.mjs all --missing
