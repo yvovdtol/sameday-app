@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Privacyverklaring en voorwaarden online
+- **Wat:** `site/` staat via GitHub Pages online: https://yvovdtol.github.io/sameday-app/privacy/ en https://yvovdtol.github.io/sameday-app/terms/ (versie 1.2, concept). Wordt bijgewerkt bij elke samenvoeging in main die `site/` wijzigt.
+- **Gevolg voor social media:** je mag naar deze pagina's verwijzen (bijv. in een profiel). Noem ze geen definitieve of juridisch gecontroleerde teksten.
+
 ## 2026-12-12 – Besluiten verdienmodel: € 3,99 per maand, eigen proef, geen gezinsdeling
 - **Wat:** besluiten van de eigenaar, vastgelegd in `docs/PROJECTBESLUITEN.md` §5: eigen proef van 14 dagen vanaf het eerste gebruik; daarna één maandabonnement van € 3,99 (geen jaarabonnement); geen Apple Family Sharing; tijdens de bèta niet-handelaar in Google Play. **Nog niets hiervan staat aan in de app.**
 - **Gevolg voor social media:** noem **geen** prijs, proef of abonnement zolang `docs/APP-FUNCTIONALITEITEN.md` het niet als beschikbaar noemt.
