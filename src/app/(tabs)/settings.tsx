@@ -44,14 +44,14 @@ export default function SettingsScreen() {
   const active = activeMembers(family);
   const archived = archivedMembers(family);
 
-  const confirm = (message: string, onOk: () => void) => {
+  const confirm = (message: string, onOk: () => void, title = t('settings.resetAll'), okLabel = t('common.continue')) => {
     if (Platform.OS === 'web') {
-      if (globalThis.confirm?.(message) ?? true) onOk();
+      if (globalThis.confirm?.(`${title}\n\n${message}`) ?? true) onOk();
       return;
     }
-    Alert.alert(t('settings.resetAll'), message, [
+    Alert.alert(title, message, [
       { text: t('common.cancel'), style: 'cancel' },
-      { text: t('common.continue'), style: 'destructive', onPress: onOk },
+      { text: okLabel, style: 'destructive', onPress: onOk },
     ]);
   };
 
@@ -111,7 +111,7 @@ export default function SettingsScreen() {
                     <View style={{ opacity: 0.6 }}>
                       <Avatar member={m} size={36} />
                     </View>
-                    <AppText style={{ flex: 1 }} color={colors.inkSoft}>
+                    <AppText style={{ flex: 1, minWidth: 80 }} color={colors.inkSoft}>
                       {m.firstName}
                     </AppText>
                     <Button
@@ -120,6 +120,20 @@ export default function SettingsScreen() {
                       label={t('settings.restore')}
                       accessibilityHint={t('settings.restoreLabel', { name: m.firstName })}
                       onPress={() => actions.restoreMember(m.id)}
+                    />
+                    <Button
+                      small
+                      variant="secondary"
+                      label={t('settings.deleteMember')}
+                      accessibilityHint={t('settings.deleteMemberTitle', { name: m.firstName })}
+                      onPress={() =>
+                        confirm(
+                          t('settings.deleteMemberBody', { name: m.firstName }),
+                          () => actions.deleteMemberForever(m.id),
+                          t('settings.deleteMemberTitle', { name: m.firstName }),
+                          t('settings.deleteMember'),
+                        )
+                      }
                     />
                   </View>
                 ))}
@@ -339,7 +353,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   sectionCard: { paddingVertical: spacing.sm },
   feedbackRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  archivedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  archivedRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   signOff: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.xl },
   privacy: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
 });
