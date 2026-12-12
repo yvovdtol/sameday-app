@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { LEGAL } from '@/config/legal';
 import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
@@ -137,6 +138,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ...createEmptyData(cur.settings.locale, cur.settings.country, cur.settings.traditions),
           family: { id: createId(), name: '', createdAt: todayISO(), members: [] },
         };
+        next.settings = { ...next.settings, termsVersion: LEGAL.version };
         commit(next);
         persist(repo.replaceAll(next));
       },
@@ -193,7 +195,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persist(repo.setOnboarded(true));
       },
       loadDemo() {
-        const next = createDemoData(dataRef.current.settings);
+        const demo = createDemoData(dataRef.current.settings);
+        const next = { ...demo, settings: { ...demo.settings, termsVersion: LEGAL.version } };
         commit(next);
         persist(repo.replaceAll(next));
       },

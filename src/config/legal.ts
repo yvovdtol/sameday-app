@@ -7,13 +7,13 @@
 export const LEGAL = {
   /** Controller: shown as "SameDay, a project by <name>". */
   controllerName: 'Yvo van der Tol',
-  version: '0.2 (concept)',
+  version: '1.0',
   /** Date of the last change in substance, YYYY-MM-DD. */
   updated: '2026-12-12',
 } as const;
 
 export const PRIVACY_SECTIONS = [
-  'pShort', 'pWho', 'pLocal', 'pLeave', 'pMail', 'pPlay', 'pExpo', 'pBalance',
+  'pShort', 'pWho', 'pRole', 'pLocal', 'pLeave', 'pMail', 'pPlay', 'pExpo', 'pBalance',
   'pRetention', 'pSecurity', 'pEdit', 'pChildren', 'pKids', 'pRights', 'pComplaint', 'pChanges',
 ] as const;
 

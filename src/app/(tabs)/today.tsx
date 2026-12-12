@@ -8,6 +8,7 @@ import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
+import { LEGAL } from '@/config/legal';
 import { activeMembers, ageCheckDue } from '@/domain/family';
 import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
@@ -278,6 +279,32 @@ export default function TodayScreen() {
           </View>
         </Card>
       </FadeIn>
+
+      {/* Updated terms or privacy statement: shown once until read or acknowledged. */}
+      {data.settings.termsVersion !== LEGAL.version ? (
+        <FadeIn index={4}>
+          <Card tone="muted" style={{ gap: spacing.sm }}>
+            <AppText variant="bodyStrong">{t('legalUpdate.title')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('legalUpdate.body', { version: LEGAL.version })}
+            </AppText>
+            <View style={styles.ageCheckActions}>
+              <Button
+                small
+                variant="secondary"
+                label={t('legalUpdate.read')}
+                onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })}
+              />
+              <Button
+                small
+                icon="check"
+                label={t('legalUpdate.ok')}
+                onPress={() => actions.updateSettings({ termsVersion: LEGAL.version })}
+              />
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
 
       {/* Once a year: are the ages still right? Never blocks anything. */}
       {ageCheck ? (
