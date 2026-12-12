@@ -102,9 +102,16 @@ assert.equal(await reason(openBackupFile(JSON.stringify({ ...c, cipher: 'none' }
 const edited = { ...c, data: flip(c.data, 40) };
 edited.check = _fingerprint(edited);
 assert.equal(await reason(openBackupFile(JSON.stringify(edited), code)), 'wrongCode');
-const header = { ...c, kdf: { ...c.kdf, N: 2 ** 14 } };
+const header = { ...c, kdf: { ...c.kdf, N: c.kdf.N * 2 } };
 header.check = _fingerprint(header);
 assert.equal(await reason(openBackupFile(JSON.stringify(header), code)), 'wrongCode', 'header is bound to the contents');
+
+// --- older cost settings ---
+// Backups from the first builds used N = 2^15; they must keep opening.
+const older = await sealBackup({ schema: 1, createdAt: '2026-12-12T20:00:00.000Z', app: { version: '1.0.0' }, data }, code, random, { N: 2 ** 15, r: 8, p: 1 });
+assert.equal(JSON.parse(older).kdf.N, 2 ** 15);
+assert.deepEqual((await openBackupFile(older, code)).data, (await openBackupFile(file, code)).data, 'a 2^15 backup still opens');
+assert.equal(JSON.parse(file).kdf.N, 2 ** 14, 'new backups use 2^14');
 
 // --- versions ---
 const newerContainer = await sealBackup({ schema: 1, data }, code, random, undefined, BACKUP_VERSION + 1);

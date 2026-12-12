@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Back-up maken en terugzetten ongeveer twee keer zo snel
+- **Wat:** de sleutelberekening van de back-up kost nu de helft (scrypt N = 2^14 in plaats van 2^15). Op de testtelefoon duurde een back-up ongeveer 10 seconden; verwacht nu ongeveer de helft. De beveiliging hangt vooral af van de herstelcode (120 willekeurige bits uit de app). Oudere back-upbestanden blijven gewoon te openen.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-12 – Back-up getest op een echte Android-telefoon
 - **Wat:** de eigenaar heeft met build `6e9612f0` en fictieve gegevens een back-up gemaakt, de code gemaild, alles gewist en de back-up teruggezet: alles kwam terug. Het maken duurde ongeveer 10 seconden. Nog niet getest: iOS en overzetten tussen Android en iOS.
 - **Gevolg voor social media:** back-up en herstel werken op Android. Nog steeds geen claims als "veilig" of "onkraakbaar".
