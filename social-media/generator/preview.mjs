@@ -5,6 +5,7 @@
 //   node social-media/generator/preview.mjs --embed   → preview/sameday-preview.html (alles ingebakken, één bestand)
 // Alleen lezen en lokaal schrijven: er wordt niets gepubliceerd.
 import { execFileSync } from 'node:child_process';
+import { captionBody } from './keywords.mjs';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { icon, library, logo, logoPng, ROOT, SM_DIR, tokens } from './brand.mjs';
@@ -78,7 +79,7 @@ function collect() {
       slides: pngs(dir).map((f) => media(f, auto ? { width: 540 } : {})),
       story: existsSync(story) ? media(story, auto ? { width: 540 } : {}) : null,
       storyQuestion: qText(p.slides.find((s) => s.questionId)?.questionId),
-      caption: p.caption, hashtags: p.hashtags, alt: p.alt,
+      caption: captionBody(p), hashtags: p.hashtags, alt: p.alt,
     };
   };
   const reelItem = (r, auto) => {
@@ -94,7 +95,7 @@ function collect() {
       video: media(join(dir, `${r.id}.mp4`)),
       scenes: r.scenes.map((s, i) => ({ thumb: media(frames[i], { width: 270 }), duration: s.duration, type: s.type })),
       duration: totalDuration(r),
-      caption: r.caption, hashtags: r.hashtags,
+      caption: captionBody(r), hashtags: r.hashtags,
     };
   };
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rendert posts, Stories, Reel-storyboards/-previews en de profielpreview naar social-media/output/.
-// Gebruik:  node social-media/generator/render.mjs [posts|stories|reels|profile|all] [--only P03,R1]
+// Gebruik:  node social-media/generator/render.mjs [posts|stories|reels|profile|all|captions] [--only P03,R1]
 // Lokaal en offline: er wordt niets gepubliceerd of verstuurd.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +10,7 @@ import { brandFingerprint, question, SM_DIR } from './brand.mjs';
 import { feedSlide, FORMATS, page } from './templates.mjs';
 import { FPS, reelCss, reelPage, settledAt, storyFor } from './reelfx.mjs';
 import { validateAll } from './validate.mjs';
+import { captionText } from './keywords.mjs';
 
 // Playwright via require: dan werkt ook de vooraf geïnstalleerde (globale) versie.
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -41,6 +42,19 @@ if (problems.length) {
   process.exit(1);
 }
 
+// 'captions': alleen caption.txt opnieuw schrijven (bijv. na een wijziging in keywords.mjs), zonder te renderen.
+if (what === 'captions') {
+  let n = 0;
+  for (const item of [...posts, ...reels].filter((x) => want(x.id))) {
+    const dir = join(OUT, isAuto(item) ? 'planned' : reels.includes(item) ? 'reels' : 'posts', item.id);
+    if (!existsSync(dir)) continue;
+    writeFileSync(join(dir, 'caption.txt'), captionText(item));
+    n++;
+  }
+  console.log(`captions: ${n} bijgewerkt`);
+  process.exit(0);
+}
+
 const browser = await chromium.launch();
 const pages = {};
 async function shot(format, content, file) {
@@ -68,7 +82,7 @@ if (what === 'posts' || what === 'all') {
       await shot('feed', feedSlide(slide, ctx), file);
       manifest.files.push(file.replace(SM_DIR + '/', ''));
     }
-    writeFileSync(join(dir, 'caption.txt'), `${post.caption}\n\n${post.hashtags.join(' ')}\n`);
+    writeFileSync(join(dir, 'caption.txt'), captionText(post));
     writeFileSync(join(dir, 'alt.txt'), `${post.alt}\n`);
     console.log(`post ${post.id}: ${total} slide(s)`);
   }
@@ -129,7 +143,7 @@ if (what === 'reels' || what === 'all') {
       }
       rmSync(seq, { recursive: true, force: true });
     }
-    writeFileSync(join(dir, 'caption.txt'), `${reel.caption}\n\n${reel.hashtags.join(' ')}\n`);
+    writeFileSync(join(dir, 'caption.txt'), captionText(reel));
     manifest.files.push(board.replace(SM_DIR + '/', ''));
     console.log(`reel ${reel.id}: ${frames.length} scènes`);
   }

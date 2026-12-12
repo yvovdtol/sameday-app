@@ -161,6 +161,23 @@
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
+      "id": "A261214",
+      "date": "2026-12-14",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-invent",
+        "q-animal",
+        "q-talk-animals"
+      ],
+      "bankIds": [],
+      "hook": "Three questions for tonight.",
+      "firstLine": "Three questions for your table, from the Imagination set.",
+      "status": "pending",
+      "createdAt": "2026-12-12T09:00:56.144Z"
+    },
+    {
       "id": "R4",
       "date": "2026-12-14",
       "pillar": "humor",
@@ -172,7 +189,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Christmas dinner, a summary.",
-      "status": "pending",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -227,7 +244,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "When did you last feel really brave?",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -251,7 +268,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The holiday table is full. Of food, of people, of noise.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -266,7 +283,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "This is SameDay.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -290,7 +307,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Not every evening has to be serious. Laughing together is a memory too.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -1225,6 +1242,27 @@
       "firstLine": "Every family has one:",
       "status": "pending",
       "createdAt": "2026-12-11T19:02:33.722Z"
+    },
+    {
+      "id": "A270116",
+      "date": "2027-01-16",
+      "pillar": "humor",
+      "format": "moment",
+      "look": {
+        "design": "checklist",
+        "accent": "ochre",
+        "bg": "surface",
+        "logo": "tr",
+        "deco": "Swirl"
+      },
+      "questionIds": [],
+      "bankIds": [
+        "mo-10"
+      ],
+      "hook": "Tell us we are not the only ones.",
+      "firstLine": "Tell us we are not the only ones.",
+      "status": "pending",
+      "createdAt": "2026-12-12T09:00:56.146Z"
     }
   ]
 }

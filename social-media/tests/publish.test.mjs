@@ -119,6 +119,8 @@ test('voorraadteller telt aaneengesloten goedgekeurde dagen', async () => {
 test('standaard alleen carrousels: Reels, Story-beelden en te late items blijven handwerk', async () => {
   const { saveQueue } = await import('../generator/queue.mjs');
   const q = loadQueue();
+  // Alleen de testitems: echte goedkeuringen rond deze datum mogen de uitkomst niet beïnvloeden.
+  for (const id of Object.keys(q.items)) if (q.items[id].date >= '2026-12-16' && q.items[id].date <= '2026-12-21') delete q.items[id];
   q.items.T1 = { id: 'T1', date: '2026-12-20', time: '19:00Z', kind: 'reel', status: 'approved', log: [] };
   q.items.T2 = { id: 'T2', date: '2026-12-20', time: '16:00Z', kind: 'story', slot: 'story', status: 'approved', log: [] };
   q.items.T3 = { id: 'T3', date: '2026-12-17', time: '15:00Z', kind: 'carousel', status: 'approved', log: [] };

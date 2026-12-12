@@ -106,4 +106,5 @@ Aanleiding: Meta heeft het advertentieaccount van SameDay beperkt wegens vermoed
 - **Geschiedenis:** `content/history.json` voorkomt herhaling. `validate.mjs` blokkeert bovendien dubbele hoofdvragen, Reel-haken en openingszinnen binnen alles wat wacht, goedgekeurd of geplaatst is.
 - **Redactieplanning:** `content/schedule.json` zet uitgewerkte content op een vaste datum, als feedpost of als Story van die dag. Lege dagen vult de planner volgens het weekritme.
 - **Bot-commits:** de workflows committen op de branch `social-media`. Haal ze binnen met `git pull` voordat je begint.
+- **Zoekwoorden (besluit eigenaar 12 december 2026):** elke caption krijgt vóór de hashtags een gewone zin met zoektermen, passend bij de pijler (`generator/keywords.mjs`). Wat op 12 december al goedgekeurd of geplaatst was, staat in `content/keywords-exempt.json` en blijft ongewijzigd. Alleen caption.txt bijwerken: `render.mjs captions`.
 - **Voorraad:** vul `content/bank.json` aan als hij leegraakt. Het weekrapport en de planner melden dat.
