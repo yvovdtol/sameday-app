@@ -89,7 +89,7 @@
       "manual": true
     },
     "P03": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -101,6 +101,12 @@
           "at": "2026-12-11T11:31:48.524Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-12T16:33:09.284Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "P03",
@@ -109,7 +115,8 @@
       "kind": "story",
       "story": true,
       "approvedBy": "eigenaar",
-      "slot": "story"
+      "slot": "story",
+      "manual": true
     },
     "P07": {
       "status": "published",
