@@ -6,6 +6,30 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Juridische teksten versie 1.0 (ter eindcontrole) en nieuwe bèta-build
+- **Wat:**
+  - **Privacyverklaring:**
+    - vaste bewaartermijnen: 6 maanden voor mail en feedback, testers tot 30 dagen na de test;
+    - grondslagen per verwerking;
+    - Gmail als ontvanger;
+    - de rol van SameDay bij gegevens op het toestel;
+    - de mogelijke verlenging van de reactietermijn;
+    - rechtstreeks klagen bij de toezichthouder;
+    - geen absolute garanties meer.
+  - **Voorwaarden:**
+    - nieuwe aansprakelijkheidstekst;
+    - genuanceerd intellectueel eigendom;
+    - gronden voor wijzigingen;
+    - bèta voor Nederland en de EU.
+  - **Welkomstscherm:** "Door verder te gaan, ga je akkoord met de gebruiksvoorwaarden. Lees ook de privacyverklaring." Bestaande testers zien één keer een melding over de nieuwe versie.
+  - **Nieuwe bèta-APK** zonder update-controle bij Expo (build `e47b44c1`). De oude downloadlinks (builds `dd3ae9c4` en `4213020c`) zijn ingetrokken.
+  - **iOS:** de versleutelingssleutel blijft op het toestel en gaat niet mee in een iCloud-back-up.
+  - **Intern overzicht** van verwerkingen, belangenafwegingen en bewaarbeleid: `docs/PRIVACY-VERWERKINGEN.md`.
+- **Gevolg voor social media:**
+  - De teksten zijn niet formeel juridisch goedgekeurd: noem ze niet zo.
+  - De gesloten bèta is alleen voor Nederland en de EU.
+  - Gebruik geen downloadlinks.
+
 ## 2026-12-12 – Privacyverklaring en voorwaarden herschreven (versie 0.2, concept)
 - **Wat:**
   - De privacyverklaring noemt nu de verantwoordelijke, per verwerking doel, rol en grondslag, de afweging van het gerechtvaardigd belang, bewaartermijnen, rechten, klachtrecht, kinderen en ouders, en een korte uitleg voor kinderen. Wat nog niet vaststaat, staat er als ‘nog te bevestigen’.

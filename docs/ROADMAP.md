@@ -18,6 +18,7 @@
   - Google eist voor nieuwe persoonlijke accounts 12 testers gedurende 14 dagen, voordat de app gepubliceerd mag worden.
   - iOS wacht op het Apple Developer-account.
 - Testen op verschillende toestellen, schermformaten en talen.
+- **Export terugzetten (import).** Nodig voordat testgezinnen overstappen van de bèta-APK naar Google Play: die versies hebben een andere ondertekening, dus Android kan de ene niet over de andere installeren (zie `docs/GOOGLE-PLAY.md` §7). Ook nuttig bij een nieuwe telefoon.
 - **Abonnement (voor de officiële lancering):** twee weken gratis proberen, daarna een maandabonnement.
   - **Betalen:** via Google Play Billing en Apple (StoreKit), eventueel met een koppeldienst zoals RevenueCat. Die maken we alleen aan met akkoord van de eigenaar.
   - **Herinneringen blijven van het gezin:** wat een gezin heeft opgeschreven, blijft na het stoppen altijd leesbaar en exporteerbaar. Het abonnement geeft toegang tot nieuwe vragen en de bijbehorende functies. De precieze verdeling bepaalt de eigenaar.
