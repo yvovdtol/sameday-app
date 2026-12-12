@@ -3,11 +3,12 @@ import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
-import { hasMemories } from '@/domain/family';
+import { hasMemories, withoutMember } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { loadProfile, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
 import { syncReminders } from '@/services/reminders';
+import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
 import { ageOn, dateLocaleTag, todayISO } from '@/utils/date';
@@ -49,6 +50,8 @@ interface AppContextValue {
     saveSpecialDays(days: SpecialDay[]): void;
     /** Bring an archived member back to the table. */
     restoreMember(id: string): void;
+    /** Delete a member with all their answers and highlights from this device. */
+    deleteMemberForever(id: string): void;
     resetAll(): void;
     /** Read the stored data again (after a cloud copy changed it). */
     reload(): Promise<void>;
@@ -178,6 +181,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const family = { ...cur.family, members };
         commit({ ...cur, family });
         persist(repo.saveFamily(family));
+      },
+      deleteMemberForever(id) {
+        const next = withoutMember(dataRef.current, id);
+        commit(next);
+        persist(repo.replaceAll(next));
       },
       completeOnboarding() {
         const cur = dataRef.current;
@@ -330,7 +338,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const { locale, country, traditions } = dataRef.current.settings;
         const next = createEmptyData(locale, country, traditions);
         commit(next);
-        persist(repo.clear());
+        persist(repo.clear().then(wipeDeviceExtras));
       },
     }),
     [commit, persist, repo],

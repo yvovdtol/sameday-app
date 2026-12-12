@@ -28,6 +28,13 @@ export type DataCipher = {
 
 export const isEncrypted = (stored: string) => stored.startsWith(ENCRYPTED_PREFIX);
 
+let shared: DataCipher | null = null;
+/** One cipher for the whole app, so the key is created at most once. */
+export function getDataCipher(): DataCipher {
+  shared ??= createDataCipher();
+  return shared;
+}
+
 // --- byte helpers (no reliance on TextEncoder/TextDecoder/btoa in Hermes) ---
 
 function utf8Encode(str: string): Uint8Array {

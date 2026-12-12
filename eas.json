@@ -22,7 +22,8 @@
       "channel": "beta",
       "environment": "production",
       "env": {
-        "EXPO_PUBLIC_CLOUD_OFF": "1"
+        "EXPO_PUBLIC_CLOUD_OFF": "1",
+        "SAMEDAY_UPDATES": "off"
       },
       "android": {
         "buildType": "apk"
@@ -33,7 +34,8 @@
       "environment": "production",
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_CLOUD_OFF": "1"
+        "EXPO_PUBLIC_CLOUD_OFF": "1",
+        "SAMEDAY_UPDATES": "off"
       },
       "android": {
         "buildType": "app-bundle"

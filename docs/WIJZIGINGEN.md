@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Privacycontrole: technische aanpassingen
+- **Wat:**
+  - Bèta- en productiebuilds vragen niet meer bij Expo naar updates (`SAMEDAY_UPDATES=off`). Nieuwe versies komen alleen via een nieuwe build of Google Play. De preview-build en de al verspreide bèta-APK vragen nog wel naar updates.
+  - Conceptantwoorden worden nu ook versleuteld opgeslagen.
+  - "Alle gegevens verwijderen" wist nu ook de reservekopie van onleesbare gegevens, conceptantwoorden, niet-verstuurde feedback en exportbestanden.
+  - Een gearchiveerd gezinslid kan nu definitief worden verwijderd, met de eigen antwoorden en hoogtepunten.
+- **Gevolg voor social media:** geen. Versleuteling en verwijdering zijn nog niet op echte toestellen gecontroleerd: prijs ze niet aan.
+
 ## 2026-12-12 – Besluit over juridische controle
 - **Wat:**
   - Voor de bèta zonder cloud komt er geen betaalde juridische controle. De eigenaar keurt de privacyverklaring en de voorwaarden zelf goed.

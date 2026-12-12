@@ -21,7 +21,7 @@
 | Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
 | Opslag | ✅ | Alleen lokaal op het toestel. Cloudopslag (Supabase) is voorbereid maar niet actief: ⛔ niet gecontroleerd |
 | Account en cloudkopie | ⛔ niet beschikbaar | Alleen in testbuilds voor het staging-project: ouders loggen in met een e-mailcode, zetten een kopie in de cloud, herstellen op een nieuwe telefoon, loggen uit of verwijderen hun account. Getest met nepdiensten; inloggen en de eerste cloudkopie ook op de echte testdatabase (alleen fictieve gegevens, in een apart testprofiel). Niet aanprijzen |
-| Versleutelde opslag op het toestel | 🟡 | Gebouwd en getest in unittests (iOS en Android; niet in de webvoorvertoning). ⛔ Nog niet op echte toestellen gecontroleerd en niet extern beoordeeld: niet als functie aanprijzen |
+| Versleutelde opslag op het toestel | 🟡 | Gezinsgegevens en conceptantwoorden. Gebouwd en getest in unittests (iOS en Android; niet in de webvoorvertoning). ⛔ Nog niet op echte toestellen gecontroleerd en niet extern beoordeeld: niet als functie aanprijzen |
 | Instellingen | ✅ | Inklapbare secties met een korte samenvatting per onderdeel |
 | Toegankelijkheid | ✅ | Respecteert "Beweging verminderen"; rustige overgangen; voldoende contrast voor tekst |
 
@@ -68,7 +68,7 @@
 | Mijlpalen | ✅ | Rustig gevierd (eerste moment, 10/25/50/100 momenten, half jaar, jaar, ...); geen streaks of punten |
 | Jullie jaar in woorden | ✅ | Jaaroverzicht onder Mijn gezin: momenten, antwoorden, hoogtepunten, favoriete herinneringen, wat er veranderde, mijlpalen en per gezinslid. Werkt ook als het gezin nog geen jaar meedoet |
 | Persoonlijke tekens (avatars) | ✅ | 73 eigen pictogrammen in 6 groepen (onder meer dieren, eten, spelen) plus "eigen letter", in 6 kleuren |
-| Gezinsleden verwijderen | ✅ | Wie niet meer aan tafel zit, wordt gearchiveerd: antwoorden en hoogtepunten blijven bewaard. Terugzetten kan in Instellingen |
+| Gezinsleden verwijderen | ✅ | Wie niet meer aan tafel zit, wordt eerst gearchiveerd: antwoorden en hoogtepunten blijven bewaard en terugzetten kan in Instellingen. Een gearchiveerd gezinslid kan daarna ook definitief worden verwijderd, met de eigen antwoorden, hoogtepunten en bijzondere dagen. In het cloud-testprofiel blijft een verwijderd gezinslid voorlopig in de testdatabase staan |
 
 ## Delen
 
@@ -84,7 +84,7 @@
 |--------|--------|-------------|
 | Account voor ouders, één gezinsaccount, sync, herstel op nieuwe telefoon | ⛔ | Database-opzet met Row Level Security en een veilige overzetfunctie (lokaal → cloud) zijn voorbereid, maar niet actief en niet gecontroleerd. Zie `docs/ARCHITECTURE.md → "Supabase activeren"` |
 | Exporteren | ✅ | Alles als bestand (JSON) of de herinneringen als leesbare tekst, via het deelmenu. Nog niet op een echt toestel getest |
-| Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist alles van dit toestel |
+| Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist de gezinsgegevens, conceptantwoorden, niet-verstuurde feedback en exportbestanden in de tijdelijke map van de app. De versleutelingssleutel blijft in de beveiligde opslag van het toestel staan, maar zonder gegevens. Nog niet op een echt toestel gecontroleerd |
 | Account verwijderen | ⛔ | Volgt samen met het account |
 | Privacyverklaring en voorwaarden | 🟡 | Conceptteksten in de app, duidelijk gemarkeerd. ⛔ niet juridisch gecontroleerd |
 | Publicatie in App Store / Google Play | ⛔ | Fase 4 |
