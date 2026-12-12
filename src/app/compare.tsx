@@ -16,7 +16,8 @@ import { useToday } from '@/state/useToday';
 import { revealSubtitle } from '@/domain/reveal';
 import { fadeIn, useCrossfade, useReducedMotion } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { ageOn, formatDate } from '@/utils/date';
+import { formatDate } from '@/utils/date';
+import { childAge } from '@/domain/age';
 import { goBack } from '@/utils/navigation';
 
 /** Reveal mode: a calm pause, then one earlier answer at a time. */
@@ -119,7 +120,7 @@ export default function CompareScreen() {
                 member={m}
                 then={answerFor(then, m.id)}
                 now={answerFor(now, m.id)}
-                nowAge={now ? undefined : ageOn(m.birthDate)}
+                nowAge={now ? undefined : childAge(m)}
                 revealAfter={revealing ? REVEAL_START + i * REVEAL_STEP : undefined}
               />
             </FadeIn>

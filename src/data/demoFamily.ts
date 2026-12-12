@@ -1,6 +1,7 @@
 import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION } from '@/domain/options';
 import type { AppData, CountryCode, Entry, Family, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
+import { answerStamp, highlightStamp } from '@/domain/age';
 
 /**
  * Fictional demo family used to review design & UX.
@@ -38,11 +39,12 @@ function birth(age: number, monthDay: string, today: string): string {
 
 function demoMembers(today: string): FamilyMember[] {
   return [
-    { id: 'm-sanne', firstName: 'Sanne', birthDate: birth(39, '04-18', today), avatar: 'sunflower', avatarTone: 'ochre', role: 'parent' },
-    { id: 'm-ruben', firstName: 'Ruben', birthDate: birth(41, '09-02', today), avatar: 'initial', avatarTone: 'sky', role: 'parent' },
-    { id: 'm-noor', firstName: 'Noor', birthDate: birth(14, '02-11', today), avatar: 'butterfly', avatarTone: 'plum', role: 'child' },
-    { id: 'm-daan', firstName: 'Daan', birthDate: birth(10, '06-23', today), avatar: 'ball', avatarTone: 'terracotta', role: 'child' },
-    { id: 'm-lieke', firstName: 'Lieke', birthDate: birth(5, '03-07', today), avatar: 'rabbit', avatarTone: 'rose', role: 'child' },
+    // Adults and teenagers have only a category; children an age in years.
+    { id: 'm-sanne', firstName: 'Sanne', ageGroup: 'adult', avatar: 'sunflower', avatarTone: 'ochre', role: 'parent' },
+    { id: 'm-ruben', firstName: 'Ruben', ageGroup: 'adult', avatar: 'initial', avatarTone: 'sky', role: 'parent' },
+    { id: 'm-noor', firstName: 'Noor', ageGroup: 'teen', avatar: 'butterfly', avatarTone: 'plum', role: 'child' },
+    { id: 'm-daan', firstName: 'Daan', ageGroup: 'child', birthDate: birth(10, '06-23', today), avatar: 'ball', avatarTone: 'terracotta', role: 'child' },
+    { id: 'm-lieke', firstName: 'Lieke', ageGroup: 'child', birthDate: birth(5, '03-07', today), avatar: 'rabbit', avatarTone: 'rose', role: 'child' },
   ];
 }
 
@@ -254,7 +256,7 @@ export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | '
         const a = e.answers[id];
         return {
           memberId: id,
-          ageAtAnswer: ageOn(m.birthDate, e.date),
+          ...answerStamp(m, e.date),
           answer: a.a?.[written],
         };
       }),
@@ -264,7 +266,7 @@ export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | '
   const highlights: Highlight[] = demoEntries(today).flatMap((e) =>
     members.flatMap((m) => {
       const text = e.answers[m.id]?.h?.[written];
-      return text ? [{ date: e.date, memberId: m.id, text, ageAtHighlight: ageOn(m.birthDate, e.date), locale: written }] : [];
+      return text ? [{ date: e.date, memberId: m.id, text, ...highlightStamp(m, e.date), locale: written }] : [];
     }),
   );
   return {

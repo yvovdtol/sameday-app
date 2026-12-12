@@ -26,6 +26,7 @@ import { useApp } from '@/state/AppProvider';
 import { fadeIn, fadeOut } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
+import { ageLabel } from '@/domain/age';
 
 /**
  * 6. Memories – read back years of answers and highlights.
@@ -464,7 +465,7 @@ function EveningAnswers({
                 <AppText variant="label">
                   {m.firstName}{' '}
                   <AppText variant="caption" color={colors.inkFaint}>
-                    {t('common.yearsShort', { age: a.ageAtAnswer })}
+                    {ageLabel(t, a.ageAtAnswer, a.groupAtAnswer)}
                   </AppText>
                 </AppText>
                 {a.answer ? <AppText variant="quote">“{a.answer}”</AppText> : null}

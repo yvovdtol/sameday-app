@@ -23,7 +23,7 @@ assert.ok(changed);
 assert.deepEqual(data.entries[0].answers.map((a) => a.answer), ['Toen ik sprong', 'Glijbaan']);
 assert.ok(data.entries.every((e) => e.answers.every((a) => !('highlight' in a))));
 assert.equal(data.highlights.length, 2);
-assert.deepEqual(data.highlights.find((h) => h.date === '2025-05-01'), { date: '2025-05-01', memberId: 'a', text: 'Zon', ageAtHighlight: 40, locale: 'nl' });
+assert.deepEqual(data.highlights.find((h) => h.date === '2025-05-01'), { date: '2025-05-01', memberId: 'a', text: 'Zon', groupAtHighlight: 'adult', locale: 'nl' }, 'adult age becomes the category');
 assert.equal(data.highlights.find((h) => h.date === '2025-05-02')!.text, 'Nieuw', 'existing highlight kept');
 const again = migrateData(JSON.parse(JSON.stringify(data)));
 assert.equal(again.changed, false, 'idempotent');
