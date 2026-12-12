@@ -126,7 +126,9 @@ export function createDataCipher(
 ): DataCipher {
   let available: Promise<boolean> | null = null;
   let key: Uint8Array | null = null;
-  const options = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK };
+  // ThisDeviceOnly: the key never travels in an iCloud or iTunes backup and is not restored
+  // on another device, so backed-up ciphertext cannot be read there (iOS only; Android ignores it).
+  const options = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
 
   const encrypts = () => {
     available ??= store.isAvailableAsync().catch(() => false);

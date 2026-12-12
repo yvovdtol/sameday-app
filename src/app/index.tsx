@@ -1,11 +1,25 @@
 import { Redirect, router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
+
+/**
+ * Splits "…[terms]…[privacy]…" into plain text and links, so each language
+ * can put the links where its grammar wants them. Link 0 = terms, 1 = privacy.
+ */
+function linkParts(text: string): { text: string; link: number | null }[] {
+  const parts: { text: string; link: number | null }[] = [];
+  let link = 0;
+  for (const [i, piece] of text.split(/\[|\]/).entries()) {
+    if (piece) parts.push({ text: piece, link: i % 2 === 1 ? link : null });
+    if (i % 2 === 1) link++;
+  }
+  return parts;
+}
 
 /** 1. Welcome screen */
 export default function WelcomeScreen() {
@@ -48,21 +62,30 @@ export default function WelcomeScreen() {
               onPress={() => void actions.setProfile('main')}
             />
           ) : null}
-          <Pressable
-            style={styles.privacy}
-            accessibilityRole="link"
-            accessibilityLabel={`${t('welcome.privacy')} ${t('settings.privacyStatement')}`}
-            onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })}
-            hitSlop={8}
-          >
+          <View style={styles.privacy}>
             <Icon name="lock" size={14} color={colors.inkMuted} />
             <AppText variant="caption" color={colors.inkMuted}>
-              {t('welcome.privacy')}{' '}
-              <AppText variant="caption" color={colors.inkSoft} style={{ textDecorationLine: 'underline' }}>
-                {t('settings.privacyStatement')}
-              </AppText>
+              {t('welcome.privacy')}
             </AppText>
-          </Pressable>
+          </View>
+          <AppText variant="caption" color={colors.inkMuted} align="center">
+            {linkParts(t('welcome.agree')).map((part, i) =>
+              part.link === null ? (
+                part.text
+              ) : (
+                <AppText
+                  key={i}
+                  variant="caption"
+                  color={colors.inkSoft}
+                  style={{ textDecorationLine: 'underline' }}
+                  accessibilityRole="link"
+                  onPress={() => router.push({ pathname: '/legal', params: { doc: part.link === 0 ? 'terms' : 'privacy' } })}
+                >
+                  {part.text}
+                </AppText>
+              ),
+            )}
+          </AppText>
         </FadeIn>
       }
     >
