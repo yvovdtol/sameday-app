@@ -38,8 +38,17 @@ export const BACKUP_SCHEMA = 1;
 export const BACKUP_EXTENSION = 'sameday';
 export const BACKUP_MIME = 'application/octet-stream';
 
-/** scrypt cost. Stored in each file, so it can be raised later. */
-export const KDF = { N: 2 ** 15, r: 8, p: 1 } as const;
+/**
+ * scrypt cost. Stored in each file, so it can be changed later; files with
+ * any cost within the limits below stay readable.
+ *
+ * 2^14 (16 MiB, the scrypt paper's interactive setting) and not higher: the
+ * recovery code is always made by the app from 120 random bits, never chosen
+ * by a person, so guessing it is infeasible whatever the cost. The cost is
+ * defence in depth; a higher one only made backups slow on phones (2^15 took
+ * about 10 seconds on an Android test phone, December 2026).
+ */
+export const KDF = { N: 2 ** 14, r: 8, p: 1 } as const;
 // Limits for files from outside: protects against absurd settings in a crafted file.
 const MIN_N = 2 ** 14;
 const MAX_N = 2 ** 17;
@@ -121,7 +130,7 @@ const fingerprint = (c: Pick<Container, 'version' | 'kdf' | 'cipher' | 'nonce' |
   toHex(sha256(utf8Encode(`${utf8Decode(associatedData(c))}|${c.nonce}|${c.data}`))).slice(0, 32);
 
 const deriveKey = (code: string, salt: Uint8Array, kdf: { N: number; r: number; p: number }) =>
-  scryptAsync(utf8Encode(normalizeRecoveryCode(code)), salt, { ...kdf, dkLen: 32 });
+  scryptAsync(utf8Encode(normalizeRecoveryCode(code)), salt, { ...kdf, dkLen: 32, asyncTick: 50 });
 
 export function backupFileName(date: string): string {
   return `sameday-backup-${date}.${BACKUP_EXTENSION}`;
