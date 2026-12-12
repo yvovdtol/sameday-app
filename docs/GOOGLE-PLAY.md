@@ -9,7 +9,7 @@
 |-----------|-------|
 | Pakketnaam | `app.sameday.mobile`. Kan na de eerste upload nooit meer veranderen |
 | Build voor Google Play | `eas build --profile production --platform android` maakt een app-bundel (AAB) |
-| Inhoud van die build | EAS-omgeving `production` (geen variabelen) en `EXPO_PUBLIC_CLOUD_OFF=1`: geen testprofiel, geen account, geen cloud. Gezinsgegevens blijven op de telefoon |
+| Inhoud van die build | EAS-omgeving `production` (geen variabelen), `EXPO_PUBLIC_CLOUD_OFF=1` en `SAMEDAY_UPDATES=off`: geen testprofiel, geen account, geen cloud en geen update-controle bij Expo. Gezinsgegevens blijven op de telefoon. Nieuwe versies gaan alleen via Google Play |
 | Versienummers | Het versienummer voor Google (`versionCode`) beheert EAS en verhoogt het bij elke build (`autoIncrement`). De getoonde versie staat in `app.json` (`1.0.0`) |
 | Ondertekening | De uploadsleutel staat bij Expo (EAS-credentials). Google Play beheert de definitieve sleutel (*Play App Signing*) |
 | Android-rechten | Internet, trillen, meldingen (`POST_NOTIFICATIONS`) en meldingen na herstart (`RECEIVE_BOOT_COMPLETED`). Niet nodig en daarom geblokkeerd in `app.json`: over andere apps tekenen (`SYSTEM_ALERT_WINDOW`) en de oude opslagrechten |
@@ -34,7 +34,7 @@ We doen dit samen, één handeling per keer.
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
    - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`. Eenmalig: *Settings → Pages → Source: GitHub Actions*. Het adres wordt dan `https://<github-gebruikersnaam>.github.io/sameday-app/privacy/`. Een eigen domein kan later.
-   - **Nog nodig:** de verantwoordelijke in `site/site.config.json` (het contactadres staat al in `src/config/links.ts`), en de goedkeuring van de eigenaar. Voor de bèta zonder cloud komt er geen betaalde juridische controle (zie `docs/ROADMAP.md`). Tot de goedkeuring blijft de tekst als concept gemarkeerd.
+   - **Nog nodig:** de goedkeuring van de eigenaar. Voor de bèta zonder cloud komt er geen betaalde juridische controle (zie `docs/ROADMAP.md`). Tot de goedkeuring blijft de tekst als concept gemarkeerd.
 4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
    - privacyverklaring;
    - advertenties;
@@ -120,12 +120,14 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 |-------------|-----------------|-------------|
 | Advertenties | Nee | |
 | Toegang tot de app | Alle functies zijn beschikbaar zonder inloggen | De bèta heeft geen account |
-| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Neem dit mee in de gerichte juridische toets vóór cloud en abonnement |
+| Doelgroep | **Besluit eigenaar.** Voorstel: 18+ | De ouder bedient de app en vult de antwoorden van kinderen in. Kies je een leeftijd onder de 13, dan gelden het gezinsbeleid van Google (*Families*) en strengere regels. Ook met 18+ kan Google de app als aantrekkelijk voor kinderen beoordelen door de vormgeving; zet dan in de winkeltekst duidelijk dat een ouder de app bedient. Neem dit mee in de gerichte juridische toets vóór cloud en abonnement |
 | Inhoudsclassificatie (IARC) | Geen geweld, seks, grof taalgebruik, gokken of drugs. Gebruikers kunnen binnen de app geen contact met elkaar hebben. Delen gaat alleen via het deelmenu van de telefoon, en alleen de vraag | |
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
-| Gegevensveiligheid: app-updates | **Laten controleren.** De app vraagt bij Expo (EAS Update) naar nieuwe versies. Daarbij gaan technische gegevens mee: platform, app-versie, updatekanaal en een willekeurig installatie-ID | Waarschijnlijk invullen als *Apparaat- of andere ID's*: verzameld voor app-functionaliteit, niet gedeeld, niet gekoppeld aan een persoon. Laat bevestigen |
-| Gegevensveiligheid: versleuteling onderweg | Ja, voor het contact met Expo (HTTPS) | |
-| Gegevens verwijderen | Er is geen account. Alle gegevens zijn in de app te wissen (*Instellingen → Jullie gegevens*) | |
+| Gegevensveiligheid: app-updates | Niet van toepassing: de build voor Google Play vraagt niet bij Expo naar updates (`SAMEDAY_UPDATES=off`, gecontroleerd in het Android-manifest na `expo prebuild`) | Nog niet gemeten met netwerkverkeer op een echt toestel. Doe dat vóór je het formulier indient |
+| Gegevensveiligheid: samenvatting | Voorstel: *Er worden geen gebruikersgegevens verzameld of gedeeld*. **Laten controleren** | Google telt gegevens die alleen op het toestel blijven niet als verzameld. Wat Google Play zelf verzamelt (crashgegevens, installaties), valt onder Google. Opnieuw invullen zodra cloud, feedback of updates aangaan |
+| Gegevensveiligheid: versleuteling onderweg | Niet van toepassing als er geen gegevens worden verzonden | |
+| Gegevens verwijderen | Er is geen account. Alle gegevens zijn in de app te wissen (*Instellingen → Jullie gegevens*), gezinsleden ook los | |
+| Privacybeleid-URL | De openbare pagina uit `site/privacy/` (GitHub Pages), zodra de eigenaar die online zet | Verplicht voor elke app in Google Play |
 
 ## 5. Aanmelden als testgezin
 

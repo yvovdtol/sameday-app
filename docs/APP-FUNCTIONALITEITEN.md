@@ -86,5 +86,5 @@
 | Exporteren | ✅ | Alles als bestand (JSON) of de herinneringen als leesbare tekst, via het deelmenu. Nog niet op een echt toestel getest |
 | Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist de gezinsgegevens, conceptantwoorden, niet-verstuurde feedback en exportbestanden in de tijdelijke map van de app. De versleutelingssleutel blijft in de beveiligde opslag van het toestel staan, maar zonder gegevens. Nog niet op een echt toestel gecontroleerd |
 | Account verwijderen | ⛔ | Volgt samen met het account |
-| Privacyverklaring en voorwaarden | 🟡 | Conceptteksten in de app, duidelijk gemarkeerd. ⛔ niet juridisch gecontroleerd |
+| Privacyverklaring en voorwaarden | 🟡 | Versie 0.2 (concept), in 8 talen, in de app (Instellingen en het welkomstscherm) en als webpagina (`site/`). Noemt per verwerking doel, rol en grondslag; wat nog niet vaststaat, staat er als ‘nog te bevestigen’. Met een korte uitleg voor kinderen. ⛔ niet juridisch gecontroleerd |
 | Publicatie in App Store / Google Play | ⛔ | Fase 4 |

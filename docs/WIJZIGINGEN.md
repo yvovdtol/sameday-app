@@ -6,6 +6,16 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Privacyverklaring en voorwaarden herschreven (versie 0.2, concept)
+- **Wat:**
+  - De privacyverklaring noemt nu de verantwoordelijke, per verwerking doel, rol en grondslag, de afweging van het gerechtvaardigd belang, bewaartermijnen, rechten, klachtrecht, kinderen en ouders, en een korte uitleg voor kinderen. Wat nog niet vaststaat, staat er als ‘nog te bevestigen’.
+  - De voorwaarden hebben nieuwe delen over aansprakelijkheid, toepasselijk recht, intellectueel eigendom, wijzigingen en beëindiging, en "geen vervanging voor professionele hulp".
+  - Het welkomstscherm zegt nu "Jullie antwoorden blijven op dit toestel." met een link naar de privacyverklaring.
+  - Versie, datum en verantwoordelijke staan in `src/config/legal.ts`; `site/site.config.json` is vervallen.
+- **Gevolg voor social media:**
+  - De zin "Jullie herinneringen blijven privé binnen je gezin." staat niet meer in de app. Gebruik hem niet.
+  - De teksten blijven een concept: citeer ze niet als gecontroleerd en doe geen privacyclaims die er niet letterlijk in staan.
+
 ## 2026-12-12 – Privacycontrole: technische aanpassingen
 - **Wat:**
   - Bèta- en productiebuilds vragen niet meer bij Expo naar updates (`SAMEDAY_UPDATES=off`). Nieuwe versies komen alleen via een nieuwe build of Google Play. De preview-build en de al verspreide bèta-APK vragen nog wel naar updates.
