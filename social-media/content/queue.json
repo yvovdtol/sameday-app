@@ -112,7 +112,7 @@
       "slot": "story"
     },
     "P07": {
-      "status": "failed",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -135,6 +135,17 @@
           "by": "publisher",
           "action": "failed",
           "note": "upload P07-P07-01-cover.jpg mislukt"
+        },
+        {
+          "at": "2026-12-12T16:28:21.067Z",
+          "by": "eigenaar",
+          "action": "approved"
+        },
+        {
+          "at": "2026-12-12T16:28:21.081Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "P07",
@@ -150,7 +161,8 @@
           "at": "2026-12-12T16:06:41.827Z",
           "message": "upload P07-P07-01-cover.jpg mislukt"
         }
-      ]
+      ],
+      "manual": true
     },
     "P04": {
       "status": "rejected",
