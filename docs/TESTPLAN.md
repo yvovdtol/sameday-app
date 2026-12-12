@@ -17,7 +17,7 @@
 
 ## Handmatig in de browser getest (ontwikkelserver)
 
-Bijzondere dagen, archiveren en terugzetten, leeftijdscheck, inklapbare instellingen, export (JSON en tekst), alle gegevens verwijderen, privacy- en voorwaardenschermen, herinneringen (zoeken, filters, hartjes, aanpassen, vergeten avond), jaaroverzicht en "Een beetje ouder." Steekproef van de nieuwe schermen in Duits, Frans en Turks.
+Bijzondere dagen, archiveren en terugzetten, leeftijdscheck, inklapbare instellingen, export (JSON en tekst), alle gegevens verwijderen, privacy- en voorwaardenschermen, herinneringen (zoeken, filters, hartjes, aanpassen, vergeten avond), jaaroverzicht en "Een beetje ouder." Back-up maken en terugzetten (ook automatisch in `tests/e2e/backup-flow.cjs`), leeftijdscategorieën in de gezinslid-editor. Steekproef van de nieuwe schermen in Duits, Frans en Turks.
 
 ## Nog te doen op echte toestellen
 
@@ -63,6 +63,13 @@ Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit,
 - [ ] **Back-up.** *Instellingen → Google → Back-up → Nu back-up maken*. Verwijder de app, installeer opnieuw: er komt geen gezin terug.
 - [ ] **Overzetten naar een ander toestel (als er een tweede Android-toestel is).** Na overzetten met de Android-overzetfunctie: geen gezin in SameDay. Een ingeplande herinnering mag meekomen.
 - [ ] **Tijdelijke bestanden.** Deel een vraag als afbeelding en maak een export. Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json`, `sameday-*.txt` of `ReactNative-snapshot-image*` meer staat. Wat via het deelmenu naar een andere app ging, blijft daar.
+- [ ] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).**
+  - Maak een back-up, bewaar die in Drive of *Bestanden*. Noteer hoe lang het maken duurt (de sleutelafleiding is bewust traag; verwacht enkele seconden).
+  - Wis alle gegevens en zet de back-up terug via het welkomstscherm. Controleer gezinsleden, antwoorden, hoogtepunten, bijzondere dagen en instellingen.
+  - Probeer een verkeerde code en een beschadigd bestand: de app meldt dat en wijzigt niets.
+  - Sluit de app geforceerd tijdens het terugzetten (lastig te timen; optioneel): bij de volgende start zijn de oude of de nieuwe gegevens er helemaal, niet half.
+  - **Android ↔ iOS:** zodra er een iOS-build is, een back-up van Android op iOS terugzetten en omgekeerd.
+  - Zet de maandelijkse herinnering aan en controleer in de systeeminstellingen dat er een melding gepland staat (zonder namen).
 - [ ] **Automatisch invullen.** Tik in een antwoordveld: Android biedt geen opgeslagen gegevens aan en vraagt na het opslaan niet om de tekst te bewaren.
 - [ ] **Toetsenbord.** Noteer welk toetsenbord het toestel gebruikt (bijv. Gboard, Samsung) en of "Persoonlijke resultaten" of cloud-spraak aan staat. Dat valt buiten SameDay, maar hoort in de testnotities.
 - [ ] **Verwijderen.**

@@ -130,6 +130,8 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
 | Gegevensveiligheid: app-updates | Niet van toepassing: de build voor Google Play vraagt niet bij Expo naar updates (`SAMEDAY_UPDATES=off`; in de bèta-APK gecontroleerd: `expo.modules.updates.ENABLED=false`) | Nog niet gemeten met netwerkverkeer op een echt toestel. Doe dat vóór je het formulier indient |
 | Gegevensveiligheid: samenvatting | Voorstel: *Er worden geen gebruikersgegevens verzameld of gedeeld*. **Laten controleren** | Google telt gegevens die alleen op het toestel blijven niet als verzameld. Wat Google Play zelf verzamelt (crashgegevens, installaties), valt onder Google. Opnieuw invullen zodra cloud, feedback of updates aangaan |
+| Gegevensveiligheid: back-up | Niet verzameld en niet gedeeld door SameDay: de gebruiker maakt zelf een versleuteld bestand en kiest zelf waar het heen gaat (deelmenu van het toestel) | Google telt door de gebruiker gestarte overdracht naar een dienst naar keuze niet als "gedeeld" (te controleren in de actuele Play-hulp; die pagina was in deze sessie niet bereikbaar) |
+| Abonnementen (later) | Nog niet van toepassing. Zie `docs/ABONNEMENT-EN-WINKELS.md` voor Google Play Billing en de App Store | |
 | Gegevensveiligheid: versleuteling onderweg | Niet van toepassing als er geen gegevens worden verzonden | |
 | Gegevens verwijderen | Er is geen account. Alle gegevens zijn in de app te wissen (*Instellingen → Jullie gegevens*), gezinsleden ook los | |
 | Handelaarsstatus | **Besluit eigenaar** (zie §9) | Niet automatisch "niet-handelaar" omdat er geen KvK-inschrijving is: de status hangt af van de feiten, niet van de inschrijving. Geen privéadres publiceren zonder toestemming van de eigenaar |
@@ -168,8 +170,8 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 
 - **Waarom dit belangrijk is:** de APK's via de downloadlink zijn ondertekend met de EAS-sleutel. Een versie uit Google Play wordt ondertekend met de sleutel van Google (*Play App Signing*). Android staat niet toe dat de ene versie de andere bijwerkt: wie overstapt, moet de APK eerst verwijderen. Dan zijn de gegevens weg.
 - **Bèta-APK naar een nieuwere bèta-APK:** werkt als een gewone update, met dezelfde sleutel. Herinneringen blijven bewaard.
-- **Advies:** laat testgezinnen die met de APK zijn begonnen, pas overstappen nadat er een importfunctie is (een export terugzetten, zie `docs/ROADMAP.md`). Laat nieuwe testgezinnen meteen via Google Play beginnen.
-- **Vooraf melden (verplicht in onze afspraak met testers):** stuur het bericht uit `docs/TESTAFSPRAAK.md` §3 vóór de overstap. Beloof geen herstel zolang er geen import is. De voorwaarden (versie 1.1, "Een gratis testversie") zeggen hetzelfde.
+- **Advies:** testgezinnen met een APK van 12-12-2026 of later maken eerst een back-up (*Instellingen → Back-up en herstel*), verwijderen de APK, installeren via Google Play en zetten de back-up terug op het welkomstscherm. Oudere APK's hebben nog geen back-up: die eerst bijwerken naar een nieuwe bèta-APK. Laat nieuwe testgezinnen meteen via Google Play beginnen.
+- **Vooraf melden (verplicht in onze afspraak met testers):** stuur het bericht uit `docs/TESTAFSPRAAK.md` §3 vóór de overstap. Herstel kan alleen met een eigen back-up en de herstelcode; beloof niets daarbuiten. Zie de voorwaarden (versie 1.2, "Back-up en herstel").
 
 ## 8. Android-rechten (bèta-build e47b44c1, statisch gecontroleerd; nieuwe build volgt)
 

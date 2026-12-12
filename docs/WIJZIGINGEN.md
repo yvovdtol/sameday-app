@@ -6,6 +6,21 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Back-up en herstel, leeftijdscategorieën, juridische versie 1.2 en verdienmodel (besluit)
+- **Wat:**
+  - **Back-up en herstel (nieuw):** in *Instellingen → Back-up en herstel* maakt het gezin een versleuteld back-upbestand en bewaart het zelf (Drive, iCloud, OneDrive, computer). Beveiligd met een herstelcode van 25 tekens. Terugzetten kan ook op het welkomstscherm ("Ik heb een back-up"). De app controleert het bestand eerst helemaal en overschrijft pas daarna iets. Een vergeten code is niet te herstellen.
+  - **Herinnering:** optioneel één keer per maand een herinnering om een back-up te maken, en een rustige kaart op *Vandaag* na lange tijd zonder back-up.
+  - **Leeftijden:** volwassenen hoeven geen leeftijd meer in te vullen; tieners (13–17) zijn een categorie; alleen bij kinderen (tot en met 12) vraagt de app de leeftijd in jaren. Bestaande herinneringen blijven bewaard.
+  - **Architectuur (besluit):** alles blijft lokaal en versleuteld op het toestel; geen account, geen centrale database met gezinsgegevens. De cloudkoppeling is bevroren. Zie `docs/PROJECTBESLUITEN.md`.
+  - **Verdienmodel (besluit, nog niet actief):** gratis bèta; na de lancering 14 dagen proef en daarna één abonnement via Apple of Google. Herinneringen blijven altijd zichtbaar; back-up en herstel blijven gratis. **In de app staat dit uit.**
+  - **Privacyverklaring en voorwaarden 1.2:** nieuw hoofdstuk "Back-up en herstel"; leeftijden aangepast.
+- **Gevolg voor social media:**
+  - Back-up en herstel en de leeftijdscategorieën zijn beschikbaar in de app (bèta). Je mag ze rustig noemen ("maak zelf een back-up en bewaar die waar je wilt").
+  - Noem de back-up niet "onkraakbaar", "100% veilig" of "gecontroleerd": de versleuteling is niet extern gecontroleerd en nog niet op echte toestellen getest.
+  - Vermeld altijd dat het gezin de herstelcode zelf bewaart als je over back-ups schrijft.
+  - Noem **geen** proefperiode, abonnement of prijs: dat staat nog niet in `docs/APP-FUNCTIONALITEITEN.md` als beschikbaar.
+  - Gebruik geen oude schermafbeeldingen met leeftijden bij volwassenen.
+
 ## 2026-12-12 – Juridische versie 1.1, akkoordknop en licentieoverzicht
 - **Wat:**
   - **Welkomstscherm:** nieuwe knop "Ik ga akkoord en ga verder" (in 8 talen). Pas daarna verschijnen "Stel je gezin samen" en het voorbeeldgezin. Versie en datum van het akkoord blijven op het toestel.

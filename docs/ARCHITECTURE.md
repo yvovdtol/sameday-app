@@ -23,13 +23,15 @@ Repository-interface (src/services/repositories/types.ts)
 
 ## Datamodel
 
-`Family` → `FamilyMember[]` (voornaam, geboortedatum, eigen teken `avatar` + optionele kleur `avatarTone`, rol), `Entry` (één avond: datum, vraag-id, taal, spreekvolgorde) → `Answer[]` (per gezinslid: antwoord, leeftijd op dat moment), en los daarvan `Highlight[]` (datum, gezinslid, tekst, leeftijd, taal: één hoogtepunt per gezinslid per dag). We bewaren de leeftijd bij het antwoord, zodat "toen 9, nu 10" altijd klopt, ook als een geboortedatum later wordt aangepast.
+`Family` → `FamilyMember[]` (voornaam, leeftijdscategorie `ageGroup`, voor kinderen een geschatte referentiedatum `birthDate`, eigen teken `avatar` + optionele kleur `avatarTone`, rol), `Entry` (één avond: datum, vraag-id, taal, spreekvolgorde) → `Answer[]` (per gezinslid: antwoord en de leeftijd of categorie op dat moment), en los daarvan `Highlight[]` (datum, gezinslid, tekst, leeftijd of categorie, taal: één hoogtepunt per gezinslid per dag).
+
+- **Leeftijdscategorieën** (`src/domain/age.ts`, besluit A5 in `docs/PROJECTBESLUITEN.md`): kinderen tot en met 12 hebben een leeftijd in jaren (`birthDate` is een geschatte referentiedatum, geen echte geboortedatum), tieners (13–17) en volwassenen alleen hun categorie. Een kind dat 13 wordt, wordt automatisch tiener en verliest de referentiedatum. Bij een antwoord bewaren we `ageAtAnswer` (kind) of `groupAtAnswer` (tiener, volwassene); bij een hoogtepunt `ageAtHighlight` of `groupAtHighlight`. Zo klopt "toen 9, nu 10" bij kinderen, zonder exacte leeftijden van volwassenen. De vraagkeuze gebruikt `questionAge()`: geen enkele vraag of vervolgvraag heeft een drempel boven 12, dus de kwaliteit blijft gelijk (getest in `tests/ages.test.mts`).
 
 - **Vragen hebben een vaste, taalonafhankelijke id** (`q-superpower`). Een avond bewaart alleen die id; de tekst komt uit het tekstbestand van de huidige taal. Zo kan een vraag na 6–12 maanden terugkomen, ook als het gezin intussen van taal wisselde. Hernoem of hergebruik nooit een id.
 - **Antwoorden worden nooit vertaald.** `Entry.locale` legt vast in welke taal ze geschreven zijn; herinneringen en Toen-en-nu tonen dan een melding ("Beantwoord in het Duits").
 - **Hoogtepunten staan los van de vraag.** Tot v1.1 zaten ze in `Answer.highlight`; nu in `AppData.highlights` (Supabase: tabel `highlights`). Niets invullen blokkeert nooit het afronden van de vraag.
 - **Praat verder** (`followUps` in de catalogus, `f` in de tekstbestanden, `followUpsFor()` in de engine): optionele vervolgvragen met per vraag een minimumleeftijd. Ze worden nooit opgeslagen.
-- **Datamigratie** (`src/data/migrate.ts`): bij het laden wordt oudere data bijgewerkt (bijv. `region` → `country`, hoogtepunten uit antwoorden naar `highlights`), zonder antwoordteksten aan te raken. Een al bestaand los hoogtepunt wordt nooit overschreven. De functie is idempotent.
+- **Datamigratie** (`src/data/migrate.ts`): bij het laden wordt oudere data bijgewerkt (bijv. `region` → `country`, hoogtepunten uit antwoorden naar `highlights`, leeftijden vanaf 13 naar de categorie), zonder antwoordteksten aan te raken. Een al bestaand los hoogtepunt wordt nooit overschreven. De functie is idempotent.
 
 ## Beweging
 
@@ -58,7 +60,38 @@ Alle animaties komen uit `src/theme/motion.ts`: alleen fades en crossfades (≈ 
 
 **Een avatar toevoegen:** zet een pictogramnaam in een groep in `src/components/avatars/library.ts` en de naam in elk woordenboek (`avatarNames.*`).
 
-## Account en cloudkopie (bèta, alleen staging)
+## Back-up en herstel
+
+Besluiten B1–B6 in `docs/PROJECTBESLUITEN.md`. Code: `src/domain/backup.ts` (formaat, versleuteling, controle), `src/services/backup/` (herstelcode, delen en kiezen, veilig vervangen), schermen `src/app/backup.tsx` en `src/app/restore.tsx`, instellingen `src/components/BackupSettings.tsx`.
+
+- **Bestand** `sameday-backup-JJJJ-MM-DD.sameday` (JSON): `{ format: 'sameday-backup', version: 1, kdf: { name: 'scrypt', N, r, p, salt }, cipher: 'xchacha20-poly1305', nonce, data, check }`.
+  - Sleutel: scrypt (RFC 7914, `@noble/hashes`) uit de herstelcode, N = 2^15, r = 8, p = 1, zout van 16 bytes. De parameters staan in het bestand, zodat ze later omhoog kunnen; bij het openen gelden grenzen (N tussen 2^14 en 2^17) tegen gemanipuleerde bestanden.
+  - Inhoud: XChaCha20-Poly1305 (`@noble/ciphers`) met een nonce van 24 bytes. De kop (versie, kdf-parameters, zout, cipher) is als *associated data* aan de inhoud gekoppeld: wie iets aan kop of inhoud verandert, krijgt het bestand niet open.
+  - `check` is een gewone SHA-256-vingerafdruk, geen beveiliging: alleen om "beschadigd" te onderscheiden van "verkeerde code".
+  - Binnenin: `{ schema: 1, createdAt, app: { version }, data: AppData, access? }`. `access` is de proefperiode-administratie (zie hieronder).
+- **Herstelcode:** 25 tekens Crockford-base32 (120 willekeurige bits + 1 controleteken met oneven gewichten, dus elke tikfout in één teken wordt herkend). Gemaakt op het toestel, bewaard in SecureStore (`sameday.backupcode.v1`, *this device only*), in de app opnieuw te bekijken. Invoer is vergevingsgezind: kleine letters, spaties, streepjes, O → 0 en I/L → 1. Na een herstel bewaart de nieuwe telefoon de gebruikte code, zodat volgende back-ups dezelfde code hebben. Web: in de browseropslag (alleen voorvertoning).
+- **Terugzetten** (`replaceDataSafely`): 1) eerst openen, controleren (vorm, versie) en `migrateData` toepassen, zonder iets te wijzigen; 2) samenvatting tonen en bevestigen; 3) huidige gegevens versleuteld opzij zetten (`…:before-restore`); 4) schrijven en teruglezen; 5) bij een fout de oude gegevens terugzetten; 6) pas daarna de kopie wissen. Stopt de app halverwege, dan ruimt `finishInterruptedRestore` dat bij de volgende start op of zet de oude gegevens terug.
+- **Versies:** een nieuwere container of een nieuwer `schema` wordt geweigerd ("werk de app eerst bij"); oudere inhoud gaat door `migrateData`.
+- **Bestanden op het toestel:** een back-up wordt in de cachemap geschreven en via het deelmenu aangeboden (`expo-sharing`); oudere back-upbestanden in de cache worden bij een nieuwe back-up opgeruimd. Kiezen gaat via `expo-document-picker`; de kopie in de cache wordt direct na het lezen gewist. "Alle gegevens verwijderen" wist ook de herstelcode, de proefperiode-administratie, opzijgezette kopieën en back-upbestanden in de cache.
+- **Herinnering en melding:** een maandelijkse lokale melding (standaard uit) via `syncReminders` (één `DATE`-trigger, elke 30 dagen vanaf de laatste back-up, nooit dagelijks). Op Vandaag een rustige kaart na 60 dagen zonder back-up (pas bij ten minste 5 avonden), met "Later" (30 dagen).
+- **Platform:** het bestand is platformonafhankelijk (alleen JSON en base64), dus iPhone ↔ Android werkt. Op een echt toestel nog niet getest (Fase 4).
+- **Tests:** `tests/backup.test.mts` (code, rondgang, verkeerde code, tikfouten, beschadigd, afgekapt, ander bestand, gemanipuleerde kop, nieuwere versie, oude versie met migratie, terugdraaien, onderbroken herstel, opslag van de code, herinneringsmoment, melding) en `tests/e2e/backup-flow.cjs` (webversie, van back-up maken tot herstel op een leeg toestel).
+- **Later onderzoeken:** automatische back-ups naar de eigen opslag van het gezin (iCloud Drive / Google Drive). Kan alleen met een eigen koppeling per platform (bijv. de iCloud-container van de app of de Google Drive-app-map met inloggen bij Google), dus met extra toestemmingen en een nieuwe juridische toets. Niet gebouwd.
+
+## Toegang, proefperiode en abonnement (uitgeschakeld)
+
+Besluiten V1–V7 en P1–P6 in `docs/PROJECTBESLUITEN.md`; onderzoek in `docs/ABONNEMENT-EN-WINKELS.md`.
+
+- `src/config/commerce.ts`: `enabled: false`, `trialDays: 14`. Zolang dit uit staat: iedereen volledige toegang (`freeBeta`), geen proefstart, geen opslag, geen winkelcontact, geen betaalbibliotheek.
+- `src/domain/access.ts` (puur): `accessState()` geeft `freeBeta`, `trial`, `subscribed` of `expired`. `canAddMoments()` bepaalt of er nieuwe momenten bij kunnen; bekijken, exporteren, back-up, herstel en verwijderen blijven altijd beschikbaar.
+- `src/services/access.ts`: `trialStartedAt` en `lastSeenAt`, versleuteld onder `sameday:access:v1`, alleen op het toestel. Geen apparaat-id. `EntitlementProvider` is de plek voor StoreKit / Play Billing (nu `noEntitlements`).
+- **Klok terugzetten:** alle controles gebruiken `max(nu, lastSeenAt)`.
+- **Back-up:** de administratie reist mee; bij herstel geldt de vroegste `trialStartedAt` en de laatste `lastSeenAt` (`mergeAccess`), dus herstel verlengt of herstart nooit een proefperiode. Waarden uit een bestand worden gefilterd (`sanitizeAccess`); een back-up geeft nooit betaalde toegang.
+- **Tests:** `tests/access.test.mts`.
+
+## Account en cloudkopie (bevroren, alleen staging)
+
+> **Besluit A3 (12-12-2026):** er komt geen centrale database met gezinsgegevens. Deze code blijft alleen voor het testprofiel met fictieve gegevens en wordt niet verder ontwikkeld. De Supabase-tabellen verwachten nog `birth_date` en `age_at_answer` voor iedereen; gezinsleden zonder leeftijd (tieners, volwassenen) kunnen daar dus niet meer worden opgeslagen. Het schema is bewust niet aangepast (geen databasemigratie zonder toestemming).
 
 **Stand (2026-12-10):** gebouwd en getest met nepdiensten (`tests/cloud.test.mts`). Op het echte staging-project via Expo Go (iPhone) getest: inloggen met code ✅, cloudkopie van het fictieve voorbeeldgezin in het testprofiel ✅. Daarna ook ✅: wijzigingen automatisch nasturen, offline wachten en later versturen, account verwijderen (account en cloudgezin weg, telefoon houdt zijn gegevens). Herstel op een leeg toestel ✅ (testprofiel gewist en uit de cloud teruggezet, met antwoorden en hoogtepunten). Nog niet gebouwd of getest: twee telefoons tegelijk (medeouder).
 

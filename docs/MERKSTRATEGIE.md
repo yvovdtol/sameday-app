@@ -57,6 +57,16 @@ SameDay helpt gezinnen om aan tafel een betekenisvol gesprek te voeren en die kl
 - Geen overdreven animaties of schreeuwerige kleuren.
 - Geen onbewezen beloftes over privacy of veiligheid. We zeggen alleen wat technisch en juridisch is gecontroleerd.
 
+## Verdienmodel en merk
+
+Besluit van de eigenaar (december 2026, `docs/PROJECTBESLUITEN.md`). **Nog niet actief**: zolang `docs/APP-FUNCTIONALITEITEN.md` het niet als beschikbaar noemt, communiceren we er niet over.
+
+- **Eén eerlijk abonnement.** Geen freemium, geen bundels, geen niveaus, geen reclame en geen account. Wie betaalt, krijgt de hele app.
+- **Eerst rustig proberen.** 14 dagen gratis vanaf het eerste gebruik, met de volledige app. Geen automatische betaling zonder uitdrukkelijke toestemming vooraf.
+- **Herinneringen zijn van het gezin.** Ook zonder abonnement blijven herinneringen te bekijken, te exporteren, te back-uppen en te wissen. Back-up en herstel blijven altijd gratis. We wissen nooit automatisch gegevens.
+- **Toon:** geen druk, geen aftelklokken, geen schuldgevoel ("je verliest je herinneringen"). Wel helder: wat kost het, wanneer verlengt het, hoe zeg je op.
+- **Prijs:** later besloten. Noem geen prijs voordat die vaststaat.
+
 ## Visuele identiteit (samenvatting)
 
 Alle details en bestanden staan in `brand/` (zie `brand/README.md`).

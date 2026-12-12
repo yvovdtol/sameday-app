@@ -26,6 +26,12 @@
 
 **Lijst van de AP (Stcrt. 2019, 64418):** de categorieën op die lijst gaan over onder meer grootschalige verwerking, stelselmatige monitoring, profilering, heimelijk onderzoek en het koppelen van gegevens. Voor zover bekend valt geen enkele verwerking van SameDay daaronder, want er is geen grootschalige verwerking, monitoring of profilering. De lijst is in deze werksessie niet opnieuw nagelezen. **[jurist]** controleert dit.
 
+**Bijgewerkt 12-12-2026 (projectbesluiten, back-up, leeftijden):**
+- **Kleiner geworden:** de cloudkoppeling is bevroren (geen centrale database met gezinsgegevens); volwassenen en tieners hebben geen leeftijd of geboortedatum meer in de app (alleen kinderen een leeftijd in jaren); gegevens op het toestel zijn versleuteld.
+- **Back-up (V1b):** het gezin maakt zelf een versleuteld bestand en kiest zelf waar het staat. SameDay ontvangt het bestand en de herstelcode niet. Dit voegt geen criterium toe: geen monitoring, geen koppeling, geen nieuwe ontvanger bij SameDay. Wel een restrisico: wie bestand én code heeft, kan alles lezen. Daarom toont de app een waarschuwing om de code apart te bewaren.
+- **Abonnement (later, V9):** loopt via Apple of Google. Geen account en geen eigen server. Opnieuw toetsen voordat het aangaat.
+- De conclusie hieronder verandert daardoor niet: de rol voor V1 blijft de kernvraag.
+
 ## 3. Conclusie
 
 - **V2 tot en met V8 (SameDay is verantwoordelijke):** geen DPIA verplicht. Hooguit één criterium, geen grootschalige verwerking, niet op de lijst van de AP.
