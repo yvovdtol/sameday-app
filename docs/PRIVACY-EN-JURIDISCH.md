@@ -78,19 +78,22 @@
 - [ ] **Privacyverklaring**, definitief, in 8 talen, ook online (URL voor de stores). Er is een concept in de app (gemarkeerd).
   - Besluit eigenaar (12 december 2026): voor de bèta zonder cloud keurt de eigenaar de tekst zelf goed, zonder betaalde controle. Vóór cloud voor echte gezinnen en vóór het abonnement volgt één gerichte toets door een privacyjurist.
   - De webpagina staat klaar in `site/privacy/` (8 talen, gemaakt uit dezelfde teksten als de app). Online via GitHub Pages zodra de eigenaar dat aanzet. De verantwoordelijke, de versie en de datum staan in `src/config/legal.ts`; het contactadres (sameday.familyapp@gmail.com) staat in `src/config/links.ts` en verschijnt ook in de voorwaarden in de app.
+  - **Versie 1.1 (concept, 12 december 2026):** geen grondslag voor gegevens op het toestel zolang de rol niet vaststaat (art. 9-analyse in `docs/PRIVACY-VERWERKINGEN.md` §3); Expo-verwerking bij oude installaties loopt door tot bijwerken of verwijderen; verplicht/vrijwillig, geautomatiseerde besluitvorming, behandeling van verzoeken, kinderen mogen zelf contact opnemen; GitHub Pages; diensten van het toestel; vertalingen gemarkeerd als niet onafhankelijk gecontroleerd.
   - Versie 1.0 (ter eindcontrole, 12 december 2026): bewaartermijnen, grondslagen, ontvangers en doorgiften per verwerking. Zie `docs/PRIVACY-VERWERKINGEN.md` voor het register, de belangenafwegingen en het bewaarbeleid.
   - Eerder: versie 0.2 (concept, 12 december 2026) volgt de review: per verwerking doel, rol en grondslag, afweging gerechtvaardigd belang, bewaartermijnen, rechten, klachtrecht, kinderen en ouders, uitleg voor kinderen. Onbevestigde punten staan in de tekst als ‘nog te bevestigen’.
-  - Bèta- en productiebuilds vragen niet meer bij Expo naar updates (`SAMEDAY_UPDATES=off`). Alleen de preview-build en de eerste bèta-APK (build dd3ae9c4) doen dat nog; die sturen een willekeurig installatienummer (EAS-Client-ID), platform, appversie, update-ID's, het IP-adres en na een vastloper een foutmelding van hoogstens 1024 tekens mee. Laat toetsen of Expo voor deze gegevens verwerker is (ToS 3.2), en of het installatienummer onder de cookieregel (art. 11.7a Telecommunicatiewet) valt.
-- [ ] **Gebruiksvoorwaarden**, definitief, met de verantwoordelijke organisatie en contactgegevens. Er is een concept in de app.
+  - Bèta- en productiebuilds vragen niet meer bij Expo naar updates (`SAMEDAY_UPDATES=off`). Alleen de preview-build en de eerste bèta-APK (build dd3ae9c4) doen dat nog, **bij elke start, tot ze zijn bijgewerkt of verwijderd**; die sturen een willekeurig installatienummer (EAS-Client-ID), platform, appversie, update-ID's, het IP-adres en na een vastloper een foutmelding van hoogstens 1024 tekens mee. Laat toetsen of Expo voor deze gegevens verwerker is (ToS 3.2), en of het installatienummer onder de cookieregel (art. 11.7a Telecommunicatiewet) valt.
+- [ ] **Gebruiksvoorwaarden**, definitief, met de verantwoordelijke organisatie en contactgegevens. Er is een concept in de app (versie 1.1), met een uitdrukkelijke akkoordknop.
+- [x] **Testafspraak** voor volwassen testers (concept): `docs/TESTAFSPRAAK.md`.
 - [ ] **Toestemmingsmomenten:**
   - bij het aanmaken van een account (voorwaarden en privacy);
   - bij het optioneel delen (al aanwezig);
   - bij meldingen (al aanwezig);
   - bij bijzondere persoonsgegevens (tradities), nog te ontwerpen.
 - [ ] **Verwerkersovereenkomsten** met Supabase en Expo (EAS Update). Kies EU-hosting waar mogelijk.
-- [ ] **DPIA** (risicoanalyse), aanbevolen.
-- [ ] **Verwerkingsregister** (AVG art. 30).
-- [ ] **Procedure voor datalekken** (melden binnen 72 uur) en een contactadres voor privacyvragen.
+- [ ] **DPIA** (risicoanalyse). Toets of die nodig is: `docs/DPIA-TOETS.md` (niet voor de bèta; mogelijk wel vóór de openbare lancering).
+- [x] **Verwerkingsregister** (AVG art. 30), beknopt: `docs/PRIVACY-VERWERKINGEN.md` §1.
+- [x] **Procedure voor datalekken** (concept): `docs/DATALEK-PROTOCOL.md`. Contactadres: sameday.familyapp@gmail.com.
+- [x] **Licenties** (inventaris en scherm in de app): `docs/LICENTIES.md`. Open: native Android-bibliotheken.
 - [ ] **Bewaartermijnen**, inclusief back-ups.
 - [ ] **Store-formulieren:** Apple-privacylabels, Google Data safety, leeftijdsclassificatie.
 
