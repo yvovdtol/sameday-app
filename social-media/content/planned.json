@@ -270,6 +270,51 @@
       "alt": "A quote card: The answers change every year. That is exactly why we ask again. Followed by a closing slide: Send it to your table.",
       "id": "A270114b",
       "status": "auto-concept"
+    },
+    {
+      "pillar": "humor",
+      "formatName": "moment",
+      "hook": "Tell us we are not the only ones.",
+      "format": "carousel",
+      "bankIds": [
+        "mo-10"
+      ],
+      "slides": [
+        {
+          "type": "moment",
+          "overline": "Family life",
+          "title": "Asking a teenager about their day:",
+          "lines": [
+            "“Fine.”",
+            "“Nothing.”",
+            "“Can I go now?”",
+            "Ten minutes later: the whole story, unasked."
+          ],
+          "punchline": true,
+          "design": "checklist",
+          "v": {
+            "accent": "ochre",
+            "logo": "tr",
+            "bg": "surface",
+            "deco": "Swirl"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Save it for dinner.",
+          "body": "One question is enough for a whole evening."
+        }
+      ],
+      "caption": "Tell us we are not the only ones.\n\nAsking a teenager about their day: “Fine.” “Nothing.” “Can I go now?” Ten minutes later: the whole story, unasked.\n\nSwipe to the end, then save it for dinner.\n\nTell us below which one happens at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingLife",
+        "#FamilyFun",
+        "#FamilyDinner"
+      ],
+      "alt": "A checklist card titled Asking a teenager about their day: “Fine.” “Nothing.” “Can I go now?” Ten minutes later: the whole story, unasked. Followed by a closing slide: Save it for dinner.",
+      "id": "A270116",
+      "status": "auto-concept"
     }
   ],
   "reels": [
@@ -817,6 +862,63 @@
       "id": "A270115b",
       "status": "auto-concept",
       "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions for tonight.",
+      "title": "Three questions: Imagination",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Imagination",
+          "text": "Three questions for tonight.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-invent",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-animal",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-talk-animals",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Imagination set.\n\nWhich invention would make everyone's life better?\n\nIf you could be an animal, which one would you be?\n\nIf animals could talk, what would you ask them?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyConversations",
+        "#ParentingTips"
+      ],
+      "id": "A261214",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

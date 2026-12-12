@@ -80,16 +80,16 @@
     {
       "date": "2026-12-14",
       "time": "19:00Z",
-      "id": "R4",
+      "id": "A261214",
       "kind": "reel",
-      "pillar": "humor",
-      "format": "momentReel",
-      "title": "Christmas dinner, a summary",
+      "pillar": "conversation",
+      "format": "round",
+      "title": "Three questions: Imagination",
       "story": true,
-      "storyId": "R4",
+      "storyId": "A261214",
       "storyTime": "16:00Z",
-      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
-      "source": "fixed",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "source": "auto",
       "status": "pending"
     },
     {
@@ -120,7 +120,7 @@
       "storyTime": "16:00Z",
       "audio": "Zachte, ingetogen instrumentale muziek. Optioneel een rustige voice-over die de vragen voorleest (door de eigenaar ingesproken, geen AI-stem zonder vermelding).",
       "source": "fixed",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "date": "2026-12-17",
@@ -135,7 +135,7 @@
       "storyTime": "16:00Z",
       "audio": null,
       "source": "fixed",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "date": "2026-12-18",
@@ -150,7 +150,7 @@
       "storyTime": "16:00Z",
       "audio": "Hoopvol en licht oplopend: akoestisch of piano met een warme opbouw. Zoek in Instagram op \"hopeful acoustic\" of \"new beginnings piano\". Geen aftel- of vuurwerkgeluiden die de tekst overstemmen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
       "source": "fixed",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "date": "2026-12-19",
@@ -165,7 +165,7 @@
       "storyTime": "16:00Z",
       "audio": null,
       "source": "fixed",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "date": "2026-12-20",
@@ -569,6 +569,21 @@
       "storyId": "A270115b",
       "storyTime": "16:00Z",
       "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "source": "auto",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:00Z",
+      "id": "A270116",
+      "kind": "carousel",
+      "pillar": "humor",
+      "format": "moment",
+      "title": "Tell us we are not the only ones.",
+      "story": true,
+      "storyId": "A270116",
+      "storyTime": "16:00Z",
+      "audio": null,
       "source": "auto",
       "status": "pending"
     }
