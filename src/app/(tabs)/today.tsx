@@ -28,7 +28,8 @@ import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { useCrossfade } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { ageOn, daysBetween, formatDate, formatWeekday } from '@/utils/date';
+import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
+import { ageLabel, childAge, memberGroup } from '@/domain/age';
 
 type GreetingKey = 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' | 'today.greetingNight';
 
@@ -317,7 +318,10 @@ export default function TodayScreen() {
             <AppText variant="bodyStrong">{t('ageCheck.title')}</AppText>
             <AppText variant="caption" color={colors.inkMuted}>
               {activeMembers(family)
-                .map((m) => `${m.firstName} ${t('common.yearsShort', { age: ageOn(m.birthDate, today.today) })}`)
+                .map((m) => {
+                  const label = ageLabel(t, childAge(m, today.today), memberGroup(m, today.today) === 'teen' ? 'teen' : undefined);
+                  return label ? `${m.firstName} ${label}` : m.firstName;
+                })
                 .join(' · ')}
             </AppText>
             <View style={styles.ageCheckActions}>

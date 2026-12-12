@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { FamilyMember } from '@/domain/types';
 import { useT } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
-import { ageOn } from '@/utils/date';
+import { ageLabel, childAge, memberGroup } from '@/domain/age';
 import { Avatar } from './avatars/Avatar';
 import { AppText } from './ui/AppText';
 import { Icon } from './ui/Icon';
@@ -10,14 +10,15 @@ import { PressableScale } from './ui/PressableScale';
 
 export function MemberRow({ member, onPress }: { member: FamilyMember; onPress?: () => void }) {
   const t = useT();
-  const age = ageOn(member.birthDate);
+  const age = ageLabel(t, childAge(member), memberGroup(member) === 'teen' ? 'teen' : undefined);
+  const role = t(member.role === 'parent' ? 'member.parent' : 'member.child');
   const content = (
     <>
       <Avatar member={member} size={48} />
       <View style={{ flex: 1 }}>
         <AppText variant="bodyStrong">{member.firstName}</AppText>
         <AppText variant="caption" color={colors.inkMuted}>
-          {t('common.yearsOld', { age })} · {t(member.role === 'parent' ? 'member.parent' : 'member.child')}
+          {age ? `${age.charAt(0).toLocaleUpperCase()}${age.slice(1)} · ${role}` : role}
         </AppText>
       </View>
       {onPress ? <Icon name="chevronRight" size={18} color={colors.inkFaint} /> : null}

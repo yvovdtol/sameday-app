@@ -19,7 +19,8 @@ import { nextBackupReminder, syncReminders } from '@/services/reminders';
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
-import { ageOn, dateLocaleTag, todayISO, toISODate } from '@/utils/date';
+import { dateLocaleTag, todayISO, toISODate } from '@/utils/date';
+import { answerStamp, highlightStamp } from '@/domain/age';
 
 export type AppError = 'loadFailed' | 'saveFailed';
 
@@ -314,7 +315,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
               date,
               memberId: m.id,
               text,
-              ageAtHighlight: existing?.ageAtHighlight ?? ageOn(m.birthDate, date),
+              ...(existing && (existing.ageAtHighlight !== undefined || existing.groupAtHighlight)
+                ? {
+                    ...(existing.ageAtHighlight !== undefined ? { ageAtHighlight: existing.ageAtHighlight } : null),
+                    ...(existing.groupAtHighlight ? { groupAtHighlight: existing.groupAtHighlight } : null),
+                  }
+                : highlightStamp(m, date)),
               ...(locale ? { locale } : null),
               ...(existing?.favorite ? { favorite: true } : null),
             },
@@ -364,7 +370,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const existing = entry.answers.find((a) => a.memberId === memberId);
         // The age at the time of the evening never changes, even when edited later.
         const answer: Answer = {
-          ...(existing ?? { memberId, ageAtAnswer: ageOn(member.birthDate, entry.date) }),
+          ...(existing ?? { memberId, ...answerStamp(member, entry.date) }),
           answer: text.trim() || undefined,
         };
         const speakingOrder = entry.speakingOrder.includes(memberId) ? entry.speakingOrder : [...entry.speakingOrder, memberId];
