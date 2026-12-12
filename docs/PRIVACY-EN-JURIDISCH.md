@@ -77,7 +77,7 @@
 
 - [ ] **Privacyverklaring**, definitief, in 8 talen, ook online (URL voor de stores). Er is een concept in de app (gemarkeerd).
   - Besluit eigenaar (12 december 2026): voor de bèta zonder cloud keurt de eigenaar de tekst zelf goed, zonder betaalde controle. Vóór cloud voor echte gezinnen en vóór het abonnement volgt één gerichte toets door een privacyjurist.
-  - De webpagina staat klaar in `site/privacy/` (8 talen, gemaakt uit dezelfde teksten als de app). Online via GitHub Pages zodra de eigenaar dat aanzet. Verantwoordelijke en contactadres komen in `site/site.config.json`.
+  - De webpagina staat klaar in `site/privacy/` (8 talen, gemaakt uit dezelfde teksten als de app). Online via GitHub Pages zodra de eigenaar dat aanzet. De verantwoordelijke komt in `site/site.config.json`; het contactadres (sameday.familyapp@gmail.com) staat in `src/config/links.ts` en verschijnt ook in de voorwaarden in de app.
   - De app vraagt bij Expo naar updates (EAS Update) en stuurt daarbij een willekeurig installatienummer, het besturingssysteem, de appversie en het IP-adres mee. Dat staat nu in de tekst; laat controleren of Expo als verwerker moet worden genoemd.
 - [ ] **Gebruiksvoorwaarden**, definitief, met de verantwoordelijke organisatie en contactgegevens. Er is een concept in de app.
 - [ ] **Toestemmingsmomenten:**

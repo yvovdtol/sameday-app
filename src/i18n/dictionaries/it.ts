@@ -563,7 +563,7 @@ export const it: Dictionary = {
     t3Title: 'I vostri contenuti',
     t3Body: 'Le risposte e i momenti belli sono vostri. L’app non li condivide mai automaticamente.',
     t4Title: 'Contatti',
-    t4Body: 'I contatti e l’organizzazione responsabile saranno aggiunti nella versione definitiva.',
+    t4Body: 'Domande o osservazioni? Scrivete a {email}.',
   },
   errors: {
     title: 'Qualcosa è andato storto',

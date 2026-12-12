@@ -565,7 +565,7 @@ export const nl = {
     t3Title: 'Jullie inhoud',
     t3Body: 'Antwoorden en hoogtepunten zijn van jullie. De app deelt ze nooit automatisch.',
     t4Title: 'Contact',
-    t4Body: 'De contactgegevens en de verantwoordelijke organisatie worden toegevoegd in de definitieve versie.',
+    t4Body: 'Vragen of opmerkingen? Mail naar {email}.',
   },
   errors: {
     title: 'Er ging iets mis',
