@@ -24,7 +24,8 @@ export const es: Dictionary = {
     start: 'Crea tu familia',
     demo: 'Ver la familia de ejemplo',
     privacy: 'Vuestras respuestas se quedan en este dispositivo.',
-    agree: 'Al continuar, aceptáis las [condiciones de uso]. Leed también la [declaración de privacidad].',
+    agree: 'Con el botón de abajo, aceptáis las [condiciones de uso]. En la [declaración de privacidad] se explica cómo tratamos los datos.',
+    accept: 'Acepto y continúo',
   },
   onboarding: {
     step: 'Paso {current} de {total}',
@@ -485,9 +486,9 @@ export const es: Dictionary = {
   },
   legalUpdate: {
     title: 'Condiciones y privacidad actualizadas',
-    body: 'Las condiciones de uso y la declaración de privacidad se han actualizado (versión {version}). Leedlas con calma. Si seguís usando SameDay, aceptáis las nuevas condiciones.',
+    body: 'Las condiciones de uso y la declaración de privacidad se han actualizado (versión {version}). Leedlas con calma y después confirmad que aceptáis las condiciones de uso.',
     read: 'Leer',
-    ok: 'Entendido',
+    ok: 'Acepto',
   },
   ageCheck: {
     title: '¿Siguen bien las edades?',

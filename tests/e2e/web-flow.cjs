@@ -19,6 +19,10 @@ const results=[]; const ok=(name, cond, extra='') => { results.push(`${cond ? 'P
   const store = () => p.evaluate(() => JSON.parse(localStorage.getItem('sameday:data:v1') || 'null'));
   await p.goto(BASE, { waitUntil: 'networkidle', timeout: 240000 }); await p.waitForTimeout(1200);
   await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+  // Explicit acceptance of the terms first: only version and date are stored.
+  ok('start hidden before acceptance', await p.getByText('Stel je gezin samen', { exact: true }).count() === 0);
+  await btn('Ik ga akkoord en ga verder').click(); await p.waitForTimeout(800);
+  { const a = await p.evaluate(() => JSON.parse(localStorage.getItem('sameday:terms:v1') || 'null')); ok('terms acceptance stored (version + date only)', !!a && Object.keys(a).sort().join() === 'date,version'); }
   // Onboarding
   await btn('Stel je gezin samen').click(); await p.waitForTimeout(1000);
   await p.getByLabel('Gezinsnaam').fill('Familie Test');

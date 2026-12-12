@@ -24,7 +24,8 @@ export const de: Dictionary = {
     start: 'Familie einrichten',
     demo: 'Beispielfamilie ansehen',
     privacy: 'Eure Antworten bleiben auf diesem Gerät.',
-    agree: 'Wenn ihr weitermacht, stimmt ihr den [Nutzungsbedingungen] zu. Lest auch die [Datenschutzerklärung].',
+    agree: 'Mit der Schaltfläche unten stimmt ihr den [Nutzungsbedingungen] zu. In der [Datenschutzerklärung] lest ihr, wie wir mit Daten umgehen.',
+    accept: 'Ich stimme zu und mache weiter',
   },
   onboarding: {
     step: 'Schritt {current} von {total}',
@@ -485,9 +486,9 @@ export const de: Dictionary = {
   },
   legalUpdate: {
     title: 'Aktualisierte Bedingungen und Datenschutzerklärung',
-    body: 'Die Nutzungsbedingungen und die Datenschutzerklärung wurden aktualisiert (Version {version}). Lest sie in Ruhe durch. Wenn ihr SameDay weiter nutzt, stimmt ihr den neuen Bedingungen zu.',
+    body: 'Die Nutzungsbedingungen und die Datenschutzerklärung wurden aktualisiert (Version {version}). Lest sie in Ruhe durch und bestätigt dann, dass ihr den Nutzungsbedingungen zustimmt.',
     read: 'Lesen',
-    ok: 'Verstanden',
+    ok: 'Ich stimme zu',
   },
   ageCheck: {
     title: 'Stimmen die Altersangaben noch?',

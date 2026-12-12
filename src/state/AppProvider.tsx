@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LEGAL } from '@/config/legal';
+import { loadTermsAcceptance, saveTermsAcceptance, type TermsAcceptance } from '@/services/terms';
+import { devWarn } from '@/utils/log';
 import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
@@ -28,7 +30,11 @@ interface AppContextValue {
   dismissError(): void;
   /** `test`: separate fictional profile (staging builds); `main`: the family's own data. */
   profile: Profile;
+  /** Accepted terms on this device; undefined while loading. */
+  terms: TermsAcceptance | null | undefined;
   actions: {
+    /** "Ik ga akkoord en ga verder": stores the current terms version and today's date. */
+    acceptTerms(): void;
     startOnboarding(): void;
     setFamilyName(name: string): void;
     upsertMember(member: FamilyMember): void;
@@ -71,6 +77,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
   const repo = useMemo(() => createRepository(profile ?? 'main'), [profile]);
   const [ready, setReady] = useState(false);
+  const [terms, setTerms] = useState<TermsAcceptance | null | undefined>(undefined);
+  useEffect(() => {
+    void loadTermsAcceptance().then(setTerms);
+  }, []);
   // First start: language and country suggested from the device settings.
   const [data, setData] = useState<AppData>(() => createEmptyData(deviceLocale(), deviceCountry()));
   const [error, setError] = useState<AppError | null>(null);
@@ -105,11 +115,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
                         )
                       : undefined,
                   );
-          task.catch((err) => console.warn('[SameDay] Could not store migrated data', err));
+          task.catch((err) => devWarn('Could not store migrated data', err));
         }
       })
       .catch((err) => {
-        console.warn('[SameDay] Could not load data', err);
+        devWarn('Could not load data', err);
         if (alive) setError('loadFailed');
       })
       .finally(() => alive && setReady(true));
@@ -120,7 +130,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const persist = useCallback((task: Promise<void>) => {
     task.catch((err) => {
-      console.warn('[SameDay] Could not save data', err);
+      devWarn('Could not save data', err);
       setError('saveFailed');
     });
   }, []);
@@ -132,13 +142,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo<AppContextValue['actions']>(
     () => ({
+      acceptTerms() {
+        const acceptance = { version: LEGAL.version, date: todayISO() };
+        setTerms(acceptance);
+        void saveTermsAcceptance(acceptance).catch((err) => devWarn('Could not store terms acceptance', err));
+      },
       startOnboarding() {
         const cur = dataRef.current;
         const next: AppData = {
           ...createEmptyData(cur.settings.locale, cur.settings.country, cur.settings.traditions),
           family: { id: createId(), name: '', createdAt: todayISO(), members: [] },
         };
-        next.settings = { ...next.settings, termsVersion: LEGAL.version };
         commit(next);
         persist(repo.replaceAll(next));
       },
@@ -195,8 +209,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         persist(repo.setOnboarded(true));
       },
       loadDemo() {
-        const demo = createDemoData(dataRef.current.settings);
-        const next = { ...demo, settings: { ...demo.settings, termsVersion: LEGAL.version } };
+        const next = createDemoData(dataRef.current.settings);
         commit(next);
         persist(repo.replaceAll(next));
       },
@@ -324,7 +337,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           const stored = await repo.load();
           if (stored) commit(migrateData(stored).data);
         } catch (err) {
-          console.warn('[SameDay] Could not reload data', err);
+          devWarn('Could not reload data', err);
           setError('loadFailed');
         }
       },
@@ -341,6 +354,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const { locale, country, traditions } = dataRef.current.settings;
         const next = createEmptyData(locale, country, traditions);
         commit(next);
+        setTerms(null);
         persist(repo.clear().then(wipeDeviceExtras));
       },
     }),
@@ -370,8 +384,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, [ready, notifications, onboarded, reminderTime, daysKey, t]);
   const value = useMemo(
-    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', actions }),
-    [ready, data, locale, dateLocale, t, error, dismissError, profile, actions],
+    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, actions }),
+    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, actions],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

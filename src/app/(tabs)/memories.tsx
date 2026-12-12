@@ -123,6 +123,7 @@ export default function MemoriesScreen() {
             <View style={styles.search}>
               <Icon name="search" size={18} color={colors.inkMuted} />
               <TextInput
+                importantForAutofill="no"
                 value={query}
                 onChangeText={setQuery}
                 placeholder={t('memories.search')}

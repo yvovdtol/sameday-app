@@ -248,6 +248,7 @@ export default function AnswerScreen() {
                   so typing is never disturbed; only the speaker row above fades. */}
               <View>
                 <TextInput
+                  importantForAutofill="no"
                   value={drafts[activeMember!.id] ?? ''}
                   onChangeText={(v) => setDraft(activeMember!.id, v)}
                   placeholder={t('answer.answerPlaceholder', { name: activeMember!.firstName })}

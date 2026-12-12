@@ -24,7 +24,8 @@ export const fr: Dictionary = {
     start: 'Créer votre famille',
     demo: 'Voir la famille exemple',
     privacy: 'Vos réponses restent sur cet appareil.',
-    agree: 'En continuant, vous acceptez les [conditions d’utilisation]. Lisez aussi la [déclaration de confidentialité].',
+    agree: 'Avec le bouton ci-dessous, vous acceptez les [conditions d’utilisation]. La [déclaration de confidentialité] explique comment nous traitons les données.',
+    accept: 'J’accepte et je continue',
   },
   onboarding: {
     step: 'Étape {current} sur {total}',
@@ -485,9 +486,9 @@ export const fr: Dictionary = {
   },
   legalUpdate: {
     title: 'Conditions et confidentialité mises à jour',
-    body: 'Les conditions d’utilisation et la déclaration de confidentialité ont été mises à jour (version {version}). Prenez le temps de les lire. En continuant à utiliser SameDay, vous acceptez les nouvelles conditions.',
+    body: 'Les conditions d’utilisation et la déclaration de confidentialité ont été mises à jour (version {version}). Prenez le temps de les lire, puis confirmez que vous acceptez les conditions d’utilisation.',
     read: 'Lire',
-    ok: 'Compris',
+    ok: 'J’accepte',
   },
   ageCheck: {
     title: 'Les âges sont-ils toujours justes ?',

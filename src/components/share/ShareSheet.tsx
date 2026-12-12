@@ -2,6 +2,7 @@ import * as Sharing from 'expo-sharing';
 import { type ComponentRef, useRef, useState } from 'react';
 import { Modal, PixelRatio, Platform, Pressable, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { File } from 'expo-file-system';
 import { captureRef } from 'react-native-view-shot';
 import { displayLink, LINKS } from '@/config/links';
 import { QUESTIONS_BY_ID } from '@/content/questions';
@@ -68,6 +69,12 @@ export function ShareSheet({ questionId, onClose }: { questionId: string | null;
       } else {
         if (!(await Sharing.isAvailableAsync())) throw new Error('sharing unavailable');
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t('share.title') });
+      }
+      // The image only shows the question, but it need not stay in the cache.
+      try {
+        new File(uri).delete();
+      } catch {
+        // Already gone, or the OS clears the cache in time.
       }
     });
 
