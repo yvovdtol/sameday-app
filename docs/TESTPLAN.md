@@ -39,7 +39,7 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
 
 ## Privacycontrole op een echt Android-toestel (vóór de eerste externe testgezinnen)
 
-Gebruik **de bèta-APK van build `19d0a212`** (12-12-2026: back-up en herstel, leeftijdscategorieën, teksten versie 1.2). Oudere APK's hebben geen back-upfunctie. Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
+Gebruik **de bèta-APK van build `6e9612f0`** (12-12-2026: back-up en herstel met mailknop voor de herstelcode, leeftijdscategorieën, teksten versie 1.2). Oudere APK's hebben geen back-upfunctie. Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
 
 Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit, `allowBackup=false`, back-upregels zonder database en sleutel, geen `AD_ID`, geen Firebase-configuratie, geen Supabase-adres in de bundel. Dat bewijst nog niet wat er op een toestel gebeurt; daarvoor zijn de stappen hieronder.
 

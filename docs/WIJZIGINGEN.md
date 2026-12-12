@@ -15,7 +15,7 @@
 - **Gevolg voor social media:** richt content op ouders en gezinnen; geen content die kinderen zelf aanspoort de app te downloaden.
 
 ## 2026-12-12 – Herstelcode mailen naar jezelf
-- **Wat:** op het scherm *Back-up maken* staat onder de herstelcode de knop "Mail de code naar mezelf". Die opent de eigen mailapp met de code al ingevuld; het gezin vult zelf het adres in. Zonder mailapp verschijnt het deelmenu. SameDay verstuurt en ontvangt niets. Een korte tip: bewaar de back-up liefst niet in hetzelfde account als je mail. Het vinkje heet nu "Ik heb de herstelcode opgeschreven of bewaard". De privacyverklaring (1.2) noemt dit in "Back-up en herstel".
+- **Wat:** (in bèta-build `6e9612f0`, statisch gecontroleerd: geen nieuwe Android-rechten) op het scherm *Back-up maken* staat onder de herstelcode de knop "Mail de code naar mezelf". Die opent de eigen mailapp met de code al ingevuld; het gezin vult zelf het adres in. Zonder mailapp verschijnt het deelmenu. SameDay verstuurt en ontvangt niets. Een korte tip: bewaar de back-up liefst niet in hetzelfde account als je mail. Het vinkje heet nu "Ik heb de herstelcode opgeschreven of bewaard". De privacyverklaring (1.2) noemt dit in "Back-up en herstel".
 - **Gevolg voor social media:** geen. Noem het mailen van de code niet als veiligheidsvoordeel.
 
 ## 2026-12-12 – Back-up en herstel, leeftijdscategorieën, juridische versie 1.2 en verdienmodel (besluit)
