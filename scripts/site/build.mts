@@ -24,15 +24,15 @@ const ORDER: Locale[] = ['nl', 'en', 'de', 'fr', 'es', 'it', 'pt', 'tr'];
 const NATIVE: Record<Locale, string> = {
   nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', pt: 'Português', tr: 'Türkçe',
 };
-const LABELS: Record<Locale, { updated: string; controller: string; contact: string; missing: string }> = {
-  nl: { updated: 'Laatst bijgewerkt', controller: 'Verantwoordelijke', contact: 'Contact', missing: 'wordt aangevuld' },
-  en: { updated: 'Last updated', controller: 'Controller', contact: 'Contact', missing: 'to be added' },
-  de: { updated: 'Zuletzt aktualisiert', controller: 'Verantwortlich', contact: 'Kontakt', missing: 'folgt' },
-  fr: { updated: 'Dernière mise à jour', controller: 'Responsable', contact: 'Contact', missing: 'à compléter' },
-  es: { updated: 'Última actualización', controller: 'Responsable', contact: 'Contacto', missing: 'pendiente' },
-  it: { updated: 'Ultimo aggiornamento', controller: 'Titolare', contact: 'Contatto', missing: 'da completare' },
-  pt: { updated: 'Última atualização', controller: 'Responsável', contact: 'Contacto', missing: 'a completar' },
-  tr: { updated: 'Son güncelleme', controller: 'Sorumlu', contact: 'İletişim', missing: 'eklenecek' },
+const LABELS: Record<Locale, { updated: string; controller: string; contact: string; missing: string; project: string }> = {
+  nl: { updated: 'Laatst bijgewerkt', controller: 'Verantwoordelijke', contact: 'Contact', missing: 'wordt aangevuld', project: 'SameDay, een project van {name}' },
+  en: { updated: 'Last updated', controller: 'Controller', contact: 'Contact', missing: 'to be added', project: 'SameDay, a project by {name}' },
+  de: { updated: 'Zuletzt aktualisiert', controller: 'Verantwortlich', contact: 'Kontakt', missing: 'folgt', project: 'SameDay, ein Projekt von {name}' },
+  fr: { updated: 'Dernière mise à jour', controller: 'Responsable', contact: 'Contact', missing: 'à compléter', project: 'SameDay, un projet de {name}' },
+  es: { updated: 'Última actualización', controller: 'Responsable', contact: 'Contacto', missing: 'pendiente', project: 'SameDay, un proyecto de {name}' },
+  it: { updated: 'Ultimo aggiornamento', controller: 'Titolare', contact: 'Contatto', missing: 'da completare', project: 'SameDay, un progetto di {name}' },
+  pt: { updated: 'Última atualização', controller: 'Responsável', contact: 'Contacto', missing: 'a completar', project: 'SameDay, um projeto de {name}' },
+  tr: { updated: 'Son güncelleme', controller: 'Sorumlu', contact: 'İletişim', missing: 'eklenecek', project: 'SameDay, {name} tarafından yürütülen bir proje' },
 };
 const DOCS = {
   privacy: { title: 'privacyStatement', intro: 'privacyIntro', sections: ['p1', 'p2', 'p3', 'p6', 'p4', 'p5'] },
@@ -44,7 +44,7 @@ const FONTS = {
   'inter-600.ttf': 'node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf',
 };
 
-interface Config { controller: string; updated: string }
+interface Config { controllerName: string; updated: string }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -64,7 +64,7 @@ function page(doc: keyof typeof DOCS, cfg: Config): string {
     <div class="concept"><strong>${esc(dict.settings.concept)}</strong><br>${esc(dict.legal[d.intro])}</div>
 ${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n    <p>${esc(dict.legal[`${s}Body`].replace('{email}', LINKS.contactEmail))}</p>`).join('\n')}
     <dl>
-      <dt>${lab.controller}</dt><dd>${value(cfg.controller)}</dd>
+      <dt>${lab.controller}</dt><dd>${value(cfg.controllerName ? lab.project.replace('{name}', cfg.controllerName) : '')}</dd>
       <dt>${lab.contact}</dt><dd>${value(LINKS.contactEmail, true)}</dd>
       <dt>${lab.updated}</dt><dd>${esc(cfg.updated)}</dd>
     </dl>
@@ -144,6 +144,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site/site.config.json'), 'utf8')) as Config;
     console.log("Openbare pagina's gemaakt in site/.");
-    if (!cfg.controller) console.log('Let op: de verantwoordelijke ontbreekt nog (site/site.config.json).');
+    if (!cfg.controllerName) console.log('Let op: de verantwoordelijke ontbreekt nog (site/site.config.json).');
   }
 }
