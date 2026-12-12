@@ -250,6 +250,26 @@ Is één antwoord anders dan in de kolom **Moet zijn**, dan gaat de automatiseri
   - `social-token` slaat zulke tokens over, omdat ze niet verlopen.
 - **Let op:** zodra het automatisch plaatsen aan staat, plaatst de eigenaar carrousels niet meer met de hand, anders verschijnen ze dubbel.
 
+### Uitkomst toets proef zonder publiceren (12 december 2026)
+
+- **Wat:** `publish.mjs --verify <ID>`, handmatig te starten via social-publish → Run workflow → veld *verify*.
+  - Zet de dia's van één goedgekeurde carrousel klaar als container en wacht tot Instagram ze heeft verwerkt.
+  - Roept `media_publish` niet aan, dus er verschijnt niets op het account.
+  - De wachtrij verandert niet.
+- **Aanleiding:** de eigenaar wil vóór de eerste automatische post (P06, 15 december) weten of de koppeling werkt.
+- **Toets §11:**
+  1. Ja: dezelfde gedocumenteerde endpoints als bij publiceren (`POST /{ig-user-id}/media` en de containerstatus), met de app van de eigenaar.
+  2. Ja: `instagram_content_publish` dekt het aanmaken van containers.
+  3. Ja: één proef van een paar containers. Hij telt niet mee voor de publicatielimiet, want er wordt niets gepubliceerd.
+  4. Nee: geen browser, scraping of derden. Alleen GitHub Actions en de officiële API.
+  5. Nee: geen interactie met andere accounts.
+  6. Nee: alleen het OAuth-token uit de omgeving `instagram`.
+  7. Nee: geen advertenties.
+  8. Ja: alleen goedgekeurde items. De eigenaar start de proef zelf. De noodstop en `PUBLISHING_ENABLED` worden gerespecteerd.
+  9. Ja: de Meta-stop is opgeheven op 11 december.
+  10. Ja: de bronnen hieronder zijn op 11 december gelezen. Ongebruikte containers vervallen volgens de Content Publishing-documentatie na 24 uur.
+- **Besluit:** de eigenaar vroeg om deze proef in het gesprek van 12 december.
+
 ## Bronnen
 
 - [Instagram Platform – overzicht](https://developers.facebook.com/documentation/instagram-platform/overview)

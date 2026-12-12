@@ -16,6 +16,10 @@ on:
         description: 'Echt publiceren (alleen als PUBLISHING_ENABLED ook true is)'
         type: boolean
         default: false
+      verify:
+        description: 'Proef zonder publiceren: ID van een goedgekeurde carrousel (bijv. P06). Zet de dia''s klaar bij Instagram, plaatst niets.'
+        type: string
+        default: ''
 permissions: {} # standaard geen rechten; per job het minimum
 concurrency:
   group: social-queue
@@ -47,7 +51,10 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           MEDIA_REPO_TOKEN: ${{ secrets.MEDIA_REPO_TOKEN }}
           LIVE: ${{ github.event_name == 'schedule' || inputs.live }}
+          VERIFY: ${{ inputs.verify }}
         run: |
+          # Proef zonder publiceren: alleen klaarzetten bij Instagram, nooit media_publish.
+          if [ -n "$VERIFY" ]; then node social-media/generator/publish.mjs --verify "$VERIFY"; exit $?; fi
           if [ "$LIVE" = "true" ]; then node social-media/generator/publish.mjs --live; else node social-media/generator/publish.mjs; fi
           # Droge run: test ook de schrijfrechten op de mediahost (klein tekstbestand, meteen weer verwijderd). Geen Meta-aanroep.
           if [ "$LIVE" != "true" ]; then node social-media/generator/publish.mjs --check-host; fi

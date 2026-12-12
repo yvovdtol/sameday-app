@@ -161,3 +161,21 @@ test('mediahost-controle: schrijft een tekstbestand en ruimt het op; meldt een g
   const bad = makeHost({ repo: 'o/m', token: 't', base: 'https://x', fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({ message: 'Resource not accessible by personal access token' }) }) });
   await assert.rejects(bad.check(), /HTTP 403: Resource not accessible/);
 });
+
+test('proef zonder publiceren: zet dia\'s klaar, roept media_publish nooit aan en laat de wachtrij ongemoeid', async () => {
+  const { saveQueue } = await import('../generator/queue.mjs');
+  const { verifyItem } = await import('../generator/publish.mjs');
+  const q = loadQueue();
+  const id = Object.values(q.items).find((i) => i.kind === 'carousel' && i.status === 'approved' && i.date > '2026-12-12')?.id;
+  assert.ok(id, 'er is een goedgekeurde carrousel om mee te testen');
+  const before = JSON.stringify(loadQueue().items[id]);
+  const { client, host } = fakes();
+  const lines = [];
+  const r = await verifyItem(id, { env: { PUBLISHING_ENABLED: 'true' }, client, host, log: (l) => lines.push(l) });
+  assert.ok(r.ok && r.children > 1);
+  assert.ok(!client.calls.some(([, path]) => path.includes('media_publish')), 'nooit publiceren');
+  assert.equal(JSON.stringify(loadQueue().items[id]), before);
+  assert.ok(lines.some((l) => /NIET gepubliceerd/.test(l)));
+  await assert.rejects(verifyItem(id, { env: { PUBLISHING_ENABLED: 'false' }, client, host }), /PUBLISHING_ENABLED/);
+  saveQueue(q);
+});

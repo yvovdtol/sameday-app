@@ -13,6 +13,7 @@
 // Zie strategie/AUTOMATISERING.md voor wat geverifieerd is en wat nog getest moet worden (⚠).
 // Gebruik: node social-media/generator/publish.mjs [--live] [--now 2026-12-10T15:10:00Z] [--only P01]
 //         node social-media/generator/publish.mjs --check-host  (alleen de schrijfrechten op de mediahost testen)
+//         node social-media/generator/publish.mjs --verify P06  (proef: dia's klaarzetten bij Instagram, NIET publiceren)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
@@ -193,6 +194,48 @@ async function publishItem(item, { client, host, log }) {
   }
 }
 
+/**
+ * Proefrun zonder publiceren (besluit eigenaar 12 december 2026): zet de dia's van een goedgekeurde carrousel
+ * via de officiële Content Publishing API klaar als container en wacht tot Instagram ze heeft verwerkt.
+ * Roept media_publish NIET aan: er verschijnt niets op het account. Instagram laat ongebruikte containers
+ * na 24 uur vervallen. De wachtrij verandert niet (geen containerId opgeslagen, status blijft gelijk).
+ */
+export async function verifyItem(id, { env = process.env, client, host, log = console.log } = {}) {
+  const queue = loadQueue();
+  const item = queue.items[id];
+  if (!item) throw new Error(`${id} staat niet in de wachtrij`);
+  if (item.status !== 'approved') throw new Error(`${id}: status ${item.status}; alleen een goedgekeurd, nog niet geplaatst item kan getest worden`);
+  if (item.kind !== 'carousel') throw new Error(`${id}: alleen carrousels worden automatisch geplaatst, dus alleen die testen we`);
+  if (env.PUBLISHING_ENABLED !== 'true') throw new Error('PUBLISHING_ENABLED staat niet op true');
+  if (loadControl().stopped) throw new Error('de noodstop staat aan');
+  client ??= makeClient({ token: env.IG_ACCESS_TOKEN });
+  host ??= makeHost();
+  const m = mediaFor(item);
+  const caption = readFileSync(m.caption, 'utf8').trim();
+  const lim = await client.call('GET', '/me/content_publishing_limit', { fields: 'quota_usage,config' }).catch(() => null);
+  if (lim?.data?.[0]) log(`Publicatielimiet: ${lim.data[0].quota_usage} van ${lim.data[0].config?.quota_total ?? '?'} gebruikt in 24 uur`);
+  const uploaded = [];
+  try {
+    const children = [];
+    for (const s of m.slides.slice(0, 10)) {
+      const file = toJpeg(s);
+      assertUploadable(item, file);
+      const name = `${item.id}-proef-${file.split('/').pop()}`;
+      uploaded.push(name);
+      children.push((await client.call('POST', '/me/media', { image_url: await host.put(file, name), is_carousel_item: 'true' })).id);
+      log(`${id}: dia ${children.length} klaargezet`);
+    }
+    for (const c of children) await client.waitReady(c);
+    const creation = await client.call('POST', '/me/media', { media_type: 'CAROUSEL', children: children.join(','), caption });
+    await client.waitReady(creation.id);
+    log(`${id}: proef geslaagd: ${children.length} dia's en caption door Instagram verwerkt (container ${creation.id}, NIET gepubliceerd; vervalt na 24 uur)`);
+    return { ok: true, children: children.length, container: creation.id };
+  } finally {
+    for (const n of uploaded) await host.remove(n).catch(() => {});
+    rmSync(TMP, { recursive: true, force: true });
+  }
+}
+
 let saveQueueNow = () => {};
 let autoStory = false;
 
@@ -274,6 +317,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check-host')) {
     try { console.log(`Mediahost-controle: ${await makeHost().check()}`); }
     catch (e) { console.log(`Mediahost-controle MISLUKT: ${e.message}`); process.exit(1); }
+    process.exit(0);
+  }
+  if (process.argv.includes('--verify')) {
+    const id = process.argv[process.argv.indexOf('--verify') + 1] ?? '';
+    if (!/^[A-Za-z0-9]+$/.test(id)) { console.log('Gebruik: --verify <ID>'); process.exit(1); }
+    try { await verifyItem(id); }
+    catch (e) { console.log(`Proef MISLUKT: ${e.message}`); process.exit(1); }
     process.exit(0);
   }
   const arg = (k) => (process.argv.indexOf(k) > -1 ? process.argv[process.argv.indexOf(k) + 1] : undefined);
