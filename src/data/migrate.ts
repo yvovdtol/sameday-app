@@ -52,6 +52,10 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     privacyVersion: PRIVACY_VERSION,
     catalogVersion: CATALOG_VERSION,
   };
+  // Backup bookkeeping: only well-formed text values are kept.
+  for (const k of ['lastBackupAt', 'backupReminderSince', 'backupNudgeAfter'] as const) {
+    if (settings[k] !== undefined && (typeof settings[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(settings[k]))) delete settings[k];
+  }
 
   const members = (raw.family?.members ?? []).map(
     (m): FamilyMember => ({

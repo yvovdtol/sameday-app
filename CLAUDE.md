@@ -14,6 +14,13 @@ Aan deze repository werken **twee Claude Code-sessies** naast elkaar, elk op een
 - Geen enkele sessie pusht naar `main` of naar de branch van de andere sessie.
 - Weet je niet welke rol je hebt? Kijk op welke branch je staat en vraag het bij twijfel aan de gebruiker.
 
+## Projectbesluiten
+
+De definitieve keuzes over architectuur (local-first, geen account, geen centrale database met gezinsgegevens), back-up en herstel, het verdienmodel en de proefperiode staan in `docs/PROJECTBESLUITEN.md`.
+- Elke wijziging moet daarmee in overeenstemming zijn.
+- Wijkt een opdracht ervan af? Meld dat eerst aan de gebruiker.
+- De Social Media Manager beschrijft het verdienmodel pas als het in `docs/APP-FUNCTIONALITEITEN.md` als beschikbaar staat.
+
 ## Bron van waarheid
 
 | Wat | Bron (alleen de app-sessie wijzigt dit) | Afgeleid, voor iedereen leesbaar |
