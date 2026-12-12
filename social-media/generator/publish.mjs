@@ -98,11 +98,11 @@ export function makeHost({ fetchImpl = fetch, base = process.env.MEDIA_BASE_URL,
   const gh = (method, path, body) =>
     fetchImpl(`https://api.github.com/repos/${repo}/contents/${path}`, {
       method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' }, body: body && JSON.stringify(body),
-    }).then(async (r) => ({ ok: r.ok, json: await r.json().catch(() => ({})) }));
+    }).then(async (r) => ({ ok: r.ok, status: r.status, json: await r.json().catch(() => ({})) }));
   return {
     async put(file, name) {
       const r = await gh('PUT', `media/${name}`, { message: `tijdelijk: ${name}`, content: readFileSync(file).toString('base64') });
-      if (!r.ok) throw new Error(`upload ${name} mislukt`);
+      if (!r.ok) throw new Error(`upload ${name} mislukt (HTTP ${r.status ?? '?'}${r.json?.message ? `: ${r.json.message}` : ''})`);
       const url = `${base.replace(/\/$/, '')}/media/${name}`;
       // Wachten tot de URL openbaar bereikbaar is (GitHub Pages bouwt even).
       for (let k = 0; k < 30; k++) {
