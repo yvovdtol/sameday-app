@@ -1,7 +1,8 @@
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
 import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/questions';
-import { addDays, addYears, ageOn, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
+import { addDays, addYears, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
+import { questionAge } from './age';
 import { activeMembers } from './family';
 import { categoryWeight, familyPreferences, weightedPick } from './preferences';
 import type {
@@ -29,7 +30,7 @@ export function ageBand(age: number): AgeBand {
 export function youngestAge(family: Family | null, on?: string): number {
   const members = activeMembers(family);
   if (members.length === 0) return 18;
-  return Math.min(...members.map((m) => ageOn(m.birthDate, on)));
+  return Math.min(...members.map((m) => questionAge(m, on)));
 }
 
 /**

@@ -17,7 +17,7 @@ import { useToday } from '@/state/useToday';
 import { activeMembers } from '@/domain/family';
 import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
-import { ageOn } from '@/utils/date';
+import { ageLabel, answerStamp, childAge, memberGroup, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
 
@@ -116,7 +116,7 @@ export default function AnswerScreen() {
     const text = (drafts[member.id] ?? '').trim();
     const a: Answer = {
       memberId: member.id,
-      ageAtAnswer: ageOn(member.birthDate, today.today),
+      ...answerStamp(member, today.today),
       answer: skip ? undefined : text || undefined,
     };
     const next: Entry = { ...entry, answers: [...entry.answers.filter((x) => x.memberId !== member.id), a] };
@@ -220,7 +220,7 @@ export default function AnswerScreen() {
                         {m.firstName}
                       </AppText>
                       <AppText variant="caption" color={colors.inkMuted}>
-                        {away ? t('answer.absent') : t('common.yearsShort', { age: ageOn(m.birthDate) })}
+                        {away ? t('answer.absent') : ageLabel(t, childAge(m), memberGroup(m) === 'teen' ? 'teen' : undefined)}
                       </AppText>
                     </Pressable>
                   );
@@ -248,6 +248,7 @@ export default function AnswerScreen() {
                   so typing is never disturbed; only the speaker row above fades. */}
               <View>
                 <TextInput
+                  importantForAutofill="no"
                   value={drafts[activeMember!.id] ?? ''}
                   onChangeText={(v) => setDraft(activeMember!.id, v)}
                   placeholder={t('answer.answerPlaceholder', { name: activeMember!.firstName })}
@@ -361,7 +362,7 @@ interface TurnExtrasProps {
  */
 function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
   const { t, locale, data } = useApp();
-  const age = ageOn(member.birthDate);
+  const age = questionAge(member);
   const ageAdaptive = data.settings.ageAdaptive;
   const plain = questionText(questionId, locale);
   const forMember = questionText(questionId, locale, age, ageAdaptive);
@@ -426,7 +427,7 @@ const styles = StyleSheet.create({
   progress: { paddingHorizontal: spacing.xl },
   scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xl, gap: spacing.lg },
   question: { gap: spacing.xs },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  rowBetween: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   orderRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   orderNumber: {
     width: 28,

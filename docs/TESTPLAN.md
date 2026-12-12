@@ -17,7 +17,7 @@
 
 ## Handmatig in de browser getest (ontwikkelserver)
 
-Bijzondere dagen, archiveren en terugzetten, leeftijdscheck, inklapbare instellingen, export (JSON en tekst), alle gegevens verwijderen, privacy- en voorwaardenschermen, herinneringen (zoeken, filters, hartjes, aanpassen, vergeten avond), jaaroverzicht en "Een beetje ouder." Steekproef van de nieuwe schermen in Duits, Frans en Turks.
+Bijzondere dagen, archiveren en terugzetten, leeftijdscheck, inklapbare instellingen, export (JSON en tekst), alle gegevens verwijderen, privacy- en voorwaardenschermen, herinneringen (zoeken, filters, hartjes, aanpassen, vergeten avond), jaaroverzicht en "Een beetje ouder." Back-up maken en terugzetten (ook automatisch in `tests/e2e/backup-flow.cjs`), leeftijdscategorieën in de gezinslid-editor. Steekproef van de nieuwe schermen in Duits, Frans en Turks.
 
 ## Nog te doen op echte toestellen
 
@@ -36,6 +36,48 @@ Nog niets hiervan is op een echte telefoon getest. Gebruik de preview in Expo Go
 - [ ] **Alle 8 talen:**
   - door een moedertaalspreker nalezen (toon: warm, eenvoudig, geen druk);
   - lange woorden in knoppen en tabbalk, bijvoorbeeld "Einstellungen" in de tabbalk wordt afgekapt.
+
+## Privacycontrole op een echt Android-toestel (vóór de eerste externe testgezinnen)
+
+Gebruik **de bèta-APK van build `19d0a212`** (12-12-2026: back-up en herstel, leeftijdscategorieën, teksten versie 1.2). Oudere APK's hebben geen back-upfunctie. Dat is dezelfde releasebuild die testers krijgen: geen ontwikkelversie. Gebruik alleen **fictieve gegevens**. Noteer per stap: geslaagd of niet, met de datum, het toestel en de Android-versie.
+
+Wat statisch al is gecontroleerd in de APK (12-12-2026): updates uit, cloud uit, `allowBackup=false`, back-upregels zonder database en sleutel, geen `AD_ID`, geen Firebase-configuratie, geen Supabase-adres in de bundel. Dat bewijst nog niet wat er op een toestel gebeurt; daarvoor zijn de stappen hieronder.
+
+- [ ] **Bijwerken zonder verlies.**
+  - Zet in de bestaande installatie een fictief gezin met een paar antwoorden.
+  - Installeer daarna de nieuwe APK eroverheen.
+  - Verwacht: Android biedt "Bijwerken" aan, de antwoorden zijn er nog, en op Vandaag verschijnt de kaart "Bijgewerkte voorwaarden" met "Ik ga akkoord". Na de knop verdwijnt de kaart.
+  - Let op: een preview-build heeft een testprofiel; kies na de update het eigen profiel.
+- [ ] **Oude versies.** Houd per testtoestel bij of de oude versie (van vóór 12-12-2026) is bijgewerkt of verwijderd. Pas dan stopt de update-controle bij Expo.
+- [ ] **Akkoord.** Na "Alle gegevens verwijderen" toont het welkomstscherm de tekst met links en de knop "Ik ga akkoord en ga verder". Pas daarna verschijnen "Stel je gezin samen" en het voorbeeldgezin. Beide links openen de juiste tekst in de taal van het toestel.
+- [ ] **Netwerkverkeer.**
+  - Installeer PCAPdroid (gratis, zonder root) uit Google Play.
+  - Kies "alleen app: SameDay" en start de opname.
+  - Open de app, beantwoord een vraag, zet een herinnering aan, exporteer en deel een vraag. Sluit de app en open hem opnieuw. Herstart ook het toestel eenmaal.
+  - Verwacht: **geen** verbindingen. Ook niet naar `u.expo.dev`, `exp.host`, `*.supabase.co`, `firebaseinstallations.googleapis.com` of `firebaselogging-pa.googleapis.com`. Verbindingen van het deelmenu horen bij de gekozen app.
+  - Bewaar een schermafbeelding van de verbindingenlijst (zonder gezinsgegevens).
+- [ ] **Versleuteling en sleutel.**
+  - Zonder root kan de opslag niet worden ingezien. Controleer het gedrag: na "Alle gegevens verwijderen" begint de app opnieuw; na verwijderen en opnieuw installeren is er geen oud gezin.
+  - Optioneel met een computer en `adb`: de releasebuild staat inzien van de opslag niet toe (`run-as` werkt alleen bij debugbuilds). Dat is op zich een goed teken; noteer het.
+- [ ] **Logboek (optioneel, met computer).** `adb logcat --pid=$(adb shell pidof app.sameday.mobile)` tijdens gebruik. Verwacht: geen namen, antwoorden of hoogtepunten in de log.
+- [ ] **Back-up.** *Instellingen → Google → Back-up → Nu back-up maken*. Verwijder de app, installeer opnieuw: er komt geen gezin terug.
+- [ ] **Overzetten naar een ander toestel (als er een tweede Android-toestel is).** Na overzetten met de Android-overzetfunctie: geen gezin in SameDay. Een ingeplande herinnering mag meekomen.
+- [ ] **Tijdelijke bestanden.** Deel een vraag als afbeelding en maak een export. Controleer na "Alle gegevens verwijderen" in *Bestanden* dat er in de map van de app geen `sameday-*.json`, `sameday-*.txt` of `ReactNative-snapshot-image*` meer staat. Wat via het deelmenu naar een andere app ging, blijft daar.
+- [ ] **Back-up en herstel van SameDay (nieuw, build van 12-12-2026 of later).**
+  - Maak een back-up, bewaar die in Drive of *Bestanden*. Noteer hoe lang het maken duurt (de sleutelafleiding is bewust traag; verwacht enkele seconden).
+  - Wis alle gegevens en zet de back-up terug via het welkomstscherm. Controleer gezinsleden, antwoorden, hoogtepunten, bijzondere dagen en instellingen.
+  - Probeer een verkeerde code en een beschadigd bestand: de app meldt dat en wijzigt niets.
+  - Sluit de app geforceerd tijdens het terugzetten (lastig te timen; optioneel): bij de volgende start zijn de oude of de nieuwe gegevens er helemaal, niet half.
+  - **Android ↔ iOS:** zodra er een iOS-build is, een back-up van Android op iOS terugzetten en omgekeerd.
+  - Zet de maandelijkse herinnering aan en controleer in de systeeminstellingen dat er een melding gepland staat (zonder namen).
+- [ ] **Automatisch invullen.** Tik in een antwoordveld: Android biedt geen opgeslagen gegevens aan en vraagt na het opslaan niet om de tekst te bewaren.
+- [ ] **Toetsenbord.** Noteer welk toetsenbord het toestel gebruikt (bijv. Gboard, Samsung) en of "Persoonlijke resultaten" of cloud-spraak aan staat. Dat valt buiten SameDay, maar hoort in de testnotities.
+- [ ] **Verwijderen.**
+  - Verwijder één antwoord (leegmaken) en één gezinslid (eerst archiveren, dan definitief verwijderen). Controleer dat ze ook in een nieuwe export ontbreken.
+  - Doe daarna "Alle gegevens verwijderen" en controleer dat de app opnieuw begint, met de akkoordknop.
+- [ ] **Licenties.** *Instellingen → Licenties* opent en toont de lijst en de teksten.
+
+Uitkomsten noteren in `docs/WIJZIGINGEN.md`. Pas in de privacyverklaring alleen aan wat dan echt bewezen is, en haal "nog te bevestigen" alleen weg bij wat getest is.
 
 ## Nog te bouwen of te controleren vóór publicatie
 
@@ -103,6 +145,7 @@ Alleen met het fictieve voorbeeldgezin in het testprofiel.
    - iOS via TestFlight vraagt een Apple Developer-account (€ 99/jaar), Android via interne tests in Google Play (eenmalig $ 25).
    - Android kan eerst zonder Google Play-account: de `preview`-build is een APK die testers via een link van EAS installeren (het gratis EAS-plan heeft een beperkt aantal builds per maand).
    - **Testers buiten het team krijgen de `beta`-build:** `eas build --profile beta --platform android`. Die gebruikt de lege EAS-omgeving `production` en zet `EXPO_PUBLIC_CLOUD_OFF=1`: geen testprofiel, geen account, geen cloud. Alles blijft op de telefoon van het gezin. Updates voor deze build altijd met `--channel beta --environment production` en `EXPO_PUBLIC_CLOUD_OFF=1`.
+   - **Google Play (gesloten test):** `eas build --profile production --platform android` (AAB, zonder cloud). Draaiboek, store-teksten en vragenlijsten: `docs/GOOGLE-PLAY.md`.
    - De `preview`-build (met testprofiel en staging-cloud) is alleen voor de eigenaar en het team, met fictieve gegevens.
    - Android waarschuwt bij elke APK buiten de Play Store; via interne tests in Google Play verdwijnen die meldingen.
    - Voor iOS is ook een interne build alleen mogelijk met een betaald Apple Developer-account; er wordt niets aangeschaft zonder toestemming van de eigenaar.

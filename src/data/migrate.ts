@@ -1,6 +1,7 @@
 import { isKnownCountry } from '@/content/countries';
+import { groupForAge, normalizeMember, stampFromAge } from '@/domain/age';
 import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, TRADITIONS } from '@/domain/options';
-import type { AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
+import type { Answer, AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
 import { DEFAULT_SETTINGS } from './demoFamily';
 
@@ -19,6 +20,10 @@ type LegacySettings = Partial<Settings> & { region?: string };
  *   per day; an existing separate highlight is never overwritten)
  * - v1.2 question days (`days`) follow the old frequency; the new categories
  *   (humour, dilemmas, …) are switched on once; nothing else changes
+ * - v1.3 age categories: teenagers and adults keep only their category (the
+ *   estimated reference date is removed), children keep their age in years;
+ *   ages of 13 and up on earlier answers and highlights become the category.
+ *   Every answer and highlight itself stays exactly as written.
  */
 export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const before = JSON.stringify(raw);
@@ -52,6 +57,10 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     privacyVersion: PRIVACY_VERSION,
     catalogVersion: CATALOG_VERSION,
   };
+  // Backup bookkeeping: only well-formed text values are kept.
+  for (const k of ['lastBackupAt', 'backupReminderSince', 'backupNudgeAfter'] as const) {
+    if (settings[k] !== undefined && (typeof settings[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(settings[k]))) delete settings[k];
+  }
 
   const members = (raw.family?.members ?? []).map(
     (m): FamilyMember => ({
@@ -59,18 +68,34 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
       avatar: typeof m.avatar === 'string' && m.avatar ? m.avatar : 'initial',
       ...(m.avatarTone && TONES.includes(m.avatarTone) ? { avatarTone: m.avatarTone } : { avatarTone: undefined }),
     }),
-  );
+  ).map((m) => normalizeMember(m));
   for (const m of members) if (m.avatarTone === undefined) delete m.avatarTone;
 
-  const highlights: Highlight[] = (Array.isArray(raw.highlights) ? raw.highlights : []).filter(
-    (h) => h && typeof h.text === 'string' && h.text.trim() && h.memberId && h.date,
-  );
+  const highlights: Highlight[] = (Array.isArray(raw.highlights) ? raw.highlights : [])
+    .filter((h) => h && typeof h.text === 'string' && h.text.trim() && h.memberId && h.date)
+    .map((h) => {
+      if (h.ageAtHighlight === undefined || groupForAge(h.ageAtHighlight) === 'child') return h;
+      const { ageAtHighlight, ...rest } = h;
+      const stamp = stampFromAge(ageAtHighlight);
+      return {
+        ...rest,
+        ...(stamp.age !== undefined ? { ageAtHighlight: stamp.age } : null),
+        ...(stamp.group ? { groupAtHighlight: stamp.group } : null),
+      };
+    });
   const hasHighlight = (date: string, memberId: string) =>
     highlights.some((h) => h.date === date && h.memberId === memberId);
 
   const entries: Entry[] = (raw.entries ?? []).map((e) => {
     const locale = e.locale && isSupportedLocale(e.locale) ? e.locale : undefined;
-    const answers = (e.answers ?? []).map((a) => {
+    const answers = (e.answers ?? []).map((original) => {
+      // Ages of 13 and up become the category; the answer itself never changes.
+      const stamp = stampFromAge(original.ageAtAnswer);
+      let a: Answer = original;
+      if (stamp.group) {
+        const { ageAtAnswer: _age, ...rest } = original;
+        a = { ...rest, groupAtAnswer: stamp.group };
+      }
       if (a.highlight === undefined) return a;
       const { highlight, ...answer } = a;
       const text = typeof highlight === 'string' ? highlight.trim() : '';
@@ -79,7 +104,8 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
           date: e.date,
           memberId: a.memberId,
           text,
-          ageAtHighlight: a.ageAtAnswer,
+          ...(stamp.age !== undefined ? { ageAtHighlight: stamp.age } : null),
+          ...(stamp.group ? { groupAtHighlight: stamp.group } : null),
           ...(locale ? { locale } : null),
         });
       }

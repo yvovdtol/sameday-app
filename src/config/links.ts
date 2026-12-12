@@ -11,6 +11,8 @@
 const fromEnv = process.env.EXPO_PUBLIC_DOWNLOAD_URL?.trim() ?? '';
 
 export const LINKS = {
+  /** Public contact address, shown in the terms and on the public privacy page. */
+  contactEmail: 'sameday.familyapp@gmail.com',
   /** Landing page or store link that opens SameDay; null while unpublished. */
   download: /^https:\/\/\S+$/.test(fromEnv) ? fromEnv : (null as string | null),
 };

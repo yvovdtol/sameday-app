@@ -6,6 +6,7 @@ import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { ReminderSettings } from '@/components/ReminderSettings';
+import { BackupSettings } from '@/components/BackupSettings';
 import { Avatar } from '@/components/avatars/Avatar';
 import { LanguageCountry } from '@/components/LanguageCountry';
 import { LogoMark } from '@/components/Logo';
@@ -44,14 +45,14 @@ export default function SettingsScreen() {
   const active = activeMembers(family);
   const archived = archivedMembers(family);
 
-  const confirm = (message: string, onOk: () => void) => {
+  const confirm = (message: string, onOk: () => void, title = t('settings.resetAll'), okLabel = t('common.continue')) => {
     if (Platform.OS === 'web') {
-      if (globalThis.confirm?.(message) ?? true) onOk();
+      if (globalThis.confirm?.(`${title}\n\n${message}`) ?? true) onOk();
       return;
     }
-    Alert.alert(t('settings.resetAll'), message, [
+    Alert.alert(title, message, [
       { text: t('common.cancel'), style: 'cancel' },
-      { text: t('common.continue'), style: 'destructive', onPress: onOk },
+      { text: okLabel, style: 'destructive', onPress: onOk },
     ]);
   };
 
@@ -111,7 +112,7 @@ export default function SettingsScreen() {
                     <View style={{ opacity: 0.6 }}>
                       <Avatar member={m} size={36} />
                     </View>
-                    <AppText style={{ flex: 1 }} color={colors.inkSoft}>
+                    <AppText style={{ flex: 1, minWidth: 80 }} color={colors.inkSoft}>
                       {m.firstName}
                     </AppText>
                     <Button
@@ -120,6 +121,20 @@ export default function SettingsScreen() {
                       label={t('settings.restore')}
                       accessibilityHint={t('settings.restoreLabel', { name: m.firstName })}
                       onPress={() => actions.restoreMember(m.id)}
+                    />
+                    <Button
+                      small
+                      variant="secondary"
+                      label={t('settings.deleteMember')}
+                      accessibilityHint={t('settings.deleteMemberTitle', { name: m.firstName })}
+                      onPress={() =>
+                        confirm(
+                          t('settings.deleteMemberBody', { name: m.firstName }),
+                          () => actions.deleteMemberForever(m.id),
+                          t('settings.deleteMemberTitle', { name: m.firstName }),
+                          t('settings.deleteMember'),
+                        )
+                      }
                     />
                   </View>
                 ))}
@@ -227,6 +242,15 @@ export default function SettingsScreen() {
         </Card>
       </FadeIn>
 
+      {/* Backup & restore */}
+      <FadeIn index={6}>
+        <Card style={styles.sectionCard}>
+          <CollapsibleSection icon="cloudCheck" title={t('backup.section')} summary={t('backup.sectionSummary')}>
+            <BackupSettings />
+          </CollapsibleSection>
+        </Card>
+      </FadeIn>
+
       {/* Privacy & data */}
       <FadeIn index={6}>
         <Card style={styles.sectionCard}>
@@ -301,6 +325,7 @@ export default function SettingsScreen() {
             <Divider />
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
+            <ListRow icon="sparkle" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
             <AppText variant="caption" color={colors.inkMuted}>
               {t('settings.concept')}
             </AppText>
@@ -339,7 +364,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   sectionCard: { paddingVertical: spacing.sm },
   feedbackRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  archivedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  archivedRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   signOff: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.xl },
   privacy: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
 });

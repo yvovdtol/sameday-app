@@ -22,7 +22,8 @@
       "channel": "beta",
       "environment": "production",
       "env": {
-        "EXPO_PUBLIC_CLOUD_OFF": "1"
+        "EXPO_PUBLIC_CLOUD_OFF": "1",
+        "SAMEDAY_UPDATES": "off"
       },
       "android": {
         "buildType": "apk"
@@ -30,10 +31,23 @@
     },
     "production": {
       "channel": "production",
-      "autoIncrement": true
+      "environment": "production",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_CLOUD_OFF": "1",
+        "SAMEDAY_UPDATES": "off"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "android": {
+        "track": "alpha",
+        "releaseStatus": "draft"
+      }
+    }
   }
 }

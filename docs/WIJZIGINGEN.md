@@ -6,6 +6,128 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-12 – Besluiten verdienmodel: € 3,99 per maand, eigen proef, geen gezinsdeling
+- **Wat:** besluiten van de eigenaar, vastgelegd in `docs/PROJECTBESLUITEN.md` §5: eigen proef van 14 dagen vanaf het eerste gebruik; daarna één maandabonnement van € 3,99 (geen jaarabonnement); geen Apple Family Sharing; tijdens de bèta niet-handelaar in Google Play. **Nog niets hiervan staat aan in de app.**
+- **Gevolg voor social media:** noem **geen** prijs, proef of abonnement zolang `docs/APP-FUNCTIONALITEITEN.md` het niet als beschikbaar noemt.
+
+## 2026-12-12 – Doelgroep Google Play: gemengd
+- **Wat:** de eigenaar kiest in Google Play een gemengde doelgroep (volwassenen en kinderen); het gezinsbeleid van Google geldt. Zie `docs/GOOGLE-PLAY.md` §4 en §6.
+- **Gevolg voor social media:** richt content op ouders en gezinnen; geen content die kinderen zelf aanspoort de app te downloaden.
+
+## 2026-12-12 – Herstelcode mailen naar jezelf
+- **Wat:** op het scherm *Back-up maken* staat onder de herstelcode de knop "Mail de code naar mezelf". Die opent de eigen mailapp met de code al ingevuld; het gezin vult zelf het adres in. Zonder mailapp verschijnt het deelmenu. SameDay verstuurt en ontvangt niets. Een korte tip: bewaar de back-up liefst niet in hetzelfde account als je mail. Het vinkje heet nu "Ik heb de herstelcode opgeschreven of bewaard". De privacyverklaring (1.2) noemt dit in "Back-up en herstel".
+- **Gevolg voor social media:** geen. Noem het mailen van de code niet als veiligheidsvoordeel.
+
+## 2026-12-12 – Back-up en herstel, leeftijdscategorieën, juridische versie 1.2 en verdienmodel (besluit)
+- **Wat:**
+  - **Back-up en herstel (nieuw):** in *Instellingen → Back-up en herstel* maakt het gezin een versleuteld back-upbestand en bewaart het zelf (Drive, iCloud, OneDrive, computer). Beveiligd met een herstelcode van 25 tekens. Terugzetten kan ook op het welkomstscherm ("Ik heb een back-up"). De app controleert het bestand eerst helemaal en overschrijft pas daarna iets. Een vergeten code is niet te herstellen.
+  - **Herinnering:** optioneel één keer per maand een herinnering om een back-up te maken, en een rustige kaart op *Vandaag* na lange tijd zonder back-up.
+  - **Leeftijden:** volwassenen hoeven geen leeftijd meer in te vullen; tieners (13–17) zijn een categorie; alleen bij kinderen (tot en met 12) vraagt de app de leeftijd in jaren. Bestaande herinneringen blijven bewaard.
+  - **Architectuur (besluit):** alles blijft lokaal en versleuteld op het toestel; geen account, geen centrale database met gezinsgegevens. De cloudkoppeling is bevroren. Zie `docs/PROJECTBESLUITEN.md`.
+  - **Verdienmodel (besluit, nog niet actief):** gratis bèta; na de lancering 14 dagen proef en daarna één abonnement via Apple of Google. Herinneringen blijven altijd zichtbaar; back-up en herstel blijven gratis. **In de app staat dit uit.**
+  - **Nieuwe bèta-APK:** build `19d0a212` met al het bovenstaande. Statisch gecontroleerd: geen nieuwe Android-rechten.
+  - **Privacyverklaring en voorwaarden 1.2:** nieuw hoofdstuk "Back-up en herstel"; leeftijden aangepast.
+- **Gevolg voor social media:**
+  - Back-up en herstel en de leeftijdscategorieën zijn beschikbaar in de app (bèta). Je mag ze rustig noemen ("maak zelf een back-up en bewaar die waar je wilt").
+  - Noem de back-up niet "onkraakbaar", "100% veilig" of "gecontroleerd": de versleuteling is niet extern gecontroleerd en nog niet op echte toestellen getest.
+  - Vermeld altijd dat het gezin de herstelcode zelf bewaart als je over back-ups schrijft.
+  - Noem **geen** proefperiode, abonnement of prijs: dat staat nog niet in `docs/APP-FUNCTIONALITEITEN.md` als beschikbaar.
+  - Gebruik geen oude schermafbeeldingen met leeftijden bij volwassenen.
+
+## 2026-12-12 – Juridische versie 1.1, akkoordknop en licentieoverzicht
+- **Wat:**
+  - **Welkomstscherm:** nieuwe knop "Ik ga akkoord en ga verder" (in 8 talen). Pas daarna verschijnen "Stel je gezin samen" en het voorbeeldgezin. Versie en datum van het akkoord blijven op het toestel.
+  - **Vandaag:** bij een nieuwe versie van de voorwaarden een kaart met "Lezen" en "Ik ga akkoord".
+  - **Instellingen → Licenties:** nieuw scherm met de open-sourceonderdelen en lettertypen.
+  - **Privacyverklaring 1.1:** geen grondslag meer voor gegevens op het toestel (rol nog te beoordelen); oude testversies blijven bij Expo naar updates vragen tot ze zijn bijgewerkt; nieuw: "Verplicht of vrijwillig" en "Deze website"; kinderen mogen zelf contact opnemen; toetsenborden en systeemdiensten vallen buiten SameDay.
+  - **Voorwaarden 1.1:** de akkoordknop; overstap van downloadlink naar Google Play wist de gegevens, zonder herstelbelofte; licenties.
+  - **Techniek:** deelafbeeldingen worden na het delen verwijderd; geen automatisch invullen in tekstvelden; overbodige Android-rechten geblokkeerd; geen app-waarschuwingen in het logboek van de releasebuild.
+  - **Documenten:** `docs/DATALEK-PROTOCOL.md`, `docs/DPIA-TOETS.md`, `docs/TESTAFSPRAAK.md`, `docs/LICENTIES.md`; `docs/PRIVACY-VERWERKINGEN.md` en `docs/GOOGLE-PLAY.md` herzien.
+- **Gevolg voor social media:**
+  - Nieuwe schermen (welkomstscherm met akkoordknop) wijken af van oudere schermafbeeldingen; gebruik geen oude schermafbeeldingen van het welkomstscherm.
+  - Noem SameDay niet "juridisch gecontroleerd" of "AVG-proof": de teksten zijn een concept.
+  - Geen nieuwe claims over privacy of veiligheid: de controles op een echt toestel moeten nog gebeuren.
+
+## 2026-12-12 – Juridische teksten versie 1.0 (ter eindcontrole) en nieuwe bèta-build
+- **Wat:**
+  - **Privacyverklaring:**
+    - vaste bewaartermijnen: 6 maanden voor mail en feedback, testers tot 30 dagen na de test;
+    - grondslagen per verwerking;
+    - Gmail als ontvanger;
+    - de rol van SameDay bij gegevens op het toestel;
+    - de mogelijke verlenging van de reactietermijn;
+    - rechtstreeks klagen bij de toezichthouder;
+    - geen absolute garanties meer.
+  - **Voorwaarden:**
+    - nieuwe aansprakelijkheidstekst;
+    - genuanceerd intellectueel eigendom;
+    - gronden voor wijzigingen;
+    - bèta voor Nederland en de EU.
+  - **Welkomstscherm:** "Door verder te gaan, ga je akkoord met de gebruiksvoorwaarden. Lees ook de privacyverklaring." Bestaande testers zien één keer een melding over de nieuwe versie.
+  - **Nieuwe bèta-APK** zonder update-controle bij Expo (build `e47b44c1`). De oude downloadlinks (builds `dd3ae9c4` en `4213020c`) zijn ingetrokken.
+  - **iOS:** de versleutelingssleutel blijft op het toestel en gaat niet mee in een iCloud-back-up.
+  - **Intern overzicht** van verwerkingen, belangenafwegingen en bewaarbeleid: `docs/PRIVACY-VERWERKINGEN.md`.
+- **Gevolg voor social media:**
+  - De teksten zijn niet formeel juridisch goedgekeurd: noem ze niet zo.
+  - De gesloten bèta is alleen voor Nederland en de EU.
+  - Gebruik geen downloadlinks.
+
+## 2026-12-12 – Privacyverklaring en voorwaarden herschreven (versie 0.2, concept)
+- **Wat:**
+  - De privacyverklaring noemt nu de verantwoordelijke, per verwerking doel, rol en grondslag, de afweging van het gerechtvaardigd belang, bewaartermijnen, rechten, klachtrecht, kinderen en ouders, en een korte uitleg voor kinderen. Wat nog niet vaststaat, staat er als ‘nog te bevestigen’.
+  - De voorwaarden hebben nieuwe delen over aansprakelijkheid, toepasselijk recht, intellectueel eigendom, wijzigingen en beëindiging, en "geen vervanging voor professionele hulp".
+  - Het welkomstscherm zegt nu "Jullie antwoorden blijven op dit toestel." met een link naar de privacyverklaring.
+  - Versie, datum en verantwoordelijke staan in `src/config/legal.ts`; `site/site.config.json` is vervallen.
+- **Gevolg voor social media:**
+  - De zin "Jullie herinneringen blijven privé binnen je gezin." staat niet meer in de app. Gebruik hem niet.
+  - De teksten blijven een concept: citeer ze niet als gecontroleerd en doe geen privacyclaims die er niet letterlijk in staan.
+
+## 2026-12-12 – Privacycontrole: technische aanpassingen
+- **Wat:**
+  - Bèta- en productiebuilds vragen niet meer bij Expo naar updates (`SAMEDAY_UPDATES=off`). Nieuwe versies komen alleen via een nieuwe build of Google Play. De preview-build en de al verspreide bèta-APK vragen nog wel naar updates.
+  - Conceptantwoorden worden nu ook versleuteld opgeslagen.
+  - "Alle gegevens verwijderen" wist nu ook de reservekopie van onleesbare gegevens, conceptantwoorden, niet-verstuurde feedback en exportbestanden.
+  - Een gearchiveerd gezinslid kan nu definitief worden verwijderd, met de eigen antwoorden en hoogtepunten.
+- **Gevolg voor social media:** geen. Versleuteling en verwijdering zijn nog niet op echte toestellen gecontroleerd: prijs ze niet aan.
+
+## 2026-12-12 – Besluit over juridische controle
+- **Wat:**
+  - Voor de bèta zonder cloud komt er geen betaalde juridische controle. De eigenaar keurt de privacyverklaring en de voorwaarden zelf goed.
+  - Vóór cloud voor echte gezinnen en vóór het abonnement volgt één gerichte toets door een privacyjurist.
+- **Gevolg voor social media:** noem de privacyteksten nooit "juridisch gecontroleerd" of "gecontroleerd door een jurist". Dat zijn ze niet.
+
+## 2026-12-12 – Privacyverklaring als webpagina
+- **Wat:**
+  - De privacyverklaring en de voorwaarden staan klaar als openbare webpagina in 8 talen (`site/`). De pagina wordt gemaakt uit dezelfde teksten als de app.
+  - De privacytekst in de app en op de pagina vermeldt nu ook dat de app bij Expo naar updates vraagt, met welke technische gegevens daarbij meegaan. Gezinsgegevens gaan niet mee.
+  - Nog niet online, nog als concept gemarkeerd, en verantwoordelijke en contact ontbreken nog.
+- **Gevolg voor social media:**
+  - Nog geen. Verwijs pas naar de privacypagina als die online staat en juridisch gecontroleerd is (dat komt in dit logboek).
+  - Doe geen uitspraken over privacy op basis van deze conceptteksten.
+
+## 2026-12-12 – Roadmap: abonnement
+- **Wat:**
+  - Op de roadmap staat een abonnement voor de officiële lancering: twee weken gratis proberen, daarna maandelijks.
+  - Herinneringen blijven ook na het stoppen leesbaar en exporteerbaar.
+  - De bèta blijft gratis.
+- **Gevolg voor social media:**
+  - Noem nog geen prijzen, proefperiode of abonnement. Het is niet gebouwd en de details liggen nog niet vast.
+  - Een bèta-oproep mag wel zeggen dat meedoen gratis is.
+
+## 2026-12-11 – Voorbereiding gesloten test in Google Play
+- **Wat:**
+  - De build voor Google Play staat klaar. Het is een app-bundel zonder testprofiel, account of cloud.
+  - Android-rechten die de app niet gebruikt, zijn geblokkeerd: over andere apps tekenen en de oude opslagrechten.
+  - Er zijn conceptteksten en -afbeeldingen voor de Play Store, met het fictieve voorbeeldgezin. Ze staan in `store/google-play/`.
+  - Het draaiboek staat in `docs/GOOGLE-PLAY.md`.
+  - Kleine verbetering: op smalle telefoons staat de knop *Andere volgorde* nu onder de titel in plaats van buiten het kaartje.
+  - Nog niet gestart, omdat de eigenaar eerst het ontwikkelaarsaccount en een online privacyverklaring regelt.
+- **Gevolg voor social media:**
+  - Nog geen.
+  - Er is geen lanceringsdatum en nog geen downloadlink; `src/config/links.ts` blijft leeg.
+  - Hoe testgezinnen zich aanmelden, beslist de eigenaar nog (zie `docs/GOOGLE-PLAY.md` §5).
+  - De afbeeldingen in `store/google-play/` zijn alleen voor de Play Store en geen Brand Kit-bestanden; gebruik ze niet voor social media.
+
 ## 2026-12-10 – Eerste Android-testversies
 - **Wat:**
   - Een installeerbare Android-app (APK) voor de eigenaar, met het testprofiel voor de cloudtest.

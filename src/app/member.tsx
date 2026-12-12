@@ -5,10 +5,11 @@ import { AvatarPicker } from '@/components/AvatarPicker';
 import { AppText, Button, Card, Chip, ChipGroup, IconButton, Screen, Stepper, TextField } from '@/components/ui';
 import { Avatar } from '@/components/avatars/Avatar';
 import { suggestAvatar } from '@/components/avatars/library';
-import type { AvatarId, AvatarTone, MemberRole } from '@/domain/types';
+import { CHILD_MAX_AGE, childAge, memberGroup } from '@/domain/age';
+import type { AgeGroup, AvatarId, AvatarTone, MemberRole } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
-import { ageOn, birthDateFromAge } from '@/utils/date';
+import { birthDateFromAge } from '@/utils/date';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
 
@@ -21,7 +22,8 @@ export default function MemberEditor() {
   const taken = members.filter((m) => m.id !== id).map((m) => m.avatar);
 
   const [firstName, setFirstName] = useState(existing?.firstName ?? '');
-  const [age, setAge] = useState(existing ? ageOn(existing.birthDate) : 8);
+  const [group, setGroup] = useState<AgeGroup>(existing ? memberGroup(existing) : 'child');
+  const [age, setAge] = useState(existing ? (childAge(existing) ?? 8) : 8);
   const [avatar, setAvatar] = useState<AvatarId>(() => existing?.avatar ?? suggestAvatar(taken));
   const [tone, setTone] = useState<AvatarTone | undefined>(existing?.avatarTone);
   const [role, setRole] = useState<MemberRole>(existing?.role ?? 'child');
@@ -33,7 +35,11 @@ export default function MemberEditor() {
     actions.upsertMember({
       id: existing?.id ?? createId(),
       firstName: firstName.trim(),
-      birthDate: existing && ageOn(existing.birthDate) === age ? existing.birthDate : birthDateFromAge(age),
+      ageGroup: group,
+      // Only children have an (estimated) reference date, so their age grows along.
+      ...(group === 'child'
+        ? { birthDate: existing?.birthDate && childAge(existing) === age ? existing.birthDate : birthDateFromAge(age) }
+        : null),
       avatar,
       ...(tone ? { avatarTone: tone } : null),
       role,
@@ -96,14 +102,24 @@ export default function MemberEditor() {
           <AppText variant="overline" color={colors.inkMuted}>
             {t('member.age')}
           </AppText>
-          <Stepper
-            value={age}
-            onChange={setAge}
-            min={1}
-            max={99}
-            label={t('member.age')}
-            format={(v) => t('common.yearsShort', { age: v })}
-          />
+          <ChipGroup>
+            <Chip label={t('member.groupChild')} selected={group === 'child'} onPress={() => setGroup('child')} />
+            <Chip label={t('member.groupTeen')} selected={group === 'teen'} onPress={() => setGroup('teen')} />
+            <Chip label={t('member.groupAdult')} selected={group === 'adult'} onPress={() => setGroup('adult')} />
+          </ChipGroup>
+          {group === 'child' ? (
+            <Stepper
+              value={age}
+              onChange={setAge}
+              min={1}
+              max={CHILD_MAX_AGE}
+              label={t('member.age')}
+              format={(v) => t('common.yearsShort', { age: v })}
+            />
+          ) : null}
+          <AppText variant="caption" color={colors.inkMuted}>
+            {t('member.ageHint')}
+          </AppText>
         </View>
         <View style={{ gap: spacing.xs }}>
           <AppText variant="overline" color={colors.inkMuted}>

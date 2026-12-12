@@ -26,6 +26,7 @@ import { useApp } from '@/state/AppProvider';
 import { fadeIn, fadeOut } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
+import { ageLabel } from '@/domain/age';
 
 /**
  * 6. Memories – read back years of answers and highlights.
@@ -123,6 +124,7 @@ export default function MemoriesScreen() {
             <View style={styles.search}>
               <Icon name="search" size={18} color={colors.inkMuted} />
               <TextInput
+                importantForAutofill="no"
                 value={query}
                 onChangeText={setQuery}
                 placeholder={t('memories.search')}
@@ -463,7 +465,7 @@ function EveningAnswers({
                 <AppText variant="label">
                   {m.firstName}{' '}
                   <AppText variant="caption" color={colors.inkFaint}>
-                    {t('common.yearsShort', { age: a.ageAtAnswer })}
+                    {ageLabel(t, a.ageAtAnswer, a.groupAtAnswer)}
                   </AppText>
                 </AppText>
                 {a.answer ? <AppText variant="quote">“{a.answer}”</AppText> : null}

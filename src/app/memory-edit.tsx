@@ -9,7 +9,8 @@ import { alternativeQuestion, questionForDay, questionText } from '@/domain/ques
 import type { Entry, FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
-import { addDays, ageOn, formatDate, todayISO } from '@/utils/date';
+import { addDays, formatDate, todayISO } from '@/utils/date';
+import { ageLabel, ageStamp, answerStamp } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
 
@@ -97,7 +98,7 @@ export default function MemoryEditScreen() {
           questionId,
           locale,
           speakingOrder: written.map((m) => m.id),
-          answers: written.map((m) => ({ memberId: m.id, ageAtAnswer: ageOn(m.birthDate, date), answer: answerOf(m.id).trim() })),
+          answers: written.map((m) => ({ memberId: m.id, ...answerStamp(m, date), answer: answerOf(m.id).trim() })),
         };
         actions.addEntry(created);
       }
@@ -188,12 +189,15 @@ export default function MemoryEditScreen() {
                     {m.firstName}
                   </AppText>
                   <AppText variant="caption" color={colors.inkFaint}>
-                    {t('common.yearsShort', {
-                      age: entry?.answers.find((a) => a.memberId === m.id)?.ageAtAnswer ?? ageOn(m.birthDate, date),
-                    })}
+                    {(() => {
+                      const a = entry?.answers.find((x) => x.memberId === m.id);
+                      const s = a ? { age: a.ageAtAnswer, group: a.groupAtAnswer } : ageStamp(m, date);
+                      return ageLabel(t, s.age, s.group);
+                    })()}
                   </AppText>
                 </View>
                 <TextInput
+                  importantForAutofill="no"
                   value={answerOf(m.id)}
                   onChangeText={(v) => setAnswers((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('answer.answerPlaceholder', { name: m.firstName })}
@@ -206,6 +210,7 @@ export default function MemoryEditScreen() {
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
                 <TextInput
+                  importantForAutofill="no"
                   value={highlightOf(m.id)}
                   onChangeText={(v) => setHighlights((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('memoryEdit.highlightOf', { name: m.firstName })}

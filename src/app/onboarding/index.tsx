@@ -5,11 +5,10 @@ import { Avatar } from '@/components/avatars/Avatar';
 import { AvatarPicker } from '@/components/AvatarPicker';
 import { FadeIn } from '@/components/FadeIn';
 import { StepHeader } from '@/components/StepHeader';
-import { AppText, Button, Card, Screen, Stepper, TextField } from '@/components/ui';
+import { AppText, Button, Card, Screen, TextField } from '@/components/ui';
 import type { AvatarId, AvatarTone } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
-import { ageOn, birthDateFromAge } from '@/utils/date';
 import { createId } from '@/utils/random';
 
 /** 2. Onboarding – a parent creates the family and themselves. */
@@ -20,7 +19,6 @@ export default function FamilyStep() {
 
   const [familyName, setFamilyName] = useState(family?.name ?? '');
   const [firstName, setFirstName] = useState(me?.firstName ?? '');
-  const [age, setAge] = useState(me ? ageOn(me.birthDate) : 38);
   const [avatar, setAvatar] = useState<AvatarId>(me?.avatar ?? 'sunflower');
   const [tone, setTone] = useState<AvatarTone | undefined>(me?.avatarTone);
 
@@ -32,7 +30,8 @@ export default function FamilyStep() {
     actions.upsertMember({
       id: me?.id ?? createId(),
       firstName: firstName.trim(),
-      birthDate: me && ageOn(me.birthDate) === age ? me.birthDate : birthDateFromAge(age),
+      // A parent is an adult: no age is asked or stored.
+      ageGroup: 'adult',
       avatar,
       ...(tone ? { avatarTone: tone } : null),
       role: 'parent',
@@ -77,12 +76,6 @@ export default function FamilyStep() {
             autoComplete="given-name"
             maxLength={40}
           />
-          <View style={{ gap: spacing.xs }}>
-            <AppText variant="overline" color={colors.inkMuted}>
-              {t('member.age')}
-            </AppText>
-            <Stepper value={age} onChange={setAge} min={16} max={99} label={t('member.age')} format={(v) => t('common.yearsShort', { age: v })} />
-          </View>
           <View style={{ gap: spacing.sm }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Avatar member={{ avatar, avatarTone: tone, firstName }} size={56} ring />
