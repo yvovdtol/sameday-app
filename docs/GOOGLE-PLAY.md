@@ -1,6 +1,6 @@
 # Google Play: gesloten test
 
-> Stand: 12 december 2026 (privacyverklaring en voorwaarden versie 1.1). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Stand: 12 december 2026, avond (privacyverklaring en voorwaarden versie 1.2, online). Ontwikkelaarsaccount aangemaakt en betaald door de eigenaar; identiteitscontrole van Google loopt. Eerste app-bundel (AAB) wordt gebouwd: build `69e3ebfd` (versionCode 2). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
 ## 1. Wat in de app al klaar is
@@ -15,7 +15,7 @@
 | Android-rechten | Zie §8. Over: internet, netwerkstatus, meldingen (`POST_NOTIFICATIONS`), meldingen na herstart (`RECEIVE_BOOT_COMPLETED`), trillen en `WAKE_LOCK`. Geblokkeerd in `app.json`: `SYSTEM_ALERT_WINDOW`, oude opslagrechten, biometrie, badge-rechten van launchers, `c2dm.RECEIVE` (push) en de install-referrer van Google Play |
 | Back-up van Android | Uit (`allowBackup: false`) |
 | Uploaden | `eas.json` → `submit.production.android`: spoor `alpha` (= gesloten test), status `draft` |
-| Afbeeldingen | `store/google-play/`: pictogram 512×512, banner 1024×500 (nl, en), 5 telefoonschermen 1080×1920 (nl, en), allemaal met het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/google-play.cjs` (met de webpreview aan) |
+| Afbeeldingen | `store/google-play/`: pictogram 512×512, banner 1024×500 (nl, en), 5 telefoonschermen 1080×1920 (nl, en), allemaal met het fictieve voorbeeldgezin. Ververst op 12-12-2026 (leeftijdscategorieën). Opnieuw maken: `node scripts/store/google-play.cjs` (met de webpreview aan) |
 
 **De link van de gesloten test komt nooit in `src/config/links.ts`.** Die link is alleen voor testers. De Social Media Manager plaatst wat daar staat publiekelijk.
 
@@ -24,20 +24,20 @@
 We doen dit samen, één handeling per keer.
 
 1. **Ontwikkelaarsaccount.**
-   - Een persoonlijk account op play.google.com/console, eenmalig ongeveer $25 (alleen met akkoord van de eigenaar).
-   - Daarna volgt de identiteitscontrole.
+   - ✅ Persoonlijk account aangemaakt en betaald door de eigenaar (12-12-2026).
+   - ⏳ Identiteitscontrole door Google loopt: wachten op de e-mail van Google.
 2. **App aanmaken.**
    - Naam *SameDay*.
    - Standaardtaal Nederlands, of Engels als je internationaal begint.
    - Soort: app. Gratis.
-3. **Privacyverklaring online.** ⛔ Dit blokkeert nog.
+3. **Privacyverklaring online.** ✅ Sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ (voorwaarden: …/terms/).
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
    - **Online zetten:** de workflow `.github/workflows/pages.yml` publiceert `site/` via GitHub Pages vanaf `main`.
      - Eenmalig instellen: *Settings → Pages → Source: GitHub Actions*.
      - De adressen worden dan `https://yvovdtol.github.io/sameday-app/privacy/` en `https://yvovdtol.github.io/sameday-app/terms/`. Een eigen domein kan later.
      - Alle links op de pagina's (taalkeuze, naar de voorwaarden, het lettertype) worden lokaal gecontroleerd. Na publicatie controleer je ze één keer online.
-   - **Stand:** versie 1.1 (concept). GitHub Pages staat nog **niet** aan (gecontroleerd: `has_pages: false`) en publiceert alleen vanaf `main`. Nodig: de eigenaar voegt deze branch samen in `main` en zet Pages aan; daarna controleren we de echte adressen.
+   - **Stand:** versie 1.2 (concept), online via GitHub Pages vanaf `main`; door de eigenaar gecontroleerd in de browser.
    - Het label "concept" blijft staan tot de open punten in `docs/PRIVACY-VERWERKINGEN.md` zijn opgelost. Presenteer de tekst niet als juridisch goedgekeurd.
 4. **App-inhoud** (menu *Beleid → App-inhoud*). Conceptantwoorden staan in §4:
    - privacyverklaring;
