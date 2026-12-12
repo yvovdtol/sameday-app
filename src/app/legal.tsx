@@ -3,13 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { AppText, Card, IconButton, Screen } from '@/components/ui';
 import type { TranslationKey } from '@/i18n';
+import { legalVars, PRIVACY_SECTIONS, TERMS_SECTIONS } from '@/config/legal';
 import { LINKS } from '@/config/links';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { goBack } from '@/utils/navigation';
 
-const PRIVACY = ['p1', 'p2', 'p3', 'p6', 'p4', 'p5'] as const;
-const TERMS = ['t1', 't2', 't3', 't4'] as const;
 
 /**
  * Draft privacy statement and terms. Both are clearly marked as not yet
@@ -19,7 +18,8 @@ export default function LegalScreen() {
   const { doc } = useLocalSearchParams<{ doc?: string }>();
   const { t } = useApp();
   const terms = doc === 'terms';
-  const sections = terms ? TERMS : PRIVACY;
+  const sections = terms ? TERMS_SECTIONS : PRIVACY_SECTIONS;
+  const vars = legalVars(LINKS.contactEmail);
   return (
     <Screen padTop={false} contentStyle={{ paddingTop: spacing.xl }}>
       <View style={styles.header}>
@@ -39,9 +39,9 @@ export default function LegalScreen() {
         </Card>
       </FadeIn>
       {sections.map((s, i) => (
-        <FadeIn key={s} index={i + 1} style={{ gap: spacing.xs }}>
+        <FadeIn key={s} index={Math.min(i + 1, 6)} style={{ gap: spacing.xs }}>
           <AppText variant="bodyStrong">{t(`legal.${s}Title` as TranslationKey)}</AppText>
-          <AppText color={colors.inkSoft}>{t(`legal.${s}Body` as TranslationKey, { email: LINKS.contactEmail })}</AppText>
+          <AppText color={colors.inkSoft}>{t(`legal.${s}Body` as TranslationKey, vars)}</AppText>
         </FadeIn>
       ))}
     </Screen>

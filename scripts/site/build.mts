@@ -10,11 +10,12 @@
  *   npm run site:check        fail if they are out of date (also part of npm test)
  *
  * Both texts are drafts until legally reviewed; the page says so, like the app.
- * The controller comes from site/site.config.json, the contact address from src/config/links.ts.
+ * Controller, version and date come from src/config/legal.ts, the contact address from src/config/links.ts.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LEGAL, legalVars, PRIVACY_SECTIONS, TERMS_SECTIONS } from '@/config/legal';
 import { LINKS } from '@/config/links';
 import { dictionaries } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
@@ -35,8 +36,8 @@ const LABELS: Record<Locale, { updated: string; controller: string; contact: str
   tr: { updated: 'Son güncelleme', controller: 'Sorumlu', contact: 'İletişim', missing: 'eklenecek', project: 'SameDay, {name} tarafından yürütülen bir proje' },
 };
 const DOCS = {
-  privacy: { title: 'privacyStatement', intro: 'privacyIntro', sections: ['p1', 'p2', 'p3', 'p6', 'p4', 'p5'] },
-  terms: { title: 'terms', intro: 'termsIntro', sections: ['t1', 't2', 't3', 't4'] },
+  privacy: { title: 'privacyStatement', intro: 'privacyIntro', sections: PRIVACY_SECTIONS },
+  terms: { title: 'terms', intro: 'termsIntro', sections: TERMS_SECTIONS },
 } as const;
 const FONTS = {
   'fraunces-600.ttf': 'node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf',
@@ -44,7 +45,22 @@ const FONTS = {
   'inter-600.ttf': 'node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf',
 };
 
-interface Config { controllerName: string; updated: string }
+type Config = typeof LEGAL;
+const vars = legalVars(LINKS.contactEmail);
+const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? vars[k as keyof typeof vars] : m));
+/** A body: paragraphs on new lines, bullet lists for lines starting with •. */
+function body(text: string): string {
+  const lines = fill(text).split('\n');
+  const out: string[] = [];
+  let list: string[] = [];
+  const flush = () => { if (list.length) out.push(`    <ul>${list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`); list = []; };
+  for (const line of lines) {
+    if (line.startsWith('• ')) list.push(line.slice(2));
+    else { flush(); out.push(`    <p>${esc(line)}</p>`); }
+  }
+  flush();
+  return out.join('\n');
+}
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -62,7 +78,7 @@ function page(doc: keyof typeof DOCS, cfg: Config): string {
   <section id="${l}" lang="${l}">
     <h2>${esc(dict.settings[d.title])}</h2>
     <div class="concept"><strong>${esc(dict.settings.concept)}</strong><br>${esc(dict.legal[d.intro])}</div>
-${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n    <p>${esc(dict.legal[`${s}Body`].replace('{email}', LINKS.contactEmail))}</p>`).join('\n')}
+${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n${body(dict.legal[`${s}Body`])}`).join('\n')}
     <dl>
       <dt>${lab.controller}</dt><dd>${value(cfg.controllerName ? lab.project.replace('{name}', cfg.controllerName) : '')}</dd>
       <dt>${lab.contact}</dt><dd>${value(LINKS.contactEmail, true)}</dd>
@@ -91,7 +107,8 @@ nav a { padding: 6px 14px; border: 1px solid ${colors.line}; border-radius: 999p
 section { margin-top: 40px; padding-top: 8px; border-top: 1px solid ${colors.line}; }
 h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; margin: 24px 0 16px; }
 h3 { font-size: 17px; font-weight: 600; margin: 24px 0 4px; }
-p { margin: 0; color: ${colors.inkSoft}; }
+p { margin: 0 0 8px; color: ${colors.inkSoft}; }
+ul { margin: 0 0 8px; padding-left: 20px; color: ${colors.inkSoft}; }
 .concept { background: ${colors.ochreSoft}; border-radius: 16px; padding: 16px 20px; color: ${colors.inkSoft}; font-size: 15px; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 32px 0 0; font-size: 15px; }
 dt { color: ${colors.inkMuted}; } dd { margin: 0; color: ${colors.inkSoft}; }
@@ -111,7 +128,7 @@ ${sections}
 }
 
 export function render(): Record<string, string | Buffer> {
-  const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site/site.config.json'), 'utf8')) as Config;
+  const cfg: Config = LEGAL;
   const files: Record<string, string | Buffer> = {
     'site/privacy/index.html': page('privacy', cfg),
     'site/terms/index.html': page('terms', cfg),
@@ -142,8 +159,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
       fs.writeFileSync(path.join(root, f), content);
     }
-    const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site/site.config.json'), 'utf8')) as Config;
     console.log("Openbare pagina's gemaakt in site/.");
-    if (!cfg.controllerName) console.log('Let op: de verantwoordelijke ontbreekt nog (site/site.config.json).');
   }
 }

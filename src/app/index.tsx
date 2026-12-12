@@ -1,5 +1,5 @@
 import { Redirect, router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
@@ -48,12 +48,21 @@ export default function WelcomeScreen() {
               onPress={() => void actions.setProfile('main')}
             />
           ) : null}
-          <View style={styles.privacy}>
+          <Pressable
+            style={styles.privacy}
+            accessibilityRole="link"
+            accessibilityLabel={`${t('welcome.privacy')} ${t('settings.privacyStatement')}`}
+            onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })}
+            hitSlop={8}
+          >
             <Icon name="lock" size={14} color={colors.inkMuted} />
             <AppText variant="caption" color={colors.inkMuted}>
-              {t('welcome.privacy')}
+              {t('welcome.privacy')}{' '}
+              <AppText variant="caption" color={colors.inkSoft} style={{ textDecorationLine: 'underline' }}>
+                {t('settings.privacyStatement')}
+              </AppText>
             </AppText>
-          </View>
+          </Pressable>
         </FadeIn>
       }
     >

@@ -1,5 +1,0 @@
-{
-  "$comment": "Instellingen voor de openbare privacypagina (npm run site:build). controllerName is de verantwoordelijke; de pagina toont 'SameDay, een project van <naam>' in elke taal. Het contactadres staat in src/config/links.ts. updated is de datum van de laatste inhoudelijke wijziging.",
-  "updated": "2026-12-12",
-  "controllerName": "Yvo van der Tol"
-}

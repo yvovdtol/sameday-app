@@ -6,5 +6,11 @@ assert.deepEqual(outdated(), [], 'site/ is out of date: run npm run site:build')
 const privacy = render()['site/privacy/index.html'] as string;
 for (const l of ['nl', 'en', 'de', 'fr', 'es', 'it', 'pt', 'tr']) assert.ok(privacy.includes(`<section id="${l}" lang="${l}">`), l);
 assert.ok(privacy.includes('Concept · nog niet juridisch gecontroleerd'), 'draft marking stays visible');
-assert.ok(privacy.includes('Updates van de app'), 'mentions the update check');
+for (const must of ['Updates via Expo', 'Afweging gerechtvaardigd belang', 'Autoriteit Persoonsgegevens', 'Voor kinderen, in het kort', 'Versie 0.2 (concept)', 'Yvo van der Tol', 'nog te bevestigen']) {
+  assert.ok(privacy.includes(must), must);
+}
+assert.ok(!/\{(email|name|version|date)\}/.test(privacy), 'all placeholders filled');
+const terms = render()['site/terms/index.html'] as string;
+assert.ok(terms.includes('Geen vervanging voor professionele hulp'), 'terms: not professional help');
+assert.ok(!/\{(email|name|version|date)\}/.test(terms), 'terms: all placeholders filled');
 console.log('site tests passed');
