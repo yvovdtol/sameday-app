@@ -563,7 +563,7 @@ export const tr: Dictionary = {
     t3Title: 'İçeriğiniz',
     t3Body: 'Cevaplar ve güzel anlar size aittir. Uygulama bunları asla otomatik olarak paylaşmaz.',
     t4Title: 'İletişim',
-    t4Body: 'İletişim bilgileri ve sorumlu kuruluş nihai sürüme eklenecektir.',
+    t4Body: 'Sorularınız veya görüşleriniz mi var? {email} adresine yazın.',
   },
   errors: {
     title: 'Bir sorun oluştu',

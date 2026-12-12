@@ -1,6 +1,5 @@
 {
-  "$comment": "Instellingen voor de openbare privacypagina (npm run site:build). Vul controller en contactEmail in zodra de eigenaar ze heeft gekozen; updated is de datum van de laatste inhoudelijke wijziging.",
+  "$comment": "Instellingen voor de openbare privacypagina (npm run site:build). Vul controller in zodra de eigenaar die heeft gekozen; het contactadres staat in src/config/links.ts. updated is de datum van de laatste inhoudelijke wijziging.",
   "controller": "",
-  "contactEmail": "",
   "updated": "2026-12-12"
 }

@@ -10,11 +10,12 @@
  *   npm run site:check        fail if they are out of date (also part of npm test)
  *
  * Both texts are drafts until legally reviewed; the page says so, like the app.
- * Controller and contact address come from site/site.config.json.
+ * The controller comes from site/site.config.json, the contact address from src/config/links.ts.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LINKS } from '@/config/links';
 import { dictionaries } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
 
@@ -43,7 +44,7 @@ const FONTS = {
   'inter-600.ttf': 'node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf',
 };
 
-interface Config { controller: string; contactEmail: string; updated: string }
+interface Config { controller: string; updated: string }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -61,10 +62,10 @@ function page(doc: keyof typeof DOCS, cfg: Config): string {
   <section id="${l}" lang="${l}">
     <h2>${esc(dict.settings[d.title])}</h2>
     <div class="concept"><strong>${esc(dict.settings.concept)}</strong><br>${esc(dict.legal[d.intro])}</div>
-${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n    <p>${esc(dict.legal[`${s}Body`])}</p>`).join('\n')}
+${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n    <p>${esc(dict.legal[`${s}Body`].replace('{email}', LINKS.contactEmail))}</p>`).join('\n')}
     <dl>
       <dt>${lab.controller}</dt><dd>${value(cfg.controller)}</dd>
-      <dt>${lab.contact}</dt><dd>${value(cfg.contactEmail, true)}</dd>
+      <dt>${lab.contact}</dt><dd>${value(LINKS.contactEmail, true)}</dd>
       <dt>${lab.updated}</dt><dd>${esc(cfg.updated)}</dd>
     </dl>
     <p class="other"><a href="../${other}/#${l}">${esc(dict.settings[DOCS[other].title])}</a></p>
@@ -143,6 +144,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site/site.config.json'), 'utf8')) as Config;
     console.log("Openbare pagina's gemaakt in site/.");
-    if (!cfg.controller || !cfg.contactEmail) console.log('Let op: verantwoordelijke en contactadres ontbreken nog (site/site.config.json).');
+    if (!cfg.controller) console.log('Let op: de verantwoordelijke ontbreekt nog (site/site.config.json).');
   }
 }

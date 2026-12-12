@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { AppText, Card, IconButton, Screen } from '@/components/ui';
 import type { TranslationKey } from '@/i18n';
+import { LINKS } from '@/config/links';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 import { goBack } from '@/utils/navigation';
@@ -40,7 +41,7 @@ export default function LegalScreen() {
       {sections.map((s, i) => (
         <FadeIn key={s} index={i + 1} style={{ gap: spacing.xs }}>
           <AppText variant="bodyStrong">{t(`legal.${s}Title` as TranslationKey)}</AppText>
-          <AppText color={colors.inkSoft}>{t(`legal.${s}Body` as TranslationKey)}</AppText>
+          <AppText color={colors.inkSoft}>{t(`legal.${s}Body` as TranslationKey, { email: LINKS.contactEmail })}</AppText>
         </FadeIn>
       ))}
     </Screen>
