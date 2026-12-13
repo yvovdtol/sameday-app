@@ -12,6 +12,7 @@ import { reviewYears, yearReview, type MemoryQuote } from '@/domain/yearReview';
 import type { FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
+import { useCountUp } from '@/theme/motion';
 import { formatDate, todayISO } from '@/utils/date';
 import { goBack } from '@/utils/navigation';
 
@@ -73,7 +74,7 @@ export default function YearScreen() {
             {tiles.map((tile) => (
               <View key={tile.icon} style={[styles.tile, { backgroundColor: tile.bg }]}>
                 <SameDayIcon name={tile.icon} size={26} variant="duo" />
-                <AppText style={styles.number}>{tile.value}</AppText>
+                <CountUp value={tile.value} style={styles.number} />
                 <AppText variant="caption" color={colors.inkSoft}>
                   {tile.label}
                 </AppText>
@@ -224,6 +225,12 @@ function QuoteCard({ quote, member }: { quote: MemoryQuote; member?: FamilyMembe
       ) : null}
     </Card>
   );
+}
+
+/** PROEF: the number counts up calmly when the year opens. */
+function CountUp({ value, style }: { value: number; style: object }) {
+  const n = useCountUp(value, 1100, 250);
+  return <AppText style={style}>{n}</AppText>;
 }
 
 const styles = StyleSheet.create({

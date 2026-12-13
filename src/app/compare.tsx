@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { DrawOn } from '@/components/DrawOn';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
@@ -14,7 +15,7 @@ import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { revealSubtitle } from '@/domain/reveal';
-import { fadeIn, useCrossfade, useReducedMotion } from '@/theme/motion';
+import { fadeIn, useFlip, useReducedMotion } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { formatDate } from '@/utils/date';
 import { childAge } from '@/domain/age';
@@ -131,7 +132,9 @@ export default function CompareScreen() {
               entering={fadeIn(REVEAL_START + rowMembers.length * REVEAL_STEP)}
               style={styles.closing}
             >
-              <HeartTrail scale={0.6} />
+              <DrawOn width={Math.ceil(120 * 0.6)} delay={REVEAL_START + rowMembers.length * REVEAL_STEP + 200}>
+                <HeartTrail scale={0.6} />
+              </DrawOn>
               <AppText variant="quote" color={colors.terracotta} align="center">
                 Same table. Same question. A little older.
               </AppText>
@@ -210,7 +213,7 @@ function CompareRow({
     const timer = setTimeout(() => setRevealed(true), reduce ? 0 : revealAfter);
     return () => clearTimeout(timer);
   }, [revealAfter, reduce]);
-  const thenFade = useCrossfade(revealed);
+  const thenFade = useFlip(revealed);
   const ageThen = then?.ageAtAnswer;
   const ageNow = now?.ageAtAnswer ?? nowAge;
   return (

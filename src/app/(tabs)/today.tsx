@@ -26,7 +26,7 @@ import type { SpecialDay } from '@/domain/types';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
-import { useCrossfade } from '@/theme/motion';
+import { useFlip } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
 import { ageLabel, childAge, memberGroup } from '@/domain/age';
@@ -53,7 +53,7 @@ export default function TodayScreen() {
     ? questionText(question, locale, youngestAge(family), true)
     : null;
   // Only the question block fades when another question is chosen.
-  const questionFade = useCrossfade(question.id);
+  const questionFade = useFlip(question.id);
   const shownQuestion = QUESTIONS_BY_ID[questionFade.shown] ?? question;
 
   // Questions already shown today, so "another question" never repeats one.
@@ -153,8 +153,9 @@ export default function TodayScreen() {
 
       {/* Question of the day: the heart of SameDay */}
       <FadeIn index={2}>
+        <Animated.View style={questionFade.style}>
         <Card style={styles.questionCard}>
-          <Animated.View style={[{ gap: spacing.lg }, questionFade.style]}>
+          <Animated.View style={{ gap: spacing.lg }}>
             <View style={styles.questionTop}>
               <AppText variant="overline" color={colors.inkMuted}>
                 {t('today.questionLabel')}
@@ -249,6 +250,7 @@ export default function TodayScreen() {
             </View>
           ) : null}
         </Card>
+        </Animated.View>
       </FadeIn>
 
       {/* Highlights of today: separate from the question, always optional. */}

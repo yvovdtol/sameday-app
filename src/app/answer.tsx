@@ -1,9 +1,11 @@
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
+import { TableSeats } from '@/components/TableSeats';
 import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
@@ -130,6 +132,8 @@ export default function AnswerScreen() {
       setActiveId(following.id);
     } else {
       Keyboard.dismiss();
+      // PROEF: a soft tap on the phone when everyone has had their turn.
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
       setStage('done');
     }
   };
@@ -196,6 +200,7 @@ export default function AnswerScreen() {
                   />
                 ) : null}
               </View>
+              <TableSeats members={present} activeId={present[0]?.id ?? null} />
               <Animated.View style={[orderFade.style, { gap: spacing.md }]}>
                 {orderFade.shown.map((m) => {
                   const away = absent.includes(m.id);
@@ -236,6 +241,12 @@ export default function AnswerScreen() {
 
           {shownStage === 'turn' && shownMember ? (
             <View style={{ gap: spacing.md }}>
+              <TableSeats
+                members={order.filter((m) => entry?.speakingOrder.includes(m.id))}
+                activeId={activeId}
+                doneIds={entry?.answers.map((a) => a.memberId) ?? []}
+                size={200}
+              />
               {/* Whose turn: a quiet row of fixed height. */}
               <Animated.View style={[styles.speaker, personFade.style]} accessibilityLiveRegion="polite">
                 <Avatar member={shownMember} size={44} />

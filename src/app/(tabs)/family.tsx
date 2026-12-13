@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { DrawOn } from '@/components/DrawOn';
 import { LogoMark } from '@/components/Logo';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { AppText, Card, Icon, PressableScale, Screen } from '@/components/ui';
@@ -95,7 +96,9 @@ export default function FamilyScreen() {
               </AppText>
               <AppText variant="bodyStrong">{t.dynamic(`milestones.${fresh.id}`)}</AppText>
             </View>
-            <HeartTrail scale={0.45} />
+            <DrawOn width={Math.ceil(120 * 0.45)}>
+              <HeartTrail scale={0.45} />
+            </DrawOn>
           </View>
         </FadeIn>
       ) : null}
