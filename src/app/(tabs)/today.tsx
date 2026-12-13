@@ -153,10 +153,10 @@ export default function TodayScreen() {
 
       {/* Question of the day: the heart of SameDay */}
       <FadeIn index={2}>
-        <View style={styles.questionBlock}>
+        <Card style={styles.questionCard}>
           <Animated.View style={[{ gap: spacing.lg }, questionFade.style]}>
             <View style={styles.questionTop}>
-              <AppText variant="label" color={colors.inkMuted}>
+              <AppText variant="overline" color={colors.inkMuted}>
                 {t('today.questionLabel')}
               </AppText>
               <View style={styles.topRight}>
@@ -182,7 +182,7 @@ export default function TodayScreen() {
 
             {youngWording && shownQuestion.id === question.id ? (
               <View style={styles.youngRow}>
-                <SameDayIcon name="sprout" size={15} variant="duo" />
+                <SameDayIcon name="sparkle" size={15} variant="duo" />
                 <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
                   {youngWording}
                 </AppText>
@@ -248,14 +248,14 @@ export default function TodayScreen() {
               ) : null}
             </View>
           ) : null}
-        </View>
+        </Card>
       </FadeIn>
 
       {/* Highlights of today: separate from the question, always optional. */}
       <FadeIn index={3}>
         <Card tone="sage" style={{ gap: spacing.sm, overflow: 'hidden' }} onPress={() => router.push('/highlights')}>
           <LeafSprig scale={0.9} style={styles.sprig} />
-          <AppText variant="label" color={colors.sage}>
+          <AppText variant="overline" color={colors.sage}>
             {t('today.highlightLabel')}
           </AppText>
           <AppText variant="heading">{t('today.highlightPrompt')}</AppText>
@@ -373,7 +373,7 @@ export default function TodayScreen() {
         ) : null}
         {freshMilestone ? (
           <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
-            <SameDayIcon name="flag" size={16} variant="duo" />
+            <SameDayIcon name="sparkles" size={16} variant="duo" />
             <AppText variant="label" color={colors.inkSoft}>
               {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
             </AppText>
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
-  questionBlock: { gap: spacing.lg, paddingVertical: spacing.md },
+  questionCard: { gap: spacing.lg, paddingVertical: spacing.xxl },
   questionTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   shareButton: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', marginRight: -6 },
@@ -433,9 +433,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingTop: spacing.md,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.line,
+    backgroundColor: colors.terracottaSoft,
+    borderRadius: radii.md,
+    padding: spacing.md,
   },
   firstRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   quietRow: { flexDirection: 'row', justifyContent: 'center', gap: spacing.lg, marginTop: -spacing.xs },

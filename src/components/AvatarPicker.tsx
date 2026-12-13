@@ -75,7 +75,7 @@ export function AvatarPicker({ firstName, avatar, tone, onChange, taken = [] }: 
       </View>
 
       <View style={{ gap: spacing.xs }}>
-        <AppText variant="label" color={colors.inkMuted}>
+        <AppText variant="overline" color={colors.inkMuted}>
           {t('member.color')}
         </AppText>
         <View style={styles.tones} accessibilityRole="radiogroup">

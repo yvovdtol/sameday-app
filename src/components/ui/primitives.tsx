@@ -157,7 +157,7 @@ export function TextField({ label, style, multiline, ...rest }: TextFieldProps) 
   return (
     <View style={{ gap: spacing.xs }}>
       {label ? (
-        <AppText variant="label" color={colors.inkMuted}>
+        <AppText variant="overline" color={colors.inkMuted}>
           {label}
         </AppText>
       ) : null}
@@ -280,7 +280,7 @@ export function Divider({ inset = 0 }: { inset?: number }) {
 export function SectionTitle({ children, action }: { children: string; action?: ReactNode }) {
   return (
     <View style={styles.sectionTitle}>
-      <AppText variant="label" color={colors.inkMuted}>
+      <AppText variant="overline" color={colors.inkMuted}>
         {children}
       </AppText>
       {action}

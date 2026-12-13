@@ -23,7 +23,7 @@ interface Tile {
 
 const TILES: Tile[] = [
   { key: 'answers', label: 'family.statAnswers', icon: 'chat', bg: colors.skySoft },
-  { key: 'highlights', label: 'family.statHighlights', icon: 'candleTable', bg: colors.sageSoft },
+  { key: 'highlights', label: 'family.statHighlights', icon: 'sparkles', bg: colors.sageSoft },
   { key: 'favorites', label: 'family.statFavorites', icon: 'heart', bg: colors.roseSoft },
   { key: 'returning', label: 'family.statReturning', icon: 'yearLoop', bg: colors.plumSoft },
 ];
@@ -88,9 +88,9 @@ export default function FamilyScreen() {
       {fresh ? (
         <FadeIn index={2}>
           <View style={styles.newMilestone} accessibilityRole="text">
-            <SameDayIcon name="flag" size={26} variant="duo" />
+            <SameDayIcon name="sparkles" size={26} variant="duo" />
             <View style={{ flex: 1 }}>
-              <AppText variant="label" color={colors.ochre}>
+              <AppText variant="overline" color={colors.ochre}>
                 {t('family.newMilestone')}
               </AppText>
               <AppText variant="bodyStrong">{t.dynamic(`milestones.${fresh.id}`)}</AppText>
@@ -129,7 +129,7 @@ export default function FamilyScreen() {
 
       {/* Milestones */}
       <FadeIn index={4} style={{ gap: spacing.sm }}>
-        <AppText variant="label" color={colors.inkMuted}>
+        <AppText variant="overline" color={colors.inkMuted}>
           {t('family.milestones')}
         </AppText>
         <Card style={{ gap: spacing.md }}>

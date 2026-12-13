@@ -17,7 +17,7 @@ export function LanguageCountry() {
   return (
     <View style={{ gap: spacing.md }}>
       <View style={{ gap: spacing.xs }}>
-        <AppText variant="label" color={colors.inkMuted}>
+        <AppText variant="overline" color={colors.inkMuted}>
           {t('settings.language')}
         </AppText>
         <ChipGroup>

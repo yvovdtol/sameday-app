@@ -6,15 +6,6 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
-## 2026-12-13 – Rustiger beeld, minder "standaard"-uitstraling
-- **Wat:** kleine aanpassingen na een vergelijking met wat nu als typisch AI-ontwerp geldt. De huisstijl (kleuren, letters, logo, Brand Kit) is **niet** veranderd.
-  - Het glinster-pictogram wordt in de app niet meer gebruikt: hoogtepunten krijgen het kaarsje op tafel (`candleTable`), mijlpalen een vlag (`flag`), de eenvoudiger vraag voor jonge kinderen een plantje (`sprout`). De glinsterdoodle is weg van het welkomst- en het klaar-scherm.
-  - *Vandaag:* de vraag staat direct op de achtergrond in plaats van in een witte kaart; "Precies een jaar geleden" is een gewone regel onder een dunne lijn in plaats van een roze vak.
-  - *Jullie jaar in woorden:* de vier gekleurde tegels zijn een rustig lijstje geworden ("8 gedeelde momenten", enz.); tellingen die nog 0 zijn, verschijnen niet.
-  - Kleine kopjes in hoofdletters: nog één per scherm (bovenaan). De rest staat in gewone zinsvorm.
-  - Store-afbeeldingen voor Google Play opnieuw gemaakt.
-- **Gevolg voor social media:** geen verplichte aanpassing; de Brand Kit is gelijk gebleven. Gebruik voor nieuwe schermafbeeldingen van de app wel de nieuwe schermen. Advies: gebruik het glinster-pictogram en de glinsterdoodle spaarzaam, omdat die nu vaak met AI worden geassocieerd.
-
 ## 2026-12-12 – Knop "Kopieer code" bij de herstelcode
 - **Wat:** op *Back-up maken* staat boven de mailknop "Kopieer code". De code gaat gemarkeerd als gevoelig naar het klembord (Android 13+: niet in de klembordvoorvertoning en een signaal aan toetsenborden om hem niet te tonen; iOS: alleen op dit toestel, na 10 minuten gewist). Nieuw onderdeel: `expo-clipboard` (MIT). Aanleiding: bij de telefoontest raakte een testback-up onbruikbaar omdat de code niet was bewaard.
 - **Gevolg voor social media:** geen.

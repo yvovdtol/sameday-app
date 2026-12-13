@@ -82,7 +82,7 @@ export function CategorySettings() {
 
             {expanded ? (
               <Animated.View entering={fadeIn()} style={styles.examples}>
-                <AppText variant="label" color={colors.inkMuted}>
+                <AppText variant="overline" color={colors.inkMuted}>
                   {t('settings.examples')}
                 </AppText>
                 {exampleQuestions(c, data.family, s, locale).map((q) => (

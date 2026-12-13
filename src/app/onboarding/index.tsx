@@ -80,7 +80,7 @@ export default function FamilyStep() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Avatar member={{ avatar, avatarTone: tone, firstName }} size={56} ring />
               <View style={{ flex: 1, gap: 2 }}>
-                <AppText variant="label" color={colors.inkMuted}>
+                <AppText variant="overline" color={colors.inkMuted}>
                   {t('member.avatar')}
                 </AppText>
                 <AppText variant="caption" color={colors.inkMuted}>
