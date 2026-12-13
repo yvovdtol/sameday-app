@@ -200,7 +200,7 @@
       "approvedBy": "eigenaar"
     },
     "P05": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -212,6 +212,12 @@
           "at": "2026-12-11T11:32:14.706Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-13T09:08:58.220Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "P05",
@@ -220,7 +226,8 @@
       "kind": "story",
       "story": true,
       "approvedBy": "eigenaar",
-      "slot": "story"
+      "slot": "story",
+      "manual": true
     },
     "R1": {
       "status": "published",
