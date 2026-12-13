@@ -53,7 +53,7 @@ We doen dit samen, één handeling per keer.
    - Contactadres: sameday.familyapp@gmail.com.
 6. **Landen.** Beperk de gesloten test en de eerste release tot Nederland, of hooguit de EU-landen (*Testen → Gesloten testen → Landen/regio's*, later *Productie → Landen/regio's*). Andere rechtsgebieden (Turkije, Brazilië, VS) zijn juridisch nog niet beoordeeld. De app blijft wel 8 talen hebben.
 7. **Testers.**
-   - ✅ Google Groep *SameDay-testers* aangemaakt door de eigenaar (13-12-2026): leden alleen zichtbaar voor beheerders, aanmelden op verzoek.
+   - ✅ Google Groep *SameDay-testers* (`sameday-testers@googlegroups.com`) aangemaakt door de eigenaar (13-12-2026). In de Play Console bij de gesloten test invullen onder *Testers → Google Groepen*. Instellingen: leden alleen zichtbaar voor beheerders, aanmelden op verzoek.
    - Testers hebben een Google-account nodig.
 8. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
    - Ik maak de AAB via EAS.
@@ -152,7 +152,7 @@ Stuur dit pas als de gesloten test door Google is goedgekeurd en je de aanmeldli
 
 > Hoi! Ik werk aan SameDay, een app voor gezinnen: elke dag één vraag aan tafel, en een jaar later zie je wat iedereen toen antwoordde. Wil je met je gezin 2 weken meetesten op Android? Het is gratis en je hebt alleen je Google-account nodig.
 >
-> 1. Meld je aan voor de testgroep: [link naar de Google Groep]
+> 1. Meld je aan voor de testgroep: https://groups.google.com/g/sameday-testers (tik op "Vragen om lid te worden")
 > 2. Open daarna deze link en tik op "Tester worden": [aanmeldlink van de gesloten test]
 > 3. Installeer SameDay via de knop naar Google Play op diezelfde pagina.
 >
