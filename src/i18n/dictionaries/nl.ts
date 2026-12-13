@@ -230,6 +230,8 @@ export const nl = {
     notEnough: 'Deze vraag is nog maar één keer gesteld. Over een jaar staan de antwoorden hier naast elkaar.',
     tonightTitle: 'Het gesprek van vandaag',
     firstTime: 'Komt deze vraag later terug? Dan staan deze antwoorden naast de nieuwe.',
+    notAnswered: 'Nog niets ingevuld',
+    addNow: 'Alsnog invullen',
     sample: 'Voorbeeld',
     verbatim: 'Antwoorden staan er precies zoals ze toen zijn opgeschreven, ook als jullie sindsdien van taal zijn gewisseld.',
   },

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import Animated from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
 import { DrawOn } from '@/components/DrawOn';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
-import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, PressableScale, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
@@ -59,6 +59,8 @@ export default function CompareScreen() {
     const i = e.speakingOrder?.indexOf(id) ?? -1;
     return i < 0 ? Number.MAX_SAFE_INTEGER : i;
   };
+  const editDay = (date: string, focus?: string) =>
+    router.push({ pathname: '/memory-edit', params: focus ? { date, focus } : { date } });
   const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
   // Tonight's family answers first: earlier answers stay hidden until everyone had their turn.
   const hidden = isTonight && !today.complete;
@@ -131,6 +133,15 @@ export default function CompareScreen() {
             </FadeIn>
           ))}
 
+          {now && !revealing ? (
+            <Pressable onPress={() => editDay(now.date)} hitSlop={8} accessibilityRole="button" style={styles.editLink}>
+              <Icon name="edit" size={15} color={colors.inkMuted} />
+              <AppText variant="caption" color={colors.inkMuted}>
+                {t('memories.edit')}
+              </AppText>
+            </Pressable>
+          ) : null}
+
           {revealing ? (
             <Animated.View
               entering={fadeIn(REVEAL_START + rowMembers.length * REVEAL_STEP)}
@@ -149,21 +160,51 @@ export default function CompareScreen() {
         <>
           <FadeIn index={1}>
             <Card style={{ gap: spacing.lg }}>
-              <AppText variant="caption" color={colors.inkMuted}>
-                {formatDate(now.date, dateLocale)}
-              </AppText>
+              <View style={styles.onceHeader}>
+                <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
+                  {formatDate(now.date, dateLocale)}
+                </AppText>
+                <PressableScale
+                  onPress={() => editDay(now.date)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('memories.edit')}
+                >
+                  <Icon name="edit" size={16} color={colors.inkFaint} />
+                </PressableScale>
+              </View>
               {[...members]
+                .filter((m) => answerFor(now, m.id)?.answer || !m.archived)
                 .sort((a, b) => spokeAt(now, a.id) - spokeAt(now, b.id))
-                .filter((m) => answerFor(now, m.id)?.answer)
-                .map((m) => (
-                  <View key={m.id} style={styles.onceRow}>
-                    <Avatar member={m} size={36} />
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <AppText variant="bodyStrong">{m.firstName}</AppText>
-                      <AppText variant="quote">“{answerFor(now, m.id)?.answer}”</AppText>
+                .map((m) => {
+                  const text = answerFor(now, m.id)?.answer;
+                  return (
+                    <View key={m.id} style={styles.onceRow}>
+                      <Avatar member={m} size={36} />
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <AppText variant="bodyStrong">{m.firstName}</AppText>
+                        {text ? (
+                          <AppText variant="quote">“{text}”</AppText>
+                        ) : (
+                          <Pressable
+                            onPress={() => editDay(now.date, m.id)}
+                            hitSlop={6}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${m.firstName}: ${t('compare.addNow')}`}
+                            style={styles.addNow}
+                          >
+                            <AppText variant="caption" color={colors.inkMuted}>
+                              {t('compare.notAnswered')} ·{' '}
+                            </AppText>
+                            <AppText variant="caption" color={colors.terracotta}>
+                              {t('compare.addNow')}
+                            </AppText>
+                          </Pressable>
+                        )}
+                      </View>
                     </View>
-                  </View>
-                ))}
+                  );
+                })}
             </Card>
           </FadeIn>
           <FadeIn index={2}>
@@ -285,6 +326,9 @@ function CompareRow({
 }
 
 const styles = StyleSheet.create({
+  onceHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  addNow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', paddingVertical: 2 },
+  editLink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: spacing.xs },
   onceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   verbatim: { flexDirection: 'row', gap: spacing.xs, alignItems: 'flex-start' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

@@ -7,7 +7,7 @@
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
 ## 2026-12-13 – Gesprek van vandaag terugzien
-- **Wat:** na het beantwoorden opent "Bekijk het gesprek van vandaag" een scherm met de antwoorden van vandaag, in de volgorde waarin jullie aan de beurt waren. Voorheen zag je bij een vraag die voor het eerst werd gesteld alleen de melding dat de vraag nog maar één keer was gesteld. Is de vraag al eerder gesteld, dan zie je zoals altijd toen en nu naast elkaar. Nieuwe teksten in 8 talen (`compare.tonightTitle`, `compare.firstTime`). Op verzoek van de eigenaar.
+- **Wat:** na het beantwoorden opent "Bekijk het gesprek van vandaag" een scherm met de antwoorden van vandaag, in de volgorde waarin jullie aan de beurt waren. Voorheen zag je bij een vraag die voor het eerst werd gesteld alleen de melding dat de vraag nog maar één keer was gesteld. Is de vraag al eerder gesteld, dan zie je zoals altijd toen en nu naast elkaar. Wie nog niets invulde, staat erbij met "Nog niets ingevuld · Alsnog invullen". Dat opent het bewerkscherm met de cursor meteen in het vak van die persoon. Een klein potloodje opent hetzelfde scherm om antwoorden aan te passen. Bij toen-en-nu staat daarvoor een link "Antwoorden aanpassen of aanvullen". Nieuwe teksten in 8 talen (`compare.tonightTitle`, `compare.firstTime`, `compare.notAnswered`, `compare.addNow`). Op verzoek van de eigenaar.
 - **Gevolg voor social media:** je mag noemen dat je de antwoorden van de avond direct terugziet.
 
 ## 2026-12-13 – Geen leeftijden meer bij de vraag van de dag

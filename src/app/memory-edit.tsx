@@ -27,7 +27,7 @@ const FORGOTTEN_DAYS = 30;
  */
 export default function MemoryEditScreen() {
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ date?: string }>();
+  const params = useLocalSearchParams<{ date?: string; focus?: string }>();
   const { data, t, locale, dateLocale, actions } = useApp();
   const family = data.family;
   const today = todayISO();
@@ -199,6 +199,7 @@ export default function MemoryEditScreen() {
                 <TextInput
                   importantForAutofill="no"
                   value={answerOf(m.id)}
+                  autoFocus={params.focus === m.id}
                   onChangeText={(v) => setAnswers((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('answer.answerPlaceholder', { name: m.firstName })}
                   placeholderTextColor={colors.inkFaint}

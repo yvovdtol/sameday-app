@@ -63,7 +63,7 @@
 |--------|--------|-------------|
 | Herinneringen | ✅ | Per dag de antwoorden en hoogtepunten, duidelijk gescheiden; "Op deze dag"; blijft snel bij duizenden antwoorden |
 | Toen en nu | ✅ | Antwoorden van vorig jaar naast die van nu |
-| Gesprek van vandaag terugzien | ✅ | Na het beantwoorden opent "Bekijk het gesprek van vandaag" de antwoorden van vandaag, in de spreekvolgorde. Is de vraag al eerder gesteld, dan staan ze naast die van toen |
+| Gesprek van vandaag terugzien | ✅ | Na het beantwoorden opent "Bekijk het gesprek van vandaag" de antwoorden van vandaag, in de spreekvolgorde. Wie nog niets invulde, kan dat via "Alsnog invullen" doen; met het potloodje pas je antwoorden aan. Is de vraag al eerder gesteld, dan staan ze naast die van toen, met een link om aan te passen of aan te vullen |
 | Zoeken en filters | ✅ | Zoeken op woorden (ook zonder accenten); filters op gezinslid, soort (antwoorden/hoogtepunten), categorie, jaar en maand, en favorieten |
 | Favorieten | ✅ | Een hartje bij elk antwoord en hoogtepunt |
 | Antwoorden aanpassen en aanvullen | ✅ | Eerdere antwoorden en hoogtepunten wijzigen, vergeten antwoorden toevoegen, of een vergeten avond (tot 30 dagen terug) toevoegen. De leeftijd van toen blijft bewaard |

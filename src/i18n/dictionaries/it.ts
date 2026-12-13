@@ -228,6 +228,8 @@ export const it: Dictionary = {
     notEnough: 'Questa domanda è stata fatta una sola volta. Fra un anno le risposte saranno qui una accanto all’altra.',
     tonightTitle: 'La conversazione di oggi',
     firstTime: 'Quando questa domanda tornerà, queste risposte saranno accanto a quelle nuove.',
+    notAnswered: 'Ancora niente',
+    addNow: 'Aggiungilo ora',
     sample: 'Esempio',
     verbatim: 'Le risposte compaiono esattamente come sono state scritte, anche se nel frattempo avete cambiato lingua.',
   },

@@ -228,6 +228,8 @@ export const tr: Dictionary = {
     notEnough: 'Bu soru henüz bir kez soruldu. Bir yıl sonra cevaplar burada yan yana duracak.',
     tonightTitle: 'Bugünün sohbeti',
     firstTime: 'Bu soru geri geldiğinde, bu cevaplar yenilerinin yanında duracak.',
+    notAnswered: 'Henüz bir şey yazılmadı',
+    addNow: 'Şimdi ekle',
     sample: 'Örnek',
     verbatim: 'Cevaplar, o zamandan beri dil değiştirmiş olsanız bile tam yazıldığı gibi görünür.',
   },
