@@ -1,4 +1,5 @@
 import type { AppData, Family, FamilyMember } from './types';
+import { daysBetween, toISODate } from '@/utils/date';
 
 /** Members currently at the table (archived members keep their memories but get no turns). */
 export function activeMembers(family: Family | null | undefined): FamilyMember[] {
@@ -19,6 +20,28 @@ export function hasMemories(data: AppData, memberId: string): boolean {
 }
 
 /**
+ * Remove a member and everything they said for good: their answers, highlights
+ * and their birthday. An evening where nobody else answered disappears too.
+ */
+export function withoutMember(data: AppData, memberId: string): AppData {
+  if (!data.family) return data;
+  const entries = data.entries
+    .map((e) => ({
+      ...e,
+      answers: e.answers.filter((a) => a.memberId !== memberId),
+      speakingOrder: e.speakingOrder.filter((id) => id !== memberId),
+    }))
+    .filter((e) => e.answers.length > 0);
+  return {
+    ...data,
+    family: { ...data.family, members: data.family.members.filter((m) => m.id !== memberId) },
+    entries,
+    highlights: data.highlights.filter((h) => h.memberId !== memberId),
+    specialDays: data.specialDays.filter((d) => d.memberId !== memberId),
+  };
+}
+
+/**
  * Once a year SameDay asks, in passing, whether the ages are still right
  * (ages are estimates, not birth dates). Due a year after the family started
  * or after the last check; "that's right" postpones it another year.
@@ -28,4 +51,21 @@ export function ageCheckDue(family: Family | null | undefined, lastAgeCheck: str
   const since = lastAgeCheck ?? family.createdAt.slice(0, 10);
   const next = `${Number(since.slice(0, 4)) + 1}${since.slice(4, 10)}`;
   return today >= next;
+}
+
+/** Days without a backup before Today shows a quiet suggestion. */
+export const BACKUP_NUDGE_DAYS = 60;
+
+/**
+ * A subtle "no backup for a while" card on Today: only once there are some
+ * memories worth keeping, after 60 days without a backup, and never again
+ * within 30 days after "later".
+ */
+export function backupNudgeDue(data: AppData, today: string): boolean {
+  if (!data.onboarded || data.entries.length < 5) return false;
+  const { lastBackupAt, backupNudgeAfter } = data.settings;
+  if (backupNudgeAfter && today < backupNudgeAfter) return false;
+  const first = data.entries.reduce((min, e) => (e.date < min ? e.date : min), today);
+  const since = lastBackupAt ? toISODate(new Date(lastBackupAt)) : first;
+  return daysBetween(since, today) >= BACKUP_NUDGE_DAYS;
 }

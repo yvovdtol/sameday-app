@@ -105,13 +105,13 @@ export default function YearScreen() {
                     <View style={styles.thenNow}>
                       <View style={[styles.cell, { backgroundColor: colors.surfaceMuted }]}>
                         <AppText variant="caption" color={colors.inkMuted}>
-                          {t('common.yearsShort', { age: c.then.age })} · {formatDate(c.then.date, dateLocale, { month: 'short', year: 'numeric' })}
+                          {c.then.age !== undefined ? `${t('common.yearsShort', { age: c.then.age })} · ` : ''}{formatDate(c.then.date, dateLocale, { month: 'short', year: 'numeric' })}
                         </AppText>
                         <AppText variant="quote" color={colors.inkSoft}>“{c.then.text}”</AppText>
                       </View>
                       <View style={[styles.cell, { backgroundColor: colors.terracottaSoft }]}>
                         <AppText variant="caption" color={colors.inkMuted}>
-                          {t('common.yearsShort', { age: c.now.age })} · {formatDate(c.now.date, dateLocale, { month: 'short', year: 'numeric' })}
+                          {c.now.age !== undefined ? `${t('common.yearsShort', { age: c.now.age })} · ` : ''}{formatDate(c.now.date, dateLocale, { month: 'short', year: 'numeric' })}
                         </AppText>
                         <AppText variant="quote">“{c.now.text}”</AppText>
                       </View>

@@ -24,8 +24,8 @@ export interface MemoryQuote {
 export interface ChangedAnswer {
   questionId: string;
   memberId: string;
-  then: { date: string; age: number; text: string };
-  now: { date: string; age: number; text: string };
+  then: { date: string; age?: number; text: string };
+  now: { date: string; age?: number; text: string };
 }
 
 export interface MemberYear {

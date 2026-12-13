@@ -4,16 +4,34 @@ import { FadeIn } from '@/components/FadeIn';
 import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
+import { LEGAL } from '@/config/legal';
+import { termsCurrent } from '@/services/terms';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
 
+/**
+ * Splits "…[terms]…[privacy]…" into plain text and links, so each language
+ * can put the links where its grammar wants them. Link 0 = terms, 1 = privacy.
+ */
+function linkParts(text: string): { text: string; link: number | null }[] {
+  const parts: { text: string; link: number | null }[] = [];
+  let link = 0;
+  for (const [i, piece] of text.split(/\[|\]/).entries()) {
+    if (piece) parts.push({ text: piece, link: i % 2 === 1 ? link : null });
+    if (i % 2 === 1) link++;
+  }
+  return parts;
+}
+
 /** 1. Welcome screen */
 export default function WelcomeScreen() {
-  const { data, t, actions, profile } = useApp();
+  const { data, t, actions, profile, terms } = useApp();
 
   if (data.onboarded) return <Redirect href="/today" />;
 
   const hasDraft = !!data.family;
+  // Explicit acceptance of the terms (not a GDPR consent): version and date are kept on this device only.
+  const accepted = termsCurrent(terms, LEGAL.version);
 
   return (
     <Screen
@@ -21,22 +39,54 @@ export default function WelcomeScreen() {
       contentStyle={styles.content}
       footer={
         <FadeIn index={4} style={{ gap: spacing.sm }}>
-          <Button
-            label={t('welcome.start')}
-            icon="arrowRight"
-            onPress={() => {
-              if (!hasDraft) actions.startOnboarding();
-              router.push('/onboarding');
-            }}
-          />
-          <Button
-            label={t('welcome.demo')}
-            variant="ghost"
-            onPress={() => {
-              actions.loadDemo();
-              router.replace('/today');
-            }}
-          />
+          {accepted ? (
+            <>
+              <Button
+                label={t('welcome.start')}
+                icon="arrowRight"
+                onPress={() => {
+                  if (!hasDraft) actions.startOnboarding();
+                  router.push('/onboarding');
+                }}
+              />
+              <Button
+                label={t('welcome.demo')}
+                variant="ghost"
+                onPress={() => {
+                  actions.loadDemo();
+                  router.replace('/today');
+                }}
+              />
+              <Button small variant="ghost" label={t('welcome.restore')} onPress={() => router.push('/restore')} />
+            </>
+          ) : (
+            <>
+              <AppText variant="caption" color={colors.inkMuted} align="center">
+                {linkParts(t('welcome.agree')).map((part, i) =>
+                  part.link === null ? (
+                    part.text
+                  ) : (
+                    <AppText
+                      key={i}
+                      variant="caption"
+                      color={colors.inkSoft}
+                      style={{ textDecorationLine: 'underline' }}
+                      accessibilityRole="link"
+                      onPress={() => router.push({ pathname: '/legal', params: { doc: part.link === 0 ? 'terms' : 'privacy' } })}
+                    >
+                      {part.text}
+                    </AppText>
+                  ),
+                )}
+              </AppText>
+              <Button
+                label={t('welcome.accept')}
+                icon="arrowRight"
+                disabled={terms === undefined}
+                onPress={() => void actions.acceptTerms()}
+              />
+            </>
+          )}
           {profile === 'test' ? (
             <Button small variant="secondary" icon="user" iconPosition="left" label={t('account.title')} onPress={() => router.push('/account')} />
           ) : null}

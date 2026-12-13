@@ -1464,6 +1464,23 @@
       "kind": "carousel",
       "slot": "feed",
       "story": true
+    },
+    "A270117": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-13T07:20:55.429Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-17"
+        }
+      ],
+      "id": "A270117",
+      "date": "2027-01-17",
+      "time": "19:00Z",
+      "kind": "reel",
+      "slot": "feed",
+      "story": true
     }
   }
 }

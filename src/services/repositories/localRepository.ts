@@ -3,7 +3,7 @@ import type { AppData, Entry, Family, Highlight, Settings } from '@/domain/types
 import { createDataCipher, type DataCipher } from '@/services/storage/dataCipher';
 import type { SameDayRepository } from './types';
 
-const STORAGE_KEY = 'sameday:data:v1';
+export const STORAGE_KEY = 'sameday:data:v1';
 /** Copy of stored data that could not be read (kept, never overwritten). */
 export const BACKUP_KEY = 'sameday:data:v1:unreadable';
 
@@ -68,7 +68,8 @@ export function createLocalRepository(
     setOnboarded: (onboarded: boolean) => update((d) => ({ ...d, onboarded })),
     async clear() {
       await queue;
-      await AsyncStorage.removeItem(storageKey);
+      // The unreadable copy is family data too: "delete everything" removes it as well.
+      await AsyncStorage.multiRemove([storageKey, backupKey]);
     },
   };
 }

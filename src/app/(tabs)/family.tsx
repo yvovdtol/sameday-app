@@ -11,7 +11,8 @@ import { activeMembers } from '@/domain/family';
 import { familyStats, milestones, type FamilyStats } from '@/domain/stats';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
-import { ageOn, daysBetween, formatDate, todayISO } from '@/utils/date';
+import { daysBetween, formatDate, todayISO } from '@/utils/date';
+import { ageLabel, childAge, memberGroup } from '@/domain/age';
 
 interface Tile {
   key: keyof Omit<FamilyStats, 'since'>;
@@ -67,7 +68,7 @@ export default function FamilyScreen() {
                   {m.firstName}
                 </AppText>
                 <AppText variant="caption" color={colors.inkMuted}>
-                  {t('common.yearsShort', { age: ageOn(m.birthDate) })}
+                  {ageLabel(t, childAge(m), memberGroup(m) === 'teen' ? 'teen' : undefined) || ' '}
                 </AppText>
               </PressableScale>
             ))}

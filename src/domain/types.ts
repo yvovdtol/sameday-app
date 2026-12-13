@@ -33,15 +33,25 @@ export type CountryCode = string;
 
 export type MemberRole = 'parent' | 'child';
 
+/**
+ * Age category (docs/PROJECTBESLUITEN.md, A5). Only children have an age in
+ * years, because the questions differ per year up to 12. Teenagers (13–17)
+ * are a category; adults have no age at all.
+ */
+export type AgeGroup = 'child' | 'teen' | 'adult';
+
 export interface FamilyMember {
   id: string;
   firstName: string;
+  /** Missing in data from before v1.3; migrateData fills it in. */
+  ageGroup?: AgeGroup;
   /**
-   * Reference date (yyyy-mm-dd) estimated from the age a parent entered, so
-   * ages grow along. It is not a real birthday; real birthdays are optional
-   * family days (SpecialDay 'birthday').
+   * Children only: reference date (yyyy-mm-dd) estimated from the age a parent
+   * entered, so the age grows along. It is not a real birthday; real birthdays
+   * are optional family days (SpecialDay 'birthday'). Removed once a child
+   * turns 13: from then on only the category is kept.
    */
-  birthDate: string;
+  birthDate?: string;
   avatar: AvatarId;
   /** Optional colour choice; defaults to the pictogram's own tone. */
   avatarTone?: AvatarTone;
@@ -195,12 +205,20 @@ export interface Settings {
   /** When true, questions are filtered and phrased for the youngest member. */
   ageAdaptive: boolean;
   reminderTime: string; // HH:mm
+  /** Last time a backup file was made on this device (ISO date-time). */
+  lastBackupAt?: string;
+  /** Monthly backup reminder: the day it was switched on (yyyy-mm-dd); absent when off. */
+  backupReminderSince?: string;
+  /** The "no backup for a while" card on Today stays away until this day (yyyy-mm-dd). */
+  backupNudgeAfter?: string;
 }
 
 export interface Answer {
   memberId: string;
-  /** Age of the member at the moment of answering. */
-  ageAtAnswer: number;
+  /** Age in years at the moment of answering (children only). */
+  ageAtAnswer?: number;
+  /** Category at the moment of answering, for teenagers and adults. */
+  groupAtAnswer?: 'teen' | 'adult';
   answer?: string;
   /** Marked with a heart in the memories. */
   favorite?: boolean;
@@ -219,8 +237,10 @@ export interface Highlight {
   date: string; // yyyy-mm-dd
   memberId: string;
   text: string;
-  /** Age of the member on that day. */
+  /** Age in years on that day (children only). */
   ageAtHighlight?: number;
+  /** Category on that day, for teenagers and adults. */
+  groupAtHighlight?: 'teen' | 'adult';
   /** Language it was written in; shown as written, never translated. */
   locale?: Locale;
   /** Marked with a heart in the memories. */

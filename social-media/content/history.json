@@ -77,7 +77,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "A classic for a reason.",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -96,7 +96,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "What does an evening with SameDay look like?",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -174,7 +174,7 @@
       "bankIds": [],
       "hook": "Three questions for tonight.",
       "firstLine": "Three questions for your table, from the Imagination set.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-12T09:00:56.144Z"
     },
     {
@@ -326,7 +326,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Family time is not a competition.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -343,7 +343,7 @@
       "bankIds": [],
       "hook": "Save this for the next three dinners.",
       "firstLine": "Three questions for your table, from the Favourites set.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.717Z"
     },
     {
@@ -358,7 +358,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Tonight is the longest night of the year in the north (and the longest day in the south).",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -379,7 +379,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The first answer is rarely the whole story.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-09T11:34:48.938Z"
     },
     {
@@ -394,7 +394,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The holiday table challenge.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -436,7 +436,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Christmas Eve.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -468,7 +468,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "This Christmas, ask one question:",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -510,7 +510,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Between Christmas and New Year. Nobody knows what day it is, and that is fine.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -546,7 +546,7 @@
       "bankIds": [],
       "hook": "This question opens the door. These keep it open.",
       "firstLine": "What are you looking forward to tomorrow?",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.718Z"
     },
     {
@@ -582,7 +582,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Before this year ends, ask your table this:",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -1263,6 +1263,21 @@
       "firstLine": "Tell us we are not the only ones.",
       "status": "pending",
       "createdAt": "2026-12-12T09:00:56.146Z"
+    },
+    {
+      "id": "A270117",
+      "date": "2027-01-17",
+      "pillar": "emotional",
+      "format": "yearReel",
+      "look": null,
+      "questionIds": [
+        "q-future-world"
+      ],
+      "bankIds": [],
+      "hook": "Ask it once. Ask it again next year.",
+      "firstLine": "What will the world look like when you're as old as your grandparents?",
+      "status": "pending",
+      "createdAt": "2026-12-13T07:20:55.429Z"
     }
   ]
 }

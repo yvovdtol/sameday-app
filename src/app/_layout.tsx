@@ -66,7 +66,10 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="memory-edit" options={{ presentation: 'modal' }} />
       <Stack.Screen name="special-days" options={{ presentation: 'modal' }} />
       <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="licenses" options={{ presentation: 'modal' }} />
       <Stack.Screen name="delete-data" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="backup" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="restore" options={{ presentation: 'modal' }} />
       <Stack.Screen name="account" options={{ presentation: 'modal' }} />
       <Stack.Screen name="member" options={{ presentation: 'modal' }} />
       <Stack.Screen name="country" options={{ presentation: 'modal' }} />

@@ -8,7 +8,9 @@ import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
-import { activeMembers, ageCheckDue } from '@/domain/family';
+import { LEGAL } from '@/config/legal';
+import { termsCurrent } from '@/services/terms';
+import { activeMembers, ageCheckDue, backupNudgeDue } from '@/domain/family';
 import { AppText, Button, Card, Icon, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
@@ -26,7 +28,8 @@ import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { useCrossfade } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { ageOn, daysBetween, formatDate, formatWeekday } from '@/utils/date';
+import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
+import { ageLabel, childAge, memberGroup } from '@/domain/age';
 
 type GreetingKey = 'today.greetingMorning' | 'today.greetingAfternoon' | 'today.greetingEvening' | 'today.greetingNight';
 
@@ -40,7 +43,7 @@ function greetingKey(): GreetingKey {
 
 /** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
-  const { data, t, locale, dateLocale, actions, profile } = useApp();
+  const { data, t, locale, dateLocale, actions, profile, terms } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
@@ -85,6 +88,9 @@ export default function TodayScreen() {
 
   const stats = useMemo(() => familyStats(data), [data]);
   const ageCheck = ageCheckDue(family, data.settings.lastAgeCheck, today.today);
+  // One quiet card at a time: the backup suggestion waits for the others.
+  const termsOutdated = terms !== undefined && !termsCurrent(terms, LEGAL.version);
+  const backupNudge = !ageCheck && !termsOutdated && backupNudgeDue(data, today.today);
   const freshMilestone = useMemo(
     () => milestones(data).find((m) => m.date && daysBetween(m.date, today.today) <= 2),
     [data, today.today],
@@ -279,6 +285,32 @@ export default function TodayScreen() {
         </Card>
       </FadeIn>
 
+      {/* Updated terms: shown until the new version is explicitly accepted (stored on this device only). */}
+      {terms !== undefined && !termsCurrent(terms, LEGAL.version) ? (
+        <FadeIn index={4}>
+          <Card tone="muted" style={{ gap: spacing.sm }}>
+            <AppText variant="bodyStrong">{t('legalUpdate.title')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('legalUpdate.body', { version: LEGAL.version })}
+            </AppText>
+            <View style={styles.ageCheckActions}>
+              <Button
+                small
+                variant="secondary"
+                label={t('legalUpdate.read')}
+                onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })}
+              />
+              <Button
+                small
+                icon="check"
+                label={t('legalUpdate.ok')}
+                onPress={() => void actions.acceptTerms()}
+              />
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
+
       {/* Once a year: are the ages still right? Never blocks anything. */}
       {ageCheck ? (
         <FadeIn index={4}>
@@ -286,7 +318,10 @@ export default function TodayScreen() {
             <AppText variant="bodyStrong">{t('ageCheck.title')}</AppText>
             <AppText variant="caption" color={colors.inkMuted}>
               {activeMembers(family)
-                .map((m) => `${m.firstName} ${t('common.yearsShort', { age: ageOn(m.birthDate, today.today) })}`)
+                .map((m) => {
+                  const label = ageLabel(t, childAge(m, today.today), memberGroup(m, today.today) === 'teen' ? 'teen' : undefined);
+                  return label ? `${m.firstName} ${label}` : m.firstName;
+                })
                 .join(' · ')}
             </AppText>
             <View style={styles.ageCheckActions}>
@@ -305,6 +340,22 @@ export default function TodayScreen() {
                 label={t('ageCheck.ok')}
                 onPress={() => actions.updateSettings({ lastAgeCheck: today.today })}
               />
+            </View>
+          </Card>
+        </FadeIn>
+      ) : null}
+
+      {/* After a long time without a backup: a calm suggestion, easy to put off. */}
+      {backupNudge ? (
+        <FadeIn index={4}>
+          <Card tone="muted" style={{ gap: spacing.sm }}>
+            <AppText variant="bodyStrong">{t('backup.nudgeTitle')}</AppText>
+            <AppText variant="caption" color={colors.inkMuted}>
+              {t('backup.nudgeBody')}
+            </AppText>
+            <View style={styles.ageCheckActions}>
+              <Button small variant="secondary" label={t('backup.later')} onPress={() => actions.snoozeBackupNudge()} />
+              <Button small icon="download" label={t('backup.make')} onPress={() => router.push('/backup')} />
             </View>
           </Card>
         </FadeIn>
