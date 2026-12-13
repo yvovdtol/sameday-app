@@ -80,7 +80,7 @@ export default function SettingsScreen() {
               autoCapitalize="words"
               maxLength={60}
             />
-            <AppText variant="overline" color={colors.inkMuted} style={{ marginTop: spacing.xs }}>
+            <AppText variant="label" color={colors.inkMuted} style={{ marginTop: spacing.xs }}>
               {t('settings.ages')}
             </AppText>
             <View>
@@ -101,7 +101,7 @@ export default function SettingsScreen() {
             />
             {archived.length > 0 ? (
               <View style={{ gap: spacing.xs, marginTop: spacing.sm }}>
-                <AppText variant="overline" color={colors.inkMuted}>
+                <AppText variant="label" color={colors.inkMuted}>
                   {t('settings.archived')}
                 </AppText>
                 <AppText variant="caption" color={colors.inkMuted}>
@@ -325,7 +325,7 @@ export default function SettingsScreen() {
             <Divider />
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
-            <ListRow icon="sparkle" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
+            <ListRow icon="info" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
             <AppText variant="caption" color={colors.inkMuted}>
               {t('settings.concept')}
             </AppText>

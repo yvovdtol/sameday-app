@@ -63,7 +63,7 @@ export function ReminderSettings() {
       ) : null}
       {s.notifications && permission === 'granted' ? (
         <View style={{ gap: spacing.xs }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('settings.reminderTime')} · {formatTime(s.reminderTime, dateLocale)}
           </AppText>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>

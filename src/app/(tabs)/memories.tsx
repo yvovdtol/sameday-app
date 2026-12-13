@@ -275,8 +275,8 @@ export default function MemoriesScreen() {
         maxToRenderPerBatch={8}
         windowSize={9}
         renderSectionHeader={({ section }) => (
-          <AppText variant="overline" color={colors.inkMuted} style={styles.sectionHeader}>
-            {section.title}
+          <AppText variant="label" color={colors.inkMuted} style={styles.sectionHeader}>
+            {section.title.charAt(0).toLocaleUpperCase(locale) + section.title.slice(1)}
           </AppText>
         )}
         ItemSeparatorComponent={Separator}
@@ -314,7 +314,7 @@ function FilterRow({ title, children }: { title?: string; children: React.ReactN
   return (
     <View style={{ gap: spacing.xs }}>
       {title ? (
-        <AppText variant="overline" color={colors.inkMuted}>
+        <AppText variant="label" color={colors.inkMuted}>
           {title}
         </AppText>
       ) : null}
@@ -395,8 +395,8 @@ const MemoryCard = memo(function MemoryCard({
       {highlights.length > 0 ? (
         <View style={[styles.highlights, hasAnswers && styles.highlightsAfter]}>
           <View style={styles.highlightsTitle}>
-            <SameDayIcon name="sparkle" size={14} variant="duo" />
-            <AppText variant="overline" color={colors.sage}>
+            <SameDayIcon name="candleTable" size={14} variant="duo" />
+            <AppText variant="label" color={colors.sage}>
               {t('memories.highlights')}
             </AppText>
           </View>

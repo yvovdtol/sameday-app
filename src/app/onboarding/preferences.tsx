@@ -44,7 +44,7 @@ export default function PreferencesStep() {
 
       <FadeIn index={2}>
         <Card style={{ gap: spacing.md }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('settings.culture')}
           </AppText>
           <ChipGroup>
@@ -62,7 +62,7 @@ export default function PreferencesStep() {
 
       <FadeIn index={3}>
         <Card style={{ gap: spacing.md }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('onboarding.frequencyTitle')}
           </AppText>
           <QuestionDays />

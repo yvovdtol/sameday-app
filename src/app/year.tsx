@@ -26,12 +26,14 @@ export default function YearScreen() {
   const memberOf = (id: string) => members.find((m) => m.id === id);
   const empty = review.stats.moments === 0;
 
-  const tiles: { value: number; label: string; icon: IconName; bg: string }[] = [
-    { value: review.stats.moments, label: t('family.statMoments', { count: review.stats.moments }), icon: 'sameTable', bg: colors.ochreSoft },
-    { value: review.stats.answers, label: t('family.statAnswers', { count: review.stats.answers }), icon: 'chat', bg: colors.skySoft },
-    { value: review.stats.highlights, label: t('family.statHighlights', { count: review.stats.highlights }), icon: 'sparkles', bg: colors.sageSoft },
-    { value: review.stats.favorites, label: t('family.statFavorites', { count: review.stats.favorites }), icon: 'heart', bg: colors.roseSoft },
-  ];
+  // The year in a few plain lines, like a page in a journal: no coloured tiles,
+  // and nothing shown for a count that is still zero.
+  const counts: { key: string; value: number; label: string }[] = [
+    { key: 'moments', value: review.stats.moments, label: t('family.statMoments', { count: review.stats.moments }) },
+    { key: 'answers', value: review.stats.answers, label: t('family.statAnswers', { count: review.stats.answers }) },
+    { key: 'highlights', value: review.stats.highlights, label: t('family.statHighlights', { count: review.stats.highlights }) },
+    { key: 'favorites', value: review.stats.favorites, label: t('family.statFavorites', { count: review.stats.favorites }) },
+  ].filter((c) => c.value > 0);
 
   return (
     <Screen>
@@ -69,13 +71,12 @@ export default function YearScreen() {
         </FadeIn>
       ) : (
         <>
-          <FadeIn index={1} style={styles.tiles}>
-            {tiles.map((tile) => (
-              <View key={tile.icon} style={[styles.tile, { backgroundColor: tile.bg }]}>
-                <SameDayIcon name={tile.icon} size={26} variant="duo" />
-                <AppText style={styles.number}>{tile.value}</AppText>
-                <AppText variant="caption" color={colors.inkSoft}>
-                  {tile.label}
+          <FadeIn index={1} style={styles.counts}>
+            {counts.map((c, i) => (
+              <View key={c.key} style={[styles.countRow, i > 0 && styles.countDivider]}>
+                <AppText style={styles.number}>{c.value}</AppText>
+                <AppText color={colors.inkSoft} style={{ flex: 1 }}>
+                  {c.label}
                 </AppText>
               </View>
             ))}
@@ -127,7 +128,7 @@ export default function YearScreen() {
               <Card style={{ gap: spacing.sm }}>
                 {review.milestones.map((m) => (
                   <View key={m.id} style={styles.milestone}>
-                    <SameDayIcon name="sparkle" size={18} variant="duo" />
+                    <SameDayIcon name="flag" size={18} variant="duo" />
                     <AppText variant="body" style={{ flex: 1 }}>
                       {t(`milestones.${m.id}`)}
                     </AppText>
@@ -195,7 +196,7 @@ function Section({ index, title, icon, children }: { index: number; title: strin
     <FadeIn index={index} style={{ gap: spacing.sm }}>
       <View style={styles.sectionTitle}>
         <SameDayIcon name={icon} size={18} variant="duo" />
-        <AppText variant="overline" color={colors.inkMuted}>
+        <AppText variant="label" color={colors.inkMuted}>
           {title}
         </AppText>
       </View>
@@ -229,8 +230,9 @@ function QuoteCard({ quote, member }: { quote: MemoryQuote; member?: FamilyMembe
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center' },
   empty: { alignItems: 'center', gap: spacing.md, marginTop: spacing.xl },
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  tile: { width: '48%', flexGrow: 1, borderRadius: radii.lg, padding: spacing.lg, gap: 4 },
+  counts: { gap: 0 },
+  countRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.md, paddingVertical: spacing.sm },
+  countDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
   number: { fontFamily: fonts.displayBold, fontSize: 34, lineHeight: 40, color: colors.ink },
   sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.sm },
   memberRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

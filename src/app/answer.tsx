@@ -4,7 +4,8 @@ import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
-import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
+import { HeartTrail } from '@/components/icons/Doodles';
+import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
@@ -182,7 +183,7 @@ export default function AnswerScreen() {
           {shownStage === 'order' ? (
             <Card style={{ gap: spacing.md }}>
               <View style={styles.rowBetween}>
-                <AppText variant="overline" color={colors.inkMuted}>
+                <AppText variant="label" color={colors.inkMuted}>
                   {t('answer.orderTitle')}
                 </AppText>
                 {!entry ? (
@@ -279,7 +280,6 @@ export default function AnswerScreen() {
                 <View style={styles.doneBadge}>
                   <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
                 </View>
-                <SparkleCluster scale={0.9} style={styles.doneSparkles} />
                 <HeartTrail scale={0.55} style={styles.doneTrail} />
               </View>
               {returning ? (
@@ -372,7 +372,7 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
     <>
       {forMember !== plain ? (
         <View style={styles.young}>
-          <Icon name="sparkle" size={16} color={colors.ochre} />
+          <SameDayIcon name="sprout" size={16} variant="duo" />
           <AppText variant="body" color={colors.inkSoft} style={{ flex: 1 }}>
             {t('answer.forYoung', { name: member.firstName, question: forMember })}
           </AppText>
@@ -476,7 +476,6 @@ const styles = StyleSheet.create({
   talkRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   talkDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.terracotta, marginTop: 9 },
   done: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
-  doneSparkles: { position: 'absolute', right: -48, top: -26 },
   doneTrail: { position: 'absolute', left: -78, bottom: -6 },
   doneBadge: {
     width: 76,

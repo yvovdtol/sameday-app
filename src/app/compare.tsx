@@ -148,7 +148,7 @@ export default function CompareScreen() {
 
       {older.length > 0 && !hidden ? (
         <View style={{ gap: spacing.md, marginTop: spacing.md }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('compare.older')}
           </AppText>
           {older.map((e) => (
@@ -178,7 +178,7 @@ export default function CompareScreen() {
 function ColumnLabel({ title, date, tone }: { title: string; date: string; tone: 'then' | 'now' }) {
   return (
     <View style={[styles.columnLabel, tone === 'now' && { backgroundColor: colors.ink }]}>
-      <AppText variant="overline" color={tone === 'now' ? colors.ochre : colors.inkMuted}>
+      <AppText variant="label" color={tone === 'now' ? colors.ochre : colors.inkMuted}>
         {title}
       </AppText>
       <AppText variant="caption" color={tone === 'now' ? colors.onAccent : colors.inkSoft} numberOfLines={1}>

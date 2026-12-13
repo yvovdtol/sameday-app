@@ -138,7 +138,7 @@ export default function SpecialDaysScreen() {
 
             {kind === 'birthday' ? (
               <View style={{ gap: spacing.xs }}>
-                <AppText variant="overline" color={colors.inkMuted}>
+                <AppText variant="label" color={colors.inkMuted}>
                   {t('specialDays.whose')}
                 </AppText>
                 <ChipGroup>
@@ -161,7 +161,7 @@ export default function SpecialDaysScreen() {
             )}
 
             <View style={{ gap: spacing.xs }}>
-              <AppText variant="overline" color={colors.inkMuted}>
+              <AppText variant="label" color={colors.inkMuted}>
                 {kind === 'vacation' ? t('specialDays.firstDay') : t('specialDays.date')}
               </AppText>
               <View style={styles.dateRow}>
@@ -171,7 +171,7 @@ export default function SpecialDaysScreen() {
             </View>
             {kind === 'vacation' ? (
               <View style={{ gap: spacing.xs }}>
-                <AppText variant="overline" color={colors.inkMuted}>
+                <AppText variant="label" color={colors.inkMuted}>
                   {t('specialDays.length')}
                 </AppText>
                 <Stepper value={length} onChange={setLength} min={1} max={60} format={(n) => t('specialDays.days', { count: n })} label={t('specialDays.length')} />

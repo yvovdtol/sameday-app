@@ -99,7 +99,7 @@ export default function MemberEditor() {
           maxLength={40}
         />
         <View style={{ gap: spacing.xs }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('member.age')}
           </AppText>
           <ChipGroup>
@@ -122,7 +122,7 @@ export default function MemberEditor() {
           </AppText>
         </View>
         <View style={{ gap: spacing.xs }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('member.role')}
           </AppText>
           <ChipGroup>
@@ -131,7 +131,7 @@ export default function MemberEditor() {
           </ChipGroup>
         </View>
         <View style={{ gap: spacing.sm }}>
-          <AppText variant="overline" color={colors.inkMuted}>
+          <AppText variant="label" color={colors.inkMuted}>
             {t('member.avatar')}
           </AppText>
           <AppText variant="caption" color={colors.inkMuted}>
