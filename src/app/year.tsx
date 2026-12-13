@@ -229,7 +229,7 @@ function QuoteCard({ quote, member }: { quote: MemoryQuote; member?: FamilyMembe
 
 /** The number counts up calmly when the year opens. */
 function CountUp({ value, style }: { value: number; style: object }) {
-  const n = useCountUp(value, 1100, 250);
+  const n = useCountUp(value, 800, 150);
   return <AppText style={style}>{n}</AppText>;
 }
 

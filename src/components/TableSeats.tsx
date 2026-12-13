@@ -81,8 +81,8 @@ function Seat({
     on.set(reduce ? (active ? 1 : 0) : withTiming(active ? 1 : 0, { duration: motion.enter + 120, easing: motion.easing }));
   }, [active, reduce, on]);
   const style = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 + on.get() * 0.18 }],
-    opacity: dim ? 0.55 + on.get() * 0.45 : 1,
+    transform: [{ scale: 1 + on.get() * 0.1 }],
+    opacity: dim ? 0.7 + on.get() * 0.3 : 1,
     borderColor: `rgba(196, 122, 90, ${on.get()})`,
   }));
   return (

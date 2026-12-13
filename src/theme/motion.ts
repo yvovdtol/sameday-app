@@ -181,7 +181,7 @@ export function useCountUp(target: number, duration = 900, delay = 0) {
 }
 
 /**
- * A short, soft bump (scale 1 → 1.22 → 1) whenever `trigger` becomes true
+ * A short, soft bump (scale 1 → 1.15 → 1) whenever `trigger` becomes true
  * after the first render, e.g. when a heart is switched on.
  */
 export function useBump(trigger: boolean) {
@@ -196,7 +196,7 @@ export function useBump(trigger: boolean) {
     if (trigger && !reduce) {
       scale.set(
         withSequence(
-          withTiming(1.22, { duration: 140, easing: Easing.out(Easing.quad) }),
+          withTiming(1.15, { duration: 140, easing: Easing.out(Easing.quad) }),
           withTiming(1, { duration: 260, easing: motion.easing }),
         ),
       );
@@ -206,7 +206,7 @@ export function useBump(trigger: boolean) {
 }
 
 /**
- * Appear by growing gently from 70 % with a fade, ending with a tiny
+ * Appear by growing gently from 85 % with a fade, ending with a tiny
  * overshoot. For a single moment of completion, such as the check mark.
  */
 export function usePop(delay = 0) {
@@ -214,11 +214,11 @@ export function usePop(delay = 0) {
   const p = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
     if (reduce) return;
-    const t = setTimeout(() => p.set(withTiming(1, { duration: 520, easing: Easing.out(Easing.back(1.6)) })), delay);
+    const t = setTimeout(() => p.set(withTiming(1, { duration: 520, easing: Easing.out(Easing.back(1.15)) })), delay);
     return () => clearTimeout(t);
   }, [reduce, delay, p]);
   return useAnimatedStyle(() => ({
     opacity: Math.min(1, p.get() * 1.6),
-    transform: [{ scale: 0.7 + 0.3 * p.get() }],
+    transform: [{ scale: 0.85 + 0.15 * p.get() }],
   }));
 }
