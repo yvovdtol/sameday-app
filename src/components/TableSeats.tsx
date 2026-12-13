@@ -9,7 +9,7 @@ import { motion } from '@/theme/motion';
 import { colors } from '@/theme/tokens';
 
 /**
- * PROEF: the family around a round table, like the logo. Whoever's turn it
+ * The family around a round table, like the logo. Whoever's turn it
  * is sits a little forward with a warm ring; the rest wait calmly.
  */
 export function TableSeats({

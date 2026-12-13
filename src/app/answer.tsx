@@ -6,7 +6,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
 import { TableSeats } from '@/components/TableSeats';
-import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
+import { HeartTrail } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
@@ -17,7 +17,8 @@ import { useApp } from '@/state/AppProvider';
 import { usePersistentDrafts } from '@/state/drafts';
 import { useToday } from '@/state/useToday';
 import { activeMembers } from '@/domain/family';
-import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
+import { fadeIn, fadeOut, useCrossfade, usePop } from '@/theme/motion';
+import { DrawOn } from '@/components/DrawOn';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { ageLabel, answerStamp, childAge, memberGroup, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
@@ -132,7 +133,7 @@ export default function AnswerScreen() {
       setActiveId(following.id);
     } else {
       Keyboard.dismiss();
-      // PROEF: a soft tap on the phone when everyone has had their turn.
+      // A soft tap on the phone when everyone has had their turn.
       if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
       setStage('done');
     }
@@ -286,13 +287,7 @@ export default function AnswerScreen() {
 
           {shownStage === 'done' ? (
             <View style={styles.done}>
-              <View>
-                <View style={styles.doneBadge}>
-                  <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
-                </View>
-                <SparkleCluster scale={0.9} style={styles.doneSparkles} />
-                <HeartTrail scale={0.55} style={styles.doneTrail} />
-              </View>
+              <DoneMark />
               {returning ? (
                 <>
                   <AppText variant="title" align="center">
@@ -383,7 +378,7 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
     <>
       {forMember !== plain ? (
         <View style={styles.young}>
-          <Icon name="sparkle" size={16} color={colors.ochre} />
+          <Icon name="sprout" size={16} color={colors.sage} />
           <AppText variant="body" color={colors.inkSoft} style={{ flex: 1 }}>
             {t('answer.forYoung', { name: member.firstName, question: forMember })}
           </AppText>
@@ -423,6 +418,23 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
         </View>
       ) : null}
     </>
+  );
+}
+
+/** The check mark that pops in when everyone has answered, with a heart trail drawing beside it. */
+function DoneMark() {
+  const pop = usePop(120);
+  return (
+    <View>
+      <Animated.View style={[styles.doneBadge, pop]}>
+        <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
+      </Animated.View>
+      <View style={styles.doneTrail}>
+        <DrawOn width={Math.ceil(120 * 0.55)} delay={450} duration={900}>
+          <HeartTrail scale={0.55} />
+        </DrawOn>
+      </View>
+    </View>
   );
 }
 
@@ -487,7 +499,6 @@ const styles = StyleSheet.create({
   talkRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   talkDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.terracotta, marginTop: 9 },
   done: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
-  doneSparkles: { position: 'absolute', right: -48, top: -26 },
   doneTrail: { position: 'absolute', left: -78, bottom: -6 },
   doneBadge: {
     width: 76,

@@ -2,18 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Easing,
   FadeIn as RFadeIn,
+  LinearTransition,
   FadeOut as RFadeOut,
   ReduceMotion,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
 /**
- * SameDay motion: calm and quiet. Only opacity fades and crossfades of about
- * 300–400 ms with a natural ease; no slides, springs, bounces or zooms.
- * Every animation respects the device's "Reduce motion" setting.
+ * SameDay motion: calm and quiet, with a few small moments of play. Mostly
+ * fades of about 300–400 ms with a natural ease; content rises a few pixels
+ * as it appears; a card turns over for a new question; a heart gives a short
+ * bump. No springs or big zooms. Every animation respects the device's
+ * "Reduce motion" setting.
  */
 export const motion = {
   /** A fade in. */
@@ -32,6 +37,22 @@ export const motion = {
 /** Reanimated entering animation: a plain fade, optional delay. */
 export const fadeIn = (delay = 0) =>
   RFadeIn.duration(motion.enter).delay(delay).easing(motion.easing).reduceMotion(ReduceMotion.System);
+
+/**
+ * A fade while rising 8 px into place, once on mount, after `delay` ms.
+ * Built from plain animated styles so it behaves the same on every platform.
+ */
+export function useRiseIn(delay = 0) {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (!reduce) p.set(withDelay(delay, withTiming(1, { duration: motion.enter + 60, easing: motion.easing })));
+  }, [reduce, delay, p]);
+  return useAnimatedStyle(() => ({ opacity: p.get(), transform: [{ translateY: (1 - p.get()) * 8 }] }));
+}
+
+/** Reanimated layout transition: things that move or resize glide there. */
+export const glide = () => LinearTransition.duration(280).easing(motion.easing).reduceMotion(ReduceMotion.System);
 
 /** Reanimated exiting animation: a plain fade. */
 export const fadeOut = () => RFadeOut.duration(motion.exit).easing(motion.easing).reduceMotion(ReduceMotion.System);
@@ -91,7 +112,7 @@ export function useSmoothValue(target: number) {
 }
 
 /**
- * PROEF: turn a card over when `value` changes. The card turns to its edge,
+ * Turn a card over when `value` changes. The card turns to its edge,
  * the content swaps, and it turns back. With "Reduce motion" the value swaps.
  */
 export function useFlip<T>(value: T, isSame: (a: T, b: T) => boolean = Object.is) {
@@ -129,7 +150,7 @@ export function useFlip<T>(value: T, isSame: (a: T, b: T) => boolean = Object.is
   return { shown: reduce ? value : shown, style };
 }
 
-/** PROEF: count from 0 up to `target` once, calmly. */
+/** Count from 0 up to `target` once, calmly. */
 export function useCountUp(target: number, duration = 900, delay = 0) {
   const reduce = useReducedMotion();
   const [n, setN] = useState(reduce ? target : 0);
@@ -157,4 +178,47 @@ export function useCountUp(target: number, duration = 900, delay = 0) {
     };
   }, [target, duration, delay, reduce]);
   return n;
+}
+
+/**
+ * A short, soft bump (scale 1 → 1.22 → 1) whenever `trigger` becomes true
+ * after the first render, e.g. when a heart is switched on.
+ */
+export function useBump(trigger: boolean) {
+  const reduce = useReducedMotion();
+  const scale = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (trigger && !reduce) {
+      scale.set(
+        withSequence(
+          withTiming(1.22, { duration: 140, easing: Easing.out(Easing.quad) }),
+          withTiming(1, { duration: 260, easing: motion.easing }),
+        ),
+      );
+    }
+  }, [trigger, reduce, scale]);
+  return useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+}
+
+/**
+ * Appear by growing gently from 70 % with a fade, ending with a tiny
+ * overshoot. For a single moment of completion, such as the check mark.
+ */
+export function usePop(delay = 0) {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setTimeout(() => p.set(withTiming(1, { duration: 520, easing: Easing.out(Easing.back(1.6)) })), delay);
+    return () => clearTimeout(t);
+  }, [reduce, delay, p]);
+  return useAnimatedStyle(() => ({
+    opacity: Math.min(1, p.get() * 1.6),
+    transform: [{ scale: 0.7 + 0.3 * p.get() }],
+  }));
 }

@@ -23,7 +23,7 @@ import type { Answer, FamilyMember, Highlight, QuestionCategory } from '@/domain
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
-import { fadeIn, fadeOut } from '@/theme/motion';
+import { fadeIn, fadeOut, useBump } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
 import { ageLabel } from '@/domain/age';
@@ -326,6 +326,7 @@ function FilterRow({ title, children }: { title?: string; children: React.ReactN
 /** A small heart: tap to keep an answer or highlight as a favourite. */
 function HeartButton({ on, onPress, name }: { on: boolean; onPress: () => void; name: string }) {
   const { t } = useApp();
+  const bump = useBump(on);
   return (
     <PressableScale
       onPress={onPress}
@@ -335,11 +336,13 @@ function HeartButton({ on, onPress, name }: { on: boolean; onPress: () => void; 
       accessibilityState={{ selected: on }}
       accessibilityLabel={on ? t('memories.unfavorite', { name }) : t('memories.favorite', { name })}
     >
-      {on ? (
-        <SameDayIcon name="heart" size={18} variant="duo" tone="rose" />
-      ) : (
-        <SameDayIcon name="heart" size={18} color={colors.inkFaint} />
-      )}
+      <Animated.View style={bump}>
+        {on ? (
+          <SameDayIcon name="heart" size={18} variant="duo" tone="rose" />
+        ) : (
+          <SameDayIcon name="heart" size={18} color={colors.inkFaint} />
+        )}
+      </Animated.View>
     </PressableScale>
   );
 }
@@ -395,7 +398,7 @@ const MemoryCard = memo(function MemoryCard({
       {highlights.length > 0 ? (
         <View style={[styles.highlights, hasAnswers && styles.highlightsAfter]}>
           <View style={styles.highlightsTitle}>
-            <SameDayIcon name="sparkle" size={14} variant="duo" />
+            <SameDayIcon name="candleTable" size={14} variant="duo" />
             <AppText variant="overline" color={colors.sage}>
               {t('memories.highlights')}
             </AppText>

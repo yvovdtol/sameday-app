@@ -6,6 +6,25 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-13 – Overgangen en kleine animaties; geen glinsters meer
+- **Wat:** de app beweegt op een paar vaste momenten, rustig en kort. Wie op het toestel "Beweging verminderen" aanzet, ziet geen van deze animaties.
+  - **Vraag van vandaag:** bij "Andere vraag" draait de kaart om als een speelkaart.
+  - **Aan tafel:** de gezinsleden zitten rond een ronde tafel met een hartje in het midden (zoals het logo). Wie aan de beurt is, wordt iets groter en krijgt een terracotta rand. Wie heeft geantwoord, krijgt een vinkje.
+  - **Klaar:** als iedereen heeft geantwoord, geeft de telefoon een kort tikje (niet op het web), verschijnt het vinkje met een zachte groei en tekent het hartjespad zich.
+  - **Een jaar geleden:** de oude antwoorden draaien één voor één om, en het hartjespad onderaan tekent zich.
+  - **Jaaroverzicht:** de getallen in de tegels tellen op vanaf 0.
+  - **Mijlpaal:** het hartjespad tekent zich van links naar rechts.
+  - **Favoriet:** een hartje veert even op als je het aanzet.
+  - **Tabbalk:** het donkere vlak glijdt naar het gekozen tabblad.
+  - **Schermen:** inhoud glijdt bij het openen een paar pixels omhoog terwijl die verschijnt (voorheen alleen een fade).
+  - **Glinsters vervangen:** de glinster-pictogrammen en -doodles zijn uit de schermen gehaald. Hoogtepunten tonen nu het tafel-met-kaarsjes-pictogram, mijlpalen een vlaggetje, de kindvriendelijke versie van een vraag een spruitje en de licenties een info-pictogram. De glinster-pictogrammen blijven wel in de Brand Kit staan.
+  - **Winkelafbeeldingen:** de Google Play-afbeeldingen in `store/google-play/` zijn opnieuw gemaakt.
+  - **Aanleiding:** de reactie dat de app "te veel op AI lijkt". De eigenaar koos deze ideeën na proeffilmpjes. De kleuren, de tegels en de vraagkaart blijven zoals ze waren.
+- **Gevolg voor social media:**
+  - Schermopnames van de app laten nu de tafel en de nieuwe pictogrammen zien.
+  - Gebruik liever geen glinsters meer als versiering bij de app. Ze staan nog in de Brand Kit, maar de app gebruikt ze niet meer in beeld.
+  - Kleuren, lettertypen en logo zijn niet veranderd.
+
 ## 2026-12-12 – Knop "Kopieer code" bij de herstelcode
 - **Wat:** op *Back-up maken* staat boven de mailknop "Kopieer code". De code gaat gemarkeerd als gevoelig naar het klembord (Android 13+: niet in de klembordvoorvertoning en een signaal aan toetsenborden om hem niet te tonen; iOS: alleen op dit toestel, na 10 minuten gewist). Nieuw onderdeel: `expo-clipboard` (MIT). Aanleiding: bij de telefoontest raakte een testback-up onbruikbaar omdat de code niet was bewaard.
 - **Gevolg voor social media:** geen.

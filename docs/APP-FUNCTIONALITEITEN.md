@@ -25,6 +25,7 @@
 | Versleutelde opslag op het toestel | 🟡 | Gezinsgegevens en conceptantwoorden. Gebouwd en getest in unittests (iOS en Android; niet in de webvoorvertoning). ⛔ Nog niet op echte toestellen gecontroleerd en niet extern beoordeeld: niet als functie aanprijzen |
 | Instellingen | ✅ | Inklapbare secties met een korte samenvatting per onderdeel |
 | Toegankelijkheid | ✅ | Respecteert "Beweging verminderen"; rustige overgangen; voldoende contrast voor tekst |
+| Overgangen en kleine animaties | ✅ | De vraagkaart draait om. Aan tafel zit het gezin rond een ronde tafel en gaat de beurt rond. Bij klaar verschijnt een vinkje, met een tikje op de telefoon. Oude antwoorden draaien om. Getallen tellen op. Hartjespaden tekenen zich. Een favoriet-hartje veert op. De tabbalk glijdt mee. Alles staat uit bij "Beweging verminderen". |
 
 ## Vandaag
 

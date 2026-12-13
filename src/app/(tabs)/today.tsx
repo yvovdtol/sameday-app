@@ -183,7 +183,7 @@ export default function TodayScreen() {
 
             {youngWording && shownQuestion.id === question.id ? (
               <View style={styles.youngRow}>
-                <SameDayIcon name="sparkle" size={15} variant="duo" />
+                <SameDayIcon name="sprout" size={15} variant="duo" />
                 <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
                   {youngWording}
                 </AppText>
@@ -375,7 +375,7 @@ export default function TodayScreen() {
         ) : null}
         {freshMilestone ? (
           <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
-            <SameDayIcon name="sparkles" size={16} variant="duo" />
+            <SameDayIcon name="flag" size={16} variant="duo" />
             <AppText variant="label" color={colors.inkSoft}>
               {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
             </AppText>
