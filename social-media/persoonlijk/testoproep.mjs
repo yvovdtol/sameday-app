@@ -28,67 +28,44 @@ const SLIDES = [
     style: bg(accent + 'Soft'),
     html: `${brandRow(pager)}
     <div class="middle" style="gap:22px">
-      <div class="overline">Ons eigen project</div>
-      <div class="q" style="font-size:50px; line-height:56px; letter-spacing:-0.8px">We hebben een app gemaakt. En we zoeken testers.</div>
+      <div class="overline">Groot nieuws aan onze tafel</div>
+      <div class="q" style="font-size:54px; line-height:60px; letter-spacing:-0.8px">We hebben een app gemaakt!</div>
       ${doodle('Squiggle', 0.95)}
     </div>
     <div class="foot" style="align-items:flex-end">
-      <div>${doodle('EveningCloud', 2)}</div>
+      <div>${doodle('StarScatter', 1.8)}</div>
       <span class="label" style="display:flex; align-items:center; gap:6px">Swipe ${icon('arrowRight', 22, 'line')}</span>
     </div>`,
   }),
-  story('star', 'Het begon aan onze eigen tafel', 'Elke avond onze hoogtepunten', [
-    'Al jaren vertellen we tijdens het eten wat het leukste moment van de dag was.',
-    'Ook na een rotdag is er altijd wel iets. En daar komen vaak de leukste gesprekken uit.',
+  story('star', 'Zo begon het', 'Elke avond onze hoogtepunten', [
+    'Ook na een rotdag is er altijd iets leuks. En met kerst schrijven we de antwoorden op onze adventskaartjes op.',
   ], 'ochre'),
-  story('christmasTree', 'En met kerst', 'Adventskaartjes met vragen', [
-    'Elk jaar maken we kaartjes met vragen en schrijven we de antwoorden op.',
-    'Het mooiste is teruglezen wat iedereen een jaar eerder zei.',
-  ], 'sage'),
-  story('compare', 'Zo ontstond SameDay', 'Dezelfde vraag, een beetje ouder', [
-    'Eén vraag aan tafel. Iedereen antwoordt, en de app bewaart de antwoorden.',
-    'Na een halfjaar of een jaar komt dezelfde vraag terug. Dan zie je hoe jullie hem toen beantwoordden.',
+  story('compare', 'Het idee', 'Dezelfde vraag, een jaar later', [
+    'Eén vraag aan tafel. De app bewaart de antwoorden, en later komt de vraag terug. Kijken hoe jullie toen antwoordden!',
   ], 'sky'),
-  (pager) => ({
-    html: `${brandRow(pager)}
-    <div class="middle" style="gap:20px">
-      <div class="overline">Wat zit erin</div>
-      ${[
-        ['today', 'Elke vraagdag één vraag, ook in een makkelijkere versie voor jonge kinderen'],
-        ['star', 'Ruimte voor ieders hoogtepunt van vandaag'],
-        ['journal', 'Herinneringen om terug te lezen, met "Toen en nu"'],
-        ['heart', 'Geen streaks, geen punten, geen druk'],
-      ].map(([ic, t]) => `<div style="display:flex; gap:18px; align-items:center"><div style="flex:none; display:flex">${iconBlob(ic, 'rose', 64)}</div><div class="body" style="margin:0">${esc(t)}</div></div>`).join('')}
-    </div>
-    <div class="foot"><span></span>${doodle('SparkleCluster', 0.7)}</div>`,
-  }),
   (pager) => ({
     style: bg(accent + 'Soft'),
     html: `${brandRow(pager)}
     <div class="middle center" style="gap:20px">
       ${logo('mark-on-light', { width: 96 })}
-      <div class="q" style="font-size:42px; line-height:48px">Doe je mee?</div>
-      <div class="body" style="max-width:420px">We zoeken gezinnen, stellen en ook mensen alleen, met een Android-telefoon, die de app twee weken willen testen en ons eerlijk vertellen wat ze ervan vinden.</div>
-      <div class="label" style="font-size:20px; color:var(--sd-color-ink)">Stuur ons een berichtje</div>
+      <div class="q" style="font-size:44px; line-height:50px">Wie test mee?</div>
+      <div class="body" style="max-width:400px">Heb je Android? Test de app twee weken met je gezin, je partner of gewoon in je eentje.</div>
+      <div class="label" style="font-size:20px; color:var(--sd-color-ink)">Stuur ons een berichtje!</div>
       ${doodle('HeartTrail', 0.7)}
     </div>
     <div class="foot" style="justify-content:center"><span class="italic" style="font-size:17px; color:var(--sd-color-inkSoft)">${esc(tokens.slogan)}</span></div>`,
   }),
 ];
 
-const CAPTION = `We hebben iets gemaakt, en we hebben jullie hulp nodig.
+const CAPTION = `We hebben een app gemaakt!
 
-Al jaren vertellen we elke avond tijdens het eten onze hoogtepunten van de dag. Ook als je een rotdag hebt gehad, is er altijd wel iets wat leuk was. En daar komen vaak de leukste gesprekken uit.
+Al jaren delen we aan tafel elke avond ons hoogtepunt van de dag, en met kerst schrijven we de antwoorden op onze adventskaartjes op. Daaruit kwam SameDay: één vraag aan tafel, en later lees je terug wat iedereen toen zei.
 
-Met kerst maken we adventskaartjes met vragen, en de antwoorden schrijven we elk jaar op. Teruglezen wat iedereen een jaar eerder zei, is misschien wel het mooiste deel.
+Nu zoeken we testers met een Android-telefoon. Met je gezin, samen of alleen: twee weken proberen en ons eerlijk vertellen wat je ervan vindt.
 
-Zo kwamen we op het idee voor SameDay: een app met één vraag aan tafel. De antwoorden worden bewaard, en na een halfjaar of een jaar komt dezelfde vraag terug. Dan zie je hoe jullie hem toen beantwoordden.
+Zin om mee te doen? Stuur ons een berichtje!`;
 
-Nu zoeken we testers. Gezinnen, maar ook stellen of mensen alleen, want je kunt de vragen ook samen of in je eentje doen. Je hebt een Android-telefoon nodig, en je gebruikt de app twee weken en vertelt ons eerlijk wat je ervan vindt: wat werkt, wat onhandig is, wat je mist.
-
-Doe je mee? Stuur ons een berichtje.`;
-
-const ALT = 'Zes dia\'s in de huisstijl van SameDay: hoe de makers al jaren aan tafel hun hoogtepunten delen en met kerst vragen op adventskaartjes beantwoorden, hoe daaruit de app SameDay ontstond, wat erin zit, en een oproep aan Android-gebruikers om de app twee weken te testen.';
+const ALT = 'Vier dia\'s in de huisstijl van SameDay: we hebben een app gemaakt, hoe het idee ontstond uit hoogtepunten aan tafel en adventskaartjes, het idee van dezelfde vraag een jaar later, en een oproep aan Android-gebruikers om twee weken mee te testen.';
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
