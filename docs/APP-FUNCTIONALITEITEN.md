@@ -33,7 +33,7 @@
 |--------|--------|-------------|
 | Vraag van de dag | ✅ | Eén vraag per vraagdag, met een eenvoudiger formulering voor jonge kinderen |
 | Andere vraag | ✅ | Subtiele optie om een andere vraag te kiezen, zolang het gesprek nog niet begonnen is |
-| Spreekvolgorde | ✅ | Elke vraagdag begint iemand anders; volgorde opnieuw schudden kan |
+| Spreekvolgorde | ✅ | Elke vraagdag begint iemand anders; volgorde opnieuw schudden kan. Toont alleen namen, geen leeftijden |
 | Niet aan tafel | ✅ | Gezinsleden kun je voor die avond overslaan |
 | Antwoorden invullen | ✅ | Rustige stap-voor-stap invoer; tussendoor bewaard |
 | Praat nog even verder | ✅ | 2–3 vervolgvragen per vraag, afgestemd op leeftijd, niet opgeslagen en niet verplicht |

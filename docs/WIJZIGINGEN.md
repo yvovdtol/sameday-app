@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-13 – Geen leeftijden meer bij de vraag van de dag
+- **Wat:** in de spreekvolgorde van de vraag van de dag staan alleen nog namen, zonder "5 jr" of "tiener". De leeftijd vul je nog steeds in bij het gezin. De app gebruikt die om vragen en vervolgvragen af te stemmen, en toont hem bij *Mijn gezin*, in herinneringen (de leeftijd van toen) en bij de jaarlijkse leeftijdscheck. Op verzoek van de eigenaar.
+- **Gevolg voor social media:** schermopnames van de vraag van de dag tonen geen leeftijden meer.
+
 ## 2026-12-13 – Overgangen en kleine animaties; geen glinsters meer
 - **Wat:** de app beweegt op een paar vaste momenten, rustig en kort. Wie op het toestel "Beweging verminderen" aanzet, ziet geen van deze animaties.
   - **Vraag van vandaag:** bij "Andere vraag" draait de kaart om als een speelkaart.

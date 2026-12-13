@@ -20,7 +20,7 @@ import { activeMembers } from '@/domain/family';
 import { fadeIn, fadeOut, useCrossfade, usePop } from '@/theme/motion';
 import { DrawOn } from '@/components/DrawOn';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
-import { ageLabel, answerStamp, childAge, memberGroup, questionAge } from '@/domain/age';
+import { answerStamp, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
 
@@ -225,9 +225,11 @@ export default function AnswerScreen() {
                       <AppText variant="bodyStrong" style={{ flex: 1 }}>
                         {m.firstName}
                       </AppText>
-                      <AppText variant="caption" color={colors.inkMuted}>
-                        {away ? t('answer.absent') : ageLabel(t, childAge(m), memberGroup(m) === 'teen' ? 'teen' : undefined)}
-                      </AppText>
+                      {away ? (
+                        <AppText variant="caption" color={colors.inkMuted}>
+                          {t('answer.absent')}
+                        </AppText>
+                      ) : null}
                     </Pressable>
                   );
                 })}
