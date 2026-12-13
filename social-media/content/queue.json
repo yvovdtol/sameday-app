@@ -223,7 +223,7 @@
       "slot": "story"
     },
     "R1": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -235,6 +235,12 @@
           "at": "2026-12-11T11:39:05.848Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-13T09:08:35.065Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "R1",
@@ -243,7 +249,8 @@
       "kind": "reel",
       "story": true,
       "approvedBy": "eigenaar",
-      "slot": "feed"
+      "slot": "feed",
+      "manual": true
     },
     "A261214": {
       "status": "approved",
