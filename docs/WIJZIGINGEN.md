@@ -18,6 +18,7 @@
   - **Tabbalk:** het donkere vlak glijdt naar het gekozen tabblad.
   - **Schermen:** inhoud glijdt bij het openen een paar pixels omhoog terwijl die verschijnt (voorheen alleen een fade).
   - **Glinsters vervangen:** de glinster-pictogrammen en -doodles zijn uit de schermen gehaald. Hoogtepunten tonen nu het tafel-met-kaarsjes-pictogram, mijlpalen een vlaggetje, de kindvriendelijke versie van een vraag een spruitje en de licenties een info-pictogram. De glinster-pictogrammen blijven wel in de Brand Kit staan.
+  - **Builds:** APK `4d8b2f02` om te testen en AAB `98e0c105` (versionCode 4) voor de gesloten test in Google Play, met dezelfde rechten als eerst.
   - **Winkelafbeeldingen:** de Google Play-afbeeldingen in `store/google-play/` zijn opnieuw gemaakt.
   - **Aanleiding:** de reactie dat de app "te veel op AI lijkt". De eigenaar koos deze ideeën na proeffilmpjes. De kleuren, de tegels en de vraagkaart blijven zoals ze waren.
 - **Gevolg voor social media:**

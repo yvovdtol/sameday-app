@@ -1,6 +1,6 @@
 # Google Play: gesloten test
 
-> Stand: 12 december 2026, avond (privacyverklaring en voorwaarden versie 1.2, online). Ontwikkelaarsaccount aangemaakt en betaald door de eigenaar; identiteitscontrole van Google loopt. Eerste app-bundel (AAB) klaar: build `69e3ebfd` (versionCode 2), te downloaden op expo.dev onder de builds van het project. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Stand: 12 december 2026, avond (privacyverklaring en voorwaarden versie 1.2, online). Ontwikkelaarsaccount aangemaakt en betaald door de eigenaar; identiteitscontrole van Google loopt. App-bundel (AAB) voor de gesloten test: build `98e0c105` (versionCode 4, 13 december, met de nieuwe overgangen), te downloaden op expo.dev onder de builds van het project. Vervangt `69e3ebfd` (versionCode 2); gebruik die oude niet meer. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
 ## 1. Wat in de app al klaar is
