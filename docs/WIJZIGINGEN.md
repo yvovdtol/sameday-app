@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-13 – Gesprek van vandaag terugzien
+- **Wat:** na het beantwoorden opent "Bekijk het gesprek van vandaag" een scherm met de antwoorden van vandaag, in de volgorde waarin jullie aan de beurt waren. Voorheen zag je bij een vraag die voor het eerst werd gesteld alleen de melding dat de vraag nog maar één keer was gesteld. Is de vraag al eerder gesteld, dan zie je zoals altijd toen en nu naast elkaar. Nieuwe teksten in 8 talen (`compare.tonightTitle`, `compare.firstTime`). Op verzoek van de eigenaar.
+- **Gevolg voor social media:** je mag noemen dat je de antwoorden van de avond direct terugziet.
+
 ## 2026-12-13 – Geen leeftijden meer bij de vraag van de dag
 - **Wat:** in de spreekvolgorde van de vraag van de dag staan alleen nog namen, zonder "5 jr" of "tiener". De leeftijd vul je nog steeds in bij het gezin. De app gebruikt die om vragen en vervolgvragen af te stemmen, en toont hem bij *Mijn gezin*, in herinneringen (de leeftijd van toen) en bij de jaarlijkse leeftijdscheck. Op verzoek van de eigenaar.
 - **Builds:** APK `fb7d08f0` en AAB `73ead66a` (versionCode 5) bevatten deze wijziging en de overgangen.

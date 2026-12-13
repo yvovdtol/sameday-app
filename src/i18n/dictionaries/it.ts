@@ -226,6 +226,8 @@ export const it: Dictionary = {
     ageThenNow: '{then} → {now} anni',
     older: 'Volte precedenti',
     notEnough: 'Questa domanda è stata fatta una sola volta. Fra un anno le risposte saranno qui una accanto all’altra.',
+    tonightTitle: 'La conversazione di oggi',
+    firstTime: 'Quando questa domanda tornerà, queste risposte saranno accanto a quelle nuove.',
     sample: 'Esempio',
     verbatim: 'Le risposte compaiono esattamente come sono state scritte, anche se nel frattempo avete cambiato lingua.',
   },

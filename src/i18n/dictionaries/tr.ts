@@ -226,6 +226,8 @@ export const tr: Dictionary = {
     ageThenNow: '{then} → {now} yaş',
     older: 'Önceki seferler',
     notEnough: 'Bu soru henüz bir kez soruldu. Bir yıl sonra cevaplar burada yan yana duracak.',
+    tonightTitle: 'Bugünün sohbeti',
+    firstTime: 'Bu soru geri geldiğinde, bu cevaplar yenilerinin yanında duracak.',
     sample: 'Örnek',
     verbatim: 'Cevaplar, o zamandan beri dil değiştirmiş olsanız bile tam yazıldığı gibi görünür.',
   },

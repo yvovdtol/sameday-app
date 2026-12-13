@@ -55,6 +55,10 @@ export default function CompareScreen() {
   // Answers are shown exactly as written; say so when they were written in another language.
   const otherLanguage = [now, ...earlier].some((e) => e?.locale && e.locale !== locale);
   const answerFor = (e: Entry | undefined, id: string) => e?.answers.find((a) => a.memberId === id);
+  const spokeAt = (e: Entry, id: string) => {
+    const i = e.speakingOrder?.indexOf(id) ?? -1;
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
   const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
   // Tonight's family answers first: earlier answers stay hidden until everyone had their turn.
   const hidden = isTonight && !today.complete;
@@ -64,7 +68,7 @@ export default function CompareScreen() {
       <View style={styles.topBar}>
         <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
         <AppText variant="label" color={colors.inkMuted}>
-          {t('compare.title')}
+          {!then && now && isTonight ? t('compare.tonightTitle') : t('compare.title')}
         </AppText>
         <IconButton icon="share" label={t('share.button')} onPress={() => setSharing(question.id)} tone="clear" />
       </View>
@@ -140,6 +144,33 @@ export default function CompareScreen() {
               </AppText>
             </Animated.View>
           ) : null}
+        </>
+      ) : now && now.answers.some((a) => a.answer) ? (
+        <>
+          <FadeIn index={1}>
+            <Card style={{ gap: spacing.lg }}>
+              <AppText variant="caption" color={colors.inkMuted}>
+                {formatDate(now.date, dateLocale)}
+              </AppText>
+              {[...members]
+                .sort((a, b) => spokeAt(now, a.id) - spokeAt(now, b.id))
+                .filter((m) => answerFor(now, m.id)?.answer)
+                .map((m) => (
+                  <View key={m.id} style={styles.onceRow}>
+                    <Avatar member={m} size={36} />
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <AppText variant="bodyStrong">{m.firstName}</AppText>
+                      <AppText variant="quote">“{answerFor(now, m.id)?.answer}”</AppText>
+                    </View>
+                  </View>
+                ))}
+            </Card>
+          </FadeIn>
+          <FadeIn index={2}>
+            <AppText variant="caption" color={colors.inkMuted} align="center">
+              {t('compare.firstTime')}
+            </AppText>
+          </FadeIn>
         </>
       ) : (
         <FadeIn index={1}>
@@ -254,6 +285,7 @@ function CompareRow({
 }
 
 const styles = StyleSheet.create({
+  onceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   verbatim: { flexDirection: 'row', gap: spacing.xs, alignItems: 'flex-start' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   columnsHeader: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
