@@ -53,7 +53,7 @@ We doen dit samen, één handeling per keer.
    - Contactadres: sameday.familyapp@gmail.com.
 6. **Landen.** Beperk de gesloten test en de eerste release tot Nederland, of hooguit de EU-landen (*Testen → Gesloten testen → Landen/regio's*, later *Productie → Landen/regio's*). Andere rechtsgebieden (Turkije, Brazilië, VS) zijn juridisch nog niet beoordeeld. De app blijft wel 8 talen hebben.
 7. **Testers.**
-   - Maak een Google Groep (bijvoorbeeld *SameDay-testers*) of een e-maillijst in de Play Console.
+   - ✅ Google Groep *SameDay-testers* aangemaakt door de eigenaar (13-12-2026): leden alleen zichtbaar voor beheerders, aanmelden op verzoek.
    - Testers hebben een Google-account nodig.
 8. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
    - Ik maak de AAB via EAS.
@@ -145,6 +145,20 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 - Wie dat verzamelt, verwerkt persoonsgegevens. Het eenvoudigst is een Google Groep waar testers zichzelf aanmelden, plus de aanmeldlink van de test.
 - Zo hoeft niemand van SameDay een lijst met e-mailadressen bij te houden.
 - De Social Media Manager verzamelt zelf geen gegevens (zie het verzoek van 11 december 2026).
+
+### Uitnodiging voor testgezinnen (concept, om te versturen via WhatsApp of mail)
+
+Stuur dit pas als de gesloten test door Google is goedgekeurd en je de aanmeldlink van de test hebt. Stuur de testafspraak (`docs/TESTAFSPRAAK.md` §1) mee en vraag een korte bevestiging terug.
+
+> Hoi! Ik werk aan SameDay, een app voor gezinnen: elke dag één vraag aan tafel, en een jaar later zie je wat iedereen toen antwoordde. Wil je met je gezin 2 weken meetesten op Android? Het is gratis en je hebt alleen je Google-account nodig.
+>
+> 1. Meld je aan voor de testgroep: [link naar de Google Groep]
+> 2. Open daarna deze link en tik op "Tester worden": [aanmeldlink van de gesloten test]
+> 3. Installeer SameDay via de knop naar Google Play op diezelfde pagina.
+>
+> Belangrijk voor Google: laat de app minstens 14 dagen op je telefoon staan, ook als je hem een dag niet gebruikt. Wat je opvalt, hoor ik graag via sameday.familyapp@gmail.com, liefst zonder namen of antwoorden van kinderen.
+>
+> In de bijlage staat de testafspraak. Wil je even terugsturen: "Ik doe mee volgens de testafspraak"? Dank je wel!
 
 ## 6. Doelgroep en gezinsbeleid (*Families*): uitgangspunt gemengde doelgroep
 
