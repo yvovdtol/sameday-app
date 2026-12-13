@@ -66,6 +66,8 @@ We doen dit samen, één handeling per keer.
 
 ### Regels van Google voor nieuwe persoonlijke accounts
 
+- **Besluit eigenaar (13-12-2026):** direct de gesloten test, geen interne test vooraf. Werf meer dan 12 testers (advies: 15 à 20), zodat uitvallers de 14 dagen niet in gevaar brengen. Vraag gezinnen nu al of ze meedoen, zodat ze zich op de dag van goedkeuring kunnen aanmelden.
+
 - Je mag pas officieel publiceren als een gesloten test **minstens 12 testers** heeft die **14 dagen achter elkaar** zijn aangemeld.
 - Daarna vraagt Google naar de test, bijvoorbeeld wat je met de feedback hebt gedaan. Houd dus bij wat testers melden en wat er veranderde.
 
