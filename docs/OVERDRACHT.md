@@ -19,7 +19,8 @@
 ### Builds (EAS, account samedayapp)
 | Soort | Build | Gebruik |
 |-------|-------|---------|
-| AAB (Google Play) | `50bf8228`, versionCode 6, versie 1.0.0 | **Geüpload** in de gesloten test |
+| AAB (Google Play) | `50bf8228`, versionCode 6, versie 1.0.0 | Eerste release in de gesloten test |
+| AAB (Google Play) | `adced6d9`, versionCode 8 | **Nieuwste**: lettertype Lora, gast aan tafel, geen voorbeeldgezin. Upload als nieuwe release |
 | APK (direct installeren) | `fb7d08f0` | Testen op Android buiten Play |
 | Expo Go (iPhone) | update op kanaal `preview` | QR-code `docs/expo-go-qr.png`. De telefoon moet ingelogd zijn op het samedayapp-account |
 
