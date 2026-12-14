@@ -69,7 +69,7 @@ We doen dit samen, één handeling per keer.
    - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
    - ✅ 14 wijzigingen ingediend op 14-12-2026, rond 19:00.
    - ✅ Goedgekeurd door Google: de gesloten test staat in de Play Store voor testers (melding eigenaar). Volgende stap: aanmeldlink delen en testers werven.
-   - ✅ Tweede release `8 (1.0.0)` (AAB `adced6d9`) geüpload en ingediend ter beoordeling op 14-12-2026, rond 21:40.
+   - ✅ Tweede release `8 (1.0.0)` (AAB `adced6d9`) geüpload en ingediend ter beoordeling op 14-12-2026, rond 21:40. Goedgekeurd en vrijgegeven voor testers op 14-12-2026 om 22:07.
 10. **Daarna automatisch.**
    - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
    - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
