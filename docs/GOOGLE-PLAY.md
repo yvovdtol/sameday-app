@@ -25,7 +25,7 @@ We doen dit samen, één handeling per keer.
 
 1. **Ontwikkelaarsaccount.**
    - ✅ Persoonlijk account aangemaakt en betaald door de eigenaar (12-12-2026).
-   - ⏳ Identiteitscontrole door Google loopt: wachten op de e-mail van Google.
+   - ✅ Identiteit geverifieerd door Google (14-12-2026).
 2. **App aanmaken.**
    - Naam *SameDay*.
    - Standaardtaal Nederlands, of Engels als je internationaal begint.
