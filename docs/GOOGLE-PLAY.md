@@ -28,7 +28,7 @@ We doen dit samen, één handeling per keer.
    - ✅ Identiteit geverifieerd door Google (14-12-2026).
 2. **App aanmaken.**
    - Naam *SameDay*.
-   - Standaardtaal Nederlands, of Engels als je internationaal begint.
+   - Standaardtaal Engels (en-US), besluit eigenaar 14-12-2026: dat is de reservetaal voor iedereen zonder eigen vertaling. Nederlands (nl-NL) komt erbij als vertaling van de store-vermelding.
    - Soort: app. Gratis.
 3. **Privacyverklaring online.** ✅ Sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ (voorwaarden: …/terms/).
    - Google vraagt een openbare URL.
