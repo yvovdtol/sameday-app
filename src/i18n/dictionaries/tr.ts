@@ -181,6 +181,12 @@ export const tr: Dictionary = {
     absentHint: 'Bugün aranızda olmayan biri mi var? Adına dokunun.',
     absent: 'Sofrada değil',
     allAbsent: 'En az bir kişiyi sofraya ekleyin.',
+    guest: 'Misafir',
+    removeGuest: '{name} kişisini kaldır',
+    addGuest: 'Misafiriniz mi var? Misafir ekleyin',
+    guestPlaceholder: 'Misafirin adı',
+    guestAdd: 'Ekle',
+    guestHint: 'Sadece bu akşam için. Misafir aileden sayılmaz ve yaşı kaydedilmez.',
     savedBodyHalfYear: 'Bu soru altı ay sonra geri gelecek. O zamana kadar neyin değişeceğini merak ediyoruz.',
   },
   memories: {

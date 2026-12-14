@@ -11,12 +11,12 @@ import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } fro
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import { revealSubtitle } from '@/domain/reveal';
-import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import type { Answer, Entry, FamilyMember, Guest } from '@/domain/types';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { useApp } from '@/state/AppProvider';
 import { usePersistentDrafts } from '@/state/drafts';
 import { useToday } from '@/state/useToday';
-import { activeMembers } from '@/domain/family';
+import { GUEST_NAME_MAX, MAX_GUESTS, activeMembers, guestAsMember, isGuest, peopleOf } from '@/domain/family';
 import { fadeIn, fadeOut, useCrossfade, usePop } from '@/theme/motion';
 import { DrawOn } from '@/components/DrawOn';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
@@ -43,12 +43,17 @@ export default function AnswerScreen() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, actions } = useApp();
   const today = useToday();
-  const everyone = useMemo(() => data.family?.members ?? [], [data.family]);
   const members = useMemo(() => activeMembers(data.family), [data.family]);
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
 
   const [round, setRound] = useState(0);
   const [entry, setEntry] = useState<Entry | undefined>(today.entry);
+  // Visitors at the table tonight only. They are added before the conversation starts.
+  const [guests, setGuests] = useState<Guest[]>(today.entry?.guests ?? []);
+  const everyone = useMemo(
+    () => peopleOf(entry ?? { guests }, data.family?.members ?? []),
+    [entry, guests, data.family],
+  );
 
   const order: FamilyMember[] = useMemo(() => {
     if (entry) {
@@ -56,8 +61,9 @@ export default function AnswerScreen() {
         .map((id) => everyone.find((m) => m.id === id))
         .filter((m): m is FamilyMember => !!m);
     }
-    return speakingOrder(members, today.today, round, data.entries);
-  }, [entry, everyone, members, today.today, round, data.entries]);
+    // Visitors take their turn after the family.
+    return [...speakingOrder(members, today.today, round, data.entries), ...guests.map(guestAsMember)];
+  }, [entry, everyone, members, guests, today.today, round, data.entries]);
 
   // Who is not at the table tonight (chosen before the conversation starts).
   const [absent, setAbsent] = useState<string[]>([]);
@@ -105,6 +111,7 @@ export default function AnswerScreen() {
       speakingOrder: present.map((m) => m.id),
       answers: [],
       ...(absent.length ? { absent } : null),
+      ...(guests.length ? { guests } : null),
     };
     setEntry(created);
     actions.saveEntry(created);
@@ -119,7 +126,8 @@ export default function AnswerScreen() {
     const text = (drafts[member.id] ?? '').trim();
     const a: Answer = {
       memberId: member.id,
-      ...answerStamp(member, today.today),
+      // Visitors get no age or category: they are not part of the family.
+      ...(isGuest(entry, member.id) ? null : answerStamp(member, today.today)),
       answer: skip ? undefined : text || undefined,
     };
     const next: Entry = { ...entry, answers: [...entry.answers.filter((x) => x.memberId !== member.id), a] };
@@ -206,14 +214,19 @@ export default function AnswerScreen() {
                 {orderFade.shown.map((m) => {
                   const away = absent.includes(m.id);
                   const place = present.findIndex((p) => p.id === m.id);
+                  const guest = guests.some((g) => g.id === m.id);
                   return (
                     <Pressable
                       key={m.id}
                       disabled={!!entry}
-                      onPress={() => setAbsent((a) => (a.includes(m.id) ? a.filter((x) => x !== m.id) : [...a, m.id]))}
-                      accessibilityRole="checkbox"
-                      accessibilityState={{ checked: !away }}
-                      accessibilityLabel={m.firstName}
+                      onPress={() =>
+                        guest
+                          ? setGuests((gs) => gs.filter((g) => g.id !== m.id))
+                          : setAbsent((a) => (a.includes(m.id) ? a.filter((x) => x !== m.id) : [...a, m.id]))
+                      }
+                      accessibilityRole={guest ? 'button' : 'checkbox'}
+                      accessibilityState={guest ? undefined : { checked: !away }}
+                      accessibilityLabel={guest ? t('answer.removeGuest', { name: m.firstName }) : m.firstName}
                       style={[styles.orderRow, away && { opacity: 0.45 }]}
                     >
                       <View style={[styles.orderNumber, place === 0 && { backgroundColor: colors.ink }]}>
@@ -230,6 +243,14 @@ export default function AnswerScreen() {
                           {t('answer.absent')}
                         </AppText>
                       ) : null}
+                      {guest ? (
+                        <>
+                          <AppText variant="caption" color={colors.inkMuted}>
+                            {t('answer.guest')}
+                          </AppText>
+                          <Icon name="close" size={16} color={colors.inkMuted} />
+                        </>
+                      ) : null}
                     </Pressable>
                   );
                 })}
@@ -238,6 +259,9 @@ export default function AnswerScreen() {
                 <AppText variant="caption" color={colors.inkMuted}>
                   {present.length === 0 ? t('answer.allAbsent') : t('answer.absentHint')}
                 </AppText>
+              ) : null}
+              {!entry && guests.length < MAX_GUESTS ? (
+                <AddGuest onAdd={(name) => setGuests((gs) => [...gs, { id: `guest-${createId()}`, name }])} />
               ) : null}
             </Card>
           ) : null}
@@ -423,6 +447,64 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
   );
 }
 
+/**
+ * "Someone visiting?": a quiet link below the speaking order that opens one
+ * name field. The visitor takes part tonight only and is never added to the family.
+ */
+function AddGuest({ onAdd }: { onAdd: (name: string) => void }) {
+  const { t } = useApp();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const add = () => {
+    const clean = name.trim();
+    if (!clean) return;
+    onAdd(clean);
+    setName('');
+    setOpen(false);
+  };
+
+  if (!open) {
+    return (
+      <Pressable
+        onPress={() => setOpen(true)}
+        accessibilityRole="button"
+        hitSlop={8}
+        style={({ pressed }) => [styles.talkToggle, pressed && { opacity: 0.6 }]}
+      >
+        <Icon name="plus" size={18} color={colors.terracotta} />
+        <AppText variant="label" color={colors.terracotta}>
+          {t('answer.addGuest')}
+        </AppText>
+      </Pressable>
+    );
+  }
+  return (
+    <Animated.View entering={fadeIn()} style={{ gap: spacing.xs }}>
+      <View style={styles.guestRow}>
+        <TextInput
+          autoFocus
+          importantForAutofill="no"
+          autoComplete="off"
+          value={name}
+          onChangeText={setName}
+          onSubmitEditing={add}
+          returnKeyType="done"
+          placeholder={t('answer.guestPlaceholder')}
+          placeholderTextColor={colors.inkFaint}
+          selectionColor={colors.terracotta}
+          accessibilityLabel={t('answer.guestPlaceholder')}
+          maxLength={GUEST_NAME_MAX}
+          style={[styles.guestInput, NO_WEB_OUTLINE]}
+        />
+        <Button small label={t('answer.guestAdd')} onPress={add} disabled={!name.trim()} />
+      </View>
+      <AppText variant="caption" color={colors.inkMuted}>
+        {t('answer.guestHint')}
+      </AppText>
+    </Animated.View>
+  );
+}
+
 /** The check mark that pops in when everyone has answered, with a heart trail drawing beside it. */
 function DoneMark() {
   const pop = usePop(120);
@@ -489,6 +571,20 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
+  },
+  guestRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  guestInput: {
+    flex: 1,
+    minWidth: 0,
+    height: 44,
+    borderRadius: radii.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: spacing.md,
+    fontFamily: fonts.body,
+    fontSize: 16,
+    color: colors.ink,
   },
   talkToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6 },
   talkList: {

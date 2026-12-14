@@ -46,6 +46,7 @@ export function exportText(data: AppData, locale: Locale, labels: ExportLabels):
   const lines: string[] = [`${labels.title}${data.family?.name ? ` – ${data.family.name}` : ''}`, ''];
   for (const date of dates) {
     const entry = data.entries.find((e) => e.date === date);
+    for (const g of entry?.guests ?? []) names.set(g.id, g.name);
     const written = entry?.answers.filter((a) => a.answer?.trim()) ?? [];
     const hl = data.highlights.filter((h) => h.date === date && h.text.trim());
     if (!written.length && !hl.length) continue;

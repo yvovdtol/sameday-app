@@ -11,7 +11,7 @@ import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
-import { hasMemories, withoutMember } from '@/domain/family';
+import { hasMemories, withoutMember, isGuest } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { loadProfile, PROFILE_STORAGE, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
@@ -366,11 +366,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!cur.family) return;
         const entry = cur.entries.find((e) => e.id === entryId);
         const member = cur.family.members.find((m) => m.id === memberId);
-        if (!entry || !member) return;
+        const guest = isGuest(entry, memberId);
+        if (!entry || (!member && !guest)) return;
         const existing = entry.answers.find((a) => a.memberId === memberId);
         // The age at the time of the evening never changes, even when edited later.
+        // Visitors get no age or category.
         const answer: Answer = {
-          ...(existing ?? { memberId, ...answerStamp(member, entry.date) }),
+          ...(existing ?? { memberId, ...(member ? answerStamp(member, entry.date) : null) }),
           answer: text.trim() || undefined,
         };
         const speakingOrder = entry.speakingOrder.includes(memberId) ? entry.speakingOrder : [...entry.speakingOrder, memberId];

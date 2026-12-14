@@ -247,6 +247,15 @@ export interface Highlight {
   favorite?: boolean;
 }
 
+/**
+ * Someone who joined the table for one evening only, such as a visitor.
+ * Not a family member: they exist only inside that evening's entry.
+ */
+export interface Guest {
+  id: string;
+  name: string;
+}
+
 /** One evening at the table. */
 export interface Entry {
   id: string;
@@ -262,6 +271,8 @@ export interface Entry {
   answers: Answer[];
   /** Members who were not at the table that evening (they get no turn). */
   absent?: string[];
+  /** Visitors who took a turn that evening; their ids appear in speakingOrder and answers. */
+  guests?: Guest[];
   /** Optional thumbs up/down for the question. */
   feedback?: QuestionFeedback;
 }

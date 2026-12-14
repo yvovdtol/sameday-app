@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { activeMembers } from '@/domain/family';
+import { activeMembers, peopleOf } from '@/domain/family';
 import {
   activeHoliday,
   isQuestionDay,
@@ -24,7 +24,7 @@ export function useToday() {
       specialDays: data.specialDays,
     });
     const entry = data.entries.find((e) => e.date === today);
-    const all = family?.members ?? [];
+    const all = peopleOf(entry, family?.members ?? []);
     const order = entry
       ? entry.speakingOrder
           .map((id) => all.find((m) => m.id === id))

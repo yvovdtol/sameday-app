@@ -181,6 +181,12 @@ export const fr: Dictionary = {
     absentHint: 'Quelqu’un n’est pas là aujourd’hui ? Touchez son prénom.',
     absent: 'Pas à table',
     allAbsent: 'Il faut au moins une personne à table.',
+    guest: 'Invité',
+    removeGuest: 'Retirer {name}',
+    addGuest: 'Quelqu\'un en visite ? Ajouter un invité',
+    guestPlaceholder: 'Prénom de l\'invité',
+    guestAdd: 'Ajouter',
+    guestHint: 'Pour ce soir seulement. Un invité ne fait pas partie de la famille et n\'a pas d\'âge.',
     savedBodyHalfYear: 'Cette question reviendra dans six mois. Curieux de voir ce qui aura changé.',
   },
   memories: {

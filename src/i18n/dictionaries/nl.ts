@@ -183,6 +183,12 @@ export const nl = {
     absentHint: 'Er iemand niet bij vandaag? Tik op de naam.',
     absent: 'Niet aan tafel',
     allAbsent: 'Zet minstens één persoon aan tafel.',
+    guest: 'Gast',
+    removeGuest: '{name} weghalen',
+    addGuest: 'Iemand op bezoek? Voeg een gast toe',
+    guestPlaceholder: 'Naam van de gast',
+    guestAdd: 'Toevoegen',
+    guestHint: 'Alleen voor vanavond. Een gast hoort niet bij het gezin en krijgt geen leeftijd.',
     savedBodyHalfYear: 'Over een halfjaar komt deze vraag terug. Benieuwd wat er dan veranderd is.',
   },
   memories: {

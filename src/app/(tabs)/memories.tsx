@@ -20,6 +20,7 @@ import {
 } from '@/domain/memories';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, FamilyMember, Highlight, QuestionCategory } from '@/domain/types';
+import { peopleOf } from '@/domain/family';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
@@ -109,7 +110,7 @@ export default function MemoriesScreen() {
             </AppText>
             <View style={{ flexDirection: 'row', gap: 4, marginTop: spacing.xs }}>
               {onThisDay.answers.map((a) => {
-                const m = members.find((x) => x.id === a.memberId);
+                const m = peopleOf(onThisDay, members).find((x) => x.id === a.memberId);
                 return m ? <Avatar key={m.id} member={m} size={26} /> : null;
               })}
             </View>
@@ -459,7 +460,7 @@ function EveningAnswers({
 
       <View style={{ gap: spacing.md }}>
         {answers.map((a) => {
-          const m = members.find((x) => x.id === a.memberId);
+          const m = peopleOf(entry, members).find((x) => x.id === a.memberId);
           if (!m) return null;
           return (
             <View key={a.memberId} style={styles.answerRow}>

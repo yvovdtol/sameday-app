@@ -11,6 +11,7 @@ import { AppText, Button, Card, Icon, IconButton, PressableScale, Screen } from 
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { peopleOf } from '@/domain/family';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
@@ -32,7 +33,7 @@ export default function CompareScreen() {
   const [sharing, setSharing] = useState<string | null>(null);
   const { data, t, locale, dateLocale } = useApp();
   const today = useToday();
-  const members = data.family?.members ?? [];
+  const family = data.family?.members ?? [];
   const question = QUESTIONS_BY_ID[questionId ?? ''];
   const all = question ? entriesForQuestion(question.id, data.entries) : [];
 
@@ -43,6 +44,8 @@ export default function CompareScreen() {
   const earlier = all.filter((e) => !nowDate || e.date < nowDate);
   const then = earlier[0];
   const older = earlier.slice(1);
+  // The family plus the visitors of these two evenings.
+  const members = peopleOf(now, peopleOf(then, family));
 
   if (!question) {
     return (
@@ -234,7 +237,7 @@ export default function CompareScreen() {
               {e.answers
                 .filter((a) => a.answer)
                 .map((a) => {
-                  const m = members.find((x) => x.id === a.memberId);
+                  const m = peopleOf(e, family).find((x) => x.id === a.memberId);
                   return m ? (
                     <AppText key={a.memberId} variant="body">
                       <AppText variant="bodyStrong">{m.firstName}: </AppText>

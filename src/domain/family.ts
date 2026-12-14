@@ -1,9 +1,30 @@
-import type { AppData, Family, FamilyMember } from './types';
+import type { AppData, Entry, Family, FamilyMember, Guest } from './types';
 import { daysBetween, toISODate } from '@/utils/date';
 
 /** Members currently at the table (archived members keep their memories but get no turns). */
 export function activeMembers(family: Family | null | undefined): FamilyMember[] {
   return (family?.members ?? []).filter((m) => !m.archived);
+}
+
+/** Most visitors that can join one evening, and the longest name for one. */
+export const MAX_GUESTS = 6;
+export const GUEST_NAME_MAX = 30;
+
+/**
+ * A visitor shown like a member for one evening: their initial on a soft
+ * circle. Never part of the family, never given an age.
+ */
+export function guestAsMember(g: Guest): FamilyMember {
+  return { id: g.id, firstName: g.name, avatar: 'initial', avatarTone: 'sky', role: 'parent', ageGroup: 'adult' };
+}
+
+/** Is this id one of the evening's visitors? */
+export const isGuest = (entry: Pick<Entry, 'guests'> | undefined, id: string) =>
+  !!entry?.guests?.some((g) => g.id === id);
+
+/** The family members plus that evening's visitors, to look up who gave an answer. */
+export function peopleOf(entry: Pick<Entry, 'guests'> | undefined, members: FamilyMember[]): FamilyMember[] {
+  return entry?.guests?.length ? [...members, ...entry.guests.map(guestAsMember)] : members;
 }
 
 /** Members who left the table; their answers and highlights stay in the memories. */
