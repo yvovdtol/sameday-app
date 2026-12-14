@@ -1,6 +1,6 @@
 # Google Play: gesloten test
 
-> Stand: 12 december 2026, avond (privacyverklaring en voorwaarden versie 1.2, online). Ontwikkelaarsaccount aangemaakt en betaald door de eigenaar; identiteitscontrole van Google loopt. App-bundel (AAB) voor de gesloten test: build `50bf8228` (versionCode 6, 14 december, met alle aanpassingen tot en met "gesprek van vandaag terugzien"), te downloaden op expo.dev onder de builds van het project. Vervangt `69e3ebfd`, `98e0c105` en `73ead66a`; gebruik die oude niet meer. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Stand: 14 december 2026, avond. **Gesloten test (Alpha) ingediend ter beoordeling bij Google**: release `6 (1.0.0)`, landen Nederland en België, testers via de Google Groep, feedback naar sameday.familyapp@gmail.com. Nog niets openbaar gepubliceerd. Privacyverklaring en voorwaarden versie 1.2 staan online. App-bundel (AAB) voor de gesloten test: build `50bf8228` (versionCode 6, 14 december, met alle aanpassingen tot en met "gesprek van vandaag terugzien"), te downloaden op expo.dev onder de builds van het project. Vervangt `69e3ebfd`, `98e0c105` en `73ead66a`; gebruik die oude niet meer. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
 ## 1. Wat in de app al klaar is
@@ -30,6 +30,7 @@ We doen dit samen, één handeling per keer.
    - Naam *SameDay*.
    - Standaardtaal Engels (en-US), besluit eigenaar 14-12-2026: dat is de reservetaal voor iedereen zonder eigen vertaling. Nederlands (nl-NL) komt erbij als vertaling van de store-vermelding.
    - Soort: app. Gratis.
+   - ✅ Aangemaakt op 14-12-2026, pakketnaam `app.sameday.mobile`.
 3. **Privacyverklaring online.** ✅ Sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ (voorwaarden: …/terms/).
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
@@ -47,19 +48,26 @@ We doen dit samen, één handeling per keer.
    - doelgroep;
    - gegevensveiligheid;
    - overheids-, financiële en gezondheidsapp: nee.
+   - ✅ Ingevuld op 14-12-2026. Uitkomsten: geen advertenties; toegang zonder inloggegevens; classificatie PEGI 3 / IARC 3+; doelgroep 18 jaar en ouder; gegevensveiligheid: geen gegevens verzameld of gedeeld; advertentie-ID: nee (geen `AD_ID`-recht in de AAB).
 5. **Store-vermelding.**
    - De teksten staan in §3.
    - De afbeeldingen staan in `store/google-play/`.
    - Contactadres: sameday.familyapp@gmail.com.
+   - ✅ Engelse vermelding (en-US) ingevuld op 14-12-2026: pictogram, banner en 5 telefoonschermen; categorie Ouderschap; AI-onderdelen niet gelabeld.
+   - **Nog te doen:** Nederlandse vertaling (nl-NL) van de vermelding toevoegen (*Winkelvermelding → Vertalingen beheren*). Overgeslagen op 14-12-2026 omdat de knop niet te vinden was.
 6. **Landen.** Beperk de gesloten test en de eerste release tot Nederland, of hooguit de EU-landen (*Testen → Gesloten testen → Landen/regio's*, later *Productie → Landen/regio's*). Andere rechtsgebieden (Turkije, Brazilië, VS) zijn juridisch nog niet beoordeeld. De app blijft wel 8 talen hebben.
+   - ✅ Gesloten test: Nederland en België (14-12-2026).
 7. **Testers.**
    - ✅ Google Groep *SameDay-testers* (`sameday-testers@googlegroups.com`) aangemaakt door de eigenaar (13-12-2026). In de Play Console bij de gesloten test invullen onder *Testers → Google Groepen*. Instellingen: leden alleen zichtbaar voor beheerders, aanmelden op verzoek.
+   - ✅ Groep ingevuld bij de gesloten test, feedbackadres sameday.familyapp@gmail.com (14-12-2026).
    - Testers hebben een Google-account nodig.
 8. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
    - Ik maak de AAB via EAS.
    - Jij downloadt hem op expo.dev en uploadt hem bij *Testen → Gesloten testen → Release maken*.
+   - ✅ AAB `50bf8228` geüpload als release `6 (1.0.0)` in *Gesloten test – Alpha* (14-12-2026), Play App Signing aan.
 9. **Ter beoordeling indienen.**
    - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
+   - ✅ 14 wijzigingen ingediend op 14-12-2026, rond 19:00. Wacht op de beoordeling.
 10. **Daarna automatisch.**
    - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
    - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
