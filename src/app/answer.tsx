@@ -469,10 +469,10 @@ function AddGuest({ onAdd }: { onAdd: (name: string) => void }) {
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         hitSlop={8}
-        style={({ pressed }) => [styles.talkToggle, pressed && { opacity: 0.6 }]}
+        style={({ pressed }) => [styles.guestLink, pressed && { opacity: 0.6 }]}
       >
-        <Icon name="plus" size={18} color={colors.terracotta} />
-        <AppText variant="label" color={colors.terracotta}>
+        <Icon name="plus" size={13} color={colors.inkMuted} />
+        <AppText variant="caption" color={colors.inkMuted}>
           {t('answer.addGuest')}
         </AppText>
       </Pressable>
@@ -573,6 +573,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
+  guestLink: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 2 },
   guestRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   guestInput: {
     flex: 1,

@@ -15,7 +15,7 @@
 - **Gevolg voor social media:** noem het voorbeeldgezin niet meer als functie.
 
 ## 2026-12-14 – Gast aan tafel
-- **Wat:** onder de spreekvolgorde staat nu "Iemand op bezoek? Voeg een gast toe". Je vult alleen een naam in. De gast doet die ene avond mee, als laatste in de beurt, en wordt niet aan het gezin toegevoegd. Een gast krijgt geen leeftijd en geen hoogtepunt. Het antwoord staat bij die avond in de herinneringen, het gesprek van vandaag en de export, en is later aan te passen. Weghalen kan vóór het gesprek door op de gast te tikken. Nieuwe teksten in 8 talen (`answer.guest`, `answer.addGuest`, `answer.removeGuest`, `answer.guestPlaceholder`, `answer.guestAdd`, `answer.guestHint`). Op verzoek van de eigenaar.
+- **Wat:** onder de spreekvolgorde staat nu een klein, rustig linkje "Gast toevoegen". Je vult alleen een naam in. De gast doet die ene avond mee, als laatste in de beurt, en wordt niet aan het gezin toegevoegd. Een gast krijgt geen leeftijd en geen hoogtepunt. Het antwoord staat bij die avond in de herinneringen, het gesprek van vandaag en de export, en is later aan te passen. Weghalen kan vóór het gesprek door op de gast te tikken. Nieuwe teksten in 8 talen (`answer.guest`, `answer.addGuest`, `answer.removeGuest`, `answer.guestPlaceholder`, `answer.guestAdd`, `answer.guestHint`). Op verzoek van de eigenaar.
 - **Gevolg voor social media:** je mag noemen dat er ook een gast kan aanschuiven, bijvoorbeeld opa, oma of een vriendje. Gebruik geen echte namen.
 
 ## 2026-12-13 – Gesprek van vandaag terugzien

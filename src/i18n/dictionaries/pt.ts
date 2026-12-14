@@ -183,7 +183,7 @@ export const pt: Dictionary = {
     allAbsent: 'Põe pelo menos uma pessoa à mesa.',
     guest: 'Convidado',
     removeGuest: 'Remover {name}',
-    addGuest: 'Alguém de visita? Adicionar um convidado',
+    addGuest: 'Adicionar um convidado',
     guestPlaceholder: 'Nome do convidado',
     guestAdd: 'Adicionar',
     guestHint: 'Só para esta noite. Um convidado não faz parte da família e não tem idade.',

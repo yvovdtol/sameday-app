@@ -183,7 +183,7 @@ export const tr: Dictionary = {
     allAbsent: 'En az bir kişiyi sofraya ekleyin.',
     guest: 'Misafir',
     removeGuest: '{name} kişisini kaldır',
-    addGuest: 'Misafiriniz mi var? Misafir ekleyin',
+    addGuest: 'Misafir ekle',
     guestPlaceholder: 'Misafirin adı',
     guestAdd: 'Ekle',
     guestHint: 'Sadece bu akşam için. Misafir aileden sayılmaz ve yaşı kaydedilmez.',
