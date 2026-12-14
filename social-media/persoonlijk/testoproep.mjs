@@ -40,7 +40,7 @@ const SLIDES = [
       <span class="label" style="display:flex; align-items:center; gap:6px">Swipe ${icon('arrowRight', 22, 'line')}</span>
     </div>`,
   }),
-  story('star', 'Zo begon het', 'Elke avond onze hoogtepunten', [
+  story('star', 'Zo begon het', 'Elke avond bespreken we onze hoogtepunten aan tafel', [
     'Thuis vertellen we aan tafel altijd wat het leukste moment van de dag was. Daaruit ontstond het idee voor SameDay.',
     'Eén vraag aan tafel, en later lees je terug wat iedereen toen zei.',
   ], 'ochre'),
@@ -77,7 +77,9 @@ Nu zoeken we gezinnen en stellen die de app echt willen uitproberen en ons eerli
 
 Laat je e-mailadres achter in onze Story, dan krijg je deze week een uitnodiging.
 
-Voor nu alleen op Android. Aan de iPhone-versie werken we ook, die duurt nog iets langer.`;
+Voor nu alleen op Android. Aan de iPhone-versie werken we ook, die duurt nog iets langer.
+
+Volg SameDay ook op @sameday_app`;
 
 const ALT = 'Vier dia\'s in de huisstijl van SameDay: wie wil onze app uitproberen, hoe het idee ontstond uit hoogtepunten aan tafel, welke feedback we zoeken, en een oproep om je e-mailadres in de Story achter te laten. Voor nu alleen Android.';
 
