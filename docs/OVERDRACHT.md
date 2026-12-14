@@ -46,13 +46,13 @@ De privacyverklaring en voorwaarden (versie 1.2, **concept**) staan online:
   - testers: Google Groep `sameday-testers@googlegroups.com`;
   - feedback: sameday.familyapp@gmail.com;
   - release `6 (1.0.0)`.
-- **14 wijzigingen ingediend ter beoordeling.** De app is nog niet openbaar gepubliceerd.
+- **14 wijzigingen ingediend ter beoordeling en goedgekeurd.** De gesloten test staat in de Play Store voor testers. De app is nog niet openbaar gepubliceerd.
 
 Details staan in `docs/GOOGLE-PLAY.md`.
 
 ## 2. Wat er nog moet (op volgorde)
 
-1. **Wachten op Google.** De beoordeling duurt uren tot enkele dagen. Controleer je e-mail en *Meldingen* in de Play Console. Komt er een afwijzing? Lees de reden en los alleen dat punt op.
+1. ✅ **Goedkeuring door Google** is binnen.
 2. **Na goedkeuring:**
    - Kopieer de aanmeldlink van de gesloten test (*Testen → Gesloten testen → Alpha → Testers*).
    - Zet in de Google Groep een welkomsttekst.

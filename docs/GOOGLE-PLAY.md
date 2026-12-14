@@ -1,6 +1,6 @@
 # Google Play: gesloten test
 
-> Stand: 14 december 2026, avond. **Gesloten test (Alpha) ingediend ter beoordeling bij Google**: release `6 (1.0.0)`, landen Nederland en België, testers via de Google Groep, feedback naar sameday.familyapp@gmail.com. Nog niets openbaar gepubliceerd. Privacyverklaring en voorwaarden versie 1.2 staan online. App-bundel (AAB) voor de gesloten test: build `50bf8228` (versionCode 6, 14 december, met alle aanpassingen tot en met "gesprek van vandaag terugzien"), te downloaden op expo.dev onder de builds van het project. Vervangt `69e3ebfd`, `98e0c105` en `73ead66a`; gebruik die oude niet meer. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Stand: 14 december 2026, avond. **Gesloten test (Alpha) goedgekeurd door Google en beschikbaar voor testers**: release `6 (1.0.0)`, landen Nederland en België, testers via de Google Groep, feedback naar sameday.familyapp@gmail.com. Nog niets openbaar gepubliceerd. Privacyverklaring en voorwaarden versie 1.2 staan online. App-bundel (AAB) voor de gesloten test: build `50bf8228` (versionCode 6, 14 december, met alle aanpassingen tot en met "gesprek van vandaag terugzien"), te downloaden op expo.dev onder de builds van het project. Vervangt `69e3ebfd`, `98e0c105` en `73ead66a`; gebruik die oude niet meer. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
 ## 1. Wat in de app al klaar is
@@ -67,7 +67,8 @@ We doen dit samen, één handeling per keer.
    - ✅ AAB `50bf8228` geüpload als release `6 (1.0.0)` in *Gesloten test – Alpha* (14-12-2026), Play App Signing aan.
 9. **Ter beoordeling indienen.**
    - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
-   - ✅ 14 wijzigingen ingediend op 14-12-2026, rond 19:00. Wacht op de beoordeling.
+   - ✅ 14 wijzigingen ingediend op 14-12-2026, rond 19:00.
+   - ✅ Goedgekeurd door Google: de gesloten test staat in de Play Store voor testers (melding eigenaar). Volgende stap: aanmeldlink delen en testers werven.
 10. **Daarna automatisch.**
    - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
    - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
