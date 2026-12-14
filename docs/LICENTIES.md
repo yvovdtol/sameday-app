@@ -23,11 +23,12 @@
 
 | Lettertype | Licentie | Copyright | Waar | Plichten |
 |---|---|---|---|---|
-| Fraunces | SIL Open Font License 1.1 | 2018 The Fraunces Project Authors | App (via `@expo-google-fonts/fraunces`), site (`site/fonts/fraunces-600.ttf`) | Copyrightregel en licentie meeleveren; lettertype niet los verkopen; gereserveerde namen niet gebruiken voor gewijzigde versies |
+| Lora | SIL Open Font License 1.1 | 2011 The Lora Project Authors | App (titels, vragen en citaten, via `@expo-google-fonts/lora`), site (`site/fonts/lora-600.ttf`) | Copyrightregel en licentie meeleveren; lettertype niet los verkopen; gereserveerde namen niet gebruiken voor gewijzigde versies |
+| Fraunces | SIL Open Font License 1.1 | 2018 The Fraunces Project Authors | Alleen het logo (woordmerk, omgezet naar paden) | Copyrightregel en licentie meeleveren; lettertype niet los verkopen; gereserveerde namen niet gebruiken voor gewijzigde versies |
 | Inter | SIL Open Font License 1.1 | 2020 The Inter Project Authors | App, site | Idem |
 
 - **App:** de OFL-tekst en copyrightregel staan in het licentiescherm.
-- **Site:** `site/fonts/OFL-fraunces.txt` en `OFL-inter.txt`, met een link onderaan elke pagina.
+- **Site:** `site/fonts/OFL-lora.txt` en `OFL-inter.txt`, met een link onderaan elke pagina.
 - **Huisstijl:** de Brand Kit (`brand/`) bevat het logo met de woordmerk-letters als omtrekken (`scripts/brand/outline-logo-text.py`). Een afbeelding gemaakt met een OFL-lettertype valt niet onder de OFL ("documents created using the Font Software" zijn vrij). Geen plicht.
 
 ## 3. Illustraties, pictogrammen, doodles en logo

@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-14 – Nieuw lettertype: Lora in plaats van Fraunces
+- **Wat:** titels, vragen en citaten staan nu in **Lora** (500 Medium voor titels en vragen, 600 SemiBold vet, 400 Italic voor citaten). Fraunces had een eigenzinnige f en j; Lora is warm maar rustiger. Inter voor gewone tekst blijft. Het logo verandert niet: het woordmerk blijft Fraunces, als vaste paden. Bijgewerkt: `brand/tokens.json` en `brand/tokens.css` (`--sd-font-display: 'Lora'`), de website (`site/fonts/lora-600.ttf`), de winkelafbeeldingen en de licenties. Keuze van de eigenaar.
+- **Gevolg voor social media:** **gebruik vanaf nu Lora** voor koppen, vragen en citaten (uit `brand/tokens.json` → `fonts`). Pas je sjablonen aan; de workflow haalt het pakket `@expo-google-fonts/lora` nu ook op. Bestaande posts hoeven niet opnieuw.
+
+## 2026-12-14 – Voorbeeldgezin uit de app
+- **Wat:** de knop "Bekijk het voorbeeldgezin" op het welkomstscherm en "Voorbeeldgezin opnieuw laden" in de instellingen zijn weg. Wie erop tikte, kwam er niet makkelijk weer uit. Het fictieve gezin blijft bestaan voor tests, winkelafbeeldingen en de ontwikkelversie. Bij gasten kun je nu meerdere namen achter elkaar invullen: het veld blijft open na "Toevoegen". Op verzoek van de eigenaar.
+- **Gevolg voor social media:** noem het voorbeeldgezin niet meer als functie.
+
 ## 2026-12-14 – Gast aan tafel
 - **Wat:** onder de spreekvolgorde staat nu "Iemand op bezoek? Voeg een gast toe". Je vult alleen een naam in. De gast doet die ene avond mee, als laatste in de beurt, en wordt niet aan het gezin toegevoegd. Een gast krijgt geen leeftijd en geen hoogtepunt. Het antwoord staat bij die avond in de herinneringen, het gesprek van vandaag en de export, en is later aan te passen. Weghalen kan vóór het gesprek door op de gast te tikken. Nieuwe teksten in 8 talen (`answer.guest`, `answer.addGuest`, `answer.removeGuest`, `answer.guestPlaceholder`, `answer.guestAdd`, `answer.guestHint`). Op verzoek van de eigenaar.
 - **Gevolg voor social media:** je mag noemen dat er ook een gast kan aanschuiven, bijvoorbeeld opa, oma of een vriendje. Gebruik geen echte namen.

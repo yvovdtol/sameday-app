@@ -459,8 +459,8 @@ function AddGuest({ onAdd }: { onAdd: (name: string) => void }) {
     const clean = name.trim();
     if (!clean) return;
     onAdd(clean);
+    // The field stays open, so a second or third visitor can follow right away.
     setName('');
-    setOpen(false);
   };
 
   if (!open) {
@@ -488,6 +488,7 @@ function AddGuest({ onAdd }: { onAdd: (name: string) => void }) {
           value={name}
           onChangeText={setName}
           onSubmitEditing={add}
+          submitBehavior="submit"
           returnKeyType="done"
           placeholder={t('answer.guestPlaceholder')}
           placeholderTextColor={colors.inkFaint}

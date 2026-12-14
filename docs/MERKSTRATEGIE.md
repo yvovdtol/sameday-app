@@ -75,7 +75,7 @@ Alle details en bestanden staan in `brand/` (zie `brand/README.md`).
   - crème ondergrond (`#F6EFE4`) en warme inkt (`#2C2622`);
   - zes zachte natuurlijke accenten: terracotta, oker, salie, hemelsblauw, roze en pruim;
   - terracotta is de merkkleur voor accenten.
-- **Typografie:** Fraunces (serif, voor titels en vragen) en Inter (voor gewone tekst). Citaten staan in Fraunces Italic.
+- **Typografie:** Lora (serif, voor titels en vragen) en Inter (voor gewone tekst). Citaten staan in Lora Italic. Het woordmerk in het logo blijft Fraunces (vaste vorm). Besluit eigenaar 14-12-2026: Lora vervangt Fraunces, omdat de f en j van Fraunces te eigenzinnig waren.
 - **Pictogrammen en doodles:**
   - een eigen, handgetekende set in één lijndikte, met één vlakke kleurvlek die iets verschoven is "gedrukt";
   - geen emoji en geen standaard iconenbibliotheek.

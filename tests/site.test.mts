@@ -15,7 +15,7 @@ assert.ok(terms.includes('Geen vervanging voor professionele hulp'), 'terms: not
 assert.ok(terms.includes('Ik ga akkoord en ga verder'), 'terms: explicit acceptance button named');
 assert.ok(terms.includes('wij kunnen die gegevens niet herstellen'), 'terms: no recovery promise when moving to Google Play');
 assert.ok(terms.includes('Een back-up maken en terugzetten blijft gratis'), 'terms: backup stays free');
-assert.ok(privacy.includes('OFL-fraunces.txt') && privacy.includes('OFL-inter.txt'), 'font licences linked');
+assert.ok(privacy.includes('OFL-lora.txt') && privacy.includes('OFL-inter.txt'), 'font licences linked');
 assert.ok(terms.includes('Deze voorwaarden beperken geen wettelijke rechten van gebruikers.'), 'terms: liability wording');
 assert.ok(!/\{(email|name|version|date)\}/.test(terms), 'terms: all placeholders filled');
 console.log('site tests passed');

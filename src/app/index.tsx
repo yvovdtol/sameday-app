@@ -49,14 +49,18 @@ export default function WelcomeScreen() {
                   router.push('/onboarding');
                 }}
               />
-              <Button
-                label={t('welcome.demo')}
-                variant="ghost"
-                onPress={() => {
-                  actions.loadDemo();
-                  router.replace('/today');
-                }}
-              />
+              {/* The fictional example family is for development and tests only:
+                  in the app it led to a family people could not easily leave. */}
+              {__DEV__ ? (
+                <Button
+                  label={t('welcome.demo')}
+                  variant="ghost"
+                  onPress={() => {
+                    actions.loadDemo();
+                    router.replace('/today');
+                  }}
+                />
+              ) : null}
               <Button small variant="ghost" label={t('welcome.restore')} onPress={() => router.push('/restore')} />
             </>
           ) : (

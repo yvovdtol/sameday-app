@@ -336,16 +336,6 @@ export default function SettingsScreen() {
       </FadeIn>
 
       <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
-        <Button
-          variant="secondary"
-          label={t('settings.resetDemo')}
-          onPress={() =>
-            confirm(t('settings.resetConfirm'), () => {
-              actions.loadDemo();
-              router.replace('/today');
-            })
-          }
-        />
         <DevPanel />
         <View style={styles.signOff} accessible accessibilityLabel={`SameDay. ${t('common.slogan')}`}>
           <LogoMark size={36} />

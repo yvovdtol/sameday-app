@@ -40,7 +40,7 @@ const DOCS = {
   terms: { title: 'terms', intro: 'termsIntro', sections: TERMS_SECTIONS },
 } as const;
 const FONTS = {
-  'fraunces-600.ttf': 'node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf',
+  'lora-600.ttf': 'node_modules/@expo-google-fonts/lora/600SemiBold/Lora_600SemiBold.ttf',
   'inter-400.ttf': 'node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf',
   'inter-600.ttf': 'node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf',
 };
@@ -96,7 +96,7 @@ ${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n${body(di
 <meta name="robots" content="noindex">
 <title>SameDay – ${esc(dictionaries.nl.settings[d.title])} / ${esc(dictionaries.en.settings[d.title])}</title>
 <style>
-@font-face { font-family: 'Fraunces'; font-weight: 600; src: url('../fonts/fraunces-600.ttf') format('truetype'); }
+@font-face { font-family: 'Lora'; font-weight: 600; src: url('../fonts/lora-600.ttf') format('truetype'); }
 @font-face { font-family: 'Inter'; font-weight: 400; src: url('../fonts/inter-400.ttf') format('truetype'); }
 @font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-600.ttf') format('truetype'); }
 body { margin: 0; background: ${colors.background}; color: ${colors.ink}; font: 17px/1.6 'Inter', system-ui, sans-serif; }
@@ -105,7 +105,7 @@ header svg { width: 200px; height: auto; display: block; }
 nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
 nav a { padding: 6px 14px; border: 1px solid ${colors.line}; border-radius: 999px; background: ${colors.surface}; color: ${colors.inkSoft}; text-decoration: none; font-size: 15px; }
 section { margin-top: 40px; padding-top: 8px; border-top: 1px solid ${colors.line}; }
-h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; margin: 24px 0 16px; }
+h2 { font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; margin: 24px 0 16px; }
 h3 { font-size: 17px; font-weight: 600; margin: 24px 0 4px; }
 p { margin: 0 0 8px; color: ${colors.inkSoft}; }
 ul { margin: 0 0 8px; padding-left: 20px; color: ${colors.inkSoft}; }
@@ -121,7 +121,7 @@ a { color: ${colors.ink}; }
   <header>${logo}</header>
   <nav>${ORDER.map((l) => `<a href="#${l}" lang="${l}">${NATIVE[l]}</a>`).join('')}</nav>
 ${sections}
-  <footer class="other">Fonts: Fraunces (<a href="../fonts/OFL-fraunces.txt">SIL Open Font License 1.1</a>) · Inter (<a href="../fonts/OFL-inter.txt">SIL Open Font License 1.1</a>)</footer>
+  <footer class="other">Fonts: Lora (<a href="../fonts/OFL-lora.txt">SIL Open Font License 1.1</a>) · Inter (<a href="../fonts/OFL-inter.txt">SIL Open Font License 1.1</a>)</footer>
 </main>
 </body>
 </html>
@@ -136,7 +136,7 @@ export function render(): Record<string, string | Buffer> {
   };
   for (const [name, src] of Object.entries(FONTS)) files[`site/fonts/${name}`] = fs.readFileSync(path.join(root, src));
   // The SIL OFL asks for the copyright notice and licence to travel with the fonts.
-  for (const family of ['fraunces', 'inter'])
+  for (const family of ['lora', 'inter'])
     files[`site/fonts/OFL-${family}.txt`] = fs.readFileSync(path.join(root, `node_modules/@expo-google-fonts/${family}/LICENSE_FONT`));
   return files;
 }

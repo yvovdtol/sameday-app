@@ -89,9 +89,9 @@ export const radii = {
 } as const;
 
 export const fonts = {
-  display: 'Fraunces_500Medium',
-  displayItalic: 'Fraunces_400Regular_Italic',
-  displayBold: 'Fraunces_600SemiBold',
+  display: 'Lora_500Medium',
+  displayItalic: 'Lora_400Regular_Italic',
+  displayBold: 'Lora_600SemiBold',
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemiBold: 'Inter_600SemiBold',

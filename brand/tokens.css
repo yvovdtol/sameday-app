@@ -44,12 +44,12 @@
   --sd-radius-lg: 22px;
   --sd-radius-xl: 28px;
   --sd-radius-pill: 999px;
-  --sd-font-display: 'Fraunces', Georgia, serif;
+  --sd-font-display: 'Lora', Georgia, serif;
   --sd-font-body: 'Inter', system-ui, sans-serif;
 }
-@font-face { font-family: 'Fraunces'; font-weight: 500; font-style: normal; src: url('../node_modules/@expo-google-fonts/fraunces/500Medium/Fraunces_500Medium.ttf') format('truetype'); }
-@font-face { font-family: 'Fraunces'; font-weight: 400; font-style: italic; src: url('../node_modules/@expo-google-fonts/fraunces/400Regular_Italic/Fraunces_400Regular_Italic.ttf') format('truetype'); }
-@font-face { font-family: 'Fraunces'; font-weight: 600; font-style: normal; src: url('../node_modules/@expo-google-fonts/fraunces/600SemiBold/Fraunces_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Lora'; font-weight: 500; font-style: normal; src: url('../node_modules/@expo-google-fonts/lora/500Medium/Lora_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Lora'; font-weight: 400; font-style: italic; src: url('../node_modules/@expo-google-fonts/lora/400Regular_Italic/Lora_400Regular_Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Lora'; font-weight: 600; font-style: normal; src: url('../node_modules/@expo-google-fonts/lora/600SemiBold/Lora_600SemiBold.ttf') format('truetype'); }
 @font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf') format('truetype'); }
 @font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf') format('truetype'); }
 @font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; src: url('../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf') format('truetype'); }

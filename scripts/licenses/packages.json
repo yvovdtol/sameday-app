@@ -3,6 +3,7 @@
   "packages": [
     "@expo-google-fonts/fraunces",
     "@expo-google-fonts/inter",
+    "@expo-google-fonts/lora",
     "@expo/cli",
     "@expo/dom-webview",
     "@expo/log-box",

@@ -18,7 +18,7 @@
 | Platforms | ✅ | iOS en Android (React Native + Expo SDK 58), en een webversie voor ontwikkeling |
 | Talen | ✅ | 8 talen (nl, en, de, fr, es, it, pt, tr), inclusief alle vragen en vervolgvragen; enkelvoud en meervoud kloppen per taal. Engels is de standaard- en terugvaltaal; de toesteltaal wordt voorgesteld en is altijd te wijzigen. Datums en tijden volgen taal en land |
 | Landen en feestdagen | ✅ | 33 landen, 21 feestdagen; het gezin kiest zelf zijn tradities (nooit afgeleid uit het land) |
-| Voorbeeldgezin | ✅ | Fictief gezin om de app te verkennen |
+| Voorbeeldgezin | ❌ | Verwijderd uit de app op 14-12-2026 (wie erop tikte, kwam er niet makkelijk weer uit). Het fictieve gezin bestaat nog alleen voor tests, winkelafbeeldingen en de ontwikkelversie |
 | Opslag | ✅ | Alleen lokaal op het toestel. Er komt geen centrale database met gezinsgegevens (besluit A3 in `docs/PROJECTBESLUITEN.md`) |
 | Leeftijden | ✅ | Kinderen tot en met 12 met een leeftijd in jaren; tieners (13–17) en volwassenen alleen als categorie. Ouders krijgen geen leeftijdsvraag meer. Bestaande gegevens worden bij de update omgezet; alle antwoorden en hoogtepunten blijven. Getest in unittests en de webversie |
 | Account en cloudkopie | ⛔ niet beschikbaar, bevroren | Komt er niet voor gezinnen (besluit A3). Alleen in testbuilds voor het staging-project: ouders loggen in met een e-mailcode, zetten een kopie in de cloud, herstellen op een nieuwe telefoon, loggen uit of verwijderen hun account. Getest met nepdiensten; inloggen en de eerste cloudkopie ook op de echte testdatabase (alleen fictieve gegevens, in een apart testprofiel). Niet aanprijzen |
