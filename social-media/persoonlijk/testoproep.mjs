@@ -23,13 +23,16 @@ const story = (ic, overline, title, body, acc = accent) => (pager) => ({
   <div class="foot"><span></span>${doodle('Squiggle', 0.6)}</div>`,
 });
 
+const row = (ic, t, acc = 'rose') =>
+  `<div style="display:flex; gap:18px; align-items:center"><div style="flex:none; display:flex">${iconBlob(ic, acc, 64)}</div><div class="body" style="margin:0">${esc(t)}</div></div>`;
+
 const SLIDES = [
   (pager) => ({
     style: bg(accent + 'Soft'),
     html: `${brandRow(pager)}
     <div class="middle" style="gap:22px">
-      <div class="overline">Groot nieuws aan onze tafel</div>
-      <div class="q" style="font-size:54px; line-height:60px; letter-spacing:-0.8px">We hebben een app gemaakt!</div>
+      <div class="overline">Gezocht: testers</div>
+      <div class="q" style="font-size:56px; line-height:62px; letter-spacing:-0.8px">Wie wil onze app uitproberen?</div>
       ${doodle('Squiggle', 0.95)}
     </div>
     <div class="foot" style="align-items:flex-end">
@@ -38,34 +41,45 @@ const SLIDES = [
     </div>`,
   }),
   story('star', 'Zo begon het', 'Elke avond onze hoogtepunten', [
-    'Ook na een rotdag is er altijd iets leuks. En met kerst schrijven we de antwoorden op onze adventskaartjes op.',
+    'Thuis vertellen we aan tafel altijd wat het leukste moment van de dag was. Daaruit ontstond het idee voor SameDay.',
+    'Eén vraag aan tafel, en later lees je terug wat iedereen toen zei.',
   ], 'ochre'),
-  story('compare', 'Het idee', 'Dezelfde vraag, een jaar later', [
-    'Eén vraag aan tafel. De app bewaart de antwoorden, en later komt de vraag terug. Kijken hoe jullie toen antwoordden!',
-  ], 'sky'),
+  (pager) => ({
+    html: `${brandRow(pager)}
+    <div class="middle" style="gap:20px">
+      <div class="overline">Wat we zoeken</div>
+      <div class="q" style="font-size:36px; line-height:42px">Gezinnen en stellen die eerlijk willen zeggen wat ze ervan vinden</div>
+      ${row('chat', 'Werkt de app fijn?')}
+      ${row('palette', 'Hoe vind je hem eruitzien?')}
+      ${row('idea', 'Wat mis je, en wat is overbodig?')}
+    </div>
+    <div class="foot"><span></span>${doodle('SparkleCluster', 0.7)}</div>`,
+  }),
   (pager) => ({
     style: bg(accent + 'Soft'),
     html: `${brandRow(pager)}
-    <div class="middle center" style="gap:20px">
-      ${logo('mark-on-light', { width: 96 })}
-      <div class="q" style="font-size:44px; line-height:50px">Wie test mee?</div>
-      <div class="body" style="max-width:400px">Heb je Android? Test de app twee weken met je gezin, je partner of gewoon in je eentje.</div>
-      <div class="label" style="font-size:20px; color:var(--sd-color-ink)">Stuur ons een berichtje!</div>
+    <div class="middle center" style="gap:18px">
+      ${logo('mark-on-light', { width: 92 })}
+      <div class="q" style="font-size:44px; line-height:50px">Doe je mee?</div>
+      <div class="body" style="max-width:420px">Laat je e-mailadres achter in onze Story. Deze week krijg je een uitnodiging om te testen.</div>
+      <div class="label" style="font-size:18px; color:var(--sd-color-ink); max-width:420px">Voor nu alleen op Android. Aan de iPhone-versie werken we, die duurt nog iets langer.</div>
       ${doodle('HeartTrail', 0.7)}
     </div>
     <div class="foot" style="justify-content:center"><span class="italic" style="font-size:17px; color:var(--sd-color-inkSoft)">${esc(tokens.slogan)}</span></div>`,
   }),
 ];
 
-const CAPTION = `We hebben een app gemaakt!
+const CAPTION = `Wie wil onze app uitproberen?
 
-Al jaren delen we aan tafel elke avond ons hoogtepunt van de dag, en met kerst schrijven we de antwoorden op onze adventskaartjes op. Daaruit kwam SameDay: één vraag aan tafel, en later lees je terug wat iedereen toen zei.
+Thuis bespreken we aan tafel altijd onze hoogtepunten van de dag. Daaruit is het idee voor SameDay ontstaan: één vraag aan tafel, en later lees je terug wat iedereen toen zei.
 
-Nu zoeken we testers met een Android-telefoon. Met je gezin, samen of alleen: twee weken proberen en ons eerlijk vertellen wat je ervan vindt.
+Nu zoeken we gezinnen en stellen die de app echt willen uitproberen en ons eerlijk vertellen wat ze ervan vinden. Werkt hij fijn? Hoe vind je hem eruitzien? Wat mis je, en wat vind je juist overbodig?
 
-Zin om mee te doen? Stuur ons een berichtje!`;
+Laat je e-mailadres achter in onze Story, dan krijg je deze week een uitnodiging.
 
-const ALT = 'Vier dia\'s in de huisstijl van SameDay: we hebben een app gemaakt, hoe het idee ontstond uit hoogtepunten aan tafel en adventskaartjes, het idee van dezelfde vraag een jaar later, en een oproep aan Android-gebruikers om twee weken mee te testen.';
+Voor nu alleen op Android. Aan de iPhone-versie werken we ook, die duurt nog iets langer.`;
+
+const ALT = 'Vier dia\'s in de huisstijl van SameDay: wie wil onze app uitproberen, hoe het idee ontstond uit hoogtepunten aan tafel, welke feedback we zoeken, en een oproep om je e-mailadres in de Story achter te laten. Voor nu alleen Android.';
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
