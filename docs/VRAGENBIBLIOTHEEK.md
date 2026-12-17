@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-514 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+552 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -576,7 +576,7 @@ _Wat jullie samen bijzonder maakt._
   - vervolg (4+): Wanneer zetten we het op?
   - vervolg (7+): Wie danst het gekst?
 
-## Fantasie (`imagination`, 25)
+## Fantasie (`imagination`, 45)
 
 _Speelse wat-als-vragen waar iedereen op los kan gaan._
 
@@ -659,6 +659,66 @@ _Speelse wat-als-vragen waar iedereen op los kan gaan._
 - **Welke machine zou je bouwen om iets saais leuk te maken?** `q-im-fun-machine` · vanaf 5
   - vervolg (5+): Hoe maakt hij het leuk?
   - vervolg (8+): Hoe ziet hij eruit?
+- **Er komt een dinosaurus een dag bij ons logeren. Wat doen we samen?** `q-im-dino-visit` · vanaf 4
+  - vervolg (4+): Waar slaapt hij?
+  - vervolg (7+): Wat geven we hem te eten?
+- **Hoe ziet een stad op de bodem van de zee eruit?** `q-im-sea-city` · vanaf 5
+  - vervolg (5+): Hoe kom je er van huis naar school?
+  - vervolg (8+): Wie zijn je buren?
+- **Wat gebeurt er als de zwaartekracht een uur uitvalt?** `q-im-no-gravity` · vanaf 6
+  - vervolg (6+): Waar hou jij je aan vast?
+  - vervolg (9+): Wat zou je als eerste willen proberen?
+- **Bedenk een nieuwe sport. Wat zijn de regels?** `q-im-new-sport` · vanaf 6
+  - vervolg (6+): Wat heb je ervoor nodig?
+  - vervolg (9+): Kunnen we hem na het eten proberen?
+- **Je krijgt drie wensen, maar één moet voor iemand anders zijn. Wat wens je?** `q-im-three-wishes` · vanaf 5
+  - vervolg (5+): Voor wie is die ene wens?
+  - vervolg (8+): Welke wens was het moeilijkst te kiezen?
+- **Wat gebeurt er als de kinderen een dag de baas zijn en de volwassenen de kinderen?** `q-im-role-reversal` · vanaf 4
+  - vervolg (4+): Welke regel verzin je?
+  - vervolg (7+): Wat zouden de volwassenen moeilijk vinden?
+- **Bedenk een nieuwe ijssmaak. Wat zit erin?** `q-im-ice-cream` · vanaf 4
+  - vervolg (4+): Hoe heet hij?
+  - vervolg (7+): Wie aan tafel zou hem lusten?
+- **Een buitenaards wezen vraagt wat de aarde is. Wat laat je als eerste zien?** `q-im-alien-guide` · vanaf 5
+  - vervolg (5+): Wat zou het raar vinden?
+  - vervolg (8+): Wat zou je zelf willen weten over zijn planeet?
+- **Ontwerp een attractie voor een pretpark. Wat doet hij?** `q-im-theme-ride` · vanaf 5
+  - vervolg (5+): Hoe eng is hij, van 1 tot 10?
+  - vervolg (8+): Wie durft er als eerste in?
+- **Als je schaduw een dag zijn eigen gang mocht gaan, wat zou hij doen?** `q-im-shadow-day` · vanaf 5
+  - vervolg (5+): Waar zou hij heen gaan?
+  - vervolg (8+): Zou hij terugkomen?
+- **Als er een vijfde seizoen bijkwam, hoe zou dat zijn?** `q-im-fifth-season` · vanaf 6
+  - vervolg (6+): Hoe heet het?
+  - vervolg (9+): Wat vieren we dan?
+- **Je plant een zaadje waar alles uit kan groeien. Wat groeit eruit?** `q-im-magic-seed` · vanaf 4
+  - vervolg (4+): Waar plant je het?
+  - vervolg (7+): Wie krijgt de eerste vrucht?
+- **Als ons huis kon lopen, waar zou het dan naartoe gaan?** `q-im-walking-home` · vanaf 4
+  - vervolg (4+): Wat zien we onderweg?
+  - vervolg (7+): Waar blijven we een nachtje?
+- **Als je één boodschap in de lucht mocht schrijven die iedereen ziet, wat zou er staan?** `q-im-sky-message` · vanaf 6
+  - vervolg (6+): Voor wie is hij bedoeld?
+  - vervolg (9+): In welke kleur schrijf je hem?
+- **Als je je eigen tv-programma of video-kanaal had, waar ging het dan over?** `q-im-own-show` · vanaf 6
+  - vervolg (6+): Wie is je eerste gast?
+  - vervolg (9+): Hoe heet het?
+- **Als je in een sneeuwbol woonde, hoe zou jouw wereldje eruitzien?** `q-im-snow-globe` · vanaf 5
+  - vervolg (5+): Wat gebeurt er als iemand schudt?
+  - vervolg (8+): Wie woont er nog meer?
+- **Als je een droom als film kon laten zien, welke zou je kiezen?** `q-im-dream-movie` · vanaf 6
+  - vervolg (6+): Wie speelt erin mee?
+  - vervolg (9+): Hoe loopt hij af?
+- **Als je een dag een vogel was, wat zou je van bovenaf willen zien?** `q-im-bird-view` · vanaf 4
+  - vervolg (4+): Waar zou je landen?
+  - vervolg (7+): Welk liedje zou je fluiten?
+- **Je wordt wakker en al het eten is reuzengroot. Wat eet je als eerste?** `q-im-giant-food` · vanaf 4
+  - vervolg (4+): Hoe krijg je het op je bord?
+  - vervolg (7+): Met wie deel je het?
+- **Bedenk een nieuw muziekinstrument. Hoe klinkt het?** `q-im-new-instrument` · vanaf 6
+  - vervolg (6+): Waar is het van gemaakt?
+  - vervolg (9+): Laat eens horen!
 
 ## Waarden (`values`, 41)
 
@@ -1153,7 +1213,7 @@ _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lac
   - vervolg (6+): Wat voorspelt diegene voor jou?
   - vervolg (9+): Welke voorspelling hoop je dat uitkomt?
 
-## Dilemma’s (`dilemmas`, 26)
+## Dilemma’s (`dilemmas`, 44)
 
 _Zou je liever…? Twee keuzes, en dan uitleggen waarom. Er is geen goed of fout antwoord._
 
@@ -1236,6 +1296,60 @@ _Zou je liever…? Twee keuzes, en dan uitleggen waarom. Er is geen goed of fout
 - **Zou je liever altijd moeten zingen in plaats van praten, of altijd moeten rijmen?** `q-di-sing-or-rhyme` · vanaf 5
   - vervolg (5+): Zing of rijm je antwoord nu!
   - vervolg (8+): Wie aan tafel zou het het best kunnen?
+- **Zou je liever een nacht in een tent of in een kasteel slapen?** `q-di-tent-castle` · vanaf 4
+  - vervolg (4+): Wat neem je mee?
+  - vervolg (7+): Wie slaapt er naast je?
+- **Zou je liever ontbijt als avondeten eten of avondeten als ontbijt?** `q-di-breakfast-dinner` · vanaf 4
+  - vervolg (4+): Wat staat er dan op tafel?
+  - vervolg (7+): Zullen we het een keer doen?
+- **Zou je liever alles onthouden of zelf kunnen kiezen wat je vergeet?** `q-di-remember-forget` · vanaf 9
+  - vervolg (9+): Wat zou je dan vergeten?
+  - vervolg (12+): Wat is er goed aan dingen vergeten?
+- **Zou je liever een maand zonder koelkast of zonder wasmachine leven?** `q-di-fridge-washer` · vanaf 6
+  - vervolg (6+): Hoe zou je het oplossen?
+  - vervolg (9+): Wat zou je het meest missen?
+- **Zou je liever altijd tien minuten te vroeg of tien minuten te laat zijn?** `q-di-early-or-late-arrive` · vanaf 7
+  - vervolg (7+): Wie aan tafel is meestal te vroeg?
+  - vervolg (10+): Wat doe je met die tien minuten?
+- **Zou je liever een week in een ruimteschip of op een piratenschip wonen?** `q-di-space-pirate` · vanaf 5
+  - vervolg (5+): Wat is je taak aan boord?
+  - vervolg (8+): Wat zou je missen van thuis?
+- **Zou je liever alles kunnen tekenen of elk instrument kunnen spelen?** `q-di-draw-play` · vanaf 6
+  - vervolg (6+): Wat zou je als eerste maken of spelen?
+  - vervolg (9+): Voor wie?
+- **Zou je liever een saai spel winnen of een leuk spel verliezen?** `q-di-win-boring` · vanaf 6
+  - vervolg (6+): Waarom?
+  - vervolg (9+): Wat maakt een spel leuk?
+- **Zou je liever elk jaar naar dezelfde vakantieplek gaan of steeds ergens anders heen?** `q-di-same-new-place` · vanaf 6
+  - vervolg (6+): Wat is er fijn aan een vaste plek?
+  - vervolg (9+): Waar zou je volgend jaar heen willen?
+- **Zou je nu liever een jaar ouder of een jaar jonger zijn?** `q-di-older-younger` · vanaf 5
+  - vervolg (5+): Wat zou je dan anders doen?
+  - vervolg (8+): Wat is er fijn aan je leeftijd nu?
+- **Zou je liever een dag dierenverzorger of astronaut zijn?** `q-di-zookeeper-astronaut` · vanaf 4
+  - vervolg (4+): Wat doe je als eerste?
+  - vervolg (7+): Wat vertel je er thuis over?
+- **Zou je liever een week geen bedtijd hebben of een week niet hoeven opruimen?** `q-di-no-bedtime-no-tidy` · vanaf 5
+  - vervolg (5+): Wat zou er gebeuren?
+  - vervolg (8+): Wat zouden de anderen ervan vinden?
+- **Geef je liever een cadeautje of krijg je er liever een?** `q-di-give-get` · vanaf 4
+  - vervolg (4+): Waarom?
+  - vervolg (7+): Welk cadeautje gaf je met veel plezier?
+- **Logeer je liever bij een ander, of komt er liever iemand bij jou logeren?** `q-di-host-guest` · vanaf 5
+  - vervolg (5+): Wat is het leukste aan logeren?
+  - vervolg (8+): Wat doe je als je niet kunt slapen?
+- **Ben je liever de aanvoerder of een sterke teamspeler?** `q-di-leader-team` · vanaf 8
+  - vervolg (8+): Wanneer was je laatst de leider?
+  - vervolg (11+): Wat maakt een goede leider?
+- **Zou je liever van elke dag van je leven één foto hebben of één zin?** `q-di-photo-diary` · vanaf 8
+  - vervolg (8+): Welke dag zou je als eerste terugzoeken?
+  - vervolg (11+): Wat vertelt een zin wat een foto niet vertelt?
+- **Reis je liever met de trein of met het vliegtuig?** `q-di-train-plane` · vanaf 5
+  - vervolg (5+): Wat doe je onderweg?
+  - vervolg (8+): Waar zou je naartoe willen?
+- **Ben jij meer een kat of meer een hond?** `q-di-cat-dog` · vanaf 4
+  - vervolg (4+): Waaraan zie je dat?
+  - vervolg (7+): Wat is iemand anders aan tafel?
 
 ## Favorieten (`favorites`, 21)
 
