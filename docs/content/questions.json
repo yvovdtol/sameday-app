@@ -7083,6 +7083,2502 @@
       }
     },
     {
+      "id": "q-fe-calm-down",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat helpt jou om weer rustig te worden als je boos bent?",
+        "en": "What helps you calm down when you're angry?",
+        "de": "Was hilft dir, wieder ruhig zu werden, wenn du wütend bist?",
+        "fr": "Qu'est-ce qui t'aide à te calmer quand tu es en colère ?",
+        "es": "¿Qué te ayuda a calmarte cuando estás enfadado/a?",
+        "it": "Cosa ti aiuta a calmarti quando sei arrabbiato/a?",
+        "pt": "O que te ajuda a acalmar quando estás zangado/a?",
+        "tr": "Kızgın olduğunda sakinleşmene ne yardım ediyor?"
+      },
+      "young": {
+        "nl": "Wat doe je als je boos bent?",
+        "en": "What do you do when you're angry?",
+        "de": "Was machst du, wenn du wütend bist?",
+        "fr": "Que fais-tu quand tu es en colère ?",
+        "es": "¿Qué haces cuando estás enfadado/a?",
+        "it": "Cosa fai quando sei arrabbiato/a?",
+        "pt": "O que fazes quando estás zangado/a?",
+        "tr": "Kızınca ne yaparsın?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt juist niet?",
+          "Hoe kunnen wij je dan helpen?"
+        ],
+        "en": [
+          "What doesn't help at all?",
+          "How can we help you then?"
+        ],
+        "de": [
+          "Was hilft gar nicht?",
+          "Wie können wir dir dann helfen?"
+        ],
+        "fr": [
+          "Qu'est-ce qui n'aide pas du tout ?",
+          "Comment pouvons-nous t'aider à ce moment-là ?"
+        ],
+        "es": [
+          "¿Qué es lo que no ayuda nada?",
+          "¿Cómo podemos ayudarte entonces?"
+        ],
+        "it": [
+          "Cosa invece non aiuta per niente?",
+          "Come possiamo aiutarti in quel momento?"
+        ],
+        "pt": [
+          "O que é que não ajuda nada?",
+          "Como te podemos ajudar nessa altura?"
+        ],
+        "tr": [
+          "Ne hiç işe yaramıyor?",
+          "O zaman sana nasıl yardım edebiliriz?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-butterflies",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wanneer had je voor het laatst kriebels in je buik?",
+        "en": "When did you last have butterflies in your tummy?",
+        "de": "Wann hattest du zuletzt Schmetterlinge im Bauch?",
+        "fr": "Quand as-tu eu des papillons dans le ventre pour la dernière fois ?",
+        "es": "¿Cuándo sentiste mariposas en la barriga por última vez?",
+        "it": "Quando hai sentito le farfalle nello stomaco l'ultima volta?",
+        "pt": "Quando foi a última vez que sentiste borboletas na barriga?",
+        "tr": "Karnında en son ne zaman kelebekler uçuştu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waren het spannende of fijne kriebels?",
+          "Hoe ging het daarna?"
+        ],
+        "en": [
+          "Were they nervous or happy butterflies?",
+          "How did it go after that?"
+        ],
+        "de": [
+          "War es eher Aufregung oder Freude?",
+          "Wie ging es danach weiter?"
+        ],
+        "fr": [
+          "C'était du trac ou de la joie ?",
+          "Comment ça s'est passé ensuite ?"
+        ],
+        "es": [
+          "¿Eran mariposas de nervios o de alegría?",
+          "¿Cómo fue después?"
+        ],
+        "it": [
+          "Erano farfalle di agitazione o di gioia?",
+          "Com'è andata dopo?"
+        ],
+        "pt": [
+          "Eram borboletas de nervos ou de alegria?",
+          "Como correu a seguir?"
+        ],
+        "tr": [
+          "Heyecandan mı yoksa mutluluktan mıydı?",
+          "Sonra nasıl geçti?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-colour",
+      "category": "feelings",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Welke kleur past bij hoe je je nu voelt?",
+        "en": "Which colour matches how you feel right now?",
+        "de": "Welche Farbe passt zu deinem Gefühl gerade?",
+        "fr": "Quelle couleur correspond à ce que tu ressens maintenant ?",
+        "es": "¿Qué color va con cómo te sientes ahora?",
+        "it": "Quale colore si abbina a come ti senti adesso?",
+        "pt": "Que cor combina com o que sentes agora?",
+        "tr": "Şu an nasıl hissettiğine hangi renk uyuyor?"
+      },
+      "young": {
+        "nl": "Welke kleur heeft jouw gevoel nu?",
+        "en": "What colour is your feeling right now?",
+        "de": "Welche Farbe hat dein Gefühl jetzt?",
+        "fr": "De quelle couleur est ton sentiment maintenant ?",
+        "es": "¿De qué color es lo que sientes ahora?",
+        "it": "Di che colore è quello che senti adesso?",
+        "pt": "De que cor é o que sentes agora?",
+        "tr": "Şu an hislerin ne renk?"
+      },
+      "followUps": {
+        "nl": [
+          "Waarom die kleur?",
+          "Welke kleur zou je morgen willen zijn?"
+        ],
+        "en": [
+          "Why that colour?",
+          "What colour would you like to be tomorrow?"
+        ],
+        "de": [
+          "Warum diese Farbe?",
+          "Welche Farbe möchtest du morgen sein?"
+        ],
+        "fr": [
+          "Pourquoi cette couleur ?",
+          "De quelle couleur aimerais-tu être demain ?"
+        ],
+        "es": [
+          "¿Por qué ese color?",
+          "¿De qué color te gustaría ser mañana?"
+        ],
+        "it": [
+          "Perché proprio quel colore?",
+          "Di che colore vorresti essere domani?"
+        ],
+        "pt": [
+          "Porquê essa cor?",
+          "De que cor gostavas de ser amanhã?"
+        ],
+        "tr": [
+          "Neden o renk?",
+          "Yarın hangi renk olmak isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-misunderstood",
+      "category": "feelings",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wanneer voelde je je laatst niet begrepen?",
+        "en": "When did you last feel misunderstood?",
+        "de": "Wann hast du dich zuletzt missverstanden gefühlt?",
+        "fr": "Quand t'es-tu senti·e incompris·e pour la dernière fois ?",
+        "es": "¿Cuándo fue la última vez que te sentiste incomprendido/a?",
+        "it": "Quando ti sei sentito/a incompreso/a l'ultima volta?",
+        "pt": "Quando foi a última vez que te sentiste incompreendido/a?",
+        "tr": "En son ne zaman anlaşılmadığını hissettin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat had je gewild dat de ander wist?",
+          "Wat zou helpen om het nu uit te leggen?"
+        ],
+        "en": [
+          "What did you wish the other person knew?",
+          "What would help you explain it now?"
+        ],
+        "de": [
+          "Was hättest du dir gewünscht, dass der andere weiß?",
+          "Was würde helfen, es jetzt zu erklären?"
+        ],
+        "fr": [
+          "Qu'aurais-tu voulu que l'autre sache ?",
+          "Qu'est-ce qui t'aiderait à l'expliquer maintenant ?"
+        ],
+        "es": [
+          "¿Qué te habría gustado que la otra persona supiera?",
+          "¿Qué te ayudaría a explicarlo ahora?"
+        ],
+        "it": [
+          "Cosa avresti voluto che l'altra persona sapesse?",
+          "Cosa ti aiuterebbe a spiegarlo adesso?"
+        ],
+        "pt": [
+          "O que gostavas que a outra pessoa soubesse?",
+          "O que te ajudaria a explicá-lo agora?"
+        ],
+        "tr": [
+          "Karşındakinin neyi bilmesini isterdin?",
+          "Şimdi anlatmana ne yardımcı olurdu?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-unwind",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat doe jij als je even tot rust wilt komen?",
+        "en": "What do you do when you need a moment to unwind?",
+        "de": "Was machst du, wenn du kurz zur Ruhe kommen willst?",
+        "fr": "Que fais-tu quand tu as besoin de souffler un peu ?",
+        "es": "¿Qué haces cuando necesitas un momento de calma?",
+        "it": "Cosa fai quando hai bisogno di un momento di calma?",
+        "pt": "O que fazes quando precisas de um momento de calma?",
+        "tr": "Biraz kafanı dinlemek istediğinde ne yaparsın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe lang heb je daarvoor nodig?",
+          "Kun je dat ook ergens anders doen, bijvoorbeeld op school of je werk?"
+        ],
+        "en": [
+          "How long does it take?",
+          "Could you do that somewhere else too, like at school or work?"
+        ],
+        "de": [
+          "Wie lange brauchst du dafür?",
+          "Könntest du das auch woanders machen, zum Beispiel in der Schule oder bei der Arbeit?"
+        ],
+        "fr": [
+          "Combien de temps te faut-il ?",
+          "Pourrais-tu le faire ailleurs aussi, à l'école ou au travail par exemple ?"
+        ],
+        "es": [
+          "¿Cuánto tiempo necesitas?",
+          "¿Podrías hacerlo también en otro sitio, como en el colegio o el trabajo?"
+        ],
+        "it": [
+          "Quanto tempo ti serve?",
+          "Potresti farlo anche altrove, per esempio a scuola o al lavoro?"
+        ],
+        "pt": [
+          "Quanto tempo precisas?",
+          "Podias fazê-lo noutro sítio também, como na escola ou no trabalho?"
+        ],
+        "tr": [
+          "Bunun için ne kadar zamana ihtiyacın var?",
+          "Bunu başka bir yerde de yapabilir misin, mesela okulda ya da işte?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-used-to-fear",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar was je vroeger bang voor, en nu niet meer?",
+        "en": "What were you scared of before that doesn't scare you anymore?",
+        "de": "Wovor hattest du früher Angst, heute aber nicht mehr?",
+        "fr": "De quoi avais-tu peur avant, et plus maintenant ?",
+        "es": "¿Qué te daba miedo antes y ahora ya no?",
+        "it": "Di cosa avevi paura prima e adesso non più?",
+        "pt": "De que é que tinhas medo antes e agora já não tens?",
+        "tr": "Eskiden neden korkardın da artık korkmuyorsun?"
+      },
+      "young": {
+        "nl": "Waar was je eerst bang voor?",
+        "en": "What used to scare you?",
+        "de": "Wovor hattest du früher Angst?",
+        "fr": "De quoi avais-tu peur avant ?",
+        "es": "¿Qué te daba miedo antes?",
+        "it": "Di cosa avevi paura prima?",
+        "pt": "De que é que tinhas medo antes?",
+        "tr": "Eskiden neden korkardın?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat veranderde er?",
+          "Waar ben je nu nog een beetje bang voor?"
+        ],
+        "en": [
+          "What changed?",
+          "What are you still a little scared of now?"
+        ],
+        "de": [
+          "Was hat sich verändert?",
+          "Wovor hast du jetzt noch ein bisschen Angst?"
+        ],
+        "fr": [
+          "Qu'est-ce qui a changé ?",
+          "De quoi as-tu encore un peu peur aujourd'hui ?"
+        ],
+        "es": [
+          "¿Qué cambió?",
+          "¿Qué te da todavía un poco de miedo?"
+        ],
+        "it": [
+          "Cosa è cambiato?",
+          "Di cosa hai ancora un po' paura adesso?"
+        ],
+        "pt": [
+          "O que mudou?",
+          "De que é que ainda tens um bocadinho de medo?"
+        ],
+        "tr": [
+          "Ne değişti?",
+          "Şimdi hâlâ biraz neden korkuyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-left-out",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wanneer voelde je je eens buitengesloten?",
+        "en": "When have you ever felt left out?",
+        "de": "Wann hast du dich mal ausgeschlossen gefühlt?",
+        "fr": "Quand t'es-tu déjà senti·e mis·e à l'écart ?",
+        "es": "¿Alguna vez te has sentido excluido/a? ¿Cuándo?",
+        "it": "Quando ti sei sentito/a escluso/a?",
+        "pt": "Quando é que já te sentiste posto/a de parte?",
+        "tr": "Hiç dışlanmış hissettiğin oldu mu? Ne zaman?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat had je toen nodig?",
+          "Hoe kun jij iemand anders laten meedoen?"
+        ],
+        "en": [
+          "What did you need then?",
+          "How can you help someone else join in?"
+        ],
+        "de": [
+          "Was hättest du damals gebraucht?",
+          "Wie kannst du jemand anderen mitmachen lassen?"
+        ],
+        "fr": [
+          "De quoi avais-tu besoin à ce moment-là ?",
+          "Comment peux-tu aider quelqu'un d'autre à se joindre à vous ?"
+        ],
+        "es": [
+          "¿Qué necesitabas en ese momento?",
+          "¿Cómo puedes ayudar a otra persona a sentirse incluida?"
+        ],
+        "it": [
+          "Di cosa avevi bisogno in quel momento?",
+          "Come puoi aiutare qualcun altro a sentirsi incluso?"
+        ],
+        "pt": [
+          "De que é que precisavas nessa altura?",
+          "Como podes ajudar outra pessoa a sentir-se incluída?"
+        ],
+        "tr": [
+          "O an neye ihtiyacın vardı?",
+          "Başka birinin aranıza katılmasına nasıl yardım edebilirsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-looking-forward",
+      "category": "feelings",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Waar kijk je nu het meest naar uit?",
+        "en": "What are you looking forward to most right now?",
+        "de": "Worauf freust du dich gerade am meisten?",
+        "fr": "Qu'est-ce que tu attends avec le plus d'impatience en ce moment ?",
+        "es": "¿Qué es lo que más ilusión te hace ahora mismo?",
+        "it": "Cosa aspetti con più impazienza in questo momento?",
+        "pt": "Pelo que é que estás mais ansioso/a neste momento?",
+        "tr": "Şu sıralar en çok neyi dört gözle bekliyorsun?"
+      },
+      "young": {
+        "nl": "Waar heb je zin in?",
+        "en": "What are you excited about?",
+        "de": "Worauf freust du dich?",
+        "fr": "Qu'est-ce qui te fait envie ?",
+        "es": "¿Qué te apetece mucho?",
+        "it": "Cosa non vedi l'ora di fare?",
+        "pt": "O que é que te apetece muito?",
+        "tr": "Neyi çok istiyorsun?"
+      },
+      "followUps": {
+        "nl": [
+          "Hoe lang moet je nog wachten?",
+          "Wat ga je als eerste doen?"
+        ],
+        "en": [
+          "How long do you still have to wait?",
+          "What will you do first?"
+        ],
+        "de": [
+          "Wie lange musst du noch warten?",
+          "Was machst du als Erstes?"
+        ],
+        "fr": [
+          "Combien de temps dois-tu encore attendre ?",
+          "Que vas-tu faire en premier ?"
+        ],
+        "es": [
+          "¿Cuánto tiempo te queda por esperar?",
+          "¿Qué vas a hacer primero?"
+        ],
+        "it": [
+          "Quanto devi ancora aspettare?",
+          "Cosa farai per prima cosa?"
+        ],
+        "pt": [
+          "Quanto tempo ainda tens de esperar?",
+          "O que vais fazer primeiro?"
+        ],
+        "tr": [
+          "Daha ne kadar beklemen gerekiyor?",
+          "İlk ne yapacaksın?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-jealous",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer was je voor het laatst een beetje jaloers?",
+        "en": "When were you last a little jealous?",
+        "de": "Wann warst du zuletzt ein bisschen eifersüchtig?",
+        "fr": "Quand as-tu été un peu jaloux·se pour la dernière fois ?",
+        "es": "¿Cuándo sentiste un poco de envidia por última vez?",
+        "it": "Quando sei stato/a un po' geloso/a l'ultima volta?",
+        "pt": "Quando foi a última vez que sentiste um bocadinho de inveja?",
+        "tr": "En son ne zaman biraz kıskandın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat had die ander dat jij ook wilde?",
+          "Hoe ging dat gevoel weer over?"
+        ],
+        "en": [
+          "What did they have that you wanted too?",
+          "How did that feeling go away?"
+        ],
+        "de": [
+          "Was hatte die andere Person, das du auch wolltest?",
+          "Wie ist das Gefühl wieder vergangen?"
+        ],
+        "fr": [
+          "Qu'avait l'autre que tu voulais aussi ?",
+          "Comment ce sentiment est-il passé ?"
+        ],
+        "es": [
+          "¿Qué tenía la otra persona que tú también querías?",
+          "¿Cómo se te pasó ese sentimiento?"
+        ],
+        "it": [
+          "Cosa aveva l'altra persona che volevi anche tu?",
+          "Come ti è passata quella sensazione?"
+        ],
+        "pt": [
+          "O que tinha a outra pessoa que tu também querias?",
+          "Como é que esse sentimento passou?"
+        ],
+        "tr": [
+          "Onda olup senin de istediğin şey neydi?",
+          "O his nasıl geçti?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-song",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Welk liedje past bij jouw dag vandaag?",
+        "en": "Which song matches your day today?",
+        "de": "Welches Lied passt zu deinem Tag heute?",
+        "fr": "Quelle chanson va avec ta journée d'aujourd'hui ?",
+        "es": "¿Qué canción va con tu día de hoy?",
+        "it": "Quale canzone si abbina alla tua giornata di oggi?",
+        "pt": "Que canção combina com o teu dia de hoje?",
+        "tr": "Bugünkü gününe hangi şarkı uyuyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Kun je een stukje zingen of neuriën?",
+          "Welk liedje zou je morgen willen?"
+        ],
+        "en": [
+          "Can you sing or hum a bit of it?",
+          "Which song would you like for tomorrow?"
+        ],
+        "de": [
+          "Kannst du ein Stück davon singen oder summen?",
+          "Welches Lied wünschst du dir für morgen?"
+        ],
+        "fr": [
+          "Peux-tu en chanter ou en fredonner un bout ?",
+          "Quelle chanson voudrais-tu pour demain ?"
+        ],
+        "es": [
+          "¿Puedes cantar o tararear un trocito?",
+          "¿Qué canción te gustaría para mañana?"
+        ],
+        "it": [
+          "Puoi cantarne o canticchiarne un pezzetto?",
+          "Quale canzone vorresti per domani?"
+        ],
+        "pt": [
+          "Consegues cantar ou trautear um bocadinho?",
+          "Que canção gostavas de ter amanhã?"
+        ],
+        "tr": [
+          "Biraz söyleyebilir ya da mırıldanabilir misin?",
+          "Yarın için hangi şarkıyı isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-hug",
+      "category": "feelings",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Wanneer heb je het meest zin in een knuffel?",
+        "en": "When do you most feel like a hug?",
+        "de": "Wann hast du am meisten Lust auf eine Umarmung?",
+        "fr": "Quand as-tu le plus envie d'un câlin ?",
+        "es": "¿Cuándo tienes más ganas de un abrazo?",
+        "it": "Quando hai più voglia di un abbraccio?",
+        "pt": "Quando é que te apetece mais um abraço?",
+        "tr": "En çok ne zaman sarılmak istersin?"
+      },
+      "young": {
+        "nl": "Wanneer wil jij graag een knuffel?",
+        "en": "When do you like to get a hug?",
+        "de": "Wann möchtest du gern umarmt werden?",
+        "fr": "Quand aimes-tu recevoir un câlin ?",
+        "es": "¿Cuándo te gusta que te abracen?",
+        "it": "Quando ti piace ricevere un abbraccio?",
+        "pt": "Quando gostas de receber um abraço?",
+        "tr": "Ne zaman sarılmayı seversin?"
+      },
+      "followUps": {
+        "nl": [
+          "Van wie krijg je de beste knuffels?",
+          "Hoe laat je zien dat je er een wilt?"
+        ],
+        "en": [
+          "Who gives the best hugs?",
+          "How do you show that you'd like one?"
+        ],
+        "de": [
+          "Wer umarmt am allerbesten?",
+          "Wie zeigst du, dass du eine Umarmung möchtest?"
+        ],
+        "fr": [
+          "Qui fait les meilleurs câlins ?",
+          "Comment montres-tu que tu en veux un ?"
+        ],
+        "es": [
+          "¿Quién da los mejores abrazos?",
+          "¿Cómo enseñas que quieres uno?"
+        ],
+        "it": [
+          "Chi dà gli abbracci più belli?",
+          "Come fai capire che ne vuoi uno?"
+        ],
+        "pt": [
+          "Quem dá os melhores abraços?",
+          "Como mostras que queres um?"
+        ],
+        "tr": [
+          "En güzel kim sarılıyor?",
+          "Sarılmak istediğini nasıl gösterirsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-dreading",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar zie je een beetje tegenop?",
+        "en": "What are you a bit nervous about?",
+        "de": "Wovor graut es dir ein bisschen?",
+        "fr": "Qu'est-ce qui t'inquiète un peu ?",
+        "es": "¿Qué te da un poco de reparo?",
+        "it": "C'è qualcosa che ti preoccupa un po'?",
+        "pt": "O que é que te deixa um bocadinho apreensivo/a?",
+        "tr": "Biraz gözünde büyüttüğün bir şey var mı?"
+      },
+      "young": {
+        "nl": "Wat vind je spannend?",
+        "en": "What feels exciting or scary to you?",
+        "de": "Was findest du aufregend?",
+        "fr": "Qu'est-ce qui te fait un peu peur ?",
+        "es": "¿Qué te pone nervioso/a?",
+        "it": "Cosa ti mette un po' di agitazione?",
+        "pt": "O que é que te deixa nervoso/a?",
+        "tr": "Seni ne heyecanlandırıyor ya da korkutuyor?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou het makkelijker maken?",
+          "Hoe ging het de vorige keer dat je ergens tegenop zag?"
+        ],
+        "en": [
+          "What would make it easier?",
+          "How did it go the last time you were nervous about something?"
+        ],
+        "de": [
+          "Was würde es leichter machen?",
+          "Wie lief es das letzte Mal, als du dich vor etwas gefürchtet hast?"
+        ],
+        "fr": [
+          "Qu'est-ce qui rendrait les choses plus faciles ?",
+          "Comment ça s'est passé la dernière fois que tu appréhendais quelque chose ?"
+        ],
+        "es": [
+          "¿Qué lo haría más fácil?",
+          "¿Cómo fue la última vez que algo te daba reparo?"
+        ],
+        "it": [
+          "Cosa lo renderebbe più facile?",
+          "Com'è andata l'ultima volta che temevi qualcosa?"
+        ],
+        "pt": [
+          "O que tornaria isso mais fácil?",
+          "Como correu da última vez que estavas apreensivo/a com alguma coisa?"
+        ],
+        "tr": [
+          "Ne işini kolaylaştırırdı?",
+          "En son bir şeyden çekindiğinde nasıl geçmişti?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-sorry",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer zei iemand laatst sorry tegen jou, of jij tegen iemand?",
+        "en": "When did someone last say sorry to you, or you to someone?",
+        "de": "Wann hat sich zuletzt jemand bei dir entschuldigt, oder du dich bei jemandem?",
+        "fr": "Quand quelqu'un t'a-t-il dit pardon pour la dernière fois, ou toi à quelqu'un ?",
+        "es": "¿Cuándo te pidió perdón alguien por última vez, o tú a alguien?",
+        "it": "Quando qualcuno ti ha chiesto scusa l'ultima volta, o tu a qualcuno?",
+        "pt": "Quando foi a última vez que alguém te pediu desculpa, ou tu a alguém?",
+        "tr": "En son ne zaman biri senden özür diledi, ya da sen birinden?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe voelde dat?",
+          "Wat maakt een sorry echt gemeend?"
+        ],
+        "en": [
+          "How did that feel?",
+          "What makes a sorry really mean it?"
+        ],
+        "de": [
+          "Wie hat sich das angefühlt?",
+          "Was macht eine Entschuldigung wirklich ehrlich?"
+        ],
+        "fr": [
+          "Qu'as-tu ressenti ?",
+          "Qu'est-ce qui rend un pardon vraiment sincère ?"
+        ],
+        "es": [
+          "¿Cómo te sentiste?",
+          "¿Qué hace que un perdón sea sincero de verdad?"
+        ],
+        "it": [
+          "Come ti sei sentito/a?",
+          "Cosa rende delle scuse davvero sincere?"
+        ],
+        "pt": [
+          "Como te sentiste?",
+          "O que torna um pedido de desculpa mesmo sincero?"
+        ],
+        "tr": [
+          "Nasıl hissettirdi?",
+          "Bir özrü gerçekten içten yapan nedir?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-happy-tears",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Heb je ooit gehuild van blijdschap, of iemand anders zien huilen van blijdschap?",
+        "en": "Have you ever cried with happiness, or seen someone else do it?",
+        "de": "Hast du schon mal vor Freude geweint, oder jemanden vor Freude weinen sehen?",
+        "fr": "As-tu déjà pleuré de joie, ou vu quelqu'un pleurer de joie ?",
+        "es": "¿Alguna vez has llorado de alegría, o has visto a alguien hacerlo?",
+        "it": "Hai mai pianto di gioia, o visto qualcuno piangere di gioia?",
+        "pt": "Alguma vez choraste de alegria, ou viste alguém chorar de alegria?",
+        "tr": "Hiç mutluluktan ağladın mı, ya da birinin ağladığını gördün mü?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat gebeurde er?",
+          "Waarom huilen mensen soms als ze blij zijn?"
+        ],
+        "en": [
+          "What happened?",
+          "Why do people sometimes cry when they're happy?"
+        ],
+        "de": [
+          "Was ist passiert?",
+          "Warum weinen Menschen manchmal, wenn sie glücklich sind?"
+        ],
+        "fr": [
+          "Que s'est-il passé ?",
+          "Pourquoi pleure-t-on parfois quand on est heureux ?"
+        ],
+        "es": [
+          "¿Qué pasó?",
+          "¿Por qué la gente llora a veces cuando está feliz?"
+        ],
+        "it": [
+          "Cos'è successo?",
+          "Perché a volte si piange quando si è felici?"
+        ],
+        "pt": [
+          "O que aconteceu?",
+          "Porque é que as pessoas às vezes choram quando estão felizes?"
+        ],
+        "tr": [
+          "Ne olmuştu?",
+          "İnsanlar neden bazen mutluyken ağlar?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-energy",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waar krijg jij energie van, en waar word je moe van?",
+        "en": "What gives you energy, and what makes you tired?",
+        "de": "Was gibt dir Energie, und was macht dich müde?",
+        "fr": "Qu'est-ce qui te donne de l'énergie, et qu'est-ce qui te fatigue ?",
+        "es": "¿Qué te da energía y qué te cansa?",
+        "it": "Cosa ti dà energia e cosa ti stanca?",
+        "pt": "O que te dá energia e o que te cansa?",
+        "tr": "Sana ne enerji veriyor, seni ne yoruyor?"
+      },
+      "young": {
+        "nl": "Wanneer heb jij heel veel energie?",
+        "en": "When do you have lots and lots of energy?",
+        "de": "Wann hast du ganz viel Energie?",
+        "fr": "Quand as-tu plein plein d'énergie ?",
+        "es": "¿Cuándo tienes muchísima energía?",
+        "it": "Quando hai tantissima energia?",
+        "pt": "Quando é que tens muita, muita energia?",
+        "tr": "Ne zaman çok çok enerjik olursun?"
+      },
+      "followUps": {
+        "nl": [
+          "Hoeveel energie heb je nu, van 1 tot 10?",
+          "Hoe laad jij jezelf weer op?"
+        ],
+        "en": [
+          "How much energy do you have now, from 1 to 10?",
+          "How do you recharge?"
+        ],
+        "de": [
+          "Wie viel Energie hast du gerade, von 1 bis 10?",
+          "Wie tankst du wieder auf?"
+        ],
+        "fr": [
+          "Combien d'énergie as-tu maintenant, de 1 à 10 ?",
+          "Comment recharges-tu tes batteries ?"
+        ],
+        "es": [
+          "¿Cuánta energía tienes ahora, del 1 al 10?",
+          "¿Cómo recargas las pilas?"
+        ],
+        "it": [
+          "Quanta energia hai adesso, da 1 a 10?",
+          "Come ricarichi le batterie?"
+        ],
+        "pt": [
+          "Quanta energia tens agora, de 1 a 10?",
+          "Como é que recarregas as baterias?"
+        ],
+        "tr": [
+          "Şu an 1'den 10'a kadar ne kadar enerjin var?",
+          "Kendini nasıl yeniden şarj edersin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-alone-time",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Vind je het fijn om soms even alleen te zijn?",
+        "en": "Do you like being on your own sometimes?",
+        "de": "Bist du manchmal gern eine Weile allein?",
+        "fr": "Aimes-tu parfois être un peu seul·e ?",
+        "es": "¿Te gusta a veces estar un rato a solas?",
+        "it": "Ti piace ogni tanto stare un po' da solo/a?",
+        "pt": "Gostas de às vezes estar um bocado sozinho/a?",
+        "tr": "Bazen biraz yalnız kalmayı sever misin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat doe je dan het liefst?",
+          "Hoe laat je anderen weten dat je even alleen wilt zijn?"
+        ],
+        "en": [
+          "What do you most like to do then?",
+          "How do you let others know you'd like some time alone?"
+        ],
+        "de": [
+          "Was machst du dann am liebsten?",
+          "Wie zeigst du anderen, dass du kurz allein sein möchtest?"
+        ],
+        "fr": [
+          "Que préfères-tu faire alors ?",
+          "Comment fais-tu savoir aux autres que tu as besoin d'être seul·e un moment ?"
+        ],
+        "es": [
+          "¿Qué te gusta hacer entonces?",
+          "¿Cómo les haces saber a los demás que quieres estar un rato a solas?"
+        ],
+        "it": [
+          "Cosa ti piace fare allora?",
+          "Come fai capire agli altri che vuoi stare un po' da solo/a?"
+        ],
+        "pt": [
+          "O que mais gostas de fazer nessa altura?",
+          "Como mostras aos outros que queres estar um bocado sozinho/a?"
+        ],
+        "tr": [
+          "O zaman en çok ne yapmayı seversin?",
+          "Biraz yalnız kalmak istediğini başkalarına nasıl belli edersin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-turned-good",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat ging vandaag eerst mis, maar werd toch nog goed?",
+        "en": "What went wrong today at first, but turned out fine in the end?",
+        "de": "Was ging heute erst schief, wurde aber doch noch gut?",
+        "fr": "Qu'est-ce qui a mal commencé aujourd'hui, mais a fini par bien tourner ?",
+        "es": "¿Qué salió mal hoy al principio, pero al final salió bien?",
+        "it": "Cosa è andato storto oggi all'inizio, ma alla fine è andato bene?",
+        "pt": "O que correu mal hoje no início, mas acabou por correr bem?",
+        "tr": "Bugün önce ters gidip sonunda iyi biten ne oldu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie of wat hielp daarbij?",
+          "Wat neem je daarvan mee?"
+        ],
+        "en": [
+          "Who or what helped?",
+          "What will you take away from it?"
+        ],
+        "de": [
+          "Wer oder was hat dabei geholfen?",
+          "Was nimmst du daraus mit?"
+        ],
+        "fr": [
+          "Qui ou quoi t'a aidé·e ?",
+          "Qu'est-ce que tu en retiens ?"
+        ],
+        "es": [
+          "¿Quién o qué ayudó?",
+          "¿Qué te llevas de eso?"
+        ],
+        "it": [
+          "Chi o cosa ti ha aiutato?",
+          "Cosa ne porti con te?"
+        ],
+        "pt": [
+          "Quem ou o que ajudou?",
+          "O que é que tiras disso?"
+        ],
+        "tr": [
+          "Kim ya da ne yardım etti?",
+          "Bundan ne öğrendin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-safe",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat zorgt ervoor dat jij je veilig voelt?",
+        "en": "What helps you feel safe?",
+        "de": "Was sorgt dafür, dass du dich sicher fühlst?",
+        "fr": "Qu'est-ce qui t'aide à te sentir en sécurité ?",
+        "es": "¿Qué hace que te sientas seguro/a?",
+        "it": "Cosa ti fa sentire al sicuro?",
+        "pt": "O que te faz sentir seguro/a?",
+        "tr": "Kendini güvende hissetmeni ne sağlıyor?"
+      },
+      "young": {
+        "nl": "Wanneer voel jij je veilig?",
+        "en": "When do you feel safe?",
+        "de": "Wann fühlst du dich sicher?",
+        "fr": "Quand te sens-tu en sécurité ?",
+        "es": "¿Cuándo te sientes seguro/a?",
+        "it": "Quando ti senti al sicuro?",
+        "pt": "Quando é que te sentes seguro/a?",
+        "tr": "Kendini ne zaman güvende hissedersin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wie hoort daarbij?",
+          "Hoe kunnen wij zorgen dat iedereen zich hier veilig voelt?"
+        ],
+        "en": [
+          "Who is part of that?",
+          "How can we make sure everyone feels safe here?"
+        ],
+        "de": [
+          "Wer gehört dazu?",
+          "Wie können wir dafür sorgen, dass sich hier alle sicher fühlen?"
+        ],
+        "fr": [
+          "Qui en fait partie ?",
+          "Comment faire pour que tout le monde se sente en sécurité ici ?"
+        ],
+        "es": [
+          "¿Quién forma parte de eso?",
+          "¿Cómo podemos lograr que todos se sientan seguros aquí?"
+        ],
+        "it": [
+          "Chi fa parte di questo?",
+          "Come possiamo fare in modo che qui tutti si sentano al sicuro?"
+        ],
+        "pt": [
+          "Quem faz parte disso?",
+          "Como podemos fazer com que todos se sintam seguros aqui?"
+        ],
+        "tr": [
+          "Bunun içinde kimler var?",
+          "Burada herkesin kendini güvende hissetmesini nasıl sağlayabiliriz?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-shy",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wanneer voel jij je verlegen?",
+        "en": "When do you feel shy?",
+        "de": "Wann bist du schüchtern?",
+        "fr": "Quand te sens-tu timide ?",
+        "es": "¿Cuándo te sientes tímido/a?",
+        "it": "Quando ti senti timido/a?",
+        "pt": "Quando é que te sentes tímido/a?",
+        "tr": "Ne zaman utangaç hissedersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt je om toch iets te zeggen?",
+          "Wanneer ben je juist helemaal niet verlegen?"
+        ],
+        "en": [
+          "What helps you speak up anyway?",
+          "When are you not shy at all?"
+        ],
+        "de": [
+          "Was hilft dir, trotzdem etwas zu sagen?",
+          "Wann bist du überhaupt nicht schüchtern?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'aide à parler quand même ?",
+          "Quand n'es-tu pas timide du tout ?"
+        ],
+        "es": [
+          "¿Qué te ayuda a hablar de todos modos?",
+          "¿Cuándo no eres nada tímido/a?"
+        ],
+        "it": [
+          "Cosa ti aiuta a parlare comunque?",
+          "Quando invece non sei per niente timido/a?"
+        ],
+        "pt": [
+          "O que te ajuda a falar na mesma?",
+          "Quando é que não és nada tímido/a?"
+        ],
+        "tr": [
+          "Yine de konuşmana ne yardım eder?",
+          "Ne zaman hiç utangaç değilsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-mood-boost",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat kan jouw humeur in één keer beter maken?",
+        "en": "What can lift your mood in an instant?",
+        "de": "Was kann deine Laune sofort verbessern?",
+        "fr": "Qu'est-ce qui peut te remonter le moral d'un coup ?",
+        "es": "¿Qué puede mejorarte el humor de golpe?",
+        "it": "Cosa può migliorarti l'umore in un attimo?",
+        "pt": "O que te consegue melhorar o humor num instante?",
+        "tr": "Keyfini bir anda ne yerine getirebilir?"
+      },
+      "young": {
+        "nl": "Wat maakt jou in één keer vrolijk?",
+        "en": "What makes you cheerful straight away?",
+        "de": "Was macht dich sofort fröhlich?",
+        "fr": "Qu'est-ce qui te rend joyeux·se tout de suite ?",
+        "es": "¿Qué te pone contento/a enseguida?",
+        "it": "Cosa ti rende allegro/a subito?",
+        "pt": "O que te deixa alegre logo?",
+        "tr": "Seni hemen neşelendiren ne?"
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer gebeurde dat laatst?",
+          "Waar wordt je humeur juist slechter van?"
+        ],
+        "en": [
+          "When did that last happen?",
+          "What puts you in a worse mood?"
+        ],
+        "de": [
+          "Wann ist das zuletzt passiert?",
+          "Was verdirbt dir die Laune?"
+        ],
+        "fr": [
+          "Quand est-ce arrivé la dernière fois ?",
+          "Qu'est-ce qui te met de moins bonne humeur ?"
+        ],
+        "es": [
+          "¿Cuándo pasó eso la última vez?",
+          "¿Qué te pone de peor humor?"
+        ],
+        "it": [
+          "Quando è successo l'ultima volta?",
+          "Cosa invece ti peggiora l'umore?"
+        ],
+        "pt": [
+          "Quando foi a última vez que isso aconteceu?",
+          "O que te põe de pior humor?"
+        ],
+        "tr": [
+          "En son ne zaman oldu?",
+          "Keyfini ne kaçırır?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-big-strong",
+      "category": "feelings",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Wanneer voelde je je laatst groot en sterk?",
+        "en": "When did you last feel big and strong?",
+        "de": "Wann hast du dich zuletzt groß und stark gefühlt?",
+        "fr": "Quand t'es-tu senti·e grand·e et fort·e pour la dernière fois ?",
+        "es": "¿Cuándo te sentiste grande y fuerte por última vez?",
+        "it": "Quando ti sei sentito/a grande e forte l'ultima volta?",
+        "pt": "Quando foi a última vez que te sentiste grande e forte?",
+        "tr": "En son ne zaman kendini büyük ve güçlü hissettin?"
+      },
+      "young": {
+        "nl": "Wanneer voelde jij je groot?",
+        "en": "When did you feel big?",
+        "de": "Wann hast du dich groß gefühlt?",
+        "fr": "Quand t'es-tu senti·e grand·e ?",
+        "es": "¿Cuándo te sentiste mayor?",
+        "it": "Quando ti sei sentito/a grande?",
+        "pt": "Quando é que te sentiste grande?",
+        "tr": "Ne zaman kendini büyük hissettin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat deed je toen?",
+          "Wanneer voel je je juist klein?"
+        ],
+        "en": [
+          "What were you doing?",
+          "When do you feel small?"
+        ],
+        "de": [
+          "Was hast du da gemacht?",
+          "Wann fühlst du dich eher klein?"
+        ],
+        "fr": [
+          "Que faisais-tu ?",
+          "Quand te sens-tu plutôt petit·e ?"
+        ],
+        "es": [
+          "¿Qué estabas haciendo?",
+          "¿Cuándo te sientes pequeño/a?"
+        ],
+        "it": [
+          "Cosa stavi facendo?",
+          "Quando invece ti senti piccolo/a?"
+        ],
+        "pt": [
+          "O que estavas a fazer?",
+          "Quando é que te sentes pequenino/a?"
+        ],
+        "tr": [
+          "O sırada ne yapıyordun?",
+          "Ne zaman kendini küçük hissedersin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-hard-to-say",
+      "category": "feelings",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Wat vind je lastig om tegen anderen te zeggen?",
+        "en": "What do you find hard to say to other people?",
+        "de": "Was fällt dir schwer, anderen zu sagen?",
+        "fr": "Qu'est-ce qui est difficile à dire aux autres pour toi ?",
+        "es": "¿Qué te cuesta decirles a los demás?",
+        "it": "Cosa trovi difficile dire agli altri?",
+        "pt": "O que é que achas difícil dizer aos outros?",
+        "tr": "Başkalarına söylemekte zorlandığın şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou het makkelijker maken?",
+          "Hoe zeg je iets liever: praten, schrijven of iets anders?"
+        ],
+        "en": [
+          "What would make it easier?",
+          "How do you prefer to say things: talking, writing or something else?"
+        ],
+        "de": [
+          "Was würde es leichter machen?",
+          "Wie sagst du etwas lieber: reden, schreiben oder anders?"
+        ],
+        "fr": [
+          "Qu'est-ce qui rendrait ça plus facile ?",
+          "Comment préfères-tu dire les choses : en parlant, en écrivant ou autrement ?"
+        ],
+        "es": [
+          "¿Qué lo haría más fácil?",
+          "¿Cómo prefieres decir las cosas: hablando, escribiendo u otra forma?"
+        ],
+        "it": [
+          "Cosa lo renderebbe più facile?",
+          "Come preferisci dire le cose: parlando, scrivendo o in un altro modo?"
+        ],
+        "pt": [
+          "O que tornaria isso mais fácil?",
+          "Como preferes dizer as coisas: a falar, a escrever ou de outra forma?"
+        ],
+        "tr": [
+          "Ne bunu kolaylaştırırdı?",
+          "Bir şeyi nasıl söylemeyi tercih edersin: konuşarak, yazarak ya da başka türlü?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-gets-me",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wie begrijpt jou zonder dat je veel hoeft uit te leggen?",
+        "en": "Who understands you without you having to explain much?",
+        "de": "Wer versteht dich, ohne dass du viel erklären musst?",
+        "fr": "Qui te comprend sans que tu aies besoin de beaucoup expliquer ?",
+        "es": "¿Quién te entiende sin que tengas que explicar mucho?",
+        "it": "Chi ti capisce senza che tu debba spiegare molto?",
+        "pt": "Quem te percebe sem teres de explicar muito?",
+        "tr": "Seni fazla açıklama yapmana gerek kalmadan kim anlıyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe merk je dat?",
+          "Wie begrijp jij juist heel goed?"
+        ],
+        "en": [
+          "How can you tell?",
+          "Who do you understand really well?"
+        ],
+        "de": [
+          "Woran merkst du das?",
+          "Wen verstehst du richtig gut?"
+        ],
+        "fr": [
+          "Comment le remarques-tu ?",
+          "Qui comprends-tu très bien, toi ?"
+        ],
+        "es": [
+          "¿Cómo lo notas?",
+          "¿A quién entiendes tú muy bien?"
+        ],
+        "it": [
+          "Come te ne accorgi?",
+          "Chi capisci tu molto bene?"
+        ],
+        "pt": [
+          "Como é que notas isso?",
+          "Quem é que tu percebes muito bem?"
+        ],
+        "tr": [
+          "Bunu nasıl anlıyorsun?",
+          "Sen kimi çok iyi anlıyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-bored",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat doe jij als je je verveelt?",
+        "en": "What do you do when you're bored?",
+        "de": "Was machst du, wenn dir langweilig ist?",
+        "fr": "Que fais-tu quand tu t'ennuies ?",
+        "es": "¿Qué haces cuando te aburres?",
+        "it": "Cosa fai quando ti annoi?",
+        "pt": "O que fazes quando estás aborrecido/a?",
+        "tr": "Canın sıkıldığında ne yaparsın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat was het leukste dat ooit uit verveling ontstond?",
+          "Is vervelen soms ook fijn?"
+        ],
+        "en": [
+          "What's the best thing that ever came out of being bored?",
+          "Can being bored sometimes be nice?"
+        ],
+        "de": [
+          "Was war das Beste, das je aus Langeweile entstanden ist?",
+          "Kann Langeweile manchmal auch schön sein?"
+        ],
+        "fr": [
+          "Quelle est la meilleure chose qui soit née de l'ennui ?",
+          "S'ennuyer, ça peut être agréable parfois ?"
+        ],
+        "es": [
+          "¿Qué es lo mejor que ha salido alguna vez del aburrimiento?",
+          "¿Aburrirse puede ser agradable a veces?"
+        ],
+        "it": [
+          "Qual è la cosa più bella nata dalla noia?",
+          "Annoiarsi a volte può essere bello?"
+        ],
+        "pt": [
+          "Qual foi a melhor coisa que alguma vez nasceu do aborrecimento?",
+          "Estar aborrecido/a às vezes também pode ser bom?"
+        ],
+        "tr": [
+          "Can sıkıntısından doğan en güzel şey neydi?",
+          "Canın sıkılması bazen güzel olabilir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-disappointed",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer was je laatst teleurgesteld, en hoe ging je daarmee om?",
+        "en": "When were you last disappointed, and how did you deal with it?",
+        "de": "Wann warst du zuletzt enttäuscht, und wie bist du damit umgegangen?",
+        "fr": "Quand as-tu été déçu·e pour la dernière fois, et comment as-tu réagi ?",
+        "es": "¿Cuándo te sentiste decepcionado/a por última vez y cómo lo llevaste?",
+        "it": "Quando sei rimasto/a deluso/a l'ultima volta, e come l'hai affrontato?",
+        "pt": "Quando foi a última vez que ficaste desiludido/a, e como lidaste com isso?",
+        "tr": "En son ne zaman hayal kırıklığına uğradın, bununla nasıl başa çıktın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat hielp?",
+          "Wat zou je zeggen tegen een vriend of vriendin die zich zo voelt?"
+        ],
+        "en": [
+          "What helped?",
+          "What would you say to a friend who felt that way?"
+        ],
+        "de": [
+          "Was hat geholfen?",
+          "Was würdest du einem Freund oder einer Freundin sagen, dem es so geht?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'a aidé·e ?",
+          "Que dirais-tu à un·e ami·e qui ressent la même chose ?"
+        ],
+        "es": [
+          "¿Qué te ayudó?",
+          "¿Qué le dirías a un amigo o amiga que se sintiera así?"
+        ],
+        "it": [
+          "Cosa ti ha aiutato?",
+          "Cosa diresti a un amico o un'amica che si sente così?"
+        ],
+        "pt": [
+          "O que ajudou?",
+          "O que dirias a um amigo ou amiga que se sentisse assim?"
+        ],
+        "tr": [
+          "Ne yardımcı oldu?",
+          "Aynı şeyi hisseden bir arkadaşına ne söylerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-relief",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer voelde je laatst opluchting?",
+        "en": "When did you last feel relieved?",
+        "de": "Wann warst du zuletzt erleichtert?",
+        "fr": "Quand t'es-tu senti·e soulagé·e pour la dernière fois ?",
+        "es": "¿Cuándo sentiste alivio por última vez?",
+        "it": "Quando ti sei sentito/a sollevato/a l'ultima volta?",
+        "pt": "Quando foi a última vez que sentiste alívio?",
+        "tr": "En son ne zaman rahatladığını hissettin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat deed je meteen daarna?",
+          "Hoe voelt opluchting in je lijf?"
+        ],
+        "en": [
+          "What did you do right after?",
+          "How does relief feel in your body?"
+        ],
+        "de": [
+          "Was hast du direkt danach gemacht?",
+          "Wie fühlt sich Erleichterung in deinem Körper an?"
+        ],
+        "fr": [
+          "Qu'as-tu fait juste après ?",
+          "Comment le soulagement se sent-il dans ton corps ?"
+        ],
+        "es": [
+          "¿Qué hiciste justo después?",
+          "¿Cómo se siente el alivio en tu cuerpo?"
+        ],
+        "it": [
+          "Cosa hai fatto subito dopo?",
+          "Come senti il sollievo nel tuo corpo?"
+        ],
+        "pt": [
+          "O que fizeste logo a seguir?",
+          "Como sentes o alívio no teu corpo?"
+        ],
+        "tr": [
+          "Hemen ardından ne yaptın?",
+          "Rahatlama vücudunda nasıl hissettiriyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-week-word",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welk woord past bij jouw week?",
+        "en": "Which word sums up your week?",
+        "de": "Welches Wort passt zu deiner Woche?",
+        "fr": "Quel mot résume ta semaine ?",
+        "es": "¿Qué palabra resume tu semana?",
+        "it": "Quale parola descrive la tua settimana?",
+        "pt": "Que palavra resume a tua semana?",
+        "tr": "Haftanı hangi kelime özetliyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk woord zou je volgende week willen?",
+          "Welk woord past volgens jou bij de week van iemand anders aan tafel?"
+        ],
+        "en": [
+          "What word would you like for next week?",
+          "Which word do you think sums up someone else's week at the table?"
+        ],
+        "de": [
+          "Welches Wort wünschst du dir für nächste Woche?",
+          "Welches Wort passt deiner Meinung nach zur Woche von jemand anderem am Tisch?"
+        ],
+        "fr": [
+          "Quel mot voudrais-tu pour la semaine prochaine ?",
+          "Selon toi, quel mot résume la semaine de quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Qué palabra te gustaría para la semana que viene?",
+          "¿Qué palabra crees que resume la semana de otra persona de la mesa?"
+        ],
+        "it": [
+          "Quale parola vorresti per la settimana prossima?",
+          "Secondo te, quale parola descrive la settimana di qualcun altro a tavola?"
+        ],
+        "pt": [
+          "Que palavra gostavas de ter para a próxima semana?",
+          "Que palavra achas que resume a semana de outra pessoa à mesa?"
+        ],
+        "tr": [
+          "Gelecek hafta için hangi kelimeyi isterdin?",
+          "Sence masadaki başka birinin haftasını hangi kelime özetliyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-kind-to-self",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat zeg je tegen jezelf als iets niet lukt?",
+        "en": "What do you say to yourself when something doesn't work out?",
+        "de": "Was sagst du zu dir selbst, wenn etwas nicht klappt?",
+        "fr": "Que te dis-tu quand quelque chose ne marche pas ?",
+        "es": "¿Qué te dices a ti mismo/a cuando algo no sale bien?",
+        "it": "Cosa dici a te stesso/a quando qualcosa non riesce?",
+        "pt": "O que dizes a ti próprio/a quando alguma coisa não corre bem?",
+        "tr": "Bir şey olmadığında kendine ne söylersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je tegen een vriend of vriendin zeggen?",
+          "Wie helpt jou dan?"
+        ],
+        "en": [
+          "What would you say to a friend?",
+          "Who helps you then?"
+        ],
+        "de": [
+          "Was würdest du einem Freund oder einer Freundin sagen?",
+          "Wer hilft dir dann?"
+        ],
+        "fr": [
+          "Que dirais-tu à un·e ami·e ?",
+          "Qui t'aide à ce moment-là ?"
+        ],
+        "es": [
+          "¿Qué le dirías a un amigo o amiga?",
+          "¿Quién te ayuda entonces?"
+        ],
+        "it": [
+          "Cosa diresti a un amico o un'amica?",
+          "Chi ti aiuta in quel momento?"
+        ],
+        "pt": [
+          "O que dirias a um amigo ou amiga?",
+          "Quem te ajuda nessa altura?"
+        ],
+        "tr": [
+          "Bir arkadaşına ne söylerdin?",
+          "O zaman sana kim yardım eder?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-giddy",
+      "category": "feelings",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Wanneer was je laatst helemaal uitgelaten?",
+        "en": "When were you last completely giddy with joy?",
+        "de": "Wann warst du zuletzt total ausgelassen?",
+        "fr": "Quand as-tu été complètement surexcité·e de joie pour la dernière fois ?",
+        "es": "¿Cuándo estuviste loco/a de alegría por última vez?",
+        "it": "Quando sei stato/a l'ultima volta pazzo/a di gioia?",
+        "pt": "Quando foi a última vez que estiveste doido/a de alegria?",
+        "tr": "En son ne zaman sevinçten yerinde duramadın?"
+      },
+      "young": {
+        "nl": "Wanneer was je laatst heel vrolijk en druk?",
+        "en": "When were you last super happy and bouncy?",
+        "de": "Wann warst du zuletzt ganz fröhlich und wild?",
+        "fr": "Quand as-tu été super joyeux·se et plein·e d'énergie ?",
+        "es": "¿Cuándo estuviste súper contento/a y movido/a?",
+        "it": "Quando sei stato/a super allegro/a e scatenato/a?",
+        "pt": "Quando é que estiveste super contente e agitado/a?",
+        "tr": "En son ne zaman çok neşeli ve hareketliydin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat deed je toen?",
+          "Wie deed er mee?"
+        ],
+        "en": [
+          "What were you doing?",
+          "Who joined in?"
+        ],
+        "de": [
+          "Was hast du da gemacht?",
+          "Wer hat mitgemacht?"
+        ],
+        "fr": [
+          "Que faisais-tu ?",
+          "Qui s'y est mis avec toi ?"
+        ],
+        "es": [
+          "¿Qué estabas haciendo?",
+          "¿Quién se unió?"
+        ],
+        "it": [
+          "Cosa stavi facendo?",
+          "Chi si è unito a te?"
+        ],
+        "pt": [
+          "O que estavas a fazer?",
+          "Quem se juntou a ti?"
+        ],
+        "tr": [
+          "O sırada ne yapıyordun?",
+          "Kimler sana katıldı?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-change",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Welke verandering vond je eerst moeilijk, maar nu prima?",
+        "en": "Which change was hard for you at first, but is fine now?",
+        "de": "Welche Veränderung fandest du erst schwer, jetzt aber in Ordnung?",
+        "fr": "Quel changement t'a semblé difficile au début, mais te va bien maintenant ?",
+        "es": "¿Qué cambio te costó al principio, pero ahora te parece bien?",
+        "it": "Quale cambiamento all'inizio è stato difficile, ma ora va bene?",
+        "pt": "Que mudança te custou ao início, mas agora está tudo bem?",
+        "tr": "Hangi değişiklik başta zor geldi ama şimdi sorun değil?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat hielp je om te wennen?",
+          "Welke verandering komt er misschien aan?"
+        ],
+        "en": [
+          "What helped you get used to it?",
+          "What change might be coming up?"
+        ],
+        "de": [
+          "Was hat dir geholfen, dich daran zu gewöhnen?",
+          "Welche Veränderung steht vielleicht bevor?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'a aidé·e à t'y habituer ?",
+          "Quel changement arrive peut-être bientôt ?"
+        ],
+        "es": [
+          "¿Qué te ayudó a acostumbrarte?",
+          "¿Qué cambio puede que esté por llegar?"
+        ],
+        "it": [
+          "Cosa ti ha aiutato ad abituarti?",
+          "Quale cambiamento forse sta per arrivare?"
+        ],
+        "pt": [
+          "O que te ajudou a habituar-te?",
+          "Que mudança poderá estar a chegar?"
+        ],
+        "tr": [
+          "Alışmana ne yardım etti?",
+          "Yakında hangi değişiklik olabilir?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-miss",
+      "category": "feelings",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wie of wat mis je soms?",
+        "en": "Who or what do you sometimes miss?",
+        "de": "Wen oder was vermisst du manchmal?",
+        "fr": "Qui ou qu'est-ce qui te manque parfois ?",
+        "es": "¿A quién o qué echas de menos a veces?",
+        "it": "Chi o cosa ti manca a volte?",
+        "pt": "De quem ou de quê é que às vezes tens saudades?",
+        "tr": "Bazen kimi ya da neyi özlüyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat mis je het meest?",
+          "Wat helpt als je iemand of iets mist?"
+        ],
+        "en": [
+          "What do you miss most?",
+          "What helps when you miss someone or something?"
+        ],
+        "de": [
+          "Was vermisst du am meisten?",
+          "Was hilft, wenn du jemanden oder etwas vermisst?"
+        ],
+        "fr": [
+          "Qu'est-ce qui te manque le plus ?",
+          "Qu'est-ce qui aide quand quelqu'un ou quelque chose te manque ?"
+        ],
+        "es": [
+          "¿Qué es lo que más echas de menos?",
+          "¿Qué ayuda cuando echas de menos a alguien o algo?"
+        ],
+        "it": [
+          "Cosa ti manca di più?",
+          "Cosa aiuta quando ti manca qualcuno o qualcosa?"
+        ],
+        "pt": [
+          "Do que tens mais saudades?",
+          "O que ajuda quando tens saudades de alguém ou de alguma coisa?"
+        ],
+        "tr": [
+          "En çok neyi özlüyorsun?",
+          "Birini ya da bir şeyi özlediğinde ne iyi gelir?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-compliment",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welk compliment maakte je laatst blij?",
+        "en": "Which compliment made you happy recently?",
+        "de": "Welches Kompliment hat dich zuletzt gefreut?",
+        "fr": "Quel compliment t'a fait plaisir récemment ?",
+        "es": "¿Qué cumplido te hizo feliz hace poco?",
+        "it": "Quale complimento ti ha reso felice di recente?",
+        "pt": "Que elogio te deixou feliz há pouco tempo?",
+        "tr": "Son zamanlarda hangi iltifat seni mutlu etti?"
+      },
+      "young": {
+        "nl": "Wie zei laatst iets liefs tegen jou?",
+        "en": "Who said something kind to you lately?",
+        "de": "Wer hat zuletzt etwas Liebes zu dir gesagt?",
+        "fr": "Qui t'a dit quelque chose de gentil dernièrement ?",
+        "es": "¿Quién te dijo algo bonito hace poco?",
+        "it": "Chi ti ha detto qualcosa di carino ultimamente?",
+        "pt": "Quem te disse uma coisa querida há pouco tempo?",
+        "tr": "Son zamanlarda sana kim güzel bir şey söyledi?"
+      },
+      "followUps": {
+        "nl": [
+          "Weet je nog wie het zei?",
+          "Wie aan tafel wil jij nu een compliment geven?"
+        ],
+        "en": [
+          "Do you remember who said it?",
+          "Who at the table would you like to give a compliment to now?"
+        ],
+        "de": [
+          "Weißt du noch, wer es gesagt hat?",
+          "Wem am Tisch möchtest du jetzt ein Kompliment machen?"
+        ],
+        "fr": [
+          "Te souviens-tu de qui l'a dit ?",
+          "À qui, à table, aimerais-tu faire un compliment maintenant ?"
+        ],
+        "es": [
+          "¿Te acuerdas de quién lo dijo?",
+          "¿A quién de la mesa te gustaría hacerle un cumplido ahora?"
+        ],
+        "it": [
+          "Ti ricordi chi l'ha detto?",
+          "A chi, a tavola, vorresti fare un complimento adesso?"
+        ],
+        "pt": [
+          "Lembras-te de quem o disse?",
+          "A quem, aqui à mesa, gostavas de fazer um elogio agora?"
+        ],
+        "tr": [
+          "Kimin söylediğini hatırlıyor musun?",
+          "Masadakilerden kime şimdi bir iltifat etmek isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-tense-body",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Waar in je lijf voel jij het als je gespannen bent?",
+        "en": "Where in your body do you feel it when you're tense?",
+        "de": "Wo in deinem Körper spürst du es, wenn du angespannt bist?",
+        "fr": "Où dans ton corps sens-tu que tu es tendu·e ?",
+        "es": "¿En qué parte del cuerpo notas cuando estás tenso/a?",
+        "it": "In quale parte del corpo senti quando sei teso/a?",
+        "pt": "Em que parte do corpo sentes quando estás tenso/a?",
+        "tr": "Gergin olduğunda bunu vücudunun neresinde hissedersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt om dat gevoel te laten zakken?",
+          "Waar voel je het als je blij bent?"
+        ],
+        "en": [
+          "What helps that feeling ease off?",
+          "Where do you feel it when you're happy?"
+        ],
+        "de": [
+          "Was hilft, damit das Gefühl nachlässt?",
+          "Wo spürst du es, wenn du froh bist?"
+        ],
+        "fr": [
+          "Qu'est-ce qui aide ce sentiment à s'apaiser ?",
+          "Où le sens-tu quand tu es heureux·se ?"
+        ],
+        "es": [
+          "¿Qué ayuda a que esa sensación baje?",
+          "¿Dónde lo notas cuando estás contento/a?"
+        ],
+        "it": [
+          "Cosa aiuta quella sensazione a calmarsi?",
+          "Dove lo senti quando sei felice?"
+        ],
+        "pt": [
+          "O que ajuda essa sensação a acalmar?",
+          "Onde é que sentes quando estás contente?"
+        ],
+        "tr": [
+          "O hissin geçmesine ne yardım eder?",
+          "Mutlu olduğunda bunu nerende hissedersin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-best-feeling",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat is het fijnste gevoel dat er bestaat?",
+        "en": "What's the best feeling in the world?",
+        "de": "Was ist das schönste Gefühl der Welt?",
+        "fr": "Quel est le plus beau sentiment du monde ?",
+        "es": "¿Cuál es la mejor sensación del mundo?",
+        "it": "Qual è la sensazione più bella del mondo?",
+        "pt": "Qual é a melhor sensação do mundo?",
+        "tr": "Dünyadaki en güzel his ne?"
+      },
+      "young": {
+        "nl": "Wat is het fijnste gevoel?",
+        "en": "What's the nicest feeling?",
+        "de": "Was ist das schönste Gefühl?",
+        "fr": "Quel est le sentiment le plus agréable ?",
+        "es": "¿Cuál es la sensación más bonita?",
+        "it": "Qual è la sensazione più bella?",
+        "pt": "Qual é a sensação mais bonita?",
+        "tr": "En güzel his ne?"
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer had je dat laatst?",
+          "Hoe zou je het uitleggen aan iemand die het nog nooit voelde?"
+        ],
+        "en": [
+          "When did you last have it?",
+          "How would you explain it to someone who has never felt it?"
+        ],
+        "de": [
+          "Wann hattest du es zuletzt?",
+          "Wie würdest du es jemandem erklären, der es noch nie gefühlt hat?"
+        ],
+        "fr": [
+          "Quand l'as-tu ressenti pour la dernière fois ?",
+          "Comment l'expliquerais-tu à quelqu'un qui ne l'a jamais ressenti ?"
+        ],
+        "es": [
+          "¿Cuándo la tuviste por última vez?",
+          "¿Cómo se la explicarías a alguien que nunca la ha sentido?"
+        ],
+        "it": [
+          "Quando l'hai provata l'ultima volta?",
+          "Come la spiegheresti a qualcuno che non l'ha mai provata?"
+        ],
+        "pt": [
+          "Quando foi a última vez que a sentiste?",
+          "Como a explicarias a alguém que nunca a sentiu?"
+        ],
+        "tr": [
+          "En son ne zaman hissettin?",
+          "Onu hiç hissetmemiş birine nasıl anlatırdın?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-unfair",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer werd je laatst boos omdat iets oneerlijk was?",
+        "en": "When did you last get angry because something was unfair?",
+        "de": "Wann hast du dich zuletzt geärgert, weil etwas ungerecht war?",
+        "fr": "Quand t'es-tu fâché·e pour la dernière fois parce que quelque chose était injuste ?",
+        "es": "¿Cuándo te enfadaste por última vez porque algo era injusto?",
+        "it": "Quando ti sei arrabbiato/a l'ultima volta perché qualcosa era ingiusto?",
+        "pt": "Quando foi a última vez que ficaste zangado/a porque alguma coisa era injusta?",
+        "tr": "En son ne zaman bir şey haksız olduğu için kızdın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat was wél eerlijk geweest?",
+          "Kon je er iets aan doen?"
+        ],
+        "en": [
+          "What would have been fair?",
+          "Could you do anything about it?"
+        ],
+        "de": [
+          "Was wäre gerecht gewesen?",
+          "Konntest du etwas dagegen tun?"
+        ],
+        "fr": [
+          "Qu'est-ce qui aurait été juste ?",
+          "Pouvais-tu y faire quelque chose ?"
+        ],
+        "es": [
+          "¿Qué habría sido justo?",
+          "¿Pudiste hacer algo al respecto?"
+        ],
+        "it": [
+          "Cosa sarebbe stato giusto?",
+          "Potevi farci qualcosa?"
+        ],
+        "pt": [
+          "O que teria sido justo?",
+          "Podias fazer alguma coisa?"
+        ],
+        "tr": [
+          "Adil olan ne olurdu?",
+          "Bu konuda bir şey yapabildin mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-crying",
+      "category": "feelings",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Helpt huilen jou weleens?",
+        "en": "Does crying ever help you?",
+        "de": "Hilft dir Weinen manchmal?",
+        "fr": "Est-ce que pleurer t'aide parfois ?",
+        "es": "¿Llorar te ayuda alguna vez?",
+        "it": "Piangere ti aiuta qualche volta?",
+        "pt": "Chorar às vezes ajuda-te?",
+        "tr": "Ağlamak sana bazen iyi gelir mi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe voel je je na het huilen?",
+          "Waarom denk je dat mensen huilen?"
+        ],
+        "en": [
+          "How do you feel after crying?",
+          "Why do you think people cry?"
+        ],
+        "de": [
+          "Wie fühlst du dich nach dem Weinen?",
+          "Warum, glaubst du, weinen Menschen?"
+        ],
+        "fr": [
+          "Comment te sens-tu après avoir pleuré ?",
+          "Pourquoi, selon toi, les gens pleurent-ils ?"
+        ],
+        "es": [
+          "¿Cómo te sientes después de llorar?",
+          "¿Por qué crees que la gente llora?"
+        ],
+        "it": [
+          "Come ti senti dopo aver pianto?",
+          "Perché secondo te le persone piangono?"
+        ],
+        "pt": [
+          "Como te sentes depois de chorar?",
+          "Porque achas que as pessoas choram?"
+        ],
+        "tr": [
+          "Ağladıktan sonra nasıl hissedersin?",
+          "Sence insanlar neden ağlar?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-untold",
+      "category": "feelings",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat voelde je vandaag dat je nog aan niemand hebt verteld?",
+        "en": "What did you feel today that you haven't told anyone yet?",
+        "de": "Was hast du heute gefühlt, das du noch niemandem erzählt hast?",
+        "fr": "Qu'as-tu ressenti aujourd'hui que tu n'as encore dit à personne ?",
+        "es": "¿Qué sentiste hoy que todavía no le has contado a nadie?",
+        "it": "Cosa hai provato oggi che non hai ancora raccontato a nessuno?",
+        "pt": "O que sentiste hoje que ainda não contaste a ninguém?",
+        "tr": "Bugün hissedip henüz kimseye anlatmadığın şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wil je het nu vertellen?",
+          "Wat maakt het makkelijk om iets te vertellen?"
+        ],
+        "en": [
+          "Would you like to tell us now?",
+          "What makes it easy to share something?"
+        ],
+        "de": [
+          "Möchtest du es jetzt erzählen?",
+          "Was macht es leicht, etwas zu erzählen?"
+        ],
+        "fr": [
+          "Veux-tu le raconter maintenant ?",
+          "Qu'est-ce qui rend facile de partager quelque chose ?"
+        ],
+        "es": [
+          "¿Quieres contarlo ahora?",
+          "¿Qué hace que sea fácil contar algo?"
+        ],
+        "it": [
+          "Vuoi raccontarlo adesso?",
+          "Cosa rende facile raccontare qualcosa?"
+        ],
+        "pt": [
+          "Queres contar agora?",
+          "O que torna fácil contar alguma coisa?"
+        ],
+        "tr": [
+          "Şimdi anlatmak ister misin?",
+          "Bir şeyi anlatmayı ne kolaylaştırır?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-keep-moment",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welk moment van deze week wil je onthouden?",
+        "en": "Which moment from this week do you want to remember?",
+        "de": "Welchen Moment dieser Woche möchtest du dir merken?",
+        "fr": "Quel moment de cette semaine veux-tu garder en mémoire ?",
+        "es": "¿Qué momento de esta semana quieres recordar?",
+        "it": "Quale momento di questa settimana vuoi ricordare?",
+        "pt": "Que momento desta semana queres guardar na memória?",
+        "tr": "Bu haftanın hangi anını hatırlamak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat maakte het zo bijzonder?",
+          "Wie was erbij?"
+        ],
+        "en": [
+          "What made it so special?",
+          "Who was there?"
+        ],
+        "de": [
+          "Was hat ihn so besonders gemacht?",
+          "Wer war dabei?"
+        ],
+        "fr": [
+          "Qu'est-ce qui l'a rendu si spécial ?",
+          "Qui était là ?"
+        ],
+        "es": [
+          "¿Qué lo hizo tan especial?",
+          "¿Quién estaba?"
+        ],
+        "it": [
+          "Cosa l'ha reso così speciale?",
+          "Chi c'era?"
+        ],
+        "pt": [
+          "O que o tornou tão especial?",
+          "Quem estava lá?"
+        ],
+        "tr": [
+          "Onu bu kadar özel yapan neydi?",
+          "Kimler oradaydı?"
+        ]
+      }
+    },
+    {
+      "id": "q-fe-grumpy",
+      "category": "feelings",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar word jij chagrijnig van?",
+        "en": "What makes you grumpy?",
+        "de": "Was macht dich schlecht gelaunt?",
+        "fr": "Qu'est-ce qui te rend grognon·ne ?",
+        "es": "¿Qué te pone de mal humor?",
+        "it": "Cosa ti rende di cattivo umore?",
+        "pt": "O que te põe rabugento/a?",
+        "tr": "Seni ne huysuz yapar?"
+      },
+      "young": {
+        "nl": "Waar word je mopperig van?",
+        "en": "What makes you cross?",
+        "de": "Was macht dich grummelig?",
+        "fr": "Qu'est-ce qui te met de mauvaise humeur ?",
+        "es": "¿Qué te pone gruñón/a?",
+        "it": "Cosa ti fa diventare brontolone/a?",
+        "pt": "O que te deixa amuado/a?",
+        "tr": "Seni ne somurtturur?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt dan?",
+          "Waar wordt iemand anders aan tafel chagrijnig van, denk je?"
+        ],
+        "en": [
+          "What helps then?",
+          "What do you think makes someone else at the table grumpy?"
+        ],
+        "de": [
+          "Was hilft dann?",
+          "Was macht wohl jemand anderen am Tisch schlecht gelaunt?"
+        ],
+        "fr": [
+          "Qu'est-ce qui aide alors ?",
+          "Selon toi, qu'est-ce qui rend quelqu'un d'autre à table grognon ?"
+        ],
+        "es": [
+          "¿Qué ayuda entonces?",
+          "¿Qué crees que pone de mal humor a otra persona de la mesa?"
+        ],
+        "it": [
+          "Cosa aiuta allora?",
+          "Secondo te, cosa mette di cattivo umore qualcun altro a tavola?"
+        ],
+        "pt": [
+          "O que ajuda nessa altura?",
+          "O que achas que põe rabugento outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "O zaman ne iyi gelir?",
+          "Sence masadaki başka birini ne huysuz yapar?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,

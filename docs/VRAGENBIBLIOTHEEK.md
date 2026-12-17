@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-130 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+169 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -126,7 +126,7 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
   - vervolg (3+): Welke van de drie is het grootst?
   - vervolg (7+): Welke van de drie had je bijna niet gezien?
 
-## Gevoelens (`feelings`, 5)
+## Gevoelens (`feelings`, 44)
 
 _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 
@@ -149,6 +149,137 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
   - jong: Waar ben jij het liefst?
   - vervolg (3+): Wat hoor of ruik je daar?
   - vervolg (6+): Hoe kun je dat gevoel meenemen als je er niet bent?
+- **Wat helpt jou om weer rustig te worden als je boos bent?** `q-fe-calm-down` · vanaf 4
+  - jong: Wat doe je als je boos bent?
+  - vervolg (4+): Wat helpt juist niet?
+  - vervolg (7+): Hoe kunnen wij je dan helpen?
+- **Wanneer had je voor het laatst kriebels in je buik?** `q-fe-butterflies` · vanaf 5
+  - vervolg (5+): Waren het spannende of fijne kriebels?
+  - vervolg (8+): Hoe ging het daarna?
+- **Welke kleur past bij hoe je je nu voelt?** `q-fe-colour` · vanaf 3
+  - jong: Welke kleur heeft jouw gevoel nu?
+  - vervolg (3+): Waarom die kleur?
+  - vervolg (6+): Welke kleur zou je morgen willen zijn?
+- **Wanneer voelde je je laatst niet begrepen?** `q-fe-misunderstood` · vanaf 8
+  - vervolg (8+): Wat had je gewild dat de ander wist?
+  - vervolg (11+): Wat zou helpen om het nu uit te leggen?
+- **Wat doe jij als je even tot rust wilt komen?** `q-fe-unwind` · vanaf 5
+  - vervolg (5+): Hoe lang heb je daarvoor nodig?
+  - vervolg (8+): Kun je dat ook ergens anders doen, bijvoorbeeld op school of je werk?
+- **Waar was je vroeger bang voor, en nu niet meer?** `q-fe-used-to-fear` · vanaf 4
+  - jong: Waar was je eerst bang voor?
+  - vervolg (4+): Wat veranderde er?
+  - vervolg (7+): Waar ben je nu nog een beetje bang voor?
+- **Wanneer voelde je je eens buitengesloten?** `q-fe-left-out` · vanaf 7
+  - vervolg (7+): Wat had je toen nodig?
+  - vervolg (10+): Hoe kun jij iemand anders laten meedoen?
+- **Waar kijk je nu het meest naar uit?** `q-fe-looking-forward` · vanaf 3
+  - jong: Waar heb je zin in?
+  - vervolg (3+): Hoe lang moet je nog wachten?
+  - vervolg (6+): Wat ga je als eerste doen?
+- **Wanneer was je voor het laatst een beetje jaloers?** `q-fe-jealous` · vanaf 6
+  - vervolg (6+): Wat had die ander dat jij ook wilde?
+  - vervolg (9+): Hoe ging dat gevoel weer over?
+- **Welk liedje past bij jouw dag vandaag?** `q-fe-song` · vanaf 5
+  - vervolg (5+): Kun je een stukje zingen of neuriën?
+  - vervolg (8+): Welk liedje zou je morgen willen?
+- **Wanneer heb je het meest zin in een knuffel?** `q-fe-hug` · vanaf 3
+  - jong: Wanneer wil jij graag een knuffel?
+  - vervolg (3+): Van wie krijg je de beste knuffels?
+  - vervolg (6+): Hoe laat je zien dat je er een wilt?
+- **Waar zie je een beetje tegenop?** `q-fe-dreading` · vanaf 4
+  - jong: Wat vind je spannend?
+  - vervolg (4+): Wat zou het makkelijker maken?
+  - vervolg (7+): Hoe ging het de vorige keer dat je ergens tegenop zag?
+- **Wanneer zei iemand laatst sorry tegen jou, of jij tegen iemand?** `q-fe-sorry` · vanaf 6
+  - vervolg (6+): Hoe voelde dat?
+  - vervolg (9+): Wat maakt een sorry echt gemeend?
+- **Heb je ooit gehuild van blijdschap, of iemand anders zien huilen van blijdschap?** `q-fe-happy-tears` · vanaf 6
+  - vervolg (6+): Wat gebeurde er?
+  - vervolg (9+): Waarom huilen mensen soms als ze blij zijn?
+- **Waar krijg jij energie van, en waar word je moe van?** `q-fe-energy` · vanaf 5
+  - jong: Wanneer heb jij heel veel energie?
+  - vervolg (5+): Hoeveel energie heb je nu, van 1 tot 10?
+  - vervolg (8+): Hoe laad jij jezelf weer op?
+- **Vind je het fijn om soms even alleen te zijn?** `q-fe-alone-time` · vanaf 7
+  - vervolg (7+): Wat doe je dan het liefst?
+  - vervolg (10+): Hoe laat je anderen weten dat je even alleen wilt zijn?
+- **Wat ging vandaag eerst mis, maar werd toch nog goed?** `q-fe-turned-good` · vanaf 5
+  - vervolg (5+): Wie of wat hielp daarbij?
+  - vervolg (8+): Wat neem je daarvan mee?
+- **Wat zorgt ervoor dat jij je veilig voelt?** `q-fe-safe` · vanaf 4
+  - jong: Wanneer voel jij je veilig?
+  - vervolg (4+): Wie hoort daarbij?
+  - vervolg (7+): Hoe kunnen wij zorgen dat iedereen zich hier veilig voelt?
+- **Wanneer voel jij je verlegen?** `q-fe-shy` · vanaf 5
+  - vervolg (5+): Wat helpt je om toch iets te zeggen?
+  - vervolg (8+): Wanneer ben je juist helemaal niet verlegen?
+- **Wat kan jouw humeur in één keer beter maken?** `q-fe-mood-boost` · vanaf 4
+  - jong: Wat maakt jou in één keer vrolijk?
+  - vervolg (4+): Wanneer gebeurde dat laatst?
+  - vervolg (7+): Waar wordt je humeur juist slechter van?
+- **Wanneer voelde je je laatst groot en sterk?** `q-fe-big-strong` · vanaf 3
+  - jong: Wanneer voelde jij je groot?
+  - vervolg (3+): Wat deed je toen?
+  - vervolg (6+): Wanneer voel je je juist klein?
+- **Wat vind je lastig om tegen anderen te zeggen?** `q-fe-hard-to-say` · vanaf 9
+  - vervolg (9+): Wat zou het makkelijker maken?
+  - vervolg (12+): Hoe zeg je iets liever: praten, schrijven of iets anders?
+- **Wie begrijpt jou zonder dat je veel hoeft uit te leggen?** `q-fe-gets-me` · vanaf 7
+  - vervolg (7+): Hoe merk je dat?
+  - vervolg (10+): Wie begrijp jij juist heel goed?
+- **Wat doe jij als je je verveelt?** `q-fe-bored` · vanaf 4
+  - vervolg (4+): Wat was het leukste dat ooit uit verveling ontstond?
+  - vervolg (7+): Is vervelen soms ook fijn?
+- **Wanneer was je laatst teleurgesteld, en hoe ging je daarmee om?** `q-fe-disappointed` · vanaf 6
+  - vervolg (6+): Wat hielp?
+  - vervolg (9+): Wat zou je zeggen tegen een vriend of vriendin die zich zo voelt?
+- **Wanneer voelde je laatst opluchting?** `q-fe-relief` · vanaf 6
+  - vervolg (6+): Wat deed je meteen daarna?
+  - vervolg (9+): Hoe voelt opluchting in je lijf?
+- **Welk woord past bij jouw week?** `q-fe-week-word` · vanaf 6
+  - vervolg (6+): Welk woord zou je volgende week willen?
+  - vervolg (9+): Welk woord past volgens jou bij de week van iemand anders aan tafel?
+- **Wat zeg je tegen jezelf als iets niet lukt?** `q-fe-kind-to-self` · vanaf 6
+  - vervolg (6+): Wat zou je tegen een vriend of vriendin zeggen?
+  - vervolg (9+): Wie helpt jou dan?
+- **Wanneer was je laatst helemaal uitgelaten?** `q-fe-giddy` · vanaf 3
+  - jong: Wanneer was je laatst heel vrolijk en druk?
+  - vervolg (3+): Wat deed je toen?
+  - vervolg (6+): Wie deed er mee?
+- **Welke verandering vond je eerst moeilijk, maar nu prima?** `q-fe-change` · vanaf 7
+  - vervolg (7+): Wat hielp je om te wennen?
+  - vervolg (10+): Welke verandering komt er misschien aan?
+- **Wie of wat mis je soms?** `q-fe-miss` · vanaf 5
+  - vervolg (5+): Wat mis je het meest?
+  - vervolg (8+): Wat helpt als je iemand of iets mist?
+- **Welk compliment maakte je laatst blij?** `q-fe-compliment` · vanaf 4
+  - jong: Wie zei laatst iets liefs tegen jou?
+  - vervolg (4+): Weet je nog wie het zei?
+  - vervolg (7+): Wie aan tafel wil jij nu een compliment geven?
+- **Waar in je lijf voel jij het als je gespannen bent?** `q-fe-tense-body` · vanaf 7
+  - vervolg (7+): Wat helpt om dat gevoel te laten zakken?
+  - vervolg (10+): Waar voel je het als je blij bent?
+- **Wat is het fijnste gevoel dat er bestaat?** `q-fe-best-feeling` · vanaf 4
+  - jong: Wat is het fijnste gevoel?
+  - vervolg (4+): Wanneer had je dat laatst?
+  - vervolg (7+): Hoe zou je het uitleggen aan iemand die het nog nooit voelde?
+- **Wanneer werd je laatst boos omdat iets oneerlijk was?** `q-fe-unfair` · vanaf 6
+  - vervolg (6+): Wat was wél eerlijk geweest?
+  - vervolg (9+): Kon je er iets aan doen?
+- **Helpt huilen jou weleens?** `q-fe-crying` · vanaf 7
+  - vervolg (7+): Hoe voel je je na het huilen?
+  - vervolg (10+): Waarom denk je dat mensen huilen?
+- **Wat voelde je vandaag dat je nog aan niemand hebt verteld?** `q-fe-untold` · vanaf 6
+  - vervolg (6+): Wil je het nu vertellen?
+  - vervolg (9+): Wat maakt het makkelijk om iets te vertellen?
+- **Welk moment van deze week wil je onthouden?** `q-fe-keep-moment` · vanaf 4
+  - vervolg (4+): Wat maakte het zo bijzonder?
+  - vervolg (7+): Wie was erbij?
+- **Waar word jij chagrijnig van?** `q-fe-grumpy` · vanaf 4
+  - jong: Waar word je mopperig van?
+  - vervolg (4+): Wat helpt dan?
+  - vervolg (7+): Waar wordt iemand anders aan tafel chagrijnig van, denk je?
 
 ## Dromen (`dreams`, 5)
 
