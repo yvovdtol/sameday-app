@@ -11,9 +11,10 @@ export { nextBackupReminder, parseTime } from '@/utils/time';
  * general "today's question is ready" line – never a name or an answer, so a
  * locked screen reveals nothing about the family.
  *
- * One weekly trigger per question day at the chosen time. The operating system
- * fires them in local wall-clock time, so daylight-saving changes and travel
- * across time zones keep the reminder at e.g. 18:00 local time.
+ * One notification per question day at the chosen time, planned two weeks
+ * ahead and planned again whenever the app opens. Each is set for a local
+ * date and time, so daylight-saving changes keep the reminder at e.g. 18:00.
+ * Once tonight's question has been started, tonight's reminder is dropped.
  */
 
 const CHANNEL_ID = 'reminders';
@@ -75,13 +76,11 @@ export async function requestReminderPermission(channelName: string): Promise<Re
 }
 
 export interface ReminderPlan {
-  enabled: boolean;
-  /** Question days, 0 = Sunday … 6 = Saturday. */
-  days: number[];
-  /** HH:mm, local time. */
-  time: string;
-  title: string;
-  body: string;
+  /**
+   * Daily reminders, at most one per day (see reminderMoments): each with its
+   * own general text. Empty when reminders are off.
+   */
+  reminders: { at: Date; title: string; body: string }[];
   channelName: string;
   /**
    * Optional monthly backup reminder: one notification at this moment (only
@@ -90,22 +89,28 @@ export interface ReminderPlan {
   backup?: { at: Date; title: string; body: string } | null;
 }
 
-
 /** expo-notifications counts weekdays 1 = Sunday … 7 = Saturday. */
 export const toTriggerWeekday = (day: number) => (((day % 7) + 7) % 7) + 1;
 
+/** Where a tap on a daily reminder leads: today's question. */
+export const REMINDER_URL = '/today';
+
 /**
- * Replace all scheduled reminders with the given plan (question days and the
- * optional backup reminder). Switching both off cancels everything. Safe to call often; it never asks for permission.
+ * Replace all scheduled reminders with the given plan (daily reminders and the
+ * optional backup reminder). An empty plan cancels everything. Safe to call
+ * often; it never asks for permission. Each daily reminder is a one-off
+ * notification, so tonight's can be dropped as soon as the question has been
+ * answered, and the next ones are planned again whenever the app opens.
  */
 export async function syncReminders(plan: ReminderPlan): Promise<'scheduled' | 'off' | 'noPermission' | 'unsupported'> {
   if (!supported) return 'unsupported';
   try {
     ensureHandler();
     await Notifications.cancelAllScheduledNotificationsAsync();
-    const questions = plan.enabled && plan.days.length > 0;
-    const backup = plan.backup && plan.backup.at.getTime() > Date.now() ? plan.backup : null;
-    if (!questions && !backup) return 'off';
+    const now = Date.now();
+    const reminders = plan.reminders.filter((r) => r.at.getTime() > now);
+    const backup = plan.backup && plan.backup.at.getTime() > now ? plan.backup : null;
+    if (reminders.length === 0 && !backup) return 'off';
     if ((await reminderPermission()) !== 'granted') return 'noPermission';
     await ensureChannel(plan.channelName);
     if (backup) {
@@ -114,22 +119,37 @@ export async function syncReminders(plan: ReminderPlan): Promise<'scheduled' | '
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: backup.at, channelId: CHANNEL_ID },
       });
     }
-    if (!questions) return 'scheduled';
-    const { hour, minute } = parseTime(plan.time);
-    for (const day of [...new Set(plan.days)]) {
+    for (const r of reminders) {
       await Notifications.scheduleNotificationAsync({
-        content: { title: plan.title, body: plan.body },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
-          weekday: toTriggerWeekday(day),
-          hour,
-          minute,
-          channelId: CHANNEL_ID,
-        },
+        content: { title: r.title, body: r.body, data: { url: REMINDER_URL } },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL_ID },
       });
     }
     return 'scheduled';
   } catch {
     return 'unsupported';
+  }
+}
+
+/**
+ * Open today's question when a reminder is tapped, also when the tap started
+ * the app. Returns a function that stops listening.
+ */
+export function listenForReminderTaps(open: (url: string) => void): () => void {
+  if (!supported) return () => undefined;
+  const handle = (n: Notifications.Notification) => {
+    const url = n.request.content.data?.url;
+    if (url === REMINDER_URL) {
+      open(url);
+      Notifications.clearLastNotificationResponse();
+    }
+  };
+  try {
+    const last = Notifications.getLastNotificationResponse();
+    if (last?.notification) handle(last.notification);
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => handle(r.notification));
+    return () => sub.remove();
+  } catch {
+    return () => undefined;
   }
 }

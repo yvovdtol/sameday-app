@@ -45,7 +45,7 @@
 | Momenten van het jaar | ✅ | Eigen categorie, aan of uit te zetten. Een vraag op de eerste dag van elk seizoen (noordelijk of zuidelijk halfrond volgens het land; geen seizoenen voor landen rond de evenaar en "internationaal") en een kwartaalterugblik op 31 maart, 30 juni en 30 september. 22 vragen die per jaar wisselen. Feestdagen en bijzondere dagen van het gezin gaan voor. Bestaande gezinnen krijgen de categorie eenmalig aan |
 | Jaarlijkse leeftijdscheck | ✅ | Eén keer per jaar een rustige vraag of de leeftijden nog kloppen, met "Klopt" of "Aanpassen" |
 | Vraagdagen | ✅ | Kies de weekdagen; snelkeuzes elke dag / doordeweeks / 3× per week / weekend |
-| Herinneringsmeldingen | 🟡 | Standaard uit. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
+| Herinneringsmeldingen | 🟡 | Voorlopig standaard uit (standaard aan om 18:00 voor nieuwe gezinnen komt met de nieuwe onboarding, die nog op goedkeuring wacht; bestaande keuzes blijven altijd staan). Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Hooguit één per dag, twee weken vooruit gepland en opnieuw bij elke keer openen; geen melding meer zodra de vraag van vandaag is begonnen. 32 wisselende teksten per taal, zonder schuldgevoel of reeksen. Een tik op de melding opent de vraag van vandaag. Wie de app twee weken niet opent, krijgt daarna vanzelf geen meldingen meer. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
 
 ## Vragen
 

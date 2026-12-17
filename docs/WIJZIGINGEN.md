@@ -6,6 +6,18 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Slimmere dagelijkse herinnering
+- **Wat:** de herinnering op vraagdagen is slimmer geworden.
+  - Hooguit één melding per dag, op het gekozen tijdstip.
+  - Geen melding meer zodra jullie aan de vraag van vandaag zijn begonnen.
+  - 32 wisselende teksten per taal (8 talen), zonder schuldgevoel, reeksen of namen. Twee dagen achter elkaar nooit dezelfde tekst.
+  - Een tik op de melding opent de vraag van vandaag.
+  - De meldingen worden twee weken vooruit gepland en opnieuw gepland bij elke keer dat de app opent. Wie de app twee weken niet opent, krijgt daarna vanzelf geen meldingen meer.
+  - Nog steeds alleen lokale meldingen van het toestel zelf; er gaat niets naar een server.
+  - De uitleg in Instellingen is aangepast (8 talen).
+  - Standaard aan om 18:00 voor nieuwe gezinnen komt pas met de nieuwe onboarding (wacht op goedkeuring). Bestaande keuzes blijven staan.
+- **Gevolg voor social media:** je mag zeggen dat SameDay hooguit één rustige herinnering per dag stuurt en stopt zodra je begonnen bent. Zeg nog niet dat de herinnering standaard aan staat.
+
 ## 2026-12-17 – Momenten van het jaar en schooldagen
 - **Wat:** een aparte bibliotheek met vragen voor bijzondere momenten. Die telt niet mee in de 1000 gewone vragen.
   - **Nieuwe categorie "Momenten van het jaar"** (aan of uit te zetten in Instellingen):

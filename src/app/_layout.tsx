@@ -5,12 +5,13 @@ import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorToast } from '@/components/ErrorToast';
+import { listenForReminderTaps } from '@/services/reminders';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { colors } from '@/theme/tokens';
 
@@ -37,12 +38,19 @@ export default function RootLayout() {
 }
 
 function RootStack({ fontsReady }: { fontsReady: boolean }) {
-  const { ready } = useApp();
+  const { ready, data } = useApp();
   const appReady = ready && fontsReady;
+  const onboarded = data.onboarded;
 
   useEffect(() => {
     if (appReady) SplashScreen.hideAsync().catch(() => undefined);
   }, [appReady]);
+
+  // A tap on the daily reminder opens today's question.
+  useEffect(() => {
+    if (!appReady || !onboarded) return;
+    return listenForReminderTaps((url) => router.navigate(url as '/today'));
+  }, [appReady, onboarded]);
 
   if (!appReady) return null;
 
