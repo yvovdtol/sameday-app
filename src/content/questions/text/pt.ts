@@ -1134,8 +1134,6 @@ export const pt: QuestionTexts = {
   'q-di-cat-dog': { t: "És mais gato ou mais cão?",
     f: ["Como é que se nota?", "E outra pessoa aqui à mesa?"] },
 
-  'q-hu-comedy-show': { t: "Se a nossa família fosse uma série cómica, como se chamava?",
-    f: ["Quem faz o papel mais engraçado?", "O que acontece no primeiro episódio?"] },
   'q-hu-entrance-sound': { t: "Que efeito sonoro devia tocar sempre que entras numa sala?",
     f: ["Deixa-nos ouvir!", "Que som combinava com outra pessoa aqui à mesa?"] },
   'q-hu-table-joke': { t: "Inventa uma piada sobre alguma coisa que esteja agora na mesa.",

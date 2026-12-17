@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-590 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+589 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -1143,7 +1143,7 @@ _Vooruitkijken: morgen, volgend jaar en verder._
   - vervolg (9+): Waarom vind je die zo belangrijk?
   - vervolg (12+): Zou jij eraan willen meewerken?
 
-## Humor (`humor`, 33)
+## Humor (`humor`, 32)
 
 _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lachen is ook een herinnering._
 
@@ -1212,9 +1212,6 @@ _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lac
 - **Verzin een grappige voorspelling voor iemand aan tafel.** `q-hu-prediction` · vanaf 6
   - vervolg (6+): Wat voorspelt diegene voor jou?
   - vervolg (9+): Welke voorspelling hoop je dat uitkomt?
-- **Als ons gezin een komische serie was, hoe zou die heten?** `q-hu-comedy-show` · vanaf 6
-  - vervolg (6+): Wie speelt de grappigste rol?
-  - vervolg (9+): Wat gebeurt er in de eerste aflevering?
 - **Welk geluidje zou er moeten klinken elke keer dat jij een kamer binnenloopt?** `q-hu-entrance-sound` · vanaf 5
   - vervolg (5+): Laat eens horen!
   - vervolg (8+): Welk geluidje past bij iemand anders aan tafel?

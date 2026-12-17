@@ -1134,8 +1134,6 @@ export const tr: QuestionTexts = {
   'q-di-cat-dog': { t: "Sen daha çok kedi misin yoksa köpek mi?",
     f: ["Bu neden belli?", "Masadaki başka biri ne?"] },
 
-  'q-hu-comedy-show': { t: "Ailemiz bir komedi dizisi olsaydı adı ne olurdu?",
-    f: ["En komik rolü kim oynuyor?", "İlk bölümde ne oluyor?"] },
   'q-hu-entrance-sound': { t: "Bir odaya her girdiğinde hangi ses efekti çalmalı?",
     f: ["Hadi dinletsene!", "Masadaki başka birine hangi ses yakışır?"] },
   'q-hu-table-joke': { t: "Şu an masada olan bir şey hakkında bir şaka uydur.",

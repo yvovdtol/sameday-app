@@ -1134,8 +1134,6 @@ export const fr: QuestionTexts = {
   'q-di-cat-dog': { t: "Es-tu plutôt chat ou plutôt chien ?",
     f: ["À quoi le voit-on ?", "Et quelqu'un d'autre à table ?"] },
 
-  'q-hu-comedy-show': { t: "Si notre famille était une série comique, comment s'appellerait-elle ?",
-    f: ["Qui joue le rôle le plus drôle ?", "Que se passe-t-il dans le premier épisode ?"] },
   'q-hu-entrance-sound': { t: "Quel bruitage devrait retentir chaque fois que tu entres dans une pièce ?",
     f: ["Fais-nous l'entendre !", "Quel bruitage irait à quelqu'un d'autre à table ?"] },
   'q-hu-table-joke': { t: "Invente une blague sur quelque chose qui est sur la table maintenant.",

@@ -1134,8 +1134,6 @@ export const nl: QuestionTexts = {
   'q-di-cat-dog': { t: "Ben jij meer een kat of meer een hond?",
     f: ["Waaraan zie je dat?", "Wat is iemand anders aan tafel?"] },
 
-  'q-hu-comedy-show': { t: "Als ons gezin een komische serie was, hoe zou die heten?",
-    f: ["Wie speelt de grappigste rol?", "Wat gebeurt er in de eerste aflevering?"] },
   'q-hu-entrance-sound': { t: "Welk geluidje zou er moeten klinken elke keer dat jij een kamer binnenloopt?",
     f: ["Laat eens horen!", "Welk geluidje past bij iemand anders aan tafel?"] },
   'q-hu-table-joke': { t: "Verzin een grapje over iets wat nu op tafel staat.",

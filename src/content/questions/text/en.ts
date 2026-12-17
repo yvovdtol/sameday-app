@@ -1134,8 +1134,6 @@ export const en: QuestionTexts = {
   'q-di-cat-dog': { t: "Are you more of a cat or more of a dog?",
     f: ["How can you tell?", "What is someone else at the table?"] },
 
-  'q-hu-comedy-show': { t: "If our family were a comedy series, what would it be called?",
-    f: ["Who plays the funniest part?", "What happens in the first episode?"] },
   'q-hu-entrance-sound': { t: "Which sound effect should play every time you walk into a room?",
     f: ["Let's hear it!", "Which sound would suit someone else at the table?"] },
   'q-hu-table-joke': { t: "Make up a joke about something on the table right now.",
