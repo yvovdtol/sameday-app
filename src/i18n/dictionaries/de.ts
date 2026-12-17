@@ -793,6 +793,9 @@ export const de: Dictionary = {
     listening: 'Ich höre zu… Tippe noch einmal, um aufzuhören.',
     denied: 'SameDay darf das Mikrofon nicht verwenden. Das kannst du in den Einstellungen deines Handys erlauben.',
     failed: 'Das hat nicht geklappt. Versuch es noch einmal oder tippe die Antwort.',
+    downloading: 'Dein Handy lädt gerade die Spracherkennung für diese Sprache. Versuch es gleich noch einmal.',
+    ready: 'Die Spracherkennung ist bereit. Tippe noch einmal auf das Mikrofon.',
+    missing: 'Einsprechen klappt erst, wenn diese Sprache für die Offline-Spracherkennung auf deinem Handy ist. Füge sie in den Spracheinstellungen deines Handys hinzu oder tippe die Antwort.',
   },
   reminderTexts: {
     r1: 'Die Frage des Tages liegt für den Tisch bereit.',

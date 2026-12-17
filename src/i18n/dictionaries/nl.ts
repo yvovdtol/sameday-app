@@ -795,6 +795,9 @@ export const nl = {
     listening: 'Ik luister… Tik nog eens om te stoppen.',
     denied: 'SameDay mag de microfoon niet gebruiken. Dat kun je aanzetten in de instellingen van je telefoon.',
     failed: 'Dat lukte niet. Probeer het nog eens, of typ het antwoord.',
+    downloading: 'De spraakherkenning voor deze taal wordt op je telefoon gezet. Probeer het zo nog eens.',
+    ready: 'De spraakherkenning staat klaar. Tik nog eens op de microfoon.',
+    missing: 'Inspreken werkt pas als deze taal voor offline spraakherkenning op je telefoon staat. Zet hem erop via de spraakinstellingen van je telefoon, of typ het antwoord.',
   },
   reminderTexts: {
     r1: 'De vraag van vandaag staat klaar voor aan tafel.',

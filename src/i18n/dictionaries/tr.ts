@@ -793,6 +793,9 @@ export const tr: Dictionary = {
     listening: 'Dinliyorum… Durdurmak için tekrar dokun.',
     denied: 'SameDay’in mikrofonu kullanma izni yok. Bunu telefonunun ayarlarından açabilirsin.',
     failed: 'Olmadı. Tekrar dene ya da cevabı yaz.',
+    downloading: 'Telefonun bu dil için konuşma tanımayı yüklüyor. Birazdan tekrar dene.',
+    ready: 'Konuşma tanıma hazır. Mikrofona tekrar dokun.',
+    missing: 'Sesle cevap verme, bu dil çevrimdışı konuşma tanıma için telefonunda yüklü olduğunda çalışır. Telefonunun ses ayarlarından ekle ya da cevabı yaz.',
   },
   reminderTexts: {
     r1: 'Bugünün sorusu sofra için hazır.',

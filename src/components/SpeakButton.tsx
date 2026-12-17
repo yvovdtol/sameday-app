@@ -64,9 +64,9 @@ export function SpeakButton({
         >
           {speech.status === 'listening'
             ? t('speak.listening')
-            : speech.status === 'denied'
-              ? t('speak.denied')
-              : t('speak.failed')}
+            : speech.status === 'failed'
+              ? `${t('speak.failed')}${speech.code ? ` (${speech.code})` : ''}`
+              : t(`speak.${speech.status}`)}
         </AppText>
       ) : null}
       <CoachMark

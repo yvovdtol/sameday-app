@@ -793,6 +793,9 @@ export const it: Dictionary = {
     listening: 'Ti ascolto… Tocca di nuovo per fermare.',
     denied: 'SameDay non ha il permesso di usare il microfono. Puoi attivarlo nelle impostazioni del telefono.',
     failed: 'Non ha funzionato. Riprova, oppure scrivi la risposta.',
+    downloading: 'Il telefono sta aggiungendo il riconoscimento vocale per questa lingua. Riprova tra poco.',
+    ready: 'Il riconoscimento vocale è pronto. Tocca di nuovo il microfono.',
+    missing: 'La dettatura funziona quando questa lingua è installata per il riconoscimento vocale offline. Aggiungila nelle impostazioni vocali del telefono, oppure scrivi la risposta.',
   },
   reminderTexts: {
     r1: 'La domanda di oggi è pronta per la tavola.',

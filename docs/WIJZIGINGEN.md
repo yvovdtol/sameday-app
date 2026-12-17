@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Inspreken: taal downloaden in plaats van verdwijnen
+- **Wat:** bij de eerste test op een Android-telefoon verdween de microfoon na een tik, zonder tekst. Oorzaak: de taal stond niet offline op de telefoon. Nu blijft de microfoon staan, vraagt de app de telefoon om de taal te downloaden en meldt dat ("wordt op je telefoon gezet", "staat klaar", of hoe je hem er zelf op zet). Andere fouten tonen de foutcode klein achter de melding. Teksten in alle 8 talen. In app-bundel versionCode 16.
+- **Gevolg voor social media:** geen; inspreken is nog niet op echte toestellen bevestigd, dus nog niet aanprijzen.
+
 ## 2026-12-17 – Microfoon optioneel voor Google Play
 - **Wat:** de app vraagt de microfoon voor inspreken, maar die is nu als optioneel gemarkeerd. Toestellen zonder microfoon kunnen SameDay daardoor gewoon installeren en updaten; het inspreek-knopje is daar niet te zien. In de app-bundel versionCode 15, nog niet geüpload.
 - **Gevolg voor social media:** geen.

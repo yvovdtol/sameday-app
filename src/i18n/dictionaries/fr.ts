@@ -793,6 +793,9 @@ export const fr: Dictionary = {
     listening: 'J’écoute… Touche encore pour arrêter.',
     denied: 'SameDay n’a pas accès au micro. Tu peux l’autoriser dans les réglages de ton téléphone.',
     failed: 'Ça n’a pas marché. Réessaie, ou écris la réponse.',
+    downloading: 'Ton téléphone installe la reconnaissance vocale pour cette langue. Réessaie dans un instant.',
+    ready: 'La reconnaissance vocale est prête. Touche encore le micro.',
+    missing: 'La dictée fonctionne une fois cette langue installée pour la reconnaissance vocale hors ligne. Ajoute-la dans les réglages vocaux de ton téléphone, ou écris la réponse.',
   },
   reminderTexts: {
     r1: 'La question du jour vous attend à table.',

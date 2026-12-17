@@ -793,6 +793,9 @@ export const pt: Dictionary = {
     listening: 'Estou a ouvir… Toca outra vez para parar.',
     denied: 'O SameDay não tem autorização para usar o microfone. Podes ativá-la nas definições do telemóvel.',
     failed: 'Não resultou. Tenta outra vez, ou escreve a resposta.',
+    downloading: 'O telemóvel está a instalar o reconhecimento de voz para esta língua. Tenta outra vez daqui a pouco.',
+    ready: 'O reconhecimento de voz está pronto. Toca outra vez no microfone.',
+    missing: 'Ditar funciona quando esta língua estiver instalada para o reconhecimento de voz offline. Adiciona-a nas definições de voz do telemóvel, ou escreve a resposta.',
   },
   reminderTexts: {
     r1: 'A pergunta de hoje está pronta para a mesa.',

@@ -793,6 +793,9 @@ export const es: Dictionary = {
     listening: 'Te escucho… Toca otra vez para parar.',
     denied: 'SameDay no tiene permiso para usar el micrófono. Puedes activarlo en los ajustes del móvil.',
     failed: 'No ha funcionado. Inténtalo otra vez o escribe la respuesta.',
+    downloading: 'Tu móvil está añadiendo el reconocimiento de voz para este idioma. Vuelve a intentarlo en un momento.',
+    ready: 'El reconocimiento de voz está listo. Toca otra vez el micrófono.',
+    missing: 'Dictar funciona cuando este idioma está instalado para el reconocimiento de voz sin conexión. Añádelo en los ajustes de voz del móvil o escribe la respuesta.',
   },
   reminderTexts: {
     r1: 'La pregunta de hoy está lista para la mesa.',

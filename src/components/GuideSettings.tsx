@@ -10,16 +10,16 @@ import { colors, spacing } from '@/theme/tokens';
 
 /** Settings → Explanation: everything again, or one part. */
 export function GuideSettings() {
-  const { t, dateLocale } = useApp();
+  const { t } = useApp();
   const guide = useGuide();
   const [canSpeak, setCanSpeak] = useState(false);
   useEffect(() => {
     let alive = true;
-    void speechAvailable(dateLocale).then((ok) => alive && setCanSpeak(ok));
+    void speechAvailable().then((ok) => alive && setCanSpeak(ok));
     return () => {
       alive = false;
     };
-  }, [dateLocale]);
+  }, []);
 
   const show = (step: GuideStep, where: '/today' | '/memories' | '/answer') => {
     guide.replay(step);

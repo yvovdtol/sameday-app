@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   abortListening,
+  downloadSpeechLanguage,
   requestSpeechPermission,
   speechAvailable,
   speechModule,
@@ -9,7 +10,11 @@ import {
 } from '@/services/speech';
 import { joinSpoken } from '@/utils/speechText';
 
-export type SpeechStatus = 'idle' | 'listening' | 'denied' | 'failed';
+/**
+ * - missing: the language is not on the phone for on-device use (yet);
+ * - downloading: the phone is fetching it; ready: it arrived, tap again.
+ */
+export type SpeechStatus = 'idle' | 'listening' | 'denied' | 'failed' | 'missing' | 'downloading' | 'ready';
 
 /**
  * Tap to Speak for one text field. The text appears in the field while
@@ -21,6 +26,8 @@ export type SpeechStatus = 'idle' | 'listening' | 'denied' | 'failed';
 export function useSpeechInput(lang: string, text: string, setText: (v: string) => void) {
   const [available, setAvailable] = useState(false);
   const [status, setStatus] = useState<SpeechStatus>('idle');
+  /** The phone's own error code, shown small with "failed" to help testing. */
+  const [code, setCode] = useState('');
   const base = useRef('');
   const finals = useRef('');
   const textRef = useRef(text);
@@ -32,11 +39,16 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
 
   useEffect(() => {
     let alive = true;
-    void speechAvailable(lang).then((ok) => alive && setAvailable(ok));
+    void speechAvailable().then((ok) => alive && setAvailable(ok));
     return () => {
       alive = false;
     };
-  }, [lang]);
+  }, []);
+
+  const langRef = useRef(lang);
+  useEffect(() => {
+    langRef.current = lang;
+  });
 
   useEffect(() => {
     const mod = speechModule();
@@ -56,8 +68,16 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
       m.addListener('error', (e) => {
         if (e.error === 'aborted' || e.error === 'no-speech') return setStatus('idle');
         if (e.error === 'not-allowed') return setStatus('denied');
-        // Language not installed or no on-device service: hide the button.
-        if (e.error === 'language-not-supported' || e.error === 'service-not-allowed') setAvailable(false);
+        if (e.error === 'language-not-supported' || e.error === 'service-not-allowed') {
+          // The language is not on the phone for on-device use: ask the phone
+          // to fetch it. Never falls back to an online service.
+          setStatus('downloading');
+          void downloadSpeechLanguage(langRef.current).then((r) =>
+            setStatus(r === 'ready' ? 'ready' : r === 'pending' ? 'downloading' : 'missing'),
+          );
+          return;
+        }
+        setCode(e.error);
         setStatus('failed');
       }),
     ];
@@ -80,6 +100,7 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
     }
     base.current = textRef.current;
     finals.current = '';
+    setCode('');
     setStatus('listening');
     try {
       startListening(lang);
@@ -94,5 +115,5 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
     setStatus('idle');
   }, [status]);
 
-  return { available, status, toggle, cancel };
+  return { available, status, code, toggle, cancel };
 }

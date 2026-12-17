@@ -27,7 +27,10 @@
 
 ## Advies: optie A, strikt lokaal
 - **Geen terugval naar internet.**
-  - Is lokale herkenning voor de gekozen taal niet beschikbaar, dan toont de app de microfoonknop niet.
+  - Kan het toestel helemaal geen lokale herkenning, dan toont de app de microfoonknop niet.
+  - Staat de taal van het gezin nog niet offline op de telefoon (fout `language-not-supported` of `service-not-allowed` bij het starten), dan blijft de knop staan. De app vraagt Android (13+) om de taal zelf te downloaden (`androidTriggerOfflineModelDownload`, een download van Google zelf; SameDay downloadt niets) en meldt "wordt op je telefoon gezet", "staat klaar" of, als dat niet kan, hoe je de taal er zelf op zet. Nooit terugval op een online dienst.
+  - Andere fouten tonen de foutcode van de telefoon klein achter de melding, om testen makkelijker te maken.
+  - Gevonden bij de eerste test op een echte Android-telefoon (17-12-2026, versionCode 15): na de tik verdween de knop zonder tekst. De oude controle vooraf vroeg de geïnstalleerde talen aan de standaarddienst in plaats van aan de lokale dienst van Google.
   - Het gezin kan dan gewoon typen of het toetsenbordmicrofoontje gebruiken.
   - Technisch: `requiresOnDeviceRecognition: true`. Vooraf controleren met `supportsOnDeviceRecognition()` en, op Android, met `getSupportedLocales()` (de geïnstalleerde talen).
 - **Geen audio bewaren.**

@@ -26,28 +26,17 @@ export function speechModule(): SpeechModule | null {
   return cached;
 }
 
-/** Same language as the app, with the family's country (e.g. nl-BE). */
-function sameLanguage(a: string, b: string) {
-  return a.toLowerCase().split(/[-_]/)[0] === b.toLowerCase().split(/[-_]/)[0];
-}
-
 /**
- * Whether answers can be spoken in this language on this phone, on-device only.
- * Never asks for a permission.
+ * Whether this phone can recognise speech on the device itself. Never asks for
+ * a permission. Whether the family's language is installed is only known when
+ * listening starts; then the phone is asked to fetch it (downloadSpeechLanguage).
  */
-export async function speechAvailable(lang: string): Promise<boolean> {
+export async function speechAvailable(): Promise<boolean> {
   const mod = speechModule();
   if (!mod) return false;
   try {
     const m = mod.ExpoSpeechRecognitionModule;
-    if (!m.supportsOnDeviceRecognition() || !m.isRecognitionAvailable()) return false;
-    if (Platform.OS === 'android') {
-      // Android 13+: the language must be installed for offline use. Older
-      // versions cannot tell; start() then reports an error and we hide the button.
-      const { installedLocales } = await m.getSupportedLocales({});
-      if (installedLocales.length > 0 && !installedLocales.some((l) => sameLanguage(l, lang))) return false;
-    }
-    return true;
+    return m.supportsOnDeviceRecognition() && m.isRecognitionAvailable();
   } catch (err) {
     devWarn('Could not check speech recognition', err);
     return false;
@@ -84,6 +73,24 @@ export function startListening(lang: string) {
     // Nothing is recorded or stored (this is also the default).
     recordingOptions: { persist: false },
   });
+}
+
+/**
+ * Android 13+: asks the phone to put this language's on-device speech model on
+ * the phone (Google's own download; SameDay downloads nothing itself).
+ * Returns 'ready' when it is there now, 'pending' when the phone is fetching it
+ * or showed its own download screen, and null where this is not possible.
+ */
+export async function downloadSpeechLanguage(lang: string): Promise<'ready' | 'pending' | null> {
+  const mod = speechModule();
+  if (!mod || Platform.OS !== 'android' || Number(Platform.Version) < 33) return null;
+  try {
+    const { status } = await mod.ExpoSpeechRecognitionModule.androidTriggerOfflineModelDownload({ locale: lang });
+    return status === 'download_success' ? 'ready' : 'pending';
+  } catch (err) {
+    devWarn('Could not fetch the speech language', err);
+    return null;
+  }
 }
 
 export function stopListening() {

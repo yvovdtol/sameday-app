@@ -793,6 +793,9 @@ export const en: Dictionary = {
     listening: 'I\'m listening… Tap again to stop.',
     denied: 'SameDay isn\'t allowed to use the microphone. You can turn this on in your phone\'s settings.',
     failed: 'That didn\'t work. Try again, or type the answer.',
+    downloading: 'Your phone is adding speech recognition for this language. Try again in a moment.',
+    ready: 'Speech recognition is ready. Tap the microphone again.',
+    missing: 'Speaking an answer works once this language is installed for offline speech recognition. Add it in your phone\'s speech settings, or type the answer.',
   },
   reminderTexts: {
     r1: "Today's question is ready for the table.",
