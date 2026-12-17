@@ -2,11 +2,11 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-101 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+130 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
-## Dankbaarheid (`gratitude`, 5)
+## Dankbaarheid (`gratitude`, 34)
 
 _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 
@@ -29,6 +29,102 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 - **Wat vind je het fijnst aan ons huis?** `q-grateful-home` · vanaf 5
   - vervolg (4+): Welke plek in huis is van jou?
   - vervolg (7+): Wat maakt een huis een thuis?
+- **Aan welke juf, meester of leraar denk je met een warm gevoel terug?** `q-gr-teacher` · vanaf 5
+  - vervolg (5+): Wat deed die persoon anders dan anderen?
+  - vervolg (8+): Wat zou je diegene nu nog willen zeggen?
+- **Wie hielp jou vandaag, ook al was het maar een klein beetje?** `q-gr-helped-today` · vanaf 3
+  - jong: Wie hielp jou vandaag?
+  - vervolg (3+): Wat deed diegene precies?
+  - vervolg (6+): Wie heb jij vandaag geholpen?
+- **Van welk eten word je altijd een beetje blij?** `q-gr-happy-food` · vanaf 3
+  - vervolg (3+): Wie maakt dat het lekkerst?
+  - vervolg (6+): Wanneer eet je het het liefst?
+- **Wat vind je fijn aan deze tijd van het jaar?** `q-gr-season` · vanaf 4
+  - jong: Wat is er leuk aan buiten, nu?
+  - vervolg (4+): Wat ga je straks missen als het weer verandert?
+  - vervolg (7+): Welke herinnering hoort bij dit seizoen?
+- **Van welke fout ben je achteraf blij dat je hem maakte?** `q-gr-good-mistake` · vanaf 9
+  - vervolg (9+): Wat leerde je ervan?
+  - vervolg (12+): Wat zou je tegen iemand zeggen die dezelfde fout maakt?
+- **Voor welke vriend of vriendin ben je dankbaar, en waarom?** `q-gr-friend` · vanaf 4
+  - jong: Met wie speel je het liefst?
+  - vervolg (4+): Wat doen jullie het liefst samen?
+  - vervolg (7+): Hoe zou je diegene blij kunnen maken?
+- **Welk ding dat je hebt, zou je echt missen als het weg was?** `q-gr-would-miss` · vanaf 4
+  - vervolg (4+): Waarom is het zo belangrijk voor je?
+  - vervolg (8+): Van wie heb je het gekregen?
+- **Wat zag je deze week buiten dat je blij maakte?** `q-gr-outside` · vanaf 3
+  - jong: Wat zag je buiten dat mooi was?
+  - vervolg (3+): Waar was dat?
+  - vervolg (6+): Wie zou je het willen laten zien?
+- **Van welk geluid word je blij?** `q-gr-sound` · vanaf 3
+  - vervolg (3+): Kun je het nadoen?
+  - vervolg (6+): Waar hoor je dat geluid het vaakst?
+- **Wie doet veel voor ons, zonder dat we het altijd merken?** `q-gr-unnoticed` · vanaf 6
+  - vervolg (6+): Wat doet diegene allemaal?
+  - vervolg (9+): Hoe kunnen we laten zien dat we het zien?
+- **Wat heb je deze week geleerd, en wie hielp je daarbij?** `q-gr-learned-week` · vanaf 5
+  - jong: Wat kun je nu, dat je eerst nog niet kon?
+  - vervolg (5+): Was het moeilijk?
+  - vervolg (8+): Wat wil je nu nog leren?
+- **Welke geur vind je heerlijk?** `q-gr-smell` · vanaf 3
+  - vervolg (3+): Waar ruik je die?
+  - vervolg (7+): Aan wie of wat doet die geur je denken?
+- **Wat was moeilijk, maar ben je toch blij dat je het hebt gedaan?** `q-gr-hard-but-glad` · vanaf 6
+  - vervolg (6+): Wat hielp je om door te gaan?
+  - vervolg (9+): Zou je het nog eens doen?
+- **Wie in onze buurt maakt het leven een beetje fijner?** `q-gr-neighborhood` · vanaf 5
+  - vervolg (5+): Wat doet diegene dan?
+  - vervolg (8+): Hoe zouden wij iets terug kunnen doen?
+- **Wat was er fijn aan een heel gewone dag van deze week?** `q-gr-ordinary-day` · vanaf 5
+  - vervolg (5+): Wat zou je nooit willen missen van zo'n dag?
+  - vervolg (8+): Wat maakte die dag toch een beetje bijzonder?
+- **Welke verrassing maakte je ooit heel blij?** `q-gr-surprise` · vanaf 4
+  - vervolg (4+): Wie had die bedacht?
+  - vervolg (7+): Wie zou jij graag eens verrassen?
+- **Waarvoor wil je iemand aan deze tafel vandaag bedanken?** `q-gr-at-table` · vanaf 3
+  - jong: Wie aan tafel was vandaag lief voor jou?
+  - vervolg (3+): Wil je het nu tegen diegene zeggen?
+  - vervolg (6+): Hoe voelt het om bedankt te worden?
+- **Waar ben je nu beter in dan een jaar geleden?** `q-gr-grown` · vanaf 4
+  - jong: Wat kun jij nu al heel goed?
+  - vervolg (4+): Hoe heb je dat geleerd?
+  - vervolg (7+): Wie zag dat je beter werd?
+- **Naar welke plek ga je altijd graag, en waarom?** `q-gr-favorite-place` · vanaf 4
+  - vervolg (4+): Wat doe je daar het liefst?
+  - vervolg (7+): Met wie ga je er het liefst naartoe?
+- **Van wat voor weer word jij blij?** `q-gr-weather` · vanaf 3
+  - vervolg (3+): Wat doe je het liefst met dat weer?
+  - vervolg (6+): Wat vind je juist fijn aan regen?
+- **Wat is het mooiste cadeau dat je kreeg dat geen ding was?** `q-gr-gift-not-thing` · vanaf 7
+  - vervolg (7+): Van wie kreeg je het?
+  - vervolg (10+): Wat zou jij zo iemand willen geven?
+- **Welk goed advies heb je ooit gekregen?** `q-gr-advice` · vanaf 9
+  - vervolg (9+): Wanneer had je er iets aan?
+  - vervolg (12+): Welk advies zou jij aan de jongste aan tafel geven?
+- **Met wie kun jij het hardst lachen?** `q-gr-laugh-with` · vanaf 3
+  - vervolg (3+): Waarom moesten jullie de laatste keer zo lachen?
+  - vervolg (6+): Wat is het leukste aan samen lachen?
+- **Wat maakt een ochtend voor jou goed?** `q-gr-good-morning` · vanaf 4
+  - vervolg (4+): Hoe was je ochtend vandaag?
+  - vervolg (7+): Wat zou morgenochtend nog fijner maken?
+- **Welk liedje, boek of film hielp jou ooit toen je het nodig had?** `q-gr-helped-me` · vanaf 9
+  - vervolg (9+): Wat raakte je erin?
+  - vervolg (12+): Aan wie zou je het willen aanraden?
+- **Welke gewoonte van ons gezin zou je nooit willen missen?** `q-gr-habit` · vanaf 5
+  - jong: Wat doen wij altijd samen dat je heel fijn vindt?
+  - vervolg (5+): Hoe is die gewoonte ontstaan?
+  - vervolg (8+): Welke nieuwe gewoonte zou je erbij willen?
+- **Wanneer was iemand die je niet kende aardig voor je?** `q-gr-kind-stranger` · vanaf 6
+  - vervolg (6+): Wat deed diegene?
+  - vervolg (9+): Hoe zou jij aardig kunnen zijn voor iemand die je niet kent?
+- **Wat ging vandaag makkelijker dan je had gedacht?** `q-gr-easier` · vanaf 5
+  - vervolg (5+): Waar was je eerst bang voor?
+  - vervolg (8+): Wat leer je daarvan voor de volgende keer?
+- **Noem drie dingen waar je vandaag blij mee bent.** `q-gr-three-things` · vanaf 3
+  - jong: Noem één ding waar je vandaag blij mee bent.
+  - vervolg (3+): Welke van de drie is het grootst?
+  - vervolg (7+): Welke van de drie had je bijna niet gezien?
 
 ## Gevoelens (`feelings`, 5)
 

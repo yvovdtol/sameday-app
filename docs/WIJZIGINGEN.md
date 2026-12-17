@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Vragenbibliotheek groeit (in batches)
+- **Wat:** de vragenbibliotheek wordt in batches uitgebreid naar meer dan 1000 vragen, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen.
+  - Bestaande vragen en ID's blijven ongewijzigd.
+  - Stand: **130 vragen**; er kwamen 29 dankbaarheidsvragen bij.
+  - De bronnen die als inspiratie dienden staan in `docs/VRAGEN-INSPIRATIE.md`. Er is niets letterlijk overgenomen.
+  - `docs/content/questions.json` en `docs/VRAGENBIBLIOTHEEK.md` zijn opnieuw gegenereerd.
+- **Gevolg voor social media:** er zijn meer vragen om uit te kiezen, uit `docs/content/questions.json`. Noem nog geen aantal ("1000 vragen") zolang de uitbreiding niet klaar is.
+
 ## 2026-12-14 – Nieuw lettertype: Lora in plaats van Fraunces
 - **Wat:** titels, vragen en citaten staan nu in **Lora** (500 Medium voor titels en vragen, 600 SemiBold vet, 400 Italic voor citaten). Fraunces had een eigenzinnige f en j; Lora is warm maar rustiger. Inter voor gewone tekst blijft. Het logo verandert niet: het woordmerk blijft Fraunces, als vaste paden. Bijgewerkt: `brand/tokens.json` en `brand/tokens.css` (`--sd-font-display: 'Lora'`), de website (`site/fonts/lora-600.ttf`), de winkelafbeeldingen en de licenties. Keuze van de eigenaar.
 - **Gevolg voor social media:** **gebruik vanaf nu Lora** voor koppen, vragen en citaten (uit `brand/tokens.json` → `fonts`). Pas je sjablonen aan; de workflow haalt het pakket `@expo-google-fonts/lora` nu ook op. Bestaande posts hoeven niet opnieuw.
