@@ -50,6 +50,8 @@ Gepland:
 - **Nieuwjaar (1 januari):**
   - een korte, optionele vuurwerk-animatie bij de eerste keer openen;
   - goede voornemens per gezinslid, en eventueel gezamenlijke gezinsdoelen.
+- **Spraak naar tekst (tik om in te spreken):** onderzocht, wacht op akkoord. Alleen spraakherkenning op het toestel zelf, zonder audio te bewaren en zonder terugval naar internet. Zie `docs/SPRAAK-NAAR-TEKST.md`.
+- **Onboarding vernieuwen:** mockups klaar, wacht op akkoord. Met de nieuwe onboarding staat de dagelijkse herinnering standaard aan om 18:00 voor nieuwe gezinnen.
 - **Kwartaalterugblik:** elk kwartaal een optionele terugblik op de voornemens, met hoe het gaat en de voortgang. Bewaard als herinnering.
 - **Jaarafsluiting (31 december):** een optionele terugblik op bijzondere antwoorden, hoogtepunten en voornemens, voortbouwend op "Jullie jaar in woorden".
 
