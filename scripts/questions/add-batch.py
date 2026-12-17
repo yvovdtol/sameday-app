@@ -27,6 +27,8 @@ for q in batch:
     assert q["id"].startswith("q-") and q["id"] not in existing and q["id"] not in seen, f"id: {q['id']}"
     seen.add(q["id"])
     assert q["c"] in CATS, q["id"]
+    # tests/ages.test.mts: ages are capped at 12, and every question needs two follow-ups by age 12.
+    assert q["m"] <= 12 and len(q["fa"]) >= 2 and all(a <= 12 for a in q["fa"]), (q["id"], "ages must be <= 12")
     for l in LANGS:
         w = q[l]
         assert w["t"].strip(), (q["id"], l)

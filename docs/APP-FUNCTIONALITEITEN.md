@@ -50,7 +50,7 @@
 
 | Functie | Status | Toelichting |
 |--------|--------|-------------|
-| Vragenbibliotheek | ✅ | 101 vragen in 16 categorieën (`docs/VRAGENBIBLIOTHEEK.md`) |
+| Vragenbibliotheek | ✅ | 1000 gewone vragen in 14 categorieën, plus 26 vragen voor feestdagen en bijzondere momenten; alle in 8 talen, met vervolgvragen (`docs/VRAGENBIBLIOTHEEK.md`) |
 | Categorieën aan/uit | ✅ | Elke categorie heeft een beschrijving, voorbeelden en een schakelaar |
 | Terugkerende vragen | ✅ | Een beantwoorde vraag komt terug na een jaar, of na een halfjaar (keuze in Instellingen) |
 | Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |

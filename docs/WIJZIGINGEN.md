@@ -6,13 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
-## 2026-12-17 – Vragenbibliotheek groeit (in batches)
-- **Wat:** de vragenbibliotheek wordt in batches uitgebreid naar meer dan 1000 vragen, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen.
+## 2026-12-17 – Vragenbibliotheek: 1000 vragen
+- **Wat:** de vragenbibliotheek is in batches uitgebreid naar **1000 gewone vragen**, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen. Daarnaast zijn er 26 vragen voor feestdagen en bijzondere momenten; die tellen niet mee.
   - Bestaande vragen en ID's blijven ongewijzigd.
-  - Stand: **950 vragen**; er kwamen vragen bij over dankbaarheid (59), gevoelens (72), dromen (55), de toekomst (51), herinneringen (86), het gezin (60), elkaar kennen (71), waarden (67), fantasie (66), dilemma's (66), humor (45), favorieten (40), de wereld (43) en stellingen (68).
+  - Per categorie: herinneringen 96, gevoelens 83, elkaar kennen 83, stellingen 81, dilemma's 80, waarden 78, fantasie 76, het gezin 73, dankbaarheid 69, dromen 65, de toekomst 58, humor 55, de wereld 52, favorieten 51.
+  - Elke batch is gecontroleerd op dubbele en te gelijkende vragen; zulke kandidaten zijn geschrapt.
   - De bronnen die als inspiratie dienden staan in `docs/VRAGEN-INSPIRATIE.md`. Er is niets letterlijk overgenomen.
   - `docs/content/questions.json` en `docs/VRAGENBIBLIOTHEEK.md` zijn opnieuw gegenereerd.
-- **Gevolg voor social media:** er zijn meer vragen om uit te kiezen, uit `docs/content/questions.json`. Noem nog geen aantal ("1000 vragen") zolang de uitbreiding niet klaar is.
+- **Gevolg voor social media:** er zijn veel meer vragen om uit te kiezen, uit `docs/content/questions.json`. Je mag nu zeggen dat SameDay "1000 vragen" heeft (gewone vragen, zonder de feestdagen).
 
 ## 2026-12-14 – Nieuw lettertype: Lora in plaats van Fraunces
 - **Wat:** titels, vragen en citaten staan nu in **Lora** (500 Medium voor titels en vragen, 600 SemiBold vet, 400 Italic voor citaten). Fraunces had een eigenzinnige f en j; Lora is warm maar rustiger. Inter voor gewone tekst blijft. Het logo verandert niet: het woordmerk blijft Fraunces, als vaste paden. Bijgewerkt: `brand/tokens.json` en `brand/tokens.css` (`--sd-font-display: 'Lora'`), de website (`site/fonts/lora-600.ttf`), de winkelafbeeldingen en de licenties. Keuze van de eigenaar.
