@@ -11,6 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { COUNTRY_CODES } from '../src/content/countries.ts';
 import { HOLIDAY_NAME_KEYS } from '../src/content/holidays.ts';
+import { MOMENT_NAME_KEYS } from '../src/content/moments.ts';
 import { QUESTION_CATALOG } from '../src/content/questions/catalog.ts';
 import { de as qde } from '../src/content/questions/text/de.ts';
 import { en as qen } from '../src/content/questions/text/en.ts';
@@ -65,7 +66,7 @@ for (const [code, dict] of Object.entries(dictionaries)) {
     else if (badPlural(other)) problems.push(`[${code}] plural without "other" in ${key}`);
   }
   for (const key of flat.keys()) if (!source.has(key)) problems.push(`[${code}] unknown key ${key}`);
-  for (const h of HOLIDAY_NAME_KEYS) if (!flat.has(`holidays.${h}`)) problems.push(`[${code}] no name for holiday ${h}`);
+  for (const h of [...HOLIDAY_NAME_KEYS, ...MOMENT_NAME_KEYS]) if (!flat.has(`holidays.${h}`)) problems.push(`[${code}] no name for holiday ${h}`);
   for (const c of COUNTRY_CODES) if (!flat.has(`countries.${c}`)) problems.push(`[${code}] no name for country ${c}`);
 }
 

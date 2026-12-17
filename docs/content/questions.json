@@ -369,14 +369,37 @@
         "tr": "Özel günler"
       },
       "description": {
-        "nl": "Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea en dagen die jullie zelf toevoegen.",
-        "en": "A question of its own on your special days: birthdays, holidays away, anniversaries and days you add yourselves.",
-        "de": "Eine eigene Frage an euren besonderen Tagen: Geburtstage, Urlaube, Jubiläen und Tage, die ihr selbst hinzufügt.",
-        "fr": "Une question à part pour vos jours spéciaux : anniversaires, vacances, jubilés et jours que vous ajoutez vous-mêmes.",
-        "es": "Una pregunta propia en vuestros días especiales: cumpleaños, vacaciones, aniversarios y días que añadáis vosotros.",
-        "it": "Una domanda tutta sua nei vostri giorni speciali: compleanni, vacanze, anniversari e giorni che aggiungete voi.",
-        "pt": "Uma pergunta própria nos vossos dias especiais: aniversários, férias, datas comemorativas e dias que vocês acrescentam.",
-        "tr": "Özel günlerinizde size özel bir soru: doğum günleri, tatiller, yıldönümleri ve kendi eklediğiniz günler."
+        "nl": "Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea, begin en einde van het schooljaar, en dagen die jullie zelf toevoegen.",
+        "en": "A question of its own on your special days: birthdays, holidays away, anniversaries, the start and end of the school year, and days you add yourselves.",
+        "de": "Eine eigene Frage an euren besonderen Tagen: Geburtstage, Urlaube, Jubiläen, Beginn und Ende des Schuljahres und Tage, die ihr selbst hinzufügt.",
+        "fr": "Une question à part pour vos jours spéciaux : anniversaires, vacances, jubilés, rentrée et fin de l'année scolaire, et jours que vous ajoutez vous-mêmes.",
+        "es": "Una pregunta propia en vuestros días especiales: cumpleaños, vacaciones, aniversarios, inicio y fin de curso, y días que añadáis vosotros.",
+        "it": "Una domanda tutta sua nei vostri giorni speciali: compleanni, vacanze, anniversari, inizio e fine dell'anno scolastico, e giorni che aggiungete voi.",
+        "pt": "Uma pergunta própria nos vossos dias especiais: aniversários, férias, datas comemorativas, início e fim do ano letivo, e dias que vocês acrescentam.",
+        "tr": "Özel günlerinizde size özel bir soru: doğum günleri, tatiller, yıldönümleri, okulun başlangıcı ve bitişi ve kendi eklediğiniz günler."
+      }
+    },
+    {
+      "id": "moments",
+      "name": {
+        "nl": "Momenten van het jaar",
+        "en": "Moments of the year",
+        "de": "Momente des Jahres",
+        "fr": "Moments de l'année",
+        "es": "Momentos del año",
+        "it": "Momenti dell'anno",
+        "pt": "Momentos do ano",
+        "tr": "Yılın anları"
+      },
+      "description": {
+        "nl": "Een vraag bij het begin van elk seizoen en een terugblik na elk kwartaal.",
+        "en": "A question at the start of each season and a look back after every quarter.",
+        "de": "Eine Frage zum Beginn jeder Jahreszeit und ein Rückblick nach jedem Quartal.",
+        "fr": "Une question au début de chaque saison et un regard en arrière à la fin de chaque trimestre.",
+        "es": "Una pregunta al empezar cada estación y una mirada atrás al final de cada trimestre.",
+        "it": "Una domanda all'inizio di ogni stagione e uno sguardo indietro alla fine di ogni trimestre.",
+        "pt": "Uma pergunta no início de cada estação e um olhar para trás no fim de cada trimestre.",
+        "tr": "Her mevsimin başında bir soru ve her üç ayın sonunda geriye bir bakış."
       }
     }
   ],
@@ -66089,6 +66112,2054 @@
           "Bir yıl sonra bugünden neyi hatırlamak isterdin?"
         ]
       }
+    },
+    {
+      "id": "q-school-start-1",
+      "category": "special",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Er begint een nieuw schooljaar. Waar heb je zin in?",
+        "en": "A new school year is starting. What are you looking forward to?",
+        "de": "Ein neues Schuljahr beginnt. Worauf freust du dich?",
+        "fr": "Une nouvelle année scolaire commence. Qu'est-ce qui te fait envie ?",
+        "es": "Empieza un nuevo curso. ¿Qué te apetece?",
+        "it": "Inizia un nuovo anno scolastico. Che cosa non vedi l'ora di fare?",
+        "pt": "Está a começar um novo ano letivo. O que estás com vontade de fazer?",
+        "tr": "Yeni bir okul yılı başlıyor. Neyi dört gözle bekliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat vind je spannend?",
+          "Wat wil je op de eerste dag doen?"
+        ],
+        "en": [
+          "What feels exciting or a bit scary?",
+          "What do you want to do on the first day?"
+        ],
+        "de": [
+          "Was findest du aufregend?",
+          "Was willst du am ersten Tag machen?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'impressionne un peu ?",
+          "Que veux-tu faire le premier jour ?"
+        ],
+        "es": [
+          "¿Qué te pone un poco nervioso/a?",
+          "¿Qué quieres hacer el primer día?"
+        ],
+        "it": [
+          "Che cosa ti emoziona un po'?",
+          "Che cosa vuoi fare il primo giorno?"
+        ],
+        "pt": [
+          "O que te deixa um pouco nervoso/a?",
+          "O que queres fazer no primeiro dia?"
+        ],
+        "tr": [
+          "Seni biraz heyecanlandıran ne?",
+          "İlk gün ne yapmak istiyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-start-2",
+      "category": "special",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat wil je dit jaar leren?",
+        "en": "What do you want to learn this year?",
+        "de": "Was willst du in diesem Jahr lernen?",
+        "fr": "Qu'as-tu envie d'apprendre cette année ?",
+        "es": "¿Qué quieres aprender este año?",
+        "it": "Che cosa vuoi imparare quest'anno?",
+        "pt": "O que queres aprender este ano?",
+        "tr": "Bu yıl ne öğrenmek istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom juist dat?",
+          "Hoe weet je aan het eind van het jaar dat het gelukt is?"
+        ],
+        "en": [
+          "Why that in particular?",
+          "How will you know at the end of the year that it worked?"
+        ],
+        "de": [
+          "Warum gerade das?",
+          "Woran merkst du am Ende des Jahres, dass es geklappt hat?"
+        ],
+        "fr": [
+          "Pourquoi justement ça ?",
+          "Comment sauras-tu à la fin de l'année que c'est réussi ?"
+        ],
+        "es": [
+          "¿Por qué justo eso?",
+          "¿Cómo sabrás a final de año que lo has conseguido?"
+        ],
+        "it": [
+          "Perché proprio quello?",
+          "Come capirai a fine anno che ce l'hai fatta?"
+        ],
+        "pt": [
+          "Porquê isso em particular?",
+          "Como vais saber no fim do ano que correu bem?"
+        ],
+        "tr": [
+          "Neden özellikle o?",
+          "Yıl sonunda başardığını nasıl anlayacaksın?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-start-3",
+      "category": "special",
+      "minAge": 6,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat hoop je dat er dit jaar anders gaat dan vorig jaar?",
+        "en": "What do you hope goes differently this year compared with last year?",
+        "de": "Was soll in diesem Jahr anders laufen als im letzten?",
+        "fr": "Qu'espères-tu voir se passer autrement que l'an dernier ?",
+        "es": "¿Qué esperas que vaya distinto este año respecto al anterior?",
+        "it": "Che cosa speri che vada diversamente rispetto all'anno scorso?",
+        "pt": "O que esperas que corra de forma diferente este ano em relação ao ano passado?",
+        "tr": "Bu yıl geçen yıldan farklı ne olmasını umuyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat kun je daar zelf aan doen?",
+          "Wat moet juist hetzelfde blijven?"
+        ],
+        "en": [
+          "What can you do about it yourself?",
+          "What should stay exactly the same?"
+        ],
+        "de": [
+          "Was kannst du selbst dafür tun?",
+          "Was soll genau gleich bleiben?"
+        ],
+        "fr": [
+          "Que peux-tu faire toi-même pour ça ?",
+          "Qu'est-ce qui doit rester pareil ?"
+        ],
+        "es": [
+          "¿Qué puedes hacer tú para ello?",
+          "¿Qué debería seguir igual?"
+        ],
+        "it": [
+          "Che cosa puoi fare tu per questo?",
+          "Che cosa deve restare uguale?"
+        ],
+        "pt": [
+          "O que podes fazer tu para isso?",
+          "O que deve ficar exatamente igual?"
+        ],
+        "tr": [
+          "Bunun için sen ne yapabilirsin?",
+          "Ne aynı kalmalı?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-start-4",
+      "category": "special",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wie wil je dit jaar beter leren kennen?",
+        "en": "Who would you like to get to know better this year?",
+        "de": "Wen möchtest du in diesem Jahr besser kennenlernen?",
+        "fr": "Qui aimerais-tu mieux connaître cette année ?",
+        "es": "¿A quién te gustaría conocer mejor este año?",
+        "it": "Chi vorresti conoscere meglio quest'anno?",
+        "pt": "Quem gostavas de conhecer melhor este ano?",
+        "tr": "Bu yıl kimi daha iyi tanımak istersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat wil je over diegene weten?",
+          "Hoe ga je dat aanpakken?"
+        ],
+        "en": [
+          "What do you want to know about them?",
+          "How will you go about it?"
+        ],
+        "de": [
+          "Was möchtest du über die Person wissen?",
+          "Wie gehst du das an?"
+        ],
+        "fr": [
+          "Qu'aimerais-tu savoir sur cette personne ?",
+          "Comment vas-tu t'y prendre ?"
+        ],
+        "es": [
+          "¿Qué te gustaría saber de esa persona?",
+          "¿Cómo lo vas a hacer?"
+        ],
+        "it": [
+          "Che cosa vorresti sapere di quella persona?",
+          "Come farai?"
+        ],
+        "pt": [
+          "O que queres saber sobre essa pessoa?",
+          "Como vais fazer isso?"
+        ],
+        "tr": [
+          "Onun hakkında ne öğrenmek istiyorsun?",
+          "Bunu nasıl yapacaksın?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-start-5",
+      "category": "special",
+      "minAge": 6,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat ging vorig jaar goed dat je dit jaar wilt meenemen?",
+        "en": "What went well last year that you want to bring into this year?",
+        "de": "Was lief im letzten Jahr gut, das du in dieses Jahr mitnehmen willst?",
+        "fr": "Qu'est-ce qui a bien marché l'an dernier et que tu veux garder cette année ?",
+        "es": "¿Qué salió bien el año pasado que quieres mantener este año?",
+        "it": "Che cosa è andato bene l'anno scorso e vuoi portarti dietro quest'anno?",
+        "pt": "O que correu bem no ano passado e queres levar para este ano?",
+        "tr": "Geçen yıl iyi giden ve bu yıla taşımak istediğin şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe kwam het dat het goed ging?",
+          "Wie hielp daarbij?"
+        ],
+        "en": [
+          "Why did it go well?",
+          "Who helped with it?"
+        ],
+        "de": [
+          "Warum lief es gut?",
+          "Wer hat dabei geholfen?"
+        ],
+        "fr": [
+          "Pourquoi est-ce que ça a marché ?",
+          "Qui t'a aidé·e ?"
+        ],
+        "es": [
+          "¿Por qué salió bien?",
+          "¿Quién te ayudó?"
+        ],
+        "it": [
+          "Perché è andato bene?",
+          "Chi ti ha aiutato/a?"
+        ],
+        "pt": [
+          "Porque é que correu bem?",
+          "Quem ajudou?"
+        ],
+        "tr": [
+          "Neden iyi gitti?",
+          "Kim yardım etti?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-end-1",
+      "category": "special",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Het schooljaar zit erop. Wat was het hoogtepunt?",
+        "en": "The school year is over. What was the highlight?",
+        "de": "Das Schuljahr ist vorbei. Was war der Höhepunkt?",
+        "fr": "L'année scolaire est finie. Quel a été le meilleur moment ?",
+        "es": "Se acabó el curso. ¿Cuál fue el mejor momento?",
+        "it": "L'anno scolastico è finito. Qual è stato il momento più bello?",
+        "pt": "O ano letivo acabou. Qual foi o ponto alto?",
+        "tr": "Okul yılı bitti. En güzel an neydi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was erbij?",
+          "Wat zou je nog eens willen doen?"
+        ],
+        "en": [
+          "Who was there?",
+          "What would you like to do again?"
+        ],
+        "de": [
+          "Wer war dabei?",
+          "Was würdest du gern noch einmal machen?"
+        ],
+        "fr": [
+          "Qui était là ?",
+          "Qu'aimerais-tu refaire ?"
+        ],
+        "es": [
+          "¿Quién estaba?",
+          "¿Qué te gustaría repetir?"
+        ],
+        "it": [
+          "Chi c'era?",
+          "Che cosa vorresti rifare?"
+        ],
+        "pt": [
+          "Quem estava lá?",
+          "O que gostavas de voltar a fazer?"
+        ],
+        "tr": [
+          "Kimler vardı?",
+          "Neyi tekrar yapmak isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-end-2",
+      "category": "special",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waarin ben je dit jaar het meest gegroeid?",
+        "en": "How have you grown most this year?",
+        "de": "Worin bist du in diesem Jahr am meisten gewachsen?",
+        "fr": "En quoi as-tu le plus grandi cette année ?",
+        "es": "¿En qué has crecido más este año?",
+        "it": "In che cosa sei cresciuto/a di più quest'anno?",
+        "pt": "Em que cresceste mais este ano?",
+        "tr": "Bu yıl en çok hangi konuda büyüdün?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer merkte je dat?",
+          "Wat had je aan het begin van het jaar niet gedacht?"
+        ],
+        "en": [
+          "When did you notice it?",
+          "What would you not have expected at the start of the year?"
+        ],
+        "de": [
+          "Wann hast du es gemerkt?",
+          "Was hättest du am Anfang des Jahres nicht gedacht?"
+        ],
+        "fr": [
+          "Quand l'as-tu remarqué ?",
+          "À quoi ne t'attendais-tu pas en début d'année ?"
+        ],
+        "es": [
+          "¿Cuándo te diste cuenta?",
+          "¿Qué no te habrías imaginado a principio de curso?"
+        ],
+        "it": [
+          "Quando te ne sei accorto/a?",
+          "Che cosa non avresti immaginato a inizio anno?"
+        ],
+        "pt": [
+          "Quando é que reparaste?",
+          "O que não terias imaginado no início do ano?"
+        ],
+        "tr": [
+          "Bunu ne zaman fark ettin?",
+          "Yılın başında neyi hiç tahmin etmezdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-end-3",
+      "category": "special",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat ga je missen van dit jaar?",
+        "en": "What will you miss about this year?",
+        "de": "Was wirst du an diesem Jahr vermissen?",
+        "fr": "Qu'est-ce qui va te manquer de cette année ?",
+        "es": "¿Qué vas a echar de menos de este año?",
+        "it": "Che cosa ti mancherà di quest'anno?",
+        "pt": "Do que vais ter saudades deste ano?",
+        "tr": "Bu yıldan neyi özleyeceksin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie ga je missen?",
+          "Waar heb je zin in na de vakantie?"
+        ],
+        "en": [
+          "Who will you miss?",
+          "What are you looking forward to after the holidays?"
+        ],
+        "de": [
+          "Wen wirst du vermissen?",
+          "Worauf freust du dich nach den Ferien?"
+        ],
+        "fr": [
+          "Qui va te manquer ?",
+          "Qu'est-ce qui te fait envie après les vacances ?"
+        ],
+        "es": [
+          "¿A quién vas a echar de menos?",
+          "¿Qué te apetece después de las vacaciones?"
+        ],
+        "it": [
+          "Chi ti mancherà?",
+          "Che cosa non vedi l'ora di fare dopo le vacanze?"
+        ],
+        "pt": [
+          "De quem vais ter saudades?",
+          "O que te apetece depois das férias?"
+        ],
+        "tr": [
+          "Kimi özleyeceksin?",
+          "Tatilden sonra neyi dört gözle bekliyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-end-4",
+      "category": "special",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wie wil je bedanken voor dit jaar?",
+        "en": "Who would you like to thank for this year?",
+        "de": "Wem möchtest du für dieses Jahr danken?",
+        "fr": "Qui aimerais-tu remercier pour cette année ?",
+        "es": "¿A quién te gustaría dar las gracias por este año?",
+        "it": "Chi vorresti ringraziare per quest'anno?",
+        "pt": "A quem gostavas de agradecer por este ano?",
+        "tr": "Bu yıl için kime teşekkür etmek istersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarvoor precies?",
+          "Hoe ga je dat laten weten?"
+        ],
+        "en": [
+          "What for, exactly?",
+          "How will you let them know?"
+        ],
+        "de": [
+          "Wofür genau?",
+          "Wie zeigst du es der Person?"
+        ],
+        "fr": [
+          "Pour quoi exactement ?",
+          "Comment vas-tu le lui dire ?"
+        ],
+        "es": [
+          "¿Por qué exactamente?",
+          "¿Cómo se lo vas a decir?"
+        ],
+        "it": [
+          "Per che cosa, esattamente?",
+          "Come glielo farai sapere?"
+        ],
+        "pt": [
+          "Pelo quê, exatamente?",
+          "Como lhe vais dizer?"
+        ],
+        "tr": [
+          "Tam olarak ne için?",
+          "Bunu ona nasıl göstereceksin?"
+        ]
+      }
+    },
+    {
+      "id": "q-school-end-5",
+      "category": "special",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat ga je doen nu je weer even vrij bent?",
+        "en": "What will you do now you have some time off?",
+        "de": "Was machst du jetzt, wo du erst mal frei hast?",
+        "fr": "Que vas-tu faire maintenant que tu as du temps libre ?",
+        "es": "¿Qué vas a hacer ahora que tienes tiempo libre?",
+        "it": "Che cosa farai ora che hai un po' di tempo libero?",
+        "pt": "O que vais fazer agora que tens algum tempo livre?",
+        "tr": "Şimdi biraz boş vaktin olunca ne yapacaksın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat doe je als eerste?",
+          "Wat wil je samen met ons doen?"
+        ],
+        "en": [
+          "What will you do first?",
+          "What do you want to do together with us?"
+        ],
+        "de": [
+          "Was machst du als Erstes?",
+          "Was willst du mit uns zusammen machen?"
+        ],
+        "fr": [
+          "Que vas-tu faire en premier ?",
+          "Qu'aimerais-tu faire avec nous ?"
+        ],
+        "es": [
+          "¿Qué harás primero?",
+          "¿Qué quieres hacer con nosotros?"
+        ],
+        "it": [
+          "Che cosa farai per prima cosa?",
+          "Che cosa vuoi fare insieme a noi?"
+        ],
+        "pt": [
+          "O que vais fazer primeiro?",
+          "O que queres fazer connosco?"
+        ],
+        "tr": [
+          "İlk ne yapacaksın?",
+          "Bizimle birlikte ne yapmak istersin?"
+        ]
+      }
+    },
+    {
+      "id": "m-spring-1",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "De lente begint. Waar verheug je je het meest op nu de dagen langer worden?",
+        "en": "Spring is starting. What are you looking forward to most now the days are getting longer?",
+        "de": "Der Frühling beginnt. Worauf freust du dich am meisten, jetzt wo die Tage länger werden?",
+        "fr": "Le printemps commence. Qu'est-ce qui te réjouit le plus maintenant que les jours rallongent ?",
+        "es": "Empieza la primavera. ¿Qué es lo que más te ilusiona ahora que los días son más largos?",
+        "it": "Inizia la primavera. Che cosa aspetti di più ora che le giornate si allungano?",
+        "pt": "A primavera está a começar. Pelo que estás mais ansioso/a agora que os dias estão mais longos?",
+        "tr": "İlkbahar başlıyor. Günler uzarken en çok neyi dört gözle bekliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat wil je als eerste buiten doen?",
+          "Wat neem je je voor deze lente?"
+        ],
+        "en": [
+          "What do you want to do outside first?",
+          "What do you plan to do this spring?"
+        ],
+        "de": [
+          "Was willst du als Erstes draußen machen?",
+          "Was nimmst du dir für diesen Frühling vor?"
+        ],
+        "fr": [
+          "Que veux-tu faire dehors en premier ?",
+          "Quel projet as-tu pour ce printemps ?"
+        ],
+        "es": [
+          "¿Qué quieres hacer primero al aire libre?",
+          "¿Qué te propones para esta primavera?"
+        ],
+        "it": [
+          "Che cosa vuoi fare per primo all'aperto?",
+          "Che cosa ti proponi per questa primavera?"
+        ],
+        "pt": [
+          "O que queres fazer primeiro ao ar livre?",
+          "O que queres fazer nesta primavera?"
+        ],
+        "tr": [
+          "Dışarıda ilk ne yapmak istiyorsun?",
+          "Bu bahar için ne planlıyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "m-spring-2",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat is voor jou het eerste teken dat het lente wordt?",
+        "en": "What is the first sign of spring for you?",
+        "de": "Was ist für dich das erste Zeichen, dass es Frühling wird?",
+        "fr": "Quel est pour toi le premier signe que le printemps arrive ?",
+        "es": "¿Cuál es para ti la primera señal de que llega la primavera?",
+        "it": "Qual è per te il primo segno che arriva la primavera?",
+        "pt": "Qual é para ti o primeiro sinal de que a primavera está a chegar?",
+        "tr": "Senin için baharın geldiğinin ilk işareti nedir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat ruik of hoor je dan?",
+          "Wat vind je het mooist aan de lente?"
+        ],
+        "en": [
+          "What do you smell or hear then?",
+          "What do you love most about spring?"
+        ],
+        "de": [
+          "Was riechst oder hörst du dann?",
+          "Was gefällt dir am Frühling am besten?"
+        ],
+        "fr": [
+          "Qu'est-ce que tu sens ou entends à ce moment-là ?",
+          "Qu'est-ce que tu préfères au printemps ?"
+        ],
+        "es": [
+          "¿Qué hueles u oyes entonces?",
+          "¿Qué es lo que más te gusta de la primavera?"
+        ],
+        "it": [
+          "Che cosa senti o annusi in quel momento?",
+          "Che cosa ti piace di più della primavera?"
+        ],
+        "pt": [
+          "O que cheiras ou ouves nessa altura?",
+          "Do que gostas mais na primavera?"
+        ],
+        "tr": [
+          "O zaman neyin kokusunu alıyor ya da ne duyuyorsun?",
+          "Baharda en çok neyi seviyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "m-spring-3",
+      "category": "moments",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat zou je deze lente willen leren of uitproberen?",
+        "en": "What would you like to learn or try out this spring?",
+        "de": "Was möchtest du in diesem Frühling lernen oder ausprobieren?",
+        "fr": "Qu'aimerais-tu apprendre ou essayer ce printemps ?",
+        "es": "¿Qué te gustaría aprender o probar esta primavera?",
+        "it": "Che cosa vorresti imparare o provare questa primavera?",
+        "pt": "O que gostavas de aprender ou experimentar nesta primavera?",
+        "tr": "Bu bahar ne öğrenmek ya da denemek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie kan je daarbij helpen?",
+          "Hoe weet je straks dat het gelukt is?"
+        ],
+        "en": [
+          "Who could help you with it?",
+          "How will you know it worked?"
+        ],
+        "de": [
+          "Wer kann dir dabei helfen?",
+          "Woran merkst du, dass es geklappt hat?"
+        ],
+        "fr": [
+          "Qui pourrait t'aider ?",
+          "Comment sauras-tu que c'est réussi ?"
+        ],
+        "es": [
+          "¿Quién te podría ayudar?",
+          "¿Cómo sabrás que lo has conseguido?"
+        ],
+        "it": [
+          "Chi potrebbe aiutarti?",
+          "Come capirai che ce l'hai fatta?"
+        ],
+        "pt": [
+          "Quem te pode ajudar?",
+          "Como vais saber que correu bem?"
+        ],
+        "tr": [
+          "Sana bu konuda kim yardım edebilir?",
+          "Başardığını nasıl anlayacaksın?"
+        ]
+      }
+    },
+    {
+      "id": "m-spring-4",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat willen we deze lente samen doen?",
+        "en": "What shall we do together this spring?",
+        "de": "Was wollen wir in diesem Frühling zusammen machen?",
+        "fr": "Qu'est-ce qu'on fait ensemble ce printemps ?",
+        "es": "¿Qué hacemos juntos esta primavera?",
+        "it": "Che cosa facciamo insieme questa primavera?",
+        "pt": "O que vamos fazer juntos nesta primavera?",
+        "tr": "Bu bahar birlikte ne yapalım?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer gaan we dat doen?",
+          "Wat nemen we mee?"
+        ],
+        "en": [
+          "When shall we do it?",
+          "What do we bring along?"
+        ],
+        "de": [
+          "Wann machen wir das?",
+          "Was nehmen wir mit?"
+        ],
+        "fr": [
+          "Quand est-ce qu'on le fait ?",
+          "Qu'est-ce qu'on emporte ?"
+        ],
+        "es": [
+          "¿Cuándo lo hacemos?",
+          "¿Qué nos llevamos?"
+        ],
+        "it": [
+          "Quando lo facciamo?",
+          "Che cosa ci portiamo?"
+        ],
+        "pt": [
+          "Quando vamos fazer isso?",
+          "O que levamos connosco?"
+        ],
+        "tr": [
+          "Bunu ne zaman yapalım?",
+          "Yanımıza ne alalım?"
+        ]
+      }
+    },
+    {
+      "id": "m-summer-1",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "De zomer begint. Wat moet er deze zomer echt gebeuren?",
+        "en": "Summer is starting. What really has to happen this summer?",
+        "de": "Der Sommer beginnt. Was muss in diesem Sommer unbedingt passieren?",
+        "fr": "L'été commence. Qu'est-ce qui doit absolument se passer cet été ?",
+        "es": "Empieza el verano. ¿Qué tiene que pasar sí o sí este verano?",
+        "it": "Inizia l'estate. Che cosa deve assolutamente succedere quest'estate?",
+        "pt": "O verão está a começar. O que tem mesmo de acontecer neste verão?",
+        "tr": "Yaz başlıyor. Bu yaz mutlaka ne olmalı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom juist dat?",
+          "Wie moet erbij zijn?"
+        ],
+        "en": [
+          "Why that in particular?",
+          "Who has to be there?"
+        ],
+        "de": [
+          "Warum gerade das?",
+          "Wer muss dabei sein?"
+        ],
+        "fr": [
+          "Pourquoi justement ça ?",
+          "Qui doit être là ?"
+        ],
+        "es": [
+          "¿Por qué justo eso?",
+          "¿Quién tiene que estar?"
+        ],
+        "it": [
+          "Perché proprio quello?",
+          "Chi deve esserci?"
+        ],
+        "pt": [
+          "Porquê isso em particular?",
+          "Quem tem de estar lá?"
+        ],
+        "tr": [
+          "Neden özellikle o?",
+          "Kimler orada olmalı?"
+        ]
+      }
+    },
+    {
+      "id": "m-summer-2",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Hoe ziet jouw perfecte zomerdag eruit, van 's ochtends tot 's avonds?",
+        "en": "What does your perfect summer day look like, from morning to night?",
+        "de": "Wie sieht dein perfekter Sommertag aus, von morgens bis abends?",
+        "fr": "À quoi ressemble ta journée d'été parfaite, du matin au soir ?",
+        "es": "¿Cómo es tu día de verano perfecto, de la mañana a la noche?",
+        "it": "Com'è la tua giornata d'estate perfetta, dalla mattina alla sera?",
+        "pt": "Como é o teu dia de verão perfeito, de manhã à noite?",
+        "tr": "Sabahtan akşama kadar mükemmel bir yaz günün nasıl geçer?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat eet je die dag?",
+          "Hoe eindigt de dag?"
+        ],
+        "en": [
+          "What do you eat that day?",
+          "How does the day end?"
+        ],
+        "de": [
+          "Was isst du an diesem Tag?",
+          "Wie endet der Tag?"
+        ],
+        "fr": [
+          "Qu'est-ce que tu manges ce jour-là ?",
+          "Comment se termine la journée ?"
+        ],
+        "es": [
+          "¿Qué comes ese día?",
+          "¿Cómo termina el día?"
+        ],
+        "it": [
+          "Che cosa mangi quel giorno?",
+          "Come finisce la giornata?"
+        ],
+        "pt": [
+          "O que comes nesse dia?",
+          "Como acaba o dia?"
+        ],
+        "tr": [
+          "O gün ne yersin?",
+          "Gün nasıl biter?"
+        ]
+      }
+    },
+    {
+      "id": "m-summer-3",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welke zomerherinnering wil je nooit vergeten?",
+        "en": "Which summer memory do you never want to forget?",
+        "de": "Welche Sommererinnerung willst du nie vergessen?",
+        "fr": "Quel souvenir d'été ne veux-tu jamais oublier ?",
+        "es": "¿Qué recuerdo de verano no quieres olvidar nunca?",
+        "it": "Quale ricordo d'estate non vuoi dimenticare mai?",
+        "pt": "Que memória de verão nunca queres esquecer?",
+        "tr": "Hiç unutmak istemediğin yaz anın hangisi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was erbij?",
+          "Wat maakte het zo bijzonder?"
+        ],
+        "en": [
+          "Who was there?",
+          "What made it so special?"
+        ],
+        "de": [
+          "Wer war dabei?",
+          "Was hat sie so besonders gemacht?"
+        ],
+        "fr": [
+          "Qui était là ?",
+          "Qu'est-ce qui l'a rendu si spécial ?"
+        ],
+        "es": [
+          "¿Quién estaba?",
+          "¿Qué lo hizo tan especial?"
+        ],
+        "it": [
+          "Chi c'era?",
+          "Che cosa l'ha reso così speciale?"
+        ],
+        "pt": [
+          "Quem estava lá?",
+          "O que a tornou tão especial?"
+        ],
+        "tr": [
+          "Kimler vardı?",
+          "Onu bu kadar özel yapan neydi?"
+        ]
+      }
+    },
+    {
+      "id": "m-summer-4",
+      "category": "moments",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat hoop je dat we over een jaar nog over deze zomer vertellen?",
+        "en": "What do you hope we will still be talking about from this summer a year from now?",
+        "de": "Was hoffst du, erzählen wir uns in einem Jahr noch von diesem Sommer?",
+        "fr": "Dans un an, qu'espères-tu qu'on racontera encore de cet été ?",
+        "es": "Dentro de un año, ¿qué esperas que sigamos contando de este verano?",
+        "it": "Fra un anno, che cosa speri che racconteremo ancora di quest'estate?",
+        "pt": "Daqui a um ano, o que esperas que ainda contemos sobre este verão?",
+        "tr": "Bir yıl sonra bu yazdan hâlâ neyi anlatıyor olmamızı umuyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat moeten we daarvoor doen?",
+          "Wie vertelt het verhaal het best?"
+        ],
+        "en": [
+          "What do we need to do for that?",
+          "Who tells the story best?"
+        ],
+        "de": [
+          "Was müssen wir dafür tun?",
+          "Wer erzählt die Geschichte am besten?"
+        ],
+        "fr": [
+          "Que faut-il faire pour ça ?",
+          "Qui raconte le mieux l'histoire ?"
+        ],
+        "es": [
+          "¿Qué tenemos que hacer para eso?",
+          "¿Quién cuenta mejor la historia?"
+        ],
+        "it": [
+          "Che cosa dobbiamo fare perché succeda?",
+          "Chi racconta meglio la storia?"
+        ],
+        "pt": [
+          "O que temos de fazer para isso?",
+          "Quem conta melhor a história?"
+        ],
+        "tr": [
+          "Bunun için ne yapmamız gerekiyor?",
+          "Hikâyeyi en iyi kim anlatır?"
+        ]
+      }
+    },
+    {
+      "id": "m-autumn-1",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "De herfst begint. Wat was het mooiste moment van de afgelopen zomer?",
+        "en": "Autumn is starting. What was the best moment of the past summer?",
+        "de": "Der Herbst beginnt. Was war der schönste Moment des letzten Sommers?",
+        "fr": "L'automne commence. Quel a été le plus beau moment de l'été ?",
+        "es": "Empieza el otoño. ¿Cuál fue el mejor momento del verano?",
+        "it": "Inizia l'autunno. Qual è stato il momento più bello dell'estate?",
+        "pt": "O outono está a começar. Qual foi o melhor momento do verão?",
+        "tr": "Sonbahar başlıyor. Geçen yazın en güzel anı neydi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was erbij?",
+          "Wat wil je volgende zomer weer doen?"
+        ],
+        "en": [
+          "Who was there?",
+          "What do you want to do again next summer?"
+        ],
+        "de": [
+          "Wer war dabei?",
+          "Was willst du nächsten Sommer wieder machen?"
+        ],
+        "fr": [
+          "Qui était là ?",
+          "Qu'aimerais-tu refaire l'été prochain ?"
+        ],
+        "es": [
+          "¿Quién estaba?",
+          "¿Qué quieres repetir el próximo verano?"
+        ],
+        "it": [
+          "Chi c'era?",
+          "Che cosa vuoi rifare la prossima estate?"
+        ],
+        "pt": [
+          "Quem estava lá?",
+          "O que queres voltar a fazer no próximo verão?"
+        ],
+        "tr": [
+          "Kimler vardı?",
+          "Gelecek yaz neyi tekrar yapmak istersin?"
+        ]
+      }
+    },
+    {
+      "id": "m-autumn-2",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat vind je fijn aan de herfst?",
+        "en": "What do you like about autumn?",
+        "de": "Was magst du am Herbst?",
+        "fr": "Qu'est-ce que tu aimes en automne ?",
+        "es": "¿Qué te gusta del otoño?",
+        "it": "Che cosa ti piace dell'autunno?",
+        "pt": "Do que gostas no outono?",
+        "tr": "Sonbaharda neyi seviyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat doe je het liefst op een herfstdag?",
+          "Wat mis je van de zomer?"
+        ],
+        "en": [
+          "What do you most like doing on an autumn day?",
+          "What do you miss about summer?"
+        ],
+        "de": [
+          "Was machst du am liebsten an einem Herbsttag?",
+          "Was vermisst du vom Sommer?"
+        ],
+        "fr": [
+          "Que préfères-tu faire un jour d'automne ?",
+          "Qu'est-ce qui te manque de l'été ?"
+        ],
+        "es": [
+          "¿Qué es lo que más te gusta hacer un día de otoño?",
+          "¿Qué echas de menos del verano?"
+        ],
+        "it": [
+          "Che cosa ti piace fare di più in una giornata d'autunno?",
+          "Che cosa ti manca dell'estate?"
+        ],
+        "pt": [
+          "O que mais gostas de fazer num dia de outono?",
+          "Do que tens saudades do verão?"
+        ],
+        "tr": [
+          "Bir sonbahar gününde en çok ne yapmayı seversin?",
+          "Yazdan neyi özlüyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "m-autumn-3",
+      "category": "moments",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waar wil je dit najaar beter in worden?",
+        "en": "What do you want to get better at this autumn?",
+        "de": "Worin willst du in diesem Herbst besser werden?",
+        "fr": "Dans quoi veux-tu progresser cet automne ?",
+        "es": "¿En qué quieres mejorar este otoño?",
+        "it": "In che cosa vuoi migliorare quest'autunno?",
+        "pt": "Em que queres melhorar neste outono?",
+        "tr": "Bu sonbahar neyde daha iyi olmak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe ga je dat oefenen?",
+          "Wie kan je helpen?"
+        ],
+        "en": [
+          "How will you practise?",
+          "Who can help you?"
+        ],
+        "de": [
+          "Wie wirst du üben?",
+          "Wer kann dir helfen?"
+        ],
+        "fr": [
+          "Comment vas-tu t'entraîner ?",
+          "Qui peut t'aider ?"
+        ],
+        "es": [
+          "¿Cómo vas a practicar?",
+          "¿Quién te puede ayudar?"
+        ],
+        "it": [
+          "Come ti allenerai?",
+          "Chi può aiutarti?"
+        ],
+        "pt": [
+          "Como vais praticar?",
+          "Quem te pode ajudar?"
+        ],
+        "tr": [
+          "Nasıl pratik yapacaksın?",
+          "Sana kim yardım edebilir?"
+        ]
+      }
+    },
+    {
+      "id": "m-autumn-4",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat maakt een koude, regenachtige avond thuis gezellig?",
+        "en": "What makes a cold, rainy evening at home cosy?",
+        "de": "Was macht einen kalten, regnerischen Abend zu Hause gemütlich?",
+        "fr": "Qu'est-ce qui rend une soirée froide et pluvieuse agréable à la maison ?",
+        "es": "¿Qué hace que una tarde fría y lluviosa en casa sea acogedora?",
+        "it": "Che cosa rende accogliente una serata fredda e piovosa a casa?",
+        "pt": "O que torna uma noite fria e chuvosa em casa aconchegante?",
+        "tr": "Soğuk ve yağmurlu bir akşamı evde keyifli yapan nedir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat eten we dan het liefst?",
+          "Welk spel of welke film hoort erbij?"
+        ],
+        "en": [
+          "What do we like to eat then?",
+          "Which game or film goes with it?"
+        ],
+        "de": [
+          "Was essen wir dann am liebsten?",
+          "Welches Spiel oder welcher Film gehört dazu?"
+        ],
+        "fr": [
+          "Qu'aime-t-on manger ces soirs-là ?",
+          "Quel jeu ou quel film va avec ?"
+        ],
+        "es": [
+          "¿Qué nos gusta comer entonces?",
+          "¿Qué juego o película le va bien?"
+        ],
+        "it": [
+          "Che cosa ci piace mangiare allora?",
+          "Quale gioco o film ci sta bene?"
+        ],
+        "pt": [
+          "O que gostamos de comer nessas noites?",
+          "Que jogo ou filme combina com ela?"
+        ],
+        "tr": [
+          "O zaman en çok ne yemeyi severiz?",
+          "Hangi oyun ya da film yakışır?"
+        ]
+      }
+    },
+    {
+      "id": "m-winter-1",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "De winter begint. Waar kijk je deze winter naar uit?",
+        "en": "Winter is starting. What are you looking forward to this winter?",
+        "de": "Der Winter beginnt. Worauf freust du dich in diesem Winter?",
+        "fr": "L'hiver commence. Qu'est-ce qui te réjouit pour cet hiver ?",
+        "es": "Empieza el invierno. ¿Qué te ilusiona de este invierno?",
+        "it": "Inizia l'inverno. Che cosa aspetti di quest'inverno?",
+        "pt": "O inverno está a começar. Pelo que estás ansioso/a neste inverno?",
+        "tr": "Kış başlıyor. Bu kış neyi dört gözle bekliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat vind je het gezelligst aan de winter?",
+          "Wat vind je juist lastig?"
+        ],
+        "en": [
+          "What do you find cosiest about winter?",
+          "What do you find hard about it?"
+        ],
+        "de": [
+          "Was findest du am Winter am gemütlichsten?",
+          "Was findest du eher schwierig?"
+        ],
+        "fr": [
+          "Qu'est-ce que tu trouves le plus douillet en hiver ?",
+          "Qu'est-ce que tu trouves difficile ?"
+        ],
+        "es": [
+          "¿Qué es lo más acogedor del invierno para ti?",
+          "¿Qué te cuesta más?"
+        ],
+        "it": [
+          "Che cosa trovi più accogliente dell'inverno?",
+          "Che cosa trovi difficile?"
+        ],
+        "pt": [
+          "O que achas mais aconchegante no inverno?",
+          "O que achas mais difícil?"
+        ],
+        "tr": [
+          "Kışın en keyifli yanı sence ne?",
+          "Peki zor gelen ne?"
+        ]
+      }
+    },
+    {
+      "id": "m-winter-2",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat doe je het liefst als het buiten koud en donker is?",
+        "en": "What do you like doing best when it is cold and dark outside?",
+        "de": "Was machst du am liebsten, wenn es draußen kalt und dunkel ist?",
+        "fr": "Que préfères-tu faire quand il fait froid et sombre dehors ?",
+        "es": "¿Qué es lo que más te gusta hacer cuando fuera hace frío y está oscuro?",
+        "it": "Che cosa ti piace fare di più quando fuori è freddo e buio?",
+        "pt": "O que mais gostas de fazer quando lá fora está frio e escuro?",
+        "tr": "Dışarısı soğuk ve karanlıkken en çok ne yapmayı seversin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Met wie doe je dat het liefst?",
+          "Wat drink je erbij?"
+        ],
+        "en": [
+          "Who do you most like doing it with?",
+          "What do you drink with it?"
+        ],
+        "de": [
+          "Mit wem machst du das am liebsten?",
+          "Was trinkst du dazu?"
+        ],
+        "fr": [
+          "Avec qui aimes-tu le faire ?",
+          "Qu'est-ce que tu bois avec ?"
+        ],
+        "es": [
+          "¿Con quién te gusta más hacerlo?",
+          "¿Qué bebes mientras tanto?"
+        ],
+        "it": [
+          "Con chi ti piace di più farlo?",
+          "Che cosa bevi intanto?"
+        ],
+        "pt": [
+          "Com quem mais gostas de o fazer?",
+          "O que bebes enquanto isso?"
+        ],
+        "tr": [
+          "Bunu en çok kiminle yapmayı seversin?",
+          "Yanında ne içersin?"
+        ]
+      }
+    },
+    {
+      "id": "m-winter-3",
+      "category": "moments",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waarin ben je het afgelopen halfjaar gegroeid?",
+        "en": "How have you grown over the past six months?",
+        "de": "Worin bist du im letzten halben Jahr gewachsen?",
+        "fr": "En quoi as-tu grandi ces six derniers mois ?",
+        "es": "¿En qué has crecido estos últimos seis meses?",
+        "it": "In che cosa sei cresciuto/a negli ultimi sei mesi?",
+        "pt": "Em que cresceste nos últimos seis meses?",
+        "tr": "Son altı ayda hangi konuda büyüdün?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer merkte je dat?",
+          "Wie heeft je daarbij geholpen?"
+        ],
+        "en": [
+          "When did you notice it?",
+          "Who helped you along?"
+        ],
+        "de": [
+          "Wann hast du es gemerkt?",
+          "Wer hat dir dabei geholfen?"
+        ],
+        "fr": [
+          "Quand l'as-tu remarqué ?",
+          "Qui t'a aidé·e ?"
+        ],
+        "es": [
+          "¿Cuándo te diste cuenta?",
+          "¿Quién te ayudó?"
+        ],
+        "it": [
+          "Quando te ne sei accorto/a?",
+          "Chi ti ha aiutato/a?"
+        ],
+        "pt": [
+          "Quando é que reparaste?",
+          "Quem te ajudou?"
+        ],
+        "tr": [
+          "Bunu ne zaman fark ettin?",
+          "Sana kim yardım etti?"
+        ]
+      }
+    },
+    {
+      "id": "m-winter-4",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat zou je doen als we een hele winterdag samen thuis zijn?",
+        "en": "What would you do if we spent a whole winter day at home together?",
+        "de": "Was würdest du machen, wenn wir einen ganzen Wintertag zusammen zu Hause wären?",
+        "fr": "Que ferais-tu si on passait toute une journée d'hiver ensemble à la maison ?",
+        "es": "¿Qué harías si pasáramos un día entero de invierno juntos en casa?",
+        "it": "Che cosa faresti se passassimo un'intera giornata d'inverno insieme a casa?",
+        "pt": "O que farias se passássemos um dia inteiro de inverno juntos em casa?",
+        "tr": "Bütün bir kış gününü evde birlikte geçirsek ne yapardın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat eten we die dag?",
+          "Wie kiest wat we gaan doen?"
+        ],
+        "en": [
+          "What do we eat that day?",
+          "Who chooses what we do?"
+        ],
+        "de": [
+          "Was essen wir an dem Tag?",
+          "Wer entscheidet, was wir machen?"
+        ],
+        "fr": [
+          "Qu'est-ce qu'on mange ce jour-là ?",
+          "Qui choisit ce qu'on fait ?"
+        ],
+        "es": [
+          "¿Qué comemos ese día?",
+          "¿Quién elige lo que hacemos?"
+        ],
+        "it": [
+          "Che cosa mangiamo quel giorno?",
+          "Chi sceglie che cosa facciamo?"
+        ],
+        "pt": [
+          "O que comemos nesse dia?",
+          "Quem escolhe o que fazemos?"
+        ],
+        "tr": [
+          "O gün ne yeriz?",
+          "Ne yapacağımıza kim karar verir?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-1",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Weer drie maanden voorbij. Wat was het mooiste moment?",
+        "en": "Another three months have gone by. What was the best moment?",
+        "de": "Wieder sind drei Monate vorbei. Was war der schönste Moment?",
+        "fr": "Encore trois mois de passés. Quel a été le plus beau moment ?",
+        "es": "Han pasado otros tres meses. ¿Cuál fue el mejor momento?",
+        "it": "Sono passati altri tre mesi. Qual è stato il momento più bello?",
+        "pt": "Passaram mais três meses. Qual foi o melhor momento?",
+        "tr": "Üç ay daha geride kaldı. En güzel an neydi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was erbij?",
+          "Waarom springt dat eruit?"
+        ],
+        "en": [
+          "Who was there?",
+          "Why does it stand out?"
+        ],
+        "de": [
+          "Wer war dabei?",
+          "Warum sticht er heraus?"
+        ],
+        "fr": [
+          "Qui était là ?",
+          "Pourquoi celui-là ?"
+        ],
+        "es": [
+          "¿Quién estaba?",
+          "¿Por qué destaca?"
+        ],
+        "it": [
+          "Chi c'era?",
+          "Perché proprio quello?"
+        ],
+        "pt": [
+          "Quem estava lá?",
+          "Porque é que se destaca?"
+        ],
+        "tr": [
+          "Kimler vardı?",
+          "Neden o öne çıkıyor?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-2",
+      "category": "moments",
+      "minAge": 5,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat heb je de afgelopen drie maanden geleerd?",
+        "en": "What have you learned in the past three months?",
+        "de": "Was hast du in den letzten drei Monaten gelernt?",
+        "fr": "Qu'as-tu appris ces trois derniers mois ?",
+        "es": "¿Qué has aprendido en los últimos tres meses?",
+        "it": "Che cosa hai imparato negli ultimi tre mesi?",
+        "pt": "O que aprendeste nos últimos três meses?",
+        "tr": "Son üç ayda ne öğrendin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe heb je dat geleerd?",
+          "Wat wil je nu leren?"
+        ],
+        "en": [
+          "How did you learn it?",
+          "What do you want to learn next?"
+        ],
+        "de": [
+          "Wie hast du es gelernt?",
+          "Was willst du als Nächstes lernen?"
+        ],
+        "fr": [
+          "Comment l'as-tu appris ?",
+          "Qu'aimerais-tu apprendre maintenant ?"
+        ],
+        "es": [
+          "¿Cómo lo aprendiste?",
+          "¿Qué quieres aprender ahora?"
+        ],
+        "it": [
+          "Come l'hai imparato?",
+          "Che cosa vuoi imparare adesso?"
+        ],
+        "pt": [
+          "Como é que aprendeste?",
+          "O que queres aprender a seguir?"
+        ],
+        "tr": [
+          "Bunu nasıl öğrendin?",
+          "Şimdi ne öğrenmek istiyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-3",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar ben je de afgelopen drie maanden trots op?",
+        "en": "What are you proud of from the past three months?",
+        "de": "Worauf bist du aus den letzten drei Monaten stolz?",
+        "fr": "De quoi es-tu fier·ère ces trois derniers mois ?",
+        "es": "¿De qué estás orgulloso/a de estos tres últimos meses?",
+        "it": "Di che cosa sei fiero/a degli ultimi tre mesi?",
+        "pt": "De que tens orgulho nestes últimos três meses?",
+        "tr": "Son üç ayda neyle gurur duyuyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie zag het?",
+          "Wat zegt dat over jou?"
+        ],
+        "en": [
+          "Who saw it?",
+          "What does it say about you?"
+        ],
+        "de": [
+          "Wer hat es gesehen?",
+          "Was sagt das über dich?"
+        ],
+        "fr": [
+          "Qui l'a vu ?",
+          "Qu'est-ce que ça dit de toi ?"
+        ],
+        "es": [
+          "¿Quién lo vio?",
+          "¿Qué dice eso de ti?"
+        ],
+        "it": [
+          "Chi l'ha visto?",
+          "Che cosa dice di te?"
+        ],
+        "pt": [
+          "Quem viu?",
+          "O que é que isso diz sobre ti?"
+        ],
+        "tr": [
+          "Bunu kim gördü?",
+          "Bu senin hakkında ne söylüyor?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-4",
+      "category": "moments",
+      "minAge": 6,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat wil je de komende drie maanden anders doen?",
+        "en": "What do you want to do differently in the next three months?",
+        "de": "Was willst du in den nächsten drei Monaten anders machen?",
+        "fr": "Que veux-tu faire autrement les trois prochains mois ?",
+        "es": "¿Qué quieres hacer de otra manera en los próximos tres meses?",
+        "it": "Che cosa vuoi fare in modo diverso nei prossimi tre mesi?",
+        "pt": "O que queres fazer de forma diferente nos próximos três meses?",
+        "tr": "Önümüzdeki üç ayda neyi farklı yapmak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom juist dat?",
+          "Wie helpt je eraan herinneren?"
+        ],
+        "en": [
+          "Why that in particular?",
+          "Who will help remind you?"
+        ],
+        "de": [
+          "Warum gerade das?",
+          "Wer erinnert dich daran?"
+        ],
+        "fr": [
+          "Pourquoi justement ça ?",
+          "Qui t'aidera à t'en souvenir ?"
+        ],
+        "es": [
+          "¿Por qué justo eso?",
+          "¿Quién te ayudará a recordarlo?"
+        ],
+        "it": [
+          "Perché proprio quello?",
+          "Chi ti aiuterà a ricordartelo?"
+        ],
+        "pt": [
+          "Porquê isso em particular?",
+          "Quem te vai ajudar a lembrar?"
+        ],
+        "tr": [
+          "Neden özellikle o?",
+          "Bunu sana kim hatırlatacak?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-5",
+      "category": "moments",
+      "minAge": 6,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat was de afgelopen maanden lastig, en wat hielp?",
+        "en": "What was hard in the past few months, and what helped?",
+        "de": "Was war in den letzten Monaten schwierig, und was hat geholfen?",
+        "fr": "Qu'est-ce qui a été difficile ces derniers mois, et qu'est-ce qui a aidé ?",
+        "es": "¿Qué fue difícil estos últimos meses y qué te ayudó?",
+        "it": "Che cosa è stato difficile negli ultimi mesi, e che cosa ti ha aiutato?",
+        "pt": "O que foi difícil nos últimos meses, e o que ajudou?",
+        "tr": "Son aylarda ne zordu ve ne iyi geldi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was er voor je?",
+          "Wat zou je een ander aanraden?"
+        ],
+        "en": [
+          "Who was there for you?",
+          "What would you suggest to someone else?"
+        ],
+        "de": [
+          "Wer war für dich da?",
+          "Was würdest du jemand anderem raten?"
+        ],
+        "fr": [
+          "Qui était là pour toi ?",
+          "Que conseillerais-tu à quelqu'un d'autre ?"
+        ],
+        "es": [
+          "¿Quién estuvo a tu lado?",
+          "¿Qué le recomendarías a otra persona?"
+        ],
+        "it": [
+          "Chi c'era per te?",
+          "Che cosa consiglieresti a qualcun altro?"
+        ],
+        "pt": [
+          "Quem esteve lá para ti?",
+          "O que aconselharias a outra pessoa?"
+        ],
+        "tr": [
+          "Senin yanında kim vardı?",
+          "Başka birine ne tavsiye ederdin?"
+        ]
+      }
+    },
+    {
+      "id": "m-quarter-6",
+      "category": "moments",
+      "minAge": 4,
+      "dayQuestion": true,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar kijk je de komende drie maanden het meest naar uit?",
+        "en": "What are you most looking forward to in the next three months?",
+        "de": "Worauf freust du dich in den nächsten drei Monaten am meisten?",
+        "fr": "Qu'est-ce que tu attends le plus dans les trois prochains mois ?",
+        "es": "¿Qué es lo que más te ilusiona de los próximos tres meses?",
+        "it": "Che cosa aspetti di più nei prossimi tre mesi?",
+        "pt": "Pelo que estás mais ansioso/a nos próximos três meses?",
+        "tr": "Önümüzdeki üç ayda en çok neyi dört gözle bekliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe lang is het nog?",
+          "Wat ga je ervoor doen?"
+        ],
+        "en": [
+          "How long is it until then?",
+          "What will you do to prepare?"
+        ],
+        "de": [
+          "Wie lange dauert es noch?",
+          "Was tust du dafür?"
+        ],
+        "fr": [
+          "C'est dans combien de temps ?",
+          "Que vas-tu faire pour t'y préparer ?"
+        ],
+        "es": [
+          "¿Cuánto falta?",
+          "¿Qué harás para prepararte?"
+        ],
+        "it": [
+          "Quanto manca?",
+          "Che cosa farai per prepararti?"
+        ],
+        "pt": [
+          "Quanto tempo falta?",
+          "O que vais fazer para te preparares?"
+        ],
+        "tr": [
+          "Ne kadar kaldı?",
+          "Bunun için ne yapacaksın?"
+        ]
+      }
     }
   ],
   "holidays": [
@@ -66796,6 +68867,369 @@
       "questionId": "h-midautumn",
       "countries": "all",
       "tradition": "lunar"
+    }
+  ],
+  "moments": [
+    {
+      "id": "spring-north",
+      "name": {
+        "nl": "Begin van de lente",
+        "en": "First day of spring",
+        "de": "Frühlingsanfang",
+        "fr": "Début du printemps",
+        "es": "Comienzo de la primavera",
+        "it": "Inizio della primavera",
+        "pt": "Início da primavera",
+        "tr": "İlkbaharın başlangıcı"
+      },
+      "questionIds": [
+        "m-spring-1",
+        "m-spring-2",
+        "m-spring-3",
+        "m-spring-4"
+      ],
+      "countries": [
+        "NL",
+        "BE",
+        "LU",
+        "DE",
+        "AT",
+        "CH",
+        "FR",
+        "GB",
+        "IE",
+        "ES",
+        "PT",
+        "IT",
+        "GR",
+        "TR",
+        "PL",
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "US",
+        "CA",
+        "MX",
+        "MA"
+      ],
+      "date": "03-20"
+    },
+    {
+      "id": "summer-north",
+      "name": {
+        "nl": "Begin van de zomer",
+        "en": "First day of summer",
+        "de": "Sommeranfang",
+        "fr": "Début de l'été",
+        "es": "Comienzo del verano",
+        "it": "Inizio dell'estate",
+        "pt": "Início do verão",
+        "tr": "Yazın başlangıcı"
+      },
+      "questionIds": [
+        "m-summer-1",
+        "m-summer-2",
+        "m-summer-3",
+        "m-summer-4"
+      ],
+      "countries": [
+        "NL",
+        "BE",
+        "LU",
+        "DE",
+        "AT",
+        "CH",
+        "FR",
+        "GB",
+        "IE",
+        "ES",
+        "PT",
+        "IT",
+        "GR",
+        "TR",
+        "PL",
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "US",
+        "CA",
+        "MX",
+        "MA"
+      ],
+      "date": "06-21"
+    },
+    {
+      "id": "autumn-north",
+      "name": {
+        "nl": "Begin van de herfst",
+        "en": "First day of autumn",
+        "de": "Herbstanfang",
+        "fr": "Début de l'automne",
+        "es": "Comienzo del otoño",
+        "it": "Inizio dell'autunno",
+        "pt": "Início do outono",
+        "tr": "Sonbaharın başlangıcı"
+      },
+      "questionIds": [
+        "m-autumn-1",
+        "m-autumn-2",
+        "m-autumn-3",
+        "m-autumn-4"
+      ],
+      "countries": [
+        "NL",
+        "BE",
+        "LU",
+        "DE",
+        "AT",
+        "CH",
+        "FR",
+        "GB",
+        "IE",
+        "ES",
+        "PT",
+        "IT",
+        "GR",
+        "TR",
+        "PL",
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "US",
+        "CA",
+        "MX",
+        "MA"
+      ],
+      "date": "09-22"
+    },
+    {
+      "id": "winter-north",
+      "name": {
+        "nl": "Begin van de winter",
+        "en": "First day of winter",
+        "de": "Winteranfang",
+        "fr": "Début de l'hiver",
+        "es": "Comienzo del invierno",
+        "it": "Inizio dell'inverno",
+        "pt": "Início do inverno",
+        "tr": "Kışın başlangıcı"
+      },
+      "questionIds": [
+        "m-winter-1",
+        "m-winter-2",
+        "m-winter-3",
+        "m-winter-4"
+      ],
+      "countries": [
+        "NL",
+        "BE",
+        "LU",
+        "DE",
+        "AT",
+        "CH",
+        "FR",
+        "GB",
+        "IE",
+        "ES",
+        "PT",
+        "IT",
+        "GR",
+        "TR",
+        "PL",
+        "DK",
+        "SE",
+        "NO",
+        "FI",
+        "US",
+        "CA",
+        "MX",
+        "MA"
+      ],
+      "date": "12-21"
+    },
+    {
+      "id": "spring-south",
+      "name": {
+        "nl": "Begin van de lente",
+        "en": "First day of spring",
+        "de": "Frühlingsanfang",
+        "fr": "Début du printemps",
+        "es": "Comienzo de la primavera",
+        "it": "Inizio della primavera",
+        "pt": "Início da primavera",
+        "tr": "İlkbaharın başlangıcı"
+      },
+      "questionIds": [
+        "m-spring-1",
+        "m-spring-2",
+        "m-spring-3",
+        "m-spring-4"
+      ],
+      "countries": [
+        "AR",
+        "CL",
+        "ZA",
+        "AU",
+        "NZ",
+        "BR"
+      ],
+      "date": "09-22"
+    },
+    {
+      "id": "summer-south",
+      "name": {
+        "nl": "Begin van de zomer",
+        "en": "First day of summer",
+        "de": "Sommeranfang",
+        "fr": "Début de l'été",
+        "es": "Comienzo del verano",
+        "it": "Inizio dell'estate",
+        "pt": "Início do verão",
+        "tr": "Yazın başlangıcı"
+      },
+      "questionIds": [
+        "m-summer-1",
+        "m-summer-2",
+        "m-summer-3",
+        "m-summer-4"
+      ],
+      "countries": [
+        "AR",
+        "CL",
+        "ZA",
+        "AU",
+        "NZ",
+        "BR"
+      ],
+      "date": "12-21"
+    },
+    {
+      "id": "autumn-south",
+      "name": {
+        "nl": "Begin van de herfst",
+        "en": "First day of autumn",
+        "de": "Herbstanfang",
+        "fr": "Début de l'automne",
+        "es": "Comienzo del otoño",
+        "it": "Inizio dell'autunno",
+        "pt": "Início do outono",
+        "tr": "Sonbaharın başlangıcı"
+      },
+      "questionIds": [
+        "m-autumn-1",
+        "m-autumn-2",
+        "m-autumn-3",
+        "m-autumn-4"
+      ],
+      "countries": [
+        "AR",
+        "CL",
+        "ZA",
+        "AU",
+        "NZ",
+        "BR"
+      ],
+      "date": "03-20"
+    },
+    {
+      "id": "winter-south",
+      "name": {
+        "nl": "Begin van de winter",
+        "en": "First day of winter",
+        "de": "Winteranfang",
+        "fr": "Début de l'hiver",
+        "es": "Comienzo del invierno",
+        "it": "Inizio dell'inverno",
+        "pt": "Início do inverno",
+        "tr": "Kışın başlangıcı"
+      },
+      "questionIds": [
+        "m-winter-1",
+        "m-winter-2",
+        "m-winter-3",
+        "m-winter-4"
+      ],
+      "countries": [
+        "AR",
+        "CL",
+        "ZA",
+        "AU",
+        "NZ",
+        "BR"
+      ],
+      "date": "06-21"
+    },
+    {
+      "id": "quarter-1",
+      "name": {
+        "nl": "Kwartaalterugblik",
+        "en": "Quarterly look-back",
+        "de": "Quartalsrückblick",
+        "fr": "Bilan du trimestre",
+        "es": "Balance del trimestre",
+        "it": "Bilancio del trimestre",
+        "pt": "Balanço do trimestre",
+        "tr": "Üç aylık bakış"
+      },
+      "questionIds": [
+        "m-quarter-1",
+        "m-quarter-2",
+        "m-quarter-3",
+        "m-quarter-4",
+        "m-quarter-5",
+        "m-quarter-6"
+      ],
+      "countries": "all",
+      "date": "03-31"
+    },
+    {
+      "id": "quarter-2",
+      "name": {
+        "nl": "Kwartaalterugblik",
+        "en": "Quarterly look-back",
+        "de": "Quartalsrückblick",
+        "fr": "Bilan du trimestre",
+        "es": "Balance del trimestre",
+        "it": "Bilancio del trimestre",
+        "pt": "Balanço do trimestre",
+        "tr": "Üç aylık bakış"
+      },
+      "questionIds": [
+        "m-quarter-1",
+        "m-quarter-2",
+        "m-quarter-3",
+        "m-quarter-4",
+        "m-quarter-5",
+        "m-quarter-6"
+      ],
+      "countries": "all",
+      "date": "06-30"
+    },
+    {
+      "id": "quarter-3",
+      "name": {
+        "nl": "Kwartaalterugblik",
+        "en": "Quarterly look-back",
+        "de": "Quartalsrückblick",
+        "fr": "Bilan du trimestre",
+        "es": "Balance del trimestre",
+        "it": "Bilancio del trimestre",
+        "pt": "Balanço do trimestre",
+        "tr": "Üç aylık bakış"
+      },
+      "questionIds": [
+        "m-quarter-1",
+        "m-quarter-2",
+        "m-quarter-3",
+        "m-quarter-4",
+        "m-quarter-5",
+        "m-quarter-6"
+      ],
+      "countries": "all",
+      "date": "09-30"
     }
   ]
 }

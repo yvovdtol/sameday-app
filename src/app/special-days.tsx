@@ -18,6 +18,8 @@ const KINDS: { kind: SpecialDayKind; icon: IconName }[] = [
   { kind: 'birthday', icon: 'cake' },
   { kind: 'vacation', icon: 'suitcase' },
   { kind: 'anniversary', icon: 'rings' },
+  { kind: 'schoolStart', icon: 'backpack' },
+  { kind: 'schoolEnd', icon: 'school' },
   { kind: 'custom', icon: 'calendarHeart' },
 ];
 
@@ -58,6 +60,7 @@ export default function SpecialDaysScreen() {
       const m = data.family?.members.find((x) => x.id === d.memberId);
       return m ? t('specialDays.birthdayOf', { name: m.firstName }) : t('specialDays.birthday');
     }
+    if ((d.kind === 'schoolStart' || d.kind === 'schoolEnd') && d.title) return `${t(`specialDays.${d.kind}`)} · ${d.title}`;
     return d.title || t(`specialDays.${d.kind}`);
   };
 
@@ -155,7 +158,9 @@ export default function SpecialDaysScreen() {
                 label={t('specialDays.name')}
                 value={title}
                 onChangeText={setTitle}
-                placeholder={t(`specialDays.placeholder${kind === 'vacation' ? 'Vacation' : kind === 'anniversary' ? 'Anniversary' : 'Custom'}`)}
+                placeholder={t(
+                  `specialDays.placeholder${kind === 'vacation' ? 'Vacation' : kind === 'anniversary' ? 'Anniversary' : kind === 'schoolStart' || kind === 'schoolEnd' ? 'School' : 'Custom'}`,
+                )}
                 maxLength={60}
               />
             )}

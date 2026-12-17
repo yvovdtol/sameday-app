@@ -6,6 +6,18 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Momenten van het jaar en schooldagen
+- **Wat:** een aparte bibliotheek met vragen voor bijzondere momenten. Die telt niet mee in de 1000 gewone vragen.
+  - **Nieuwe categorie "Momenten van het jaar"** (aan of uit te zetten in Instellingen):
+    - een vraag op de eerste dag van elk seizoen, volgens het halfrond van het gekozen land;
+    - een kwartaalterugblik op 31 maart, 30 juni en 30 september;
+    - in totaal 22 vragen die per jaar wisselen.
+  - **Begin en einde van het schooljaar** zijn nieuwe soorten bijzondere dagen. Het gezin voegt ze zelf toe, omdat de data per regio verschillen. Daarvoor zijn 10 vragen.
+  - Feestdagen en bijzondere dagen van het gezin gaan voor op momenten.
+  - Bestaande gezinnen krijgen de nieuwe categorie eenmalig aan. Andere keuzes blijven staan.
+  - Alle teksten in 8 talen. Geen nieuwe pictogrammen nodig.
+- **Gevolg voor social media:** de seizoens- en kwartaalvragen (`m-…` in `docs/content/questions.json`) en de schoolvragen (`q-school-…`) zijn bruikbaar, bijvoorbeeld rond het begin van de lente of het nieuwe schooljaar. Het totaal blijft "1000 vragen", plus vragen voor feestdagen en momenten.
+
 ## 2026-12-17 – Terugblikken: vast ritme
 - **Wat:** hoe vaak een eerder beantwoorde vraag terugkomt, is aangepast (met akkoord van de eigenaar).
   - Het eerste halfjaar van gebruik krijgt een gezin alleen nieuwe vragen.

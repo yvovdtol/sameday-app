@@ -1,4 +1,5 @@
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
+import { MOMENTS, momentQuestionId } from '@/content/moments';
 import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/questions';
 import { addDays, addYears, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
@@ -120,6 +121,20 @@ export function activeHoliday(date: string, settings: Settings): Holiday | null 
   return null;
 }
 
+/** Moments of the year (season starts, quarterly look-back) follow the 'moments' category. */
+export const momentsEnabled = (settings: Settings) => settings.categories.includes('moments');
+
+/** The moment of the year on `date` for the family's country, if moments are on. Only on the day itself. */
+export function activeMoment(date: string, settings: Settings): Holiday | null {
+  if (!momentsEnabled(settings)) return null;
+  const year = fromISODate(date).getFullYear();
+  return (
+    MOMENTS.find(
+      (m) => (m.countries === 'all' || m.countries.includes(settings.country)) && holidayDatesAround(m, year).includes(date),
+    ) ?? null
+  );
+}
+
 export interface UpcomingHoliday {
   holiday: Holiday;
   date: string;
@@ -151,8 +166,19 @@ export const SPECIAL_QUESTIONS: Record<SpecialDayKind, string[]> = {
   birthday: ['q-birthday'],
   vacation: ['q-vacation-best', 'q-vacation-new'],
   anniversary: ['q-anniversary'],
+  // School years differ per region, so the family adds these days itself.
+  // Their questions take turns year by year.
+  schoolStart: ['q-school-start-1', 'q-school-start-2', 'q-school-start-3', 'q-school-start-4', 'q-school-start-5'],
+  schoolEnd: ['q-school-end-1', 'q-school-end-2', 'q-school-end-3', 'q-school-end-4', 'q-school-end-5'],
   custom: ['q-special-day'],
 };
+
+/** Which of a family day's questions is asked on `date`. */
+function specialQuestionIndex(day: SpecialDay, date: string, count: number): number {
+  if (day.kind === 'vacation') return daysBetween(day.date, date) % count;
+  if (day.kind === 'schoolStart' || day.kind === 'schoolEnd') return fromISODate(date).getFullYear() % count;
+  return 0;
+}
 
 /** The yearly date of a MM-DD day in a year (29 February falls on the 28th in other years). */
 function yearlyDate(mmdd: string, year: number): string {
@@ -196,7 +222,7 @@ export const RESURFACE_DAYS: Record<ResurfaceAfter, number> = { halfYear: 182, y
 /**
  * Why tonight's question was picked:
  * - chosen: the family picked another question for today
- * - special / holiday: a family day or holiday
+ * - special / holiday: a family day, a holiday or a moment of the year
  * - anniversary: asked exactly one (or more) years ago today
  * - returning: answered before, and the chosen period (6 or 12 months) has passed
  *   (only on a look-back day: see lookBackDay)
@@ -358,7 +384,7 @@ export function questionForDay(
     const day = specialDaysOn(date, context.specialDays ?? [], family)[0];
     if (day) {
       const ids = SPECIAL_QUESTIONS[day.kind];
-      const q = QUESTIONS_BY_ID[ids[day.kind === 'vacation' ? daysBetween(day.date, date) % ids.length : 0]];
+      const q = QUESTIONS_BY_ID[ids[specialQuestionIndex(day, date, ids.length)]];
       if (q) return { question: q, reason: 'special', specialDay: day, previous: previousOf(q) };
     }
   }
@@ -368,6 +394,13 @@ export function questionForDay(
   if (holiday) {
     const q = QUESTIONS_BY_ID[holiday.questionId];
     if (q) return { question: q, reason: 'holiday', holiday, previous: previousOf(q) };
+  }
+
+  // 2b. A moment of the year: the start of a season or a quarterly look-back.
+  const moment = activeMoment(date, settings);
+  if (moment) {
+    const q = QUESTIONS_BY_ID[momentQuestionId(moment, fromISODate(date).getFullYear())];
+    if (q) return { question: q, reason: 'holiday', holiday: moment, previous: previousOf(q) };
   }
 
   // 3. The SameDay ritual: the question of exactly one (or more) years ago returns,
@@ -421,6 +454,13 @@ export function exampleQuestions(
   let list: Question[];
   if (category === 'holidays') {
     const ids = [...new Set(HOLIDAYS.filter((h) => isHolidayRelevant(h, settings)).map((h) => h.questionId))];
+    list = ids.map((id) => QUESTIONS_BY_ID[id]).filter(Boolean);
+  } else if (category === 'moments') {
+    // One question per kind of moment the family gets (seasons depend on the country).
+    const year = new Date().getFullYear();
+    const ids = [...new Set(
+      MOMENTS.filter((m) => m.countries === 'all' || m.countries.includes(settings.country)).map((m) => momentQuestionId(m, year)),
+    )];
     list = ids.map((id) => QUESTIONS_BY_ID[id]).filter(Boolean);
   } else {
     list = QUESTION_CATALOG.filter((q) => q.category === category && !q.holiday);

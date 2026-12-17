@@ -41,7 +41,8 @@
 | Hoogtepunten van vandaag | ✅ | Los van de vraag, vrijwillig, één per gezinslid per dag |
 | Begroeting | ✅ | Hangt af van het tijdstip; het aantal gedeelde momenten staat onderaan |
 | Feestdagvragen | ✅ | Een passende vraag rond feestdagen die het gezin viert |
-| Bijzondere dagen (verjaardag, vakantie, jubileum, eigen dag) | ✅ | Het gezin kiest zelf welke dagen bijzonder zijn en krijgt dan een passende vraag. Bij verjaardagen alleen dag en maand, geen geboortejaar |
+| Bijzondere dagen (verjaardag, vakantie, jubileum, begin en einde schooljaar, eigen dag) | ✅ | Het gezin kiest zelf welke dagen bijzonder zijn en krijgt dan een passende vraag. Bij verjaardagen alleen dag en maand, geen geboortejaar. Begin en einde van het schooljaar voegt het gezin zelf toe (data verschillen per regio); daarvoor zijn 5 + 5 vragen die per jaar wisselen |
+| Momenten van het jaar | ✅ | Eigen categorie, aan of uit te zetten. Een vraag op de eerste dag van elk seizoen (noordelijk of zuidelijk halfrond volgens het land; geen seizoenen voor landen rond de evenaar en "internationaal") en een kwartaalterugblik op 31 maart, 30 juni en 30 september. 22 vragen die per jaar wisselen. Feestdagen en bijzondere dagen van het gezin gaan voor. Bestaande gezinnen krijgen de categorie eenmalig aan |
 | Jaarlijkse leeftijdscheck | ✅ | Eén keer per jaar een rustige vraag of de leeftijden nog kloppen, met "Klopt" of "Aanpassen" |
 | Vraagdagen | ✅ | Kies de weekdagen; snelkeuzes elke dag / doordeweeks / 3× per week / weekend |
 | Herinneringsmeldingen | 🟡 | Standaard uit. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
@@ -50,7 +51,7 @@
 
 | Functie | Status | Toelichting |
 |--------|--------|-------------|
-| Vragenbibliotheek | ✅ | 1000 gewone vragen in 14 categorieën, plus 26 vragen voor feestdagen en bijzondere momenten; alle in 8 talen, met vervolgvragen (`docs/VRAGENBIBLIOTHEEK.md`) |
+| Vragenbibliotheek | ✅ | 1000 gewone vragen in 14 categorieën, plus 58 vragen voor feestdagen, bijzondere dagen en momenten van het jaar; alle in 8 talen, met vervolgvragen (`docs/VRAGENBIBLIOTHEEK.md`) |
 | Categorieën aan/uit | ✅ | Elke categorie heeft een beschrijving, voorbeelden en een schakelaar |
 | Terugkerende vragen | ✅ | Een beantwoorde vraag komt op z'n vroegst terug na een jaar, of na een halfjaar (keuze in Instellingen). Nieuwe vragen blijven de regel: het eerste halfjaar alleen nieuwe vragen, daarna ongeveer 1 op de 7 vraagdagen een terugblik, vanaf ongeveer een jaar 1 op de 4, en nooit twee terugblikken achter elkaar. Op een terugblikdag gaat de vraag van precies een jaar geleden voor |
 | Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |

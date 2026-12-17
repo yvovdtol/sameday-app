@@ -95,4 +95,26 @@ console.log('     dates:', [['en', 'US'], ['en', 'GB'], ['tr', 'TR'], ['nl', 'BE
   check(year > 0.15 && year < 0.3, `about 1 in 4 from a year (${year.toFixed(2)})`);
 }
 
+// 6. Moments of the year: season starts per hemisphere, quarterly look-back,
+//    switchable, never on the eve, holidays first. School days are family days.
+{
+  const m = questionForDay('2027-03-20', fam, nl, []);
+  check(m.reason === 'holiday' && m.holiday?.nameKey === 'spring' && m.question.id.startsWith('m-spring'), `spring in NL: ${m.question.id}`);
+  check(questionForDay('2027-03-19', fam, nl, []).holiday?.nameKey !== 'spring', 'no moment on the eve');
+  check(questionForDay('2027-03-20', fam, { ...nl, country: 'AU' }, []).holiday?.nameKey === 'autumn', 'autumn in Australia on 20 March');
+  check(questionForDay('2027-03-20', fam, { ...nl, country: 'SR' }, []).holiday?.moment !== true, 'no seasons near the equator');
+  check(questionForDay('2027-06-30', fam, { ...nl, country: 'FR' }, []).question.id.startsWith('m-quarter'), 'quarterly look-back');
+  check(questionForDay('2027-03-20', fam, { ...nl, categories: nl.categories.filter((c) => c !== 'moments') }, []).holiday?.moment !== true, 'moments off → no moment');
+  const springs = new Set([2027, 2028, 2029, 2030].map((y) => questionForDay(`${y}-03-20`, fam, nl, []).question.id));
+  check(springs.size === 4, `season questions take turns per year (${[...springs].join(', ')})`);
+  const quarters = new Set([2027, 2028].flatMap((y) => ['03-31', '06-30', '09-30'].map((d) => questionForDay(`${y}-${d}`, fam, { ...nl, country: 'FR' }, []).question.id)));
+  check(quarters.size === 6, `quarterly questions all different over two years (${quarters.size})`);
+  const school = questionForDay('2027-08-30', fam, nl, [], { specialDays: [{ id: 'x', kind: 'schoolStart', title: '', date: '08-30' }] });
+  check(school.reason === 'special' && school.question.id.startsWith('q-school-start'), `school start: ${school.question.id}`);
+  const end = questionForDay('2027-07-09', fam, nl, [], { specialDays: [{ id: 'y', kind: 'schoolEnd', title: '', date: '07-09' }] });
+  check(end.question.id.startsWith('q-school-end'), `school end: ${end.question.id}`);
+  const migrated = migrateData({ onboarded: true, family: fam, settings: { ...nl, catalogVersion: 2, categories: nl.categories.filter((c) => c !== 'moments' && c !== 'humor') }, entries: [], highlights: [], specialDays: [], questionOverrides: {} } as any).data.settings;
+  check(migrated.categories.includes('moments') && !migrated.categories.includes('humor'), 'moments switched on once; earlier choices kept');
+}
+
 process.exit(ok ? 0 : 1);

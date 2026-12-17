@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-1026 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+1058 vragen in 17 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -3231,9 +3231,9 @@ _Een passende vraag rond feestdagen uit jullie land en tradities._
   - vervolg (4+): Wat zou je die persoon willen vertellen?
   - vervolg (7+): Wat zie jij in de maan?
 
-## Bijzondere dagen (`special`, 5)
+## Bijzondere dagen (`special`, 15)
 
-_Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea en dagen die jullie zelf toevoegen._
+_Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea, begin en einde van het schooljaar, en dagen die jullie zelf toevoegen._
 
 - **Wat wens je de jarige voor het komende jaar?** `q-birthday` · vanaf 3 · dag
   - jong: Wat wens jij de jarige toe?
@@ -3255,3 +3255,104 @@ _Een eigen vraag op jullie bijzondere dagen: verjaardagen, vakanties, jubilea en
   - jong: Wat is er vandaag zo bijzonder?
   - vervolg (3+): Hoe voel je je vandaag?
   - vervolg (7+): Wat wil je over een jaar nog weten van vandaag?
+- **Er begint een nieuw schooljaar. Waar heb je zin in?** `q-school-start-1` · vanaf 4 · dag
+  - vervolg (4+): Wat vind je spannend?
+  - vervolg (7+): Wat wil je op de eerste dag doen?
+- **Wat wil je dit jaar leren?** `q-school-start-2` · vanaf 5 · dag
+  - vervolg (5+): Waarom juist dat?
+  - vervolg (8+): Hoe weet je aan het eind van het jaar dat het gelukt is?
+- **Wat hoop je dat er dit jaar anders gaat dan vorig jaar?** `q-school-start-3` · vanaf 6 · dag
+  - vervolg (6+): Wat kun je daar zelf aan doen?
+  - vervolg (9+): Wat moet juist hetzelfde blijven?
+- **Wie wil je dit jaar beter leren kennen?** `q-school-start-4` · vanaf 4 · dag
+  - vervolg (4+): Wat wil je over diegene weten?
+  - vervolg (7+): Hoe ga je dat aanpakken?
+- **Wat ging vorig jaar goed dat je dit jaar wilt meenemen?** `q-school-start-5` · vanaf 6 · dag
+  - vervolg (6+): Hoe kwam het dat het goed ging?
+  - vervolg (9+): Wie hielp daarbij?
+- **Het schooljaar zit erop. Wat was het hoogtepunt?** `q-school-end-1` · vanaf 4 · dag
+  - vervolg (4+): Wie was erbij?
+  - vervolg (7+): Wat zou je nog eens willen doen?
+- **Waarin ben je dit jaar het meest gegroeid?** `q-school-end-2` · vanaf 5 · dag
+  - vervolg (5+): Wanneer merkte je dat?
+  - vervolg (8+): Wat had je aan het begin van het jaar niet gedacht?
+- **Wat ga je missen van dit jaar?** `q-school-end-3` · vanaf 4 · dag
+  - vervolg (4+): Wie ga je missen?
+  - vervolg (7+): Waar heb je zin in na de vakantie?
+- **Wie wil je bedanken voor dit jaar?** `q-school-end-4` · vanaf 5 · dag
+  - vervolg (5+): Waarvoor precies?
+  - vervolg (8+): Hoe ga je dat laten weten?
+- **Wat ga je doen nu je weer even vrij bent?** `q-school-end-5` · vanaf 4 · dag
+  - vervolg (4+): Wat doe je als eerste?
+  - vervolg (7+): Wat wil je samen met ons doen?
+
+## Momenten van het jaar (`moments`, 22)
+
+_Een vraag bij het begin van elk seizoen en een terugblik na elk kwartaal._
+
+- **De lente begint. Waar verheug je je het meest op nu de dagen langer worden?** `m-spring-1` · vanaf 4 · dag
+  - vervolg (4+): Wat wil je als eerste buiten doen?
+  - vervolg (7+): Wat neem je je voor deze lente?
+- **Wat is voor jou het eerste teken dat het lente wordt?** `m-spring-2` · vanaf 4 · dag
+  - vervolg (4+): Wat ruik of hoor je dan?
+  - vervolg (7+): Wat vind je het mooist aan de lente?
+- **Wat zou je deze lente willen leren of uitproberen?** `m-spring-3` · vanaf 5 · dag
+  - vervolg (5+): Wie kan je daarbij helpen?
+  - vervolg (8+): Hoe weet je straks dat het gelukt is?
+- **Wat willen we deze lente samen doen?** `m-spring-4` · vanaf 4 · dag
+  - vervolg (4+): Wanneer gaan we dat doen?
+  - vervolg (7+): Wat nemen we mee?
+- **De zomer begint. Wat moet er deze zomer echt gebeuren?** `m-summer-1` · vanaf 4 · dag
+  - vervolg (4+): Waarom juist dat?
+  - vervolg (7+): Wie moet erbij zijn?
+- **Hoe ziet jouw perfecte zomerdag eruit, van 's ochtends tot 's avonds?** `m-summer-2` · vanaf 4 · dag
+  - vervolg (4+): Wat eet je die dag?
+  - vervolg (7+): Hoe eindigt de dag?
+- **Welke zomerherinnering wil je nooit vergeten?** `m-summer-3` · vanaf 4 · dag
+  - vervolg (4+): Wie was erbij?
+  - vervolg (7+): Wat maakte het zo bijzonder?
+- **Wat hoop je dat we over een jaar nog over deze zomer vertellen?** `m-summer-4` · vanaf 5 · dag
+  - vervolg (5+): Wat moeten we daarvoor doen?
+  - vervolg (8+): Wie vertelt het verhaal het best?
+- **De herfst begint. Wat was het mooiste moment van de afgelopen zomer?** `m-autumn-1` · vanaf 4 · dag
+  - vervolg (4+): Wie was erbij?
+  - vervolg (7+): Wat wil je volgende zomer weer doen?
+- **Wat vind je fijn aan de herfst?** `m-autumn-2` · vanaf 4 · dag
+  - vervolg (4+): Wat doe je het liefst op een herfstdag?
+  - vervolg (7+): Wat mis je van de zomer?
+- **Waar wil je dit najaar beter in worden?** `m-autumn-3` · vanaf 5 · dag
+  - vervolg (5+): Hoe ga je dat oefenen?
+  - vervolg (8+): Wie kan je helpen?
+- **Wat maakt een koude, regenachtige avond thuis gezellig?** `m-autumn-4` · vanaf 4 · dag
+  - vervolg (4+): Wat eten we dan het liefst?
+  - vervolg (7+): Welk spel of welke film hoort erbij?
+- **De winter begint. Waar kijk je deze winter naar uit?** `m-winter-1` · vanaf 4 · dag
+  - vervolg (4+): Wat vind je het gezelligst aan de winter?
+  - vervolg (7+): Wat vind je juist lastig?
+- **Wat doe je het liefst als het buiten koud en donker is?** `m-winter-2` · vanaf 4 · dag
+  - vervolg (4+): Met wie doe je dat het liefst?
+  - vervolg (7+): Wat drink je erbij?
+- **Waarin ben je het afgelopen halfjaar gegroeid?** `m-winter-3` · vanaf 5 · dag
+  - vervolg (5+): Wanneer merkte je dat?
+  - vervolg (8+): Wie heeft je daarbij geholpen?
+- **Wat zou je doen als we een hele winterdag samen thuis zijn?** `m-winter-4` · vanaf 4 · dag
+  - vervolg (4+): Wat eten we die dag?
+  - vervolg (7+): Wie kiest wat we gaan doen?
+- **Weer drie maanden voorbij. Wat was het mooiste moment?** `m-quarter-1` · vanaf 4 · dag
+  - vervolg (4+): Wie was erbij?
+  - vervolg (7+): Waarom springt dat eruit?
+- **Wat heb je de afgelopen drie maanden geleerd?** `m-quarter-2` · vanaf 5 · dag
+  - vervolg (5+): Hoe heb je dat geleerd?
+  - vervolg (8+): Wat wil je nu leren?
+- **Waar ben je de afgelopen drie maanden trots op?** `m-quarter-3` · vanaf 4 · dag
+  - vervolg (4+): Wie zag het?
+  - vervolg (7+): Wat zegt dat over jou?
+- **Wat wil je de komende drie maanden anders doen?** `m-quarter-4` · vanaf 6 · dag
+  - vervolg (6+): Waarom juist dat?
+  - vervolg (9+): Wie helpt je eraan herinneren?
+- **Wat was de afgelopen maanden lastig, en wat hielp?** `m-quarter-5` · vanaf 6 · dag
+  - vervolg (6+): Wie was er voor je?
+  - vervolg (9+): Wat zou je een ander aanraden?
+- **Waar kijk je de komende drie maanden het meest naar uit?** `m-quarter-6` · vanaf 4 · dag
+  - vervolg (4+): Hoe lang is het nog?
+  - vervolg (7+): Wat ga je ervoor doen?

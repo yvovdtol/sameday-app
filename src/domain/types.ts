@@ -86,6 +86,7 @@ export type QuestionCategory =
   | 'world'
   | 'statements'
   | 'holidays'
+  | 'moments'
   | 'special';
 
 /** Age bands used to pick and phrase questions. */
@@ -154,6 +155,10 @@ export interface Holiday {
   questionId: string;
   /** Name of a SameDay pictogram (see src/components/icons). */
   icon: string;
+  /** Questions that take turns year by year (moments of the year). */
+  questionIds?: string[];
+  /** A moment of the year (season, quarter): follows the 'moments' category, asked on the day only. */
+  moment?: boolean;
 }
 
 /** Quick choices for the question days; 'custom' when days were picked by hand. */
@@ -163,7 +168,7 @@ export type Frequency = 'daily' | 'weekdays' | 'threePerWeek' | 'weekends' | 'cu
 export type ResurfaceAfter = 'halfYear' | 'year';
 
 /** Personal family days with their own question. */
-export type SpecialDayKind = 'birthday' | 'vacation' | 'anniversary' | 'custom';
+export type SpecialDayKind = 'birthday' | 'vacation' | 'anniversary' | 'schoolStart' | 'schoolEnd' | 'custom';
 
 export interface SpecialDay {
   id: string;

@@ -1,6 +1,6 @@
 import { isKnownCountry } from '@/content/countries';
 import { groupForAge, normalizeMember, stampFromAge } from '@/domain/age';
-import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, TRADITIONS } from '@/domain/options';
+import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, NEW_IN_V3, TRADITIONS } from '@/domain/options';
 import type { Answer, AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
 import { DEFAULT_SETTINGS } from './demoFamily';
@@ -24,6 +24,8 @@ type LegacySettings = Partial<Settings> & { region?: string };
  *   estimated reference date is removed), children keep their age in years;
  *   ages of 13 and up on earlier answers and highlights become the category.
  *   Every answer and highlight itself stays exactly as written.
+ * - v1.4 (catalog version 3) the new category "moments of the year" is
+ *   switched on once; afterwards the family's choice is kept
  */
 export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const before = JSON.stringify(raw);
@@ -33,7 +35,9 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   const country = isKnownCountry(rest.country) ? rest.country : isKnownCountry(region) ? region : DEFAULT_SETTINGS.country;
   let categories = (rest.categories ?? DEFAULT_SETTINGS.categories).filter((c) => CATEGORIES.includes(c));
   // New categories are switched on once; afterwards the family's choice is kept.
-  if ((rest.catalogVersion ?? 1) < CATALOG_VERSION) categories = [...new Set([...categories, ...NEW_IN_V2])];
+  const catalogVersion = rest.catalogVersion ?? 1;
+  if (catalogVersion < 2) categories = [...new Set([...categories, ...NEW_IN_V2])];
+  if (catalogVersion < 3) categories = [...new Set([...categories, ...NEW_IN_V3])];
   const frequency = rest.frequency ?? DEFAULT_SETTINGS.frequency;
   const days =
     Array.isArray(rest.days) && rest.days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6) && rest.days.length > 0

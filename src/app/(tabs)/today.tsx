@@ -398,7 +398,9 @@ function specialLine(day: SpecialDay, members: { id: string; firstName: string }
     const name = members.find((m) => m.id === day.memberId)?.firstName ?? day.title;
     return t('today.birthday', { name });
   }
-  return t('today.specialToday', { name: day.title || t.dynamic(`specialDays.${day.kind}`) });
+  const kindName = t.dynamic(`specialDays.${day.kind}`);
+  const school = day.kind === 'schoolStart' || day.kind === 'schoolEnd';
+  return t('today.specialToday', { name: school && day.title ? `${kindName} · ${day.title}` : day.title || kindName });
 }
 
 const styles = StyleSheet.create({

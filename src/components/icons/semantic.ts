@@ -18,6 +18,7 @@ export const CATEGORY_ICONS: Record<QuestionCategory, IconName> = {
   world: 'globe',
   statements: 'chat',
   holidays: 'gift',
+  moments: 'yearLoop',
   special: 'cake',
 };
 
@@ -26,5 +27,7 @@ export const SPECIAL_DAY_ICONS: Record<SpecialDayKind, IconName> = {
   birthday: 'cake',
   vacation: 'suitcase',
   anniversary: 'rings',
+  schoolStart: 'backpack',
+  schoolEnd: 'school',
   custom: 'calendarHeart',
 };
