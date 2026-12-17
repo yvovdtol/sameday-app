@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-249 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+289 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -464,7 +464,7 @@ _Speelse wat-als-vragen waar iedereen op los kan gaan._
   - vervolg (3+): Welk dier zou je als eerste iets vragen?
   - vervolg (6+): Wat denk je dat ons huisdier (of een dier buiten) over ons zou zeggen?
 
-## Waarden (`values`, 5)
+## Waarden (`values`, 25)
 
 _Vriendschap, eerlijkheid en wat je belangrijk vindt._
 
@@ -485,6 +485,70 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
 - **Wanneer vond je iets oneerlijk, en wat deed je toen?** `q-fair` · vanaf 6
   - vervolg (6+): Hoe voelde dat?
   - vervolg (9+): Wat zou er eerlijker zijn geweest?
+- **Wanneer is eerlijk zijn moeilijk?** `q-va-honest-hard` · vanaf 6
+  - vervolg (6+): Was je laatst eerlijk terwijl het moeilijk was?
+  - vervolg (9+): Is een leugentje om bestwil soms oké?
+- **Wie vind jij een held, en waarom?** `q-va-hero` · vanaf 4
+  - jong: Wie vind jij echt stoer?
+  - vervolg (4+): Wat zou je van diegene willen leren?
+  - vervolg (7+): Kan iemand een held zijn zonder dat iemand het weet?
+- **Welke belofte heb je ooit gehouden, ook al was het moeilijk?** `q-va-kept-promise` · vanaf 6
+  - vervolg (6+): Wat hielp je daarbij?
+  - vervolg (9+): Wat gebeurt er als iemand een belofte breekt?
+- **Wat vind je makkelijk om te delen, en wat moeilijk?** `q-va-sharing` · vanaf 4
+  - jong: Wat deel jij graag?
+  - vervolg (4+): Waarom is het een makkelijker dan het ander?
+  - vervolg (7+): Wanneer deelde iemand iets met jou?
+- **Wat doe je als je merkt dat je iets fout hebt gedaan?** `q-va-own-up` · vanaf 6
+  - vervolg (6+): Wat helpt om het toe te geven?
+  - vervolg (9+): Hoe wil je dat anderen dan reageren?
+- **Wat maakt iemand een goed mens?** `q-va-good-person` · vanaf 6
+  - vervolg (6+): Ken je zo iemand?
+  - vervolg (9+): Wat daarvan doe jij al?
+- **Wanneer kwam jij op voor iemand anders, of iemand voor jou?** `q-va-stood-up` · vanaf 7
+  - vervolg (7+): Wat gebeurde er?
+  - vervolg (10+): Was dat spannend?
+- **Hoe laat je zien dat je iemand respecteert?** `q-va-respect` · vanaf 8
+  - vervolg (8+): Wie respecteer jij erg?
+  - vervolg (11+): Wanneer voelde jij je gerespecteerd?
+- **Wat doe jij om goed voor de natuur te zorgen?** `q-va-nature` · vanaf 5
+  - vervolg (5+): Wat zouden we als gezin meer kunnen doen?
+  - vervolg (8+): Wat vind je moeilijk om vol te houden?
+- **Wanneer dacht je laatst anders over iets dan je vrienden?** `q-va-own-opinion` · vanaf 9
+  - vervolg (9+): Zei je dat ook?
+  - vervolg (12+): Hoe ga je om met mensen die anders denken?
+- **Is vergeven makkelijk of moeilijk voor jou?** `q-va-forgive` · vanaf 7
+  - vervolg (7+): Wanneer heb je iemand vergeven?
+  - vervolg (10+): Moet je alles kunnen vergeven?
+- **Is iedereen precies hetzelfde behandelen altijd eerlijk?** `q-va-same-fair` · vanaf 9
+  - vervolg (9+): Kun je een voorbeeld bedenken?
+  - vervolg (12+): Wanneer is verschil maken juist eerlijk?
+- **Waarop moest je laatst geduld hebben?** `q-va-patience` · vanaf 4
+  - jong: Waar moest je laatst op wachten?
+  - vervolg (4+): Hoe hield je het vol?
+  - vervolg (7+): Was het het wachten waard?
+- **Wat is geluk, volgens jou?** `q-va-happiness` · vanaf 6
+  - vervolg (6+): Wanneer was jij laatst gelukkig?
+  - vervolg (9+): Kun je geluk delen?
+- **Wat doe je als een vriend of vriendin iets doet wat jij niet goed vindt?** `q-va-friend-wrong` · vanaf 7
+  - vervolg (7+): Is dat weleens gebeurd?
+  - vervolg (10+): Wat zou een goede vriend doen?
+- **Wat is voor jou het allerbelangrijkst in het leven?** `q-va-most-important` · vanaf 8
+  - vervolg (8+): Was dat vroeger ook zo?
+  - vervolg (11+): Wat is volgens jou het belangrijkst voor iemand anders aan tafel?
+- **Hoe help je iemand die ergens nieuw is, in de klas, op het werk of in de buurt?** `q-va-newcomer` · vanaf 5
+  - vervolg (5+): Ben jij weleens de nieuwe geweest?
+  - vervolg (8+): Wat hielp jou toen?
+- **Hebben dieren gevoelens, denk je?** `q-va-animal-feelings` · vanaf 4
+  - vervolg (4+): Hoe kun je dat zien?
+  - vervolg (7+): Wat betekent dat voor hoe we met dieren omgaan?
+- **Wanneer is nee zeggen een goed idee?** `q-va-saying-no` · vanaf 7
+  - vervolg (7+): Wanneer zei je laatst nee?
+  - vervolg (10+): Wat maakt nee zeggen soms moeilijk?
+- **Welke kleine goede daad kun je morgen doen?** `q-va-small-deed` · vanaf 4
+  - jong: Hoe kun jij morgen iemand blij maken?
+  - vervolg (4+): Voor wie?
+  - vervolg (7+): Hoe zal diegene reageren, denk je?
 
 ## Herinneringen (`memories`, 30)
 
@@ -741,7 +805,7 @@ _Lievelingsliedjes, eten, spelletjes en hobby’s. Gewone antwoorden die later j
   - vervolg (3+): Wie doet het met je mee?
   - vervolg (8+): Hoe ben je daarmee begonnen?
 
-## Elkaar leren kennen (`knowing`, 6)
+## Elkaar leren kennen (`knowing`, 26)
 
 _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardeert._
 
@@ -765,6 +829,68 @@ _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardee
 - **Hoe was jij toen je klein was, denk je?** `q-little-you` · vanaf 6
   - vervolg (5+): Wie aan tafel weet daar iets over te vertellen?
   - vervolg (8+): Wat is hetzelfde gebleven?
+- **Raad het lievelingseten van iemand anders aan tafel.** `q-kn-guess-food` · vanaf 4
+  - vervolg (4+): Klopt het?
+  - vervolg (7+): Wat weet je nog meer over wat diegene lekker vindt?
+- **Beschrijf iemand aan tafel in drie woorden.** `q-kn-three-words` · vanaf 5
+  - vervolg (5+): Herkent diegene zich erin?
+  - vervolg (8+): Welke drie woorden zou je voor jezelf kiezen?
+- **Waarmee heeft iemand aan tafel jou laatst verrast?** `q-kn-surprised-by` · vanaf 5
+  - vervolg (5+): Wist je dat al van diegene?
+  - vervolg (8+): Hoe reageerde je?
+- **Welk verborgen talent heeft iemand aan tafel?** `q-kn-hidden-talent` · vanaf 5
+  - vervolg (5+): Wanneer ontdekte je het?
+  - vervolg (8+): Welk verborgen talent heb jij?
+- **Waar wordt iemand anders aan tafel altijd blij van, denk je?** `q-kn-makes-them-happy` · vanaf 4
+  - vervolg (4+): Klopt het?
+  - vervolg (7+): Kun je dat deze week voor diegene doen?
+- **Welke vraag wilde je altijd al eens aan iemand aan tafel stellen?** `q-kn-always-wanted-ask` · vanaf 6
+  - vervolg (6+): Stel hem nu maar!
+  - vervolg (9+): Welk antwoord verwacht je?
+- **Wat wil je weten over iemand aan tafel toen die zo oud was als jij?** `q-kn-at-your-age` · vanaf 6
+  - vervolg (6+): Vraag het maar.
+  - vervolg (9+): Wat lijkt op jouw leven, en wat is heel anders?
+- **Welke kleine gewoonte van iemand aan tafel vind je eigenlijk heel lief?** `q-kn-sweet-habit` · vanaf 6
+  - vervolg (6+): Weet diegene dat?
+  - vervolg (9+): Welke gewoonte van jou vinden anderen lief, denk je?
+- **Waarin ben je juist heel anders dan iemand anders aan tafel?** `q-kn-different-from` · vanaf 6
+  - vervolg (6+): Vind je dat fijn?
+  - vervolg (9+): Wat kun je van dat verschil leren?
+- **Wat zien mensen als eerste aan jou, denk je?** `q-kn-first-impression` · vanaf 8
+  - vervolg (8+): Wat ontdekken ze pas later?
+  - vervolg (11+): Wat zou je willen dat ze zien?
+- **Hoe kun je zien dat iemand aan tafel een rotdag heeft?** `q-kn-bad-day-signs` · vanaf 6
+  - vervolg (6+): Wat helpt diegene dan?
+  - vervolg (9+): Hoe zien anderen het aan jou?
+- **Wat vond iemand anders aan tafel vandaag het leukst, denk je?** `q-kn-guess-best-part` · vanaf 5
+  - vervolg (5+): Klopt het?
+  - vervolg (8+): Wat vond diegene het minst leuk?
+- **Hoe vier jij het liefst iets goeds?** `q-kn-celebrate` · vanaf 4
+  - jong: Wat doe jij als je heel blij bent?
+  - vervolg (4+): Wie wil je er dan bij hebben?
+  - vervolg (7+): Hoe viert iemand anders aan tafel het liefst iets?
+- **Heb je een bijnaam, en hoe ben je daaraan gekomen?** `q-kn-nickname` · vanaf 4
+  - jong: Hoe noemen mensen jou nog meer?
+  - vervolg (4+): Vind je hem leuk?
+  - vervolg (7+): Welke bijnaam zou je zelf kiezen?
+- **Waarmee krijg je iemand anders aan tafel altijd aan het lachen?** `q-kn-make-laugh` · vanaf 4
+  - vervolg (4+): Doe het eens!
+  - vervolg (7+): Waarmee lukt het bij jou?
+- **Waar ben je trots op bij iemand anders aan tafel?** `q-kn-proud-of-them` · vanaf 5
+  - vervolg (5+): Heb je dat al eens tegen diegene gezegd?
+  - vervolg (8+): Wat vindt diegene ervan om dat te horen?
+- **Als je een dag met iemand aan tafel zou ruilen, wie zou je dan kiezen?** `q-kn-swap-day` · vanaf 5
+  - vervolg (5+): Wat zou je die dag doen?
+  - vervolg (8+): Wat zou het moeilijkste zijn?
+- **Wie aan tafel vertelt de beste verhalen?** `q-kn-storyteller` · vanaf 4
+  - vervolg (4+): Welk verhaal moet nog eens verteld worden?
+  - vervolg (7+): Wat maakt een verhaal goed?
+- **Wat is er het afgelopen jaar veranderd aan iemand aan tafel?** `q-kn-changed-year` · vanaf 7
+  - vervolg (7+): Heeft diegene het zelf gemerkt?
+  - vervolg (10+): Wat is er aan jou veranderd?
+- **Wat heb jij nodig als je moe of verdrietig bent, wat anderen misschien niet weten?** `q-kn-what-i-need` · vanaf 8
+  - vervolg (8+): Hoe kunnen we dat onthouden?
+  - vervolg (11+): Wat heeft iemand anders aan tafel dan nodig?
 
 ## De wereld (`world`, 5)
 

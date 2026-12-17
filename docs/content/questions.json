@@ -14699,6 +14699,2566 @@
       }
     },
     {
+      "id": "q-kn-guess-food",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Raad het lievelingseten van iemand anders aan tafel.",
+        "en": "Guess someone else at the table's favourite food.",
+        "de": "Rate das Lieblingsessen von jemand anderem am Tisch.",
+        "fr": "Devine le plat préféré de quelqu'un d'autre à table.",
+        "es": "Adivina la comida favorita de otra persona de la mesa.",
+        "it": "Indovina il cibo preferito di qualcun altro a tavola.",
+        "pt": "Adivinha a comida preferida de outra pessoa aqui à mesa.",
+        "tr": "Masadaki başka birinin en sevdiği yemeği tahmin et."
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Klopt het?",
+          "Wat weet je nog meer over wat diegene lekker vindt?"
+        ],
+        "en": [
+          "Were you right?",
+          "What else do you know about what they like to eat?"
+        ],
+        "de": [
+          "Stimmt es?",
+          "Was weißt du noch darüber, was die Person gern isst?"
+        ],
+        "fr": [
+          "Est-ce juste ?",
+          "Que sais-tu d'autre sur ce que cette personne aime manger ?"
+        ],
+        "es": [
+          "¿Has acertado?",
+          "¿Qué más sabes de lo que le gusta comer?"
+        ],
+        "it": [
+          "Hai indovinato?",
+          "Cos'altro sai di quello che gli piace mangiare?"
+        ],
+        "pt": [
+          "Acertaste?",
+          "Que mais sabes sobre o que essa pessoa gosta de comer?"
+        ],
+        "tr": [
+          "Doğru mu?",
+          "Onun sevdiği yemeklerle ilgili başka ne biliyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-three-words",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Beschrijf iemand aan tafel in drie woorden.",
+        "en": "Describe someone at the table in three words.",
+        "de": "Beschreibe jemanden am Tisch mit drei Wörtern.",
+        "fr": "Décris quelqu'un à table en trois mots.",
+        "es": "Describe a alguien de la mesa con tres palabras.",
+        "it": "Descrivi qualcuno a tavola con tre parole.",
+        "pt": "Descreve alguém aqui à mesa em três palavras.",
+        "tr": "Masadaki birini üç kelimeyle anlat."
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Herkent diegene zich erin?",
+          "Welke drie woorden zou je voor jezelf kiezen?"
+        ],
+        "en": [
+          "Do they recognise themselves?",
+          "Which three words would you choose for yourself?"
+        ],
+        "de": [
+          "Erkennt sich die Person darin wieder?",
+          "Welche drei Wörter würdest du für dich selbst wählen?"
+        ],
+        "fr": [
+          "Cette personne s'y reconnaît-elle ?",
+          "Quels trois mots choisirais-tu pour toi ?"
+        ],
+        "es": [
+          "¿Se reconoce en ellas?",
+          "¿Qué tres palabras elegirías para ti?"
+        ],
+        "it": [
+          "Si riconosce?",
+          "Quali tre parole sceglieresti per te?"
+        ],
+        "pt": [
+          "Essa pessoa revê-se nelas?",
+          "Que três palavras escolhias para ti?"
+        ],
+        "tr": [
+          "Kendini bu kelimelerde tanıyor mu?",
+          "Kendin için hangi üç kelimeyi seçerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-surprised-by",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waarmee heeft iemand aan tafel jou laatst verrast?",
+        "en": "How did someone at the table surprise you recently?",
+        "de": "Womit hat dich jemand am Tisch zuletzt überrascht?",
+        "fr": "Comment quelqu'un à table t'a-t-il surpris·e récemment ?",
+        "es": "¿Cómo te sorprendió hace poco alguien de la mesa?",
+        "it": "Come ti ha sorpreso di recente qualcuno a tavola?",
+        "pt": "Como é que alguém aqui à mesa te surpreendeu há pouco tempo?",
+        "tr": "Masadaki biri seni son zamanlarda nasıl şaşırttı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wist je dat al van diegene?",
+          "Hoe reageerde je?"
+        ],
+        "en": [
+          "Did you know that about them already?",
+          "How did you react?"
+        ],
+        "de": [
+          "Wusstest du das schon von der Person?",
+          "Wie hast du reagiert?"
+        ],
+        "fr": [
+          "Le savais-tu déjà de cette personne ?",
+          "Comment as-tu réagi ?"
+        ],
+        "es": [
+          "¿Ya sabías eso de esa persona?",
+          "¿Cómo reaccionaste?"
+        ],
+        "it": [
+          "Lo sapevi già di lui o di lei?",
+          "Come hai reagito?"
+        ],
+        "pt": [
+          "Já sabias isso sobre essa pessoa?",
+          "Como reagiste?"
+        ],
+        "tr": [
+          "Onunla ilgili bunu zaten biliyor muydun?",
+          "Nasıl tepki verdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-hidden-talent",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Welk verborgen talent heeft iemand aan tafel?",
+        "en": "What hidden talent does someone at the table have?",
+        "de": "Welches verborgene Talent hat jemand am Tisch?",
+        "fr": "Quel talent caché a quelqu'un à table ?",
+        "es": "¿Qué talento oculto tiene alguien de la mesa?",
+        "it": "Quale talento nascosto ha qualcuno a tavola?",
+        "pt": "Que talento escondido tem alguém aqui à mesa?",
+        "tr": "Masadaki birinin gizli yeteneği ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer ontdekte je het?",
+          "Welk verborgen talent heb jij?"
+        ],
+        "en": [
+          "When did you discover it?",
+          "What hidden talent do you have?"
+        ],
+        "de": [
+          "Wann hast du es entdeckt?",
+          "Welches verborgene Talent hast du?"
+        ],
+        "fr": [
+          "Quand l'as-tu découvert ?",
+          "Et toi, quel est ton talent caché ?"
+        ],
+        "es": [
+          "¿Cuándo lo descubriste?",
+          "¿Qué talento oculto tienes tú?"
+        ],
+        "it": [
+          "Quando l'hai scoperto?",
+          "E tu, che talento nascosto hai?"
+        ],
+        "pt": [
+          "Quando o descobriste?",
+          "Que talento escondido tens tu?"
+        ],
+        "tr": [
+          "Bunu ne zaman keşfettin?",
+          "Senin gizli yeteneğin ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-makes-them-happy",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar wordt iemand anders aan tafel altijd blij van, denk je?",
+        "en": "What do you think always makes someone else at the table happy?",
+        "de": "Was macht jemand anderen am Tisch wohl immer froh?",
+        "fr": "Qu'est-ce qui rend toujours heureux quelqu'un d'autre à table, à ton avis ?",
+        "es": "¿Qué crees que siempre pone contenta a otra persona de la mesa?",
+        "it": "Secondo te, cosa rende sempre felice qualcun altro a tavola?",
+        "pt": "O que achas que deixa sempre feliz outra pessoa aqui à mesa?",
+        "tr": "Sence masadaki başka birini her zaman ne mutlu eder?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Klopt het?",
+          "Kun je dat deze week voor diegene doen?"
+        ],
+        "en": [
+          "Is it true?",
+          "Could you do that for them this week?"
+        ],
+        "de": [
+          "Stimmt das?",
+          "Kannst du das diese Woche für die Person tun?"
+        ],
+        "fr": [
+          "Est-ce vrai ?",
+          "Pourrais-tu le faire pour cette personne cette semaine ?"
+        ],
+        "es": [
+          "¿Es verdad?",
+          "¿Podrías hacerlo por ella esta semana?"
+        ],
+        "it": [
+          "È vero?",
+          "Potresti farlo per lui o per lei questa settimana?"
+        ],
+        "pt": [
+          "É verdade?",
+          "Podias fazer isso por ela esta semana?"
+        ],
+        "tr": [
+          "Doğru mu?",
+          "Bu hafta bunu onun için yapabilir misin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-always-wanted-ask",
+      "category": "knowing",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welke vraag wilde je altijd al eens aan iemand aan tafel stellen?",
+        "en": "What question have you always wanted to ask someone at the table?",
+        "de": "Welche Frage wolltest du schon immer mal jemandem am Tisch stellen?",
+        "fr": "Quelle question as-tu toujours voulu poser à quelqu'un à table ?",
+        "es": "¿Qué pregunta siempre has querido hacerle a alguien de la mesa?",
+        "it": "Quale domanda hai sempre voluto fare a qualcuno a tavola?",
+        "pt": "Que pergunta sempre quiseste fazer a alguém aqui à mesa?",
+        "tr": "Masadaki birine hep sormak istediğin soru ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Stel hem nu maar!",
+          "Welk antwoord verwacht je?"
+        ],
+        "en": [
+          "Go ahead and ask it now!",
+          "What answer do you expect?"
+        ],
+        "de": [
+          "Stell sie jetzt!",
+          "Welche Antwort erwartest du?"
+        ],
+        "fr": [
+          "Pose-la maintenant !",
+          "Quelle réponse attends-tu ?"
+        ],
+        "es": [
+          "¡Hazla ahora!",
+          "¿Qué respuesta esperas?"
+        ],
+        "it": [
+          "Falla adesso!",
+          "Che risposta ti aspetti?"
+        ],
+        "pt": [
+          "Faz agora!",
+          "Que resposta esperas?"
+        ],
+        "tr": [
+          "Hadi şimdi sor!",
+          "Nasıl bir cevap bekliyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-at-your-age",
+      "category": "knowing",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat wil je weten over iemand aan tafel toen die zo oud was als jij?",
+        "en": "What would you like to know about someone at the table when they were your age?",
+        "de": "Was möchtest du über jemanden am Tisch wissen, als er oder sie so alt war wie du?",
+        "fr": "Que voudrais-tu savoir sur quelqu'un à table quand il ou elle avait ton âge ?",
+        "es": "¿Qué te gustaría saber de alguien de la mesa cuando tenía tu edad?",
+        "it": "Cosa vorresti sapere di qualcuno a tavola quando aveva la tua età?",
+        "pt": "O que gostavas de saber sobre alguém aqui à mesa quando tinha a tua idade?",
+        "tr": "Masadaki biri senin yaşındayken onunla ilgili ne öğrenmek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Vraag het maar.",
+          "Wat lijkt op jouw leven, en wat is heel anders?"
+        ],
+        "en": [
+          "Go ahead and ask.",
+          "What's like your life, and what's very different?"
+        ],
+        "de": [
+          "Frag ruhig.",
+          "Was ähnelt deinem Leben, und was ist ganz anders?"
+        ],
+        "fr": [
+          "Vas-y, demande.",
+          "Qu'est-ce qui ressemble à ta vie, et qu'est-ce qui est très différent ?"
+        ],
+        "es": [
+          "Pregúntalo.",
+          "¿Qué se parece a tu vida y qué es muy distinto?"
+        ],
+        "it": [
+          "Chiedilo pure.",
+          "Cosa somiglia alla tua vita e cosa è molto diverso?"
+        ],
+        "pt": [
+          "Pergunta.",
+          "O que é parecido com a tua vida, e o que é muito diferente?"
+        ],
+        "tr": [
+          "Hadi sor.",
+          "Ne senin hayatına benziyor, ne çok farklı?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-sweet-habit",
+      "category": "knowing",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welke kleine gewoonte van iemand aan tafel vind je eigenlijk heel lief?",
+        "en": "Which little habit of someone at the table do you actually find really sweet?",
+        "de": "Welche kleine Angewohnheit von jemandem am Tisch findest du eigentlich richtig lieb?",
+        "fr": "Quelle petite habitude de quelqu'un à table trouves-tu en fait adorable ?",
+        "es": "¿Qué pequeña costumbre de alguien de la mesa te parece en el fondo muy tierna?",
+        "it": "Quale piccola abitudine di qualcuno a tavola trovi in fondo molto tenera?",
+        "pt": "Que pequeno hábito de alguém aqui à mesa achas, no fundo, muito querido?",
+        "tr": "Masadaki birinin hangi küçük alışkanlığını aslında çok tatlı buluyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Weet diegene dat?",
+          "Welke gewoonte van jou vinden anderen lief, denk je?"
+        ],
+        "en": [
+          "Do they know?",
+          "Which of your habits do you think others find sweet?"
+        ],
+        "de": [
+          "Weiß die Person das?",
+          "Welche Angewohnheit von dir finden andere wohl lieb?"
+        ],
+        "fr": [
+          "Le sait-il ou le sait-elle ?",
+          "Quelle habitude à toi les autres trouvent-ils adorable, à ton avis ?"
+        ],
+        "es": [
+          "¿Lo sabe?",
+          "¿Qué costumbre tuya crees que a los demás les parece tierna?"
+        ],
+        "it": [
+          "Lo sa?",
+          "Quale tua abitudine pensi che gli altri trovino tenera?"
+        ],
+        "pt": [
+          "Essa pessoa sabe?",
+          "Que hábito teu achas que os outros acham querido?"
+        ],
+        "tr": [
+          "O biliyor mu?",
+          "Sence başkaları senin hangi alışkanlığını tatlı buluyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-different-from",
+      "category": "knowing",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Waarin ben je juist heel anders dan iemand anders aan tafel?",
+        "en": "In what way are you really different from someone else at the table?",
+        "de": "Worin bist du ganz anders als jemand anderes am Tisch?",
+        "fr": "En quoi es-tu très différent·e de quelqu'un d'autre à table ?",
+        "es": "¿En qué eres muy diferente de otra persona de la mesa?",
+        "it": "In cosa sei molto diverso/a da qualcun altro a tavola?",
+        "pt": "Em que é que és muito diferente de outra pessoa aqui à mesa?",
+        "tr": "Masadaki başka birinden hangi yönden çok farklısın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Vind je dat fijn?",
+          "Wat kun je van dat verschil leren?"
+        ],
+        "en": [
+          "Do you like that?",
+          "What can you learn from that difference?"
+        ],
+        "de": [
+          "Findest du das gut?",
+          "Was kannst du von diesem Unterschied lernen?"
+        ],
+        "fr": [
+          "Est-ce que ça te plaît ?",
+          "Que peux-tu apprendre de cette différence ?"
+        ],
+        "es": [
+          "¿Te gusta?",
+          "¿Qué puedes aprender de esa diferencia?"
+        ],
+        "it": [
+          "Ti piace?",
+          "Cosa puoi imparare da questa differenza?"
+        ],
+        "pt": [
+          "Gostas disso?",
+          "O que podes aprender com essa diferença?"
+        ],
+        "tr": [
+          "Bu hoşuna gidiyor mu?",
+          "Bu farktan ne öğrenebilirsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-first-impression",
+      "category": "knowing",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wat zien mensen als eerste aan jou, denk je?",
+        "en": "What do you think people notice first about you?",
+        "de": "Was sehen Menschen wohl als Erstes an dir?",
+        "fr": "Qu'est-ce que les gens remarquent en premier chez toi, à ton avis ?",
+        "es": "¿Qué crees que la gente nota primero de ti?",
+        "it": "Secondo te, cosa notano le persone per prima cosa di te?",
+        "pt": "O que achas que as pessoas reparam primeiro em ti?",
+        "tr": "Sence insanlar sende ilk neyi fark ediyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat ontdekken ze pas later?",
+          "Wat zou je willen dat ze zien?"
+        ],
+        "en": [
+          "What do they only discover later?",
+          "What would you like them to see?"
+        ],
+        "de": [
+          "Was entdecken sie erst später?",
+          "Was möchtest du, dass sie sehen?"
+        ],
+        "fr": [
+          "Que découvrent-ils seulement plus tard ?",
+          "Qu'aimerais-tu qu'ils voient ?"
+        ],
+        "es": [
+          "¿Qué descubren solo más tarde?",
+          "¿Qué te gustaría que vieran?"
+        ],
+        "it": [
+          "Cosa scoprono solo più tardi?",
+          "Cosa vorresti che vedessero?"
+        ],
+        "pt": [
+          "O que só descobrem mais tarde?",
+          "O que gostavas que vissem?"
+        ],
+        "tr": [
+          "Neyi ancak sonra keşfediyorlar?",
+          "Neyi görmelerini isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-bad-day-signs",
+      "category": "knowing",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Hoe kun je zien dat iemand aan tafel een rotdag heeft?",
+        "en": "How can you tell that someone at the table is having a rough day?",
+        "de": "Woran merkst du, dass jemand am Tisch einen blöden Tag hat?",
+        "fr": "Comment vois-tu que quelqu'un à table passe une mauvaise journée ?",
+        "es": "¿Cómo notas que alguien de la mesa está teniendo un mal día?",
+        "it": "Come capisci che qualcuno a tavola ha una giornataccia?",
+        "pt": "Como é que percebes que alguém aqui à mesa está num dia mau?",
+        "tr": "Masadaki birinin kötü bir gün geçirdiğini nasıl anlarsın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt diegene dan?",
+          "Hoe zien anderen het aan jou?"
+        ],
+        "en": [
+          "What helps them then?",
+          "How can others tell with you?"
+        ],
+        "de": [
+          "Was hilft der Person dann?",
+          "Woran merken andere es bei dir?"
+        ],
+        "fr": [
+          "Qu'est-ce qui l'aide alors ?",
+          "Comment les autres le voient-ils chez toi ?"
+        ],
+        "es": [
+          "¿Qué le ayuda entonces?",
+          "¿Cómo lo notan los demás en ti?"
+        ],
+        "it": [
+          "Cosa lo aiuta allora?",
+          "Come se ne accorgono gli altri con te?"
+        ],
+        "pt": [
+          "O que é que a ajuda nessa altura?",
+          "Como é que os outros percebem isso em ti?"
+        ],
+        "tr": [
+          "O zaman ona ne iyi gelir?",
+          "Başkaları bunu sende nasıl anlar?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-guess-best-part",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat vond iemand anders aan tafel vandaag het leukst, denk je?",
+        "en": "What do you think someone else at the table enjoyed most today?",
+        "de": "Was hat jemand anderem am Tisch heute wohl am besten gefallen?",
+        "fr": "Qu'est-ce que quelqu'un d'autre à table a préféré aujourd'hui, à ton avis ?",
+        "es": "¿Qué crees que más le gustó hoy a otra persona de la mesa?",
+        "it": "Secondo te, cosa è piaciuto di più oggi a qualcun altro a tavola?",
+        "pt": "O que achas que outra pessoa aqui à mesa gostou mais hoje?",
+        "tr": "Sence masadaki başka biri bugün en çok neden hoşlandı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Klopt het?",
+          "Wat vond diegene het minst leuk?"
+        ],
+        "en": [
+          "Were you right?",
+          "What did they enjoy least?"
+        ],
+        "de": [
+          "Stimmt es?",
+          "Was hat der Person am wenigsten gefallen?"
+        ],
+        "fr": [
+          "As-tu deviné juste ?",
+          "Qu'a-t-il ou elle le moins aimé ?"
+        ],
+        "es": [
+          "¿Has acertado?",
+          "¿Qué le gustó menos?"
+        ],
+        "it": [
+          "Hai indovinato?",
+          "Cosa gli è piaciuto di meno?"
+        ],
+        "pt": [
+          "Acertaste?",
+          "De que gostou menos?"
+        ],
+        "tr": [
+          "Doğru tahmin ettin mi?",
+          "En az neden hoşlandı?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-celebrate",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Hoe vier jij het liefst iets goeds?",
+        "en": "How do you most like to celebrate good news?",
+        "de": "Wie feierst du am liebsten etwas Gutes?",
+        "fr": "Comment préfères-tu fêter une bonne nouvelle ?",
+        "es": "¿Cómo te gusta más celebrar una buena noticia?",
+        "it": "Come ti piace di più festeggiare una bella notizia?",
+        "pt": "Como é que mais gostas de celebrar uma boa notícia?",
+        "tr": "İyi bir haberi en çok nasıl kutlamayı seversin?"
+      },
+      "young": {
+        "nl": "Wat doe jij als je heel blij bent?",
+        "en": "What do you do when you're really happy?",
+        "de": "Was machst du, wenn du ganz froh bist?",
+        "fr": "Que fais-tu quand tu es super content·e ?",
+        "es": "¿Qué haces cuando estás muy contento/a?",
+        "it": "Cosa fai quando sei felicissimo/a?",
+        "pt": "O que fazes quando estás muito contente?",
+        "tr": "Çok mutlu olduğunda ne yaparsın?"
+      },
+      "followUps": {
+        "nl": [
+          "Wie wil je er dan bij hebben?",
+          "Hoe viert iemand anders aan tafel het liefst iets?"
+        ],
+        "en": [
+          "Who do you want with you?",
+          "How does someone else at the table like to celebrate?"
+        ],
+        "de": [
+          "Wen möchtest du dann dabeihaben?",
+          "Wie feiert jemand anderes am Tisch am liebsten?"
+        ],
+        "fr": [
+          "Qui veux-tu avec toi ?",
+          "Comment quelqu'un d'autre à table aime-t-il fêter quelque chose ?"
+        ],
+        "es": [
+          "¿A quién quieres contigo?",
+          "¿Cómo le gusta celebrar a otra persona de la mesa?"
+        ],
+        "it": [
+          "Chi vuoi con te?",
+          "Come ama festeggiare qualcun altro a tavola?"
+        ],
+        "pt": [
+          "Quem queres contigo?",
+          "Como gosta de celebrar outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "Yanında kimi istersin?",
+          "Masadaki başka biri nasıl kutlamayı sever?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-nickname",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Heb je een bijnaam, en hoe ben je daaraan gekomen?",
+        "en": "Do you have a nickname, and how did you get it?",
+        "de": "Hast du einen Spitznamen, und wie bist du dazu gekommen?",
+        "fr": "As-tu un surnom, et comment l'as-tu eu ?",
+        "es": "¿Tienes un apodo? ¿Cómo te lo pusieron?",
+        "it": "Hai un soprannome? Come te lo sei guadagnato?",
+        "pt": "Tens uma alcunha? Como é que surgiu?",
+        "tr": "Bir lakabın var mı, nasıl çıktı?"
+      },
+      "young": {
+        "nl": "Hoe noemen mensen jou nog meer?",
+        "en": "What else do people call you?",
+        "de": "Wie nennen dich Leute sonst noch?",
+        "fr": "Comment les gens t'appellent-ils aussi ?",
+        "es": "¿Cómo más te llama la gente?",
+        "it": "Come ti chiamano anche le persone?",
+        "pt": "De que mais é que te chamam?",
+        "tr": "İnsanlar sana başka ne diyor?"
+      },
+      "followUps": {
+        "nl": [
+          "Vind je hem leuk?",
+          "Welke bijnaam zou je zelf kiezen?"
+        ],
+        "en": [
+          "Do you like it?",
+          "What nickname would you choose yourself?"
+        ],
+        "de": [
+          "Gefällt er dir?",
+          "Welchen Spitznamen würdest du selbst wählen?"
+        ],
+        "fr": [
+          "Il te plaît ?",
+          "Quel surnom choisirais-tu toi-même ?"
+        ],
+        "es": [
+          "¿Te gusta?",
+          "¿Qué apodo elegirías tú?"
+        ],
+        "it": [
+          "Ti piace?",
+          "Quale soprannome sceglieresti tu?"
+        ],
+        "pt": [
+          "Gostas dela?",
+          "Que alcunha escolhias tu?"
+        ],
+        "tr": [
+          "Hoşuna gidiyor mu?",
+          "Kendin hangi lakabı seçerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-make-laugh",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waarmee krijg je iemand anders aan tafel altijd aan het lachen?",
+        "en": "What always makes someone else at the table laugh?",
+        "de": "Womit bringst du jemand anderen am Tisch immer zum Lachen?",
+        "fr": "Avec quoi fais-tu toujours rire quelqu'un d'autre à table ?",
+        "es": "¿Con qué haces reír siempre a otra persona de la mesa?",
+        "it": "Con cosa fai sempre ridere qualcun altro a tavola?",
+        "pt": "Com que é que pões sempre outra pessoa aqui à mesa a rir?",
+        "tr": "Masadaki başka birini her zaman neyle güldürürsün?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Doe het eens!",
+          "Waarmee lukt het bij jou?"
+        ],
+        "en": [
+          "Show us!",
+          "What works on you?"
+        ],
+        "de": [
+          "Zeig mal!",
+          "Womit klappt es bei dir?"
+        ],
+        "fr": [
+          "Montre-nous !",
+          "Et avec toi, qu'est-ce qui marche ?"
+        ],
+        "es": [
+          "¡Enséñanoslo!",
+          "¿Y contigo, qué funciona?"
+        ],
+        "it": [
+          "Faccelo vedere!",
+          "E con te cosa funziona?"
+        ],
+        "pt": [
+          "Mostra lá!",
+          "E contigo, o que resulta?"
+        ],
+        "tr": [
+          "Göster bakalım!",
+          "Seni ne güldürür?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-proud-of-them",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Waar ben je trots op bij iemand anders aan tafel?",
+        "en": "What are you proud of someone else at the table for?",
+        "de": "Worauf bist du bei jemand anderem am Tisch stolz?",
+        "fr": "De quoi es-tu fier·e chez quelqu'un d'autre à table ?",
+        "es": "¿De qué estás orgulloso/a de otra persona de la mesa?",
+        "it": "Di cosa sei fiero/a di qualcun altro a tavola?",
+        "pt": "De que é que tens orgulho em outra pessoa aqui à mesa?",
+        "tr": "Masadaki başka biriyle ilgili neyle gurur duyuyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Heb je dat al eens tegen diegene gezegd?",
+          "Wat vindt diegene ervan om dat te horen?"
+        ],
+        "en": [
+          "Have you ever told them?",
+          "How do they feel hearing it?"
+        ],
+        "de": [
+          "Hast du es der Person schon mal gesagt?",
+          "Wie findet sie es, das zu hören?"
+        ],
+        "fr": [
+          "Le lui as-tu déjà dit ?",
+          "Qu'est-ce que ça lui fait de l'entendre ?"
+        ],
+        "es": [
+          "¿Se lo has dicho alguna vez?",
+          "¿Cómo se siente al oírlo?"
+        ],
+        "it": [
+          "Gliel'hai mai detto?",
+          "Come si sente a sentirlo?"
+        ],
+        "pt": [
+          "Já lhe disseste?",
+          "Como se sente ao ouvir isso?"
+        ],
+        "tr": [
+          "Ona hiç söyledin mi?",
+          "Bunu duymak ona nasıl hissettiriyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-swap-day",
+      "category": "knowing",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als je een dag met iemand aan tafel zou ruilen, wie zou je dan kiezen?",
+        "en": "If you could swap lives with someone at the table for a day, who would you pick?",
+        "de": "Wenn du einen Tag mit jemandem am Tisch tauschen könntest, wen würdest du wählen?",
+        "fr": "Si tu pouvais échanger ta vie avec quelqu'un à table pendant une journée, qui choisirais-tu ?",
+        "es": "Si pudieras cambiarte por alguien de la mesa durante un día, ¿a quién elegirías?",
+        "it": "Se potessi fare a cambio con qualcuno a tavola per un giorno, chi sceglieresti?",
+        "pt": "Se pudesses trocar de lugar com alguém aqui à mesa durante um dia, quem escolhias?",
+        "tr": "Bir günlüğüne masadaki biriyle yer değiştirebilseydin, kimi seçerdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je die dag doen?",
+          "Wat zou het moeilijkste zijn?"
+        ],
+        "en": [
+          "What would you do that day?",
+          "What would be the hardest part?"
+        ],
+        "de": [
+          "Was würdest du an dem Tag machen?",
+          "Was wäre am schwierigsten?"
+        ],
+        "fr": [
+          "Que ferais-tu ce jour-là ?",
+          "Qu'est-ce qui serait le plus difficile ?"
+        ],
+        "es": [
+          "¿Qué harías ese día?",
+          "¿Qué sería lo más difícil?"
+        ],
+        "it": [
+          "Cosa faresti quel giorno?",
+          "Cosa sarebbe più difficile?"
+        ],
+        "pt": [
+          "O que farias nesse dia?",
+          "O que seria mais difícil?"
+        ],
+        "tr": [
+          "O gün ne yapardın?",
+          "En zor kısmı ne olurdu?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-storyteller",
+      "category": "knowing",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wie aan tafel vertelt de beste verhalen?",
+        "en": "Who at the table tells the best stories?",
+        "de": "Wer am Tisch erzählt die besten Geschichten?",
+        "fr": "Qui raconte les meilleures histoires à table ?",
+        "es": "¿Quién de la mesa cuenta las mejores historias?",
+        "it": "Chi a tavola racconta le storie più belle?",
+        "pt": "Quem aqui à mesa conta as melhores histórias?",
+        "tr": "Masada en güzel hikâyeleri kim anlatır?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk verhaal moet nog eens verteld worden?",
+          "Wat maakt een verhaal goed?"
+        ],
+        "en": [
+          "Which story should be told again?",
+          "What makes a story good?"
+        ],
+        "de": [
+          "Welche Geschichte soll noch mal erzählt werden?",
+          "Was macht eine Geschichte gut?"
+        ],
+        "fr": [
+          "Quelle histoire faut-il raconter encore une fois ?",
+          "Qu'est-ce qui fait une bonne histoire ?"
+        ],
+        "es": [
+          "¿Qué historia hay que volver a contar?",
+          "¿Qué hace que una historia sea buena?"
+        ],
+        "it": [
+          "Quale storia va raccontata di nuovo?",
+          "Cosa rende bella una storia?"
+        ],
+        "pt": [
+          "Que história tem de ser contada outra vez?",
+          "O que faz uma história ser boa?"
+        ],
+        "tr": [
+          "Hangi hikâye yeniden anlatılmalı?",
+          "Bir hikâyeyi iyi yapan nedir?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-changed-year",
+      "category": "knowing",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wat is er het afgelopen jaar veranderd aan iemand aan tafel?",
+        "en": "What has changed about someone at the table over the past year?",
+        "de": "Was hat sich im letzten Jahr an jemandem am Tisch verändert?",
+        "fr": "Qu'est-ce qui a changé chez quelqu'un à table cette dernière année ?",
+        "es": "¿Qué ha cambiado en alguien de la mesa este último año?",
+        "it": "Cosa è cambiato in qualcuno a tavola nell'ultimo anno?",
+        "pt": "O que mudou em alguém aqui à mesa no último ano?",
+        "tr": "Geçen yıl boyunca masadaki birinde ne değişti?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Heeft diegene het zelf gemerkt?",
+          "Wat is er aan jou veranderd?"
+        ],
+        "en": [
+          "Have they noticed it themselves?",
+          "What has changed about you?"
+        ],
+        "de": [
+          "Hat die Person es selbst bemerkt?",
+          "Was hat sich an dir verändert?"
+        ],
+        "fr": [
+          "Cette personne l'a-t-elle remarqué ?",
+          "Qu'est-ce qui a changé chez toi ?"
+        ],
+        "es": [
+          "¿Se ha dado cuenta?",
+          "¿Qué ha cambiado en ti?"
+        ],
+        "it": [
+          "Se n'è accorto/a?",
+          "Cosa è cambiato in te?"
+        ],
+        "pt": [
+          "Essa pessoa reparou?",
+          "O que mudou em ti?"
+        ],
+        "tr": [
+          "Kendisi fark etti mi?",
+          "Sende ne değişti?"
+        ]
+      }
+    },
+    {
+      "id": "q-kn-what-i-need",
+      "category": "knowing",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wat heb jij nodig als je moe of verdrietig bent, wat anderen misschien niet weten?",
+        "en": "What do you need when you're tired or sad that others might not know?",
+        "de": "Was brauchst du, wenn du müde oder traurig bist, das andere vielleicht nicht wissen?",
+        "fr": "De quoi as-tu besoin quand tu es fatigué·e ou triste, que les autres ne savent peut-être pas ?",
+        "es": "¿Qué necesitas cuando estás cansado/a o triste que quizá los demás no saben?",
+        "it": "Di cosa hai bisogno quando sei stanco/a o triste, che forse gli altri non sanno?",
+        "pt": "De que precisas quando estás cansado/a ou triste, que os outros talvez não saibam?",
+        "tr": "Yorgun ya da üzgün olduğunda, başkalarının belki bilmediği neye ihtiyacın var?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe kunnen we dat onthouden?",
+          "Wat heeft iemand anders aan tafel dan nodig?"
+        ],
+        "en": [
+          "How can we remember it?",
+          "What does someone else at the table need then?"
+        ],
+        "de": [
+          "Wie können wir uns das merken?",
+          "Was braucht jemand anderes am Tisch dann?"
+        ],
+        "fr": [
+          "Comment pouvons-nous nous en souvenir ?",
+          "De quoi a besoin quelqu'un d'autre à table dans ces moments-là ?"
+        ],
+        "es": [
+          "¿Cómo podemos acordarnos?",
+          "¿Qué necesita entonces otra persona de la mesa?"
+        ],
+        "it": [
+          "Come possiamo ricordarcelo?",
+          "Di cosa ha bisogno allora qualcun altro a tavola?"
+        ],
+        "pt": [
+          "Como nos podemos lembrar disso?",
+          "De que precisa outra pessoa aqui à mesa nessa altura?"
+        ],
+        "tr": [
+          "Bunu nasıl hatırlayabiliriz?",
+          "Masadaki başka birinin o zaman neye ihtiyacı var?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-honest-hard",
+      "category": "values",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wanneer is eerlijk zijn moeilijk?",
+        "en": "When is being honest hard?",
+        "de": "Wann ist es schwer, ehrlich zu sein?",
+        "fr": "Quand est-ce difficile d'être honnête ?",
+        "es": "¿Cuándo cuesta ser sincero/a?",
+        "it": "Quando è difficile essere sinceri?",
+        "pt": "Quando é que é difícil ser sincero/a?",
+        "tr": "Dürüst olmak ne zaman zordur?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Was je laatst eerlijk terwijl het moeilijk was?",
+          "Is een leugentje om bestwil soms oké?"
+        ],
+        "en": [
+          "Were you honest recently even though it was hard?",
+          "Is a white lie sometimes okay?"
+        ],
+        "de": [
+          "Warst du kürzlich ehrlich, obwohl es schwer war?",
+          "Ist eine Notlüge manchmal okay?"
+        ],
+        "fr": [
+          "As-tu été honnête récemment alors que c'était difficile ?",
+          "Un petit mensonge pour faire plaisir, c'est parfois acceptable ?"
+        ],
+        "es": [
+          "¿Fuiste sincero/a hace poco aunque costara?",
+          "¿Una mentira piadosa está bien a veces?"
+        ],
+        "it": [
+          "Sei stato/a sincero/a di recente anche se era difficile?",
+          "Una bugia a fin di bene a volte va bene?"
+        ],
+        "pt": [
+          "Foste sincero/a há pouco tempo mesmo sendo difícil?",
+          "Uma mentira piedosa às vezes está bem?"
+        ],
+        "tr": [
+          "Son zamanlarda zor olmasına rağmen dürüst oldun mu?",
+          "Beyaz yalan bazen kabul edilebilir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-hero",
+      "category": "values",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wie vind jij een held, en waarom?",
+        "en": "Who is a hero to you, and why?",
+        "de": "Wer ist für dich ein Held oder eine Heldin, und warum?",
+        "fr": "Qui est un héros ou une héroïne pour toi, et pourquoi ?",
+        "es": "¿Quién es un héroe o una heroína para ti, y por qué?",
+        "it": "Chi è un eroe o un'eroina per te, e perché?",
+        "pt": "Quem é um herói ou heroína para ti, e porquê?",
+        "tr": "Senin için kahraman kim, neden?"
+      },
+      "young": {
+        "nl": "Wie vind jij echt stoer?",
+        "en": "Who do you think is really cool?",
+        "de": "Wen findest du richtig toll?",
+        "fr": "Qui trouves-tu vraiment génial·e ?",
+        "es": "¿Quién te parece genial de verdad?",
+        "it": "Chi trovi davvero fantastico/a?",
+        "pt": "Quem é que achas mesmo fixe?",
+        "tr": "Kimi gerçekten havalı buluyorsun?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je van diegene willen leren?",
+          "Kan iemand een held zijn zonder dat iemand het weet?"
+        ],
+        "en": [
+          "What would you like to learn from them?",
+          "Can someone be a hero without anyone knowing?"
+        ],
+        "de": [
+          "Was würdest du gern von der Person lernen?",
+          "Kann jemand ein Held sein, ohne dass es jemand weiß?"
+        ],
+        "fr": [
+          "Qu'aimerais-tu apprendre de cette personne ?",
+          "Peut-on être un héros sans que personne ne le sache ?"
+        ],
+        "es": [
+          "¿Qué te gustaría aprender de esa persona?",
+          "¿Se puede ser un héroe sin que nadie lo sepa?"
+        ],
+        "it": [
+          "Cosa vorresti imparare da questa persona?",
+          "Si può essere un eroe senza che nessuno lo sappia?"
+        ],
+        "pt": [
+          "O que gostavas de aprender com essa pessoa?",
+          "Pode-se ser um herói sem ninguém saber?"
+        ],
+        "tr": [
+          "Ondan ne öğrenmek isterdin?",
+          "Biri kimse bilmeden kahraman olabilir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-kept-promise",
+      "category": "values",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welke belofte heb je ooit gehouden, ook al was het moeilijk?",
+        "en": "Which promise have you kept, even though it was hard?",
+        "de": "Welches Versprechen hast du gehalten, obwohl es schwer war?",
+        "fr": "Quelle promesse as-tu tenue, même si c'était difficile ?",
+        "es": "¿Qué promesa has cumplido aunque fuera difícil?",
+        "it": "Quale promessa hai mantenuto anche se era difficile?",
+        "pt": "Que promessa cumpriste, mesmo sendo difícil?",
+        "tr": "Zor olmasına rağmen hangi sözünü tuttun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat hielp je daarbij?",
+          "Wat gebeurt er als iemand een belofte breekt?"
+        ],
+        "en": [
+          "What helped you?",
+          "What happens when someone breaks a promise?"
+        ],
+        "de": [
+          "Was hat dir dabei geholfen?",
+          "Was passiert, wenn jemand ein Versprechen bricht?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'a aidé·e ?",
+          "Que se passe-t-il quand quelqu'un ne tient pas sa promesse ?"
+        ],
+        "es": [
+          "¿Qué te ayudó?",
+          "¿Qué pasa cuando alguien rompe una promesa?"
+        ],
+        "it": [
+          "Cosa ti ha aiutato?",
+          "Cosa succede quando qualcuno non mantiene una promessa?"
+        ],
+        "pt": [
+          "O que te ajudou?",
+          "O que acontece quando alguém quebra uma promessa?"
+        ],
+        "tr": [
+          "Sana ne yardım etti?",
+          "Biri sözünü tutmadığında ne olur?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-sharing",
+      "category": "values",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat vind je makkelijk om te delen, en wat moeilijk?",
+        "en": "What do you find easy to share, and what's hard?",
+        "de": "Was teilst du leicht, und was fällt dir schwer?",
+        "fr": "Qu'est-ce que tu partages facilement, et qu'est-ce qui est difficile ?",
+        "es": "¿Qué te resulta fácil compartir y qué te cuesta?",
+        "it": "Cosa trovi facile condividere, e cosa difficile?",
+        "pt": "O que é que achas fácil partilhar, e o que é difícil?",
+        "tr": "Neyi paylaşmak kolay geliyor, neyi zor?"
+      },
+      "young": {
+        "nl": "Wat deel jij graag?",
+        "en": "What do you like sharing?",
+        "de": "Was teilst du gern?",
+        "fr": "Qu'aimes-tu partager ?",
+        "es": "¿Qué te gusta compartir?",
+        "it": "Cosa ti piace condividere?",
+        "pt": "O que é que gostas de partilhar?",
+        "tr": "Neyi paylaşmayı seversin?"
+      },
+      "followUps": {
+        "nl": [
+          "Waarom is het een makkelijker dan het ander?",
+          "Wanneer deelde iemand iets met jou?"
+        ],
+        "en": [
+          "Why is one easier than the other?",
+          "When did someone share something with you?"
+        ],
+        "de": [
+          "Warum ist das eine leichter als das andere?",
+          "Wann hat jemand etwas mit dir geteilt?"
+        ],
+        "fr": [
+          "Pourquoi l'un est-il plus facile que l'autre ?",
+          "Quand quelqu'un a-t-il partagé quelque chose avec toi ?"
+        ],
+        "es": [
+          "¿Por qué una cosa es más fácil que la otra?",
+          "¿Cuándo compartió alguien algo contigo?"
+        ],
+        "it": [
+          "Perché una cosa è più facile dell'altra?",
+          "Quando qualcuno ha condiviso qualcosa con te?"
+        ],
+        "pt": [
+          "Porque é que uma coisa é mais fácil do que a outra?",
+          "Quando é que alguém partilhou alguma coisa contigo?"
+        ],
+        "tr": [
+          "Neden biri diğerinden daha kolay?",
+          "Biri seninle en son ne zaman bir şey paylaştı?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-own-up",
+      "category": "values",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat doe je als je merkt dat je iets fout hebt gedaan?",
+        "en": "What do you do when you realise you've done something wrong?",
+        "de": "Was machst du, wenn du merkst, dass du etwas falsch gemacht hast?",
+        "fr": "Que fais-tu quand tu te rends compte que tu as fait une erreur ?",
+        "es": "¿Qué haces cuando te das cuenta de que has hecho algo mal?",
+        "it": "Cosa fai quando ti accorgi di aver sbagliato?",
+        "pt": "O que fazes quando percebes que fizeste uma coisa mal?",
+        "tr": "Yanlış bir şey yaptığını fark ettiğinde ne yaparsın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat helpt om het toe te geven?",
+          "Hoe wil je dat anderen dan reageren?"
+        ],
+        "en": [
+          "What helps you admit it?",
+          "How would you like others to react then?"
+        ],
+        "de": [
+          "Was hilft dir, es zuzugeben?",
+          "Wie sollen andere dann reagieren?"
+        ],
+        "fr": [
+          "Qu'est-ce qui t'aide à l'avouer ?",
+          "Comment aimerais-tu que les autres réagissent ?"
+        ],
+        "es": [
+          "¿Qué te ayuda a reconocerlo?",
+          "¿Cómo te gustaría que reaccionaran los demás?"
+        ],
+        "it": [
+          "Cosa ti aiuta ad ammetterlo?",
+          "Come vorresti che reagissero gli altri?"
+        ],
+        "pt": [
+          "O que te ajuda a admitir?",
+          "Como gostavas que os outros reagissem?"
+        ],
+        "tr": [
+          "Kabul etmene ne yardım eder?",
+          "O zaman başkalarının nasıl tepki vermesini istersin?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-good-person",
+      "category": "values",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat maakt iemand een goed mens?",
+        "en": "What makes someone a good person?",
+        "de": "Was macht jemanden zu einem guten Menschen?",
+        "fr": "Qu'est-ce qui fait de quelqu'un une bonne personne ?",
+        "es": "¿Qué hace que alguien sea buena persona?",
+        "it": "Cosa rende qualcuno una brava persona?",
+        "pt": "O que faz de alguém uma boa pessoa?",
+        "tr": "Birini iyi bir insan yapan nedir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Ken je zo iemand?",
+          "Wat daarvan doe jij al?"
+        ],
+        "en": [
+          "Do you know someone like that?",
+          "Which of those things do you already do?"
+        ],
+        "de": [
+          "Kennst du so jemanden?",
+          "Was davon machst du schon?"
+        ],
+        "fr": [
+          "Connais-tu quelqu'un comme ça ?",
+          "Qu'est-ce que tu fais déjà, toi ?"
+        ],
+        "es": [
+          "¿Conoces a alguien así?",
+          "¿Qué de eso haces ya tú?"
+        ],
+        "it": [
+          "Conosci qualcuno così?",
+          "Cosa di tutto questo fai già tu?"
+        ],
+        "pt": [
+          "Conheces alguém assim?",
+          "O que é que tu já fazes disso?"
+        ],
+        "tr": [
+          "Böyle birini tanıyor musun?",
+          "Bunlardan hangilerini sen zaten yapıyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-stood-up",
+      "category": "values",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wanneer kwam jij op voor iemand anders, of iemand voor jou?",
+        "en": "When did you stand up for someone, or someone stand up for you?",
+        "de": "Wann hast du dich für jemanden eingesetzt, oder jemand für dich?",
+        "fr": "Quand as-tu pris la défense de quelqu'un, ou quelqu'un a-t-il pris la tienne ?",
+        "es": "¿Cuándo defendiste a alguien, o alguien te defendió a ti?",
+        "it": "Quando hai difeso qualcuno, o qualcuno ha difeso te?",
+        "pt": "Quando é que defendeste alguém, ou alguém te defendeu a ti?",
+        "tr": "Ne zaman birini savundun, ya da biri seni savundu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat gebeurde er?",
+          "Was dat spannend?"
+        ],
+        "en": [
+          "What happened?",
+          "Was it nerve-racking?"
+        ],
+        "de": [
+          "Was ist passiert?",
+          "War das aufregend?"
+        ],
+        "fr": [
+          "Que s'est-il passé ?",
+          "Était-ce intimidant ?"
+        ],
+        "es": [
+          "¿Qué pasó?",
+          "¿Te dio nervios?"
+        ],
+        "it": [
+          "Cos'è successo?",
+          "Ti ha messo agitazione?"
+        ],
+        "pt": [
+          "O que aconteceu?",
+          "Foi assustador?"
+        ],
+        "tr": [
+          "Ne oldu?",
+          "Heyecanlandırıcı mıydı?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-respect",
+      "category": "values",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Hoe laat je zien dat je iemand respecteert?",
+        "en": "How do you show that you respect someone?",
+        "de": "Wie zeigst du, dass du jemanden respektierst?",
+        "fr": "Comment montres-tu que tu respectes quelqu'un ?",
+        "es": "¿Cómo demuestras que respetas a alguien?",
+        "it": "Come dimostri di rispettare qualcuno?",
+        "pt": "Como mostras que respeitas alguém?",
+        "tr": "Birine saygı duyduğunu nasıl gösterirsin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie respecteer jij erg?",
+          "Wanneer voelde jij je gerespecteerd?"
+        ],
+        "en": [
+          "Who do you really respect?",
+          "When did you feel respected?"
+        ],
+        "de": [
+          "Wen respektierst du sehr?",
+          "Wann hast du dich respektiert gefühlt?"
+        ],
+        "fr": [
+          "Qui respectes-tu beaucoup ?",
+          "Quand t'es-tu senti·e respecté·e ?"
+        ],
+        "es": [
+          "¿A quién respetas mucho?",
+          "¿Cuándo te sentiste respetado/a?"
+        ],
+        "it": [
+          "Chi rispetti molto?",
+          "Quando ti sei sentito/a rispettato/a?"
+        ],
+        "pt": [
+          "Quem é que respeitas muito?",
+          "Quando é que te sentiste respeitado/a?"
+        ],
+        "tr": [
+          "Kime çok saygı duyuyorsun?",
+          "Ne zaman saygı gördüğünü hissettin?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-nature",
+      "category": "values",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat doe jij om goed voor de natuur te zorgen?",
+        "en": "What do you do to take good care of nature?",
+        "de": "Was tust du, um gut für die Natur zu sorgen?",
+        "fr": "Que fais-tu pour prendre soin de la nature ?",
+        "es": "¿Qué haces para cuidar la naturaleza?",
+        "it": "Cosa fai per prenderti cura della natura?",
+        "pt": "O que fazes para cuidar bem da natureza?",
+        "tr": "Doğayı korumak için neler yapıyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zouden we als gezin meer kunnen doen?",
+          "Wat vind je moeilijk om vol te houden?"
+        ],
+        "en": [
+          "What more could we do as a family?",
+          "What do you find hard to keep up?"
+        ],
+        "de": [
+          "Was könnten wir als Familie noch tun?",
+          "Was fällt dir schwer durchzuhalten?"
+        ],
+        "fr": [
+          "Que pourrions-nous faire de plus en famille ?",
+          "Qu'est-ce qui est difficile à tenir pour toi ?"
+        ],
+        "es": [
+          "¿Qué más podríamos hacer como familia?",
+          "¿Qué te cuesta mantener?"
+        ],
+        "it": [
+          "Cosa potremmo fare di più come famiglia?",
+          "Cosa trovi difficile da mantenere?"
+        ],
+        "pt": [
+          "O que mais podíamos fazer em família?",
+          "O que é que achas difícil manter?"
+        ],
+        "tr": [
+          "Aile olarak daha ne yapabiliriz?",
+          "Neyi sürdürmekte zorlanıyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-own-opinion",
+      "category": "values",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Wanneer dacht je laatst anders over iets dan je vrienden?",
+        "en": "When did you last see something differently from your friends?",
+        "de": "Wann hast du zuletzt anders über etwas gedacht als deine Freunde?",
+        "fr": "Quand as-tu eu un avis différent de celui de tes ami·es pour la dernière fois ?",
+        "es": "¿Cuándo pensaste algo distinto a tus amigos por última vez?",
+        "it": "Quando hai pensato qualcosa di diverso dai tuoi amici l'ultima volta?",
+        "pt": "Quando foi a última vez que pensaste de forma diferente dos teus amigos?",
+        "tr": "En son ne zaman bir konuda arkadaşlarından farklı düşündün?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Zei je dat ook?",
+          "Hoe ga je om met mensen die anders denken?"
+        ],
+        "en": [
+          "Did you say so?",
+          "How do you deal with people who think differently?"
+        ],
+        "de": [
+          "Hast du es auch gesagt?",
+          "Wie gehst du mit Menschen um, die anders denken?"
+        ],
+        "fr": [
+          "L'as-tu dit ?",
+          "Comment fais-tu avec les gens qui pensent autrement ?"
+        ],
+        "es": [
+          "¿Lo dijiste?",
+          "¿Cómo te llevas con la gente que piensa diferente?"
+        ],
+        "it": [
+          "L'hai detto?",
+          "Come ti comporti con chi la pensa diversamente?"
+        ],
+        "pt": [
+          "Disseste?",
+          "Como lidas com pessoas que pensam de forma diferente?"
+        ],
+        "tr": [
+          "Bunu söyledin mi?",
+          "Farklı düşünen insanlarla nasıl geçinirsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-forgive",
+      "category": "values",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Is vergeven makkelijk of moeilijk voor jou?",
+        "en": "Is forgiving easy or hard for you?",
+        "de": "Fällt dir Verzeihen leicht oder schwer?",
+        "fr": "Pardonner, c'est facile ou difficile pour toi ?",
+        "es": "¿Perdonar te resulta fácil o difícil?",
+        "it": "Perdonare per te è facile o difficile?",
+        "pt": "Perdoar é fácil ou difícil para ti?",
+        "tr": "Affetmek senin için kolay mı zor mu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer heb je iemand vergeven?",
+          "Moet je alles kunnen vergeven?"
+        ],
+        "en": [
+          "When did you forgive someone?",
+          "Should you be able to forgive everything?"
+        ],
+        "de": [
+          "Wann hast du jemandem verziehen?",
+          "Muss man alles verzeihen können?"
+        ],
+        "fr": [
+          "Quand as-tu pardonné à quelqu'un ?",
+          "Faut-il pouvoir tout pardonner ?"
+        ],
+        "es": [
+          "¿Cuándo perdonaste a alguien?",
+          "¿Hay que poder perdonarlo todo?"
+        ],
+        "it": [
+          "Quando hai perdonato qualcuno?",
+          "Bisogna saper perdonare tutto?"
+        ],
+        "pt": [
+          "Quando é que perdoaste alguém?",
+          "Deve-se conseguir perdoar tudo?"
+        ],
+        "tr": [
+          "Birini ne zaman affettin?",
+          "Her şeyi affedebilmek gerekir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-same-fair",
+      "category": "values",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Is iedereen precies hetzelfde behandelen altijd eerlijk?",
+        "en": "Is treating everyone exactly the same always fair?",
+        "de": "Ist es immer gerecht, alle genau gleich zu behandeln?",
+        "fr": "Traiter tout le monde exactement pareil, est-ce toujours juste ?",
+        "es": "¿Tratar a todo el mundo exactamente igual es siempre justo?",
+        "it": "Trattare tutti esattamente allo stesso modo è sempre giusto?",
+        "pt": "Tratar toda a gente exatamente da mesma forma é sempre justo?",
+        "tr": "Herkese tamamen aynı davranmak her zaman adil midir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Kun je een voorbeeld bedenken?",
+          "Wanneer is verschil maken juist eerlijk?"
+        ],
+        "en": [
+          "Can you think of an example?",
+          "When is treating people differently actually fair?"
+        ],
+        "de": [
+          "Fällt dir ein Beispiel ein?",
+          "Wann ist es gerade gerecht, Unterschiede zu machen?"
+        ],
+        "fr": [
+          "Peux-tu trouver un exemple ?",
+          "Quand est-il juste de traiter les gens différemment ?"
+        ],
+        "es": [
+          "¿Se te ocurre un ejemplo?",
+          "¿Cuándo es justo tratar a la gente de forma distinta?"
+        ],
+        "it": [
+          "Ti viene in mente un esempio?",
+          "Quando è giusto trattare le persone in modo diverso?"
+        ],
+        "pt": [
+          "Consegues pensar num exemplo?",
+          "Quando é que tratar as pessoas de forma diferente é justo?"
+        ],
+        "tr": [
+          "Bir örnek düşünebilir misin?",
+          "İnsanlara farklı davranmak ne zaman adildir?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-patience",
+      "category": "values",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waarop moest je laatst geduld hebben?",
+        "en": "What did you have to be patient about recently?",
+        "de": "Worauf musstest du zuletzt geduldig warten?",
+        "fr": "Pour quoi as-tu dû être patient·e récemment ?",
+        "es": "¿Con qué tuviste que tener paciencia hace poco?",
+        "it": "Per cosa hai dovuto avere pazienza di recente?",
+        "pt": "Com que é que tiveste de ter paciência há pouco tempo?",
+        "tr": "Son zamanlarda ne için sabretmen gerekti?"
+      },
+      "young": {
+        "nl": "Waar moest je laatst op wachten?",
+        "en": "What did you have to wait for recently?",
+        "de": "Worauf musstest du zuletzt warten?",
+        "fr": "Qu'as-tu dû attendre récemment ?",
+        "es": "¿Qué tuviste que esperar hace poco?",
+        "it": "Cosa hai dovuto aspettare di recente?",
+        "pt": "Do que é que tiveste de esperar há pouco tempo?",
+        "tr": "Son zamanlarda neyi beklemen gerekti?"
+      },
+      "followUps": {
+        "nl": [
+          "Hoe hield je het vol?",
+          "Was het het wachten waard?"
+        ],
+        "en": [
+          "How did you manage it?",
+          "Was it worth the wait?"
+        ],
+        "de": [
+          "Wie hast du durchgehalten?",
+          "Hat sich das Warten gelohnt?"
+        ],
+        "fr": [
+          "Comment as-tu tenu ?",
+          "Est-ce que ça valait la peine d'attendre ?"
+        ],
+        "es": [
+          "¿Cómo lo aguantaste?",
+          "¿Valió la pena esperar?"
+        ],
+        "it": [
+          "Come hai resistito?",
+          "Ne valeva la pena?"
+        ],
+        "pt": [
+          "Como aguentaste?",
+          "Valeu a pena esperar?"
+        ],
+        "tr": [
+          "Nasıl dayandın?",
+          "Beklemeye değdi mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-happiness",
+      "category": "values",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat is geluk, volgens jou?",
+        "en": "What is happiness, in your opinion?",
+        "de": "Was ist Glück, deiner Meinung nach?",
+        "fr": "C'est quoi le bonheur, selon toi ?",
+        "es": "¿Qué es la felicidad, para ti?",
+        "it": "Cos'è la felicità, secondo te?",
+        "pt": "O que é a felicidade, para ti?",
+        "tr": "Sence mutluluk nedir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer was jij laatst gelukkig?",
+          "Kun je geluk delen?"
+        ],
+        "en": [
+          "When were you last happy?",
+          "Can you share happiness?"
+        ],
+        "de": [
+          "Wann warst du zuletzt glücklich?",
+          "Kann man Glück teilen?"
+        ],
+        "fr": [
+          "Quand as-tu été heureux·se pour la dernière fois ?",
+          "Peut-on partager le bonheur ?"
+        ],
+        "es": [
+          "¿Cuándo fuiste feliz por última vez?",
+          "¿Se puede compartir la felicidad?"
+        ],
+        "it": [
+          "Quando sei stato/a felice l'ultima volta?",
+          "Si può condividere la felicità?"
+        ],
+        "pt": [
+          "Quando foi a última vez que estiveste feliz?",
+          "Pode-se partilhar a felicidade?"
+        ],
+        "tr": [
+          "En son ne zaman mutluydun?",
+          "Mutluluk paylaşılabilir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-friend-wrong",
+      "category": "values",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wat doe je als een vriend of vriendin iets doet wat jij niet goed vindt?",
+        "en": "What do you do when a friend does something you don't think is right?",
+        "de": "Was machst du, wenn ein Freund oder eine Freundin etwas tut, das du nicht richtig findest?",
+        "fr": "Que fais-tu quand un·e ami·e fait quelque chose que tu ne trouves pas bien ?",
+        "es": "¿Qué haces cuando un amigo o amiga hace algo que no te parece bien?",
+        "it": "Cosa fai quando un amico o un'amica fa qualcosa che non ti sembra giusto?",
+        "pt": "O que fazes quando um amigo ou amiga faz uma coisa que não achas bem?",
+        "tr": "Bir arkadaşın doğru bulmadığın bir şey yaptığında ne yaparsın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Is dat weleens gebeurd?",
+          "Wat zou een goede vriend doen?"
+        ],
+        "en": [
+          "Has that ever happened?",
+          "What would a good friend do?"
+        ],
+        "de": [
+          "Ist das schon mal passiert?",
+          "Was würde ein guter Freund tun?"
+        ],
+        "fr": [
+          "Est-ce déjà arrivé ?",
+          "Que ferait un·e vrai·e ami·e ?"
+        ],
+        "es": [
+          "¿Te ha pasado alguna vez?",
+          "¿Qué haría un buen amigo?"
+        ],
+        "it": [
+          "È mai successo?",
+          "Cosa farebbe un buon amico?"
+        ],
+        "pt": [
+          "Já aconteceu?",
+          "O que faria um bom amigo?"
+        ],
+        "tr": [
+          "Hiç oldu mu?",
+          "İyi bir arkadaş ne yapardı?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-most-important",
+      "category": "values",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wat is voor jou het allerbelangrijkst in het leven?",
+        "en": "What matters most to you in life?",
+        "de": "Was ist dir im Leben am allerwichtigsten?",
+        "fr": "Qu'est-ce qui compte le plus pour toi dans la vie ?",
+        "es": "¿Qué es lo más importante para ti en la vida?",
+        "it": "Cosa conta di più per te nella vita?",
+        "pt": "O que é mais importante para ti na vida?",
+        "tr": "Hayatta senin için en önemli şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Was dat vroeger ook zo?",
+          "Wat is volgens jou het belangrijkst voor iemand anders aan tafel?"
+        ],
+        "en": [
+          "Was that always the case?",
+          "What do you think matters most to someone else at the table?"
+        ],
+        "de": [
+          "War das früher auch so?",
+          "Was ist wohl jemand anderem am Tisch am wichtigsten?"
+        ],
+        "fr": [
+          "Était-ce déjà le cas avant ?",
+          "Selon toi, qu'est-ce qui compte le plus pour quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Siempre fue así?",
+          "¿Qué crees que es lo más importante para otra persona de la mesa?"
+        ],
+        "it": [
+          "È sempre stato così?",
+          "Secondo te, cosa conta di più per qualcun altro a tavola?"
+        ],
+        "pt": [
+          "Sempre foi assim?",
+          "O que achas que é mais importante para outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "Eskiden de böyle miydi?",
+          "Sence masadaki başka biri için en önemli şey ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-newcomer",
+      "category": "values",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Hoe help je iemand die ergens nieuw is, in de klas, op het werk of in de buurt?",
+        "en": "How do you help someone who is new, in class, at work or in the neighbourhood?",
+        "de": "Wie hilfst du jemandem, der irgendwo neu ist, in der Klasse, bei der Arbeit oder in der Nachbarschaft?",
+        "fr": "Comment aides-tu quelqu'un qui vient d'arriver, en classe, au travail ou dans le quartier ?",
+        "es": "¿Cómo ayudas a alguien que es nuevo, en clase, en el trabajo o en el barrio?",
+        "it": "Come aiuti qualcuno che è nuovo, in classe, al lavoro o nel quartiere?",
+        "pt": "Como ajudas alguém que é novo, na turma, no trabalho ou no bairro?",
+        "tr": "Sınıfta, işte ya da mahallede yeni olan birine nasıl yardım edersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Ben jij weleens de nieuwe geweest?",
+          "Wat hielp jou toen?"
+        ],
+        "en": [
+          "Have you ever been the new one?",
+          "What helped you then?"
+        ],
+        "de": [
+          "Warst du schon mal der oder die Neue?",
+          "Was hat dir damals geholfen?"
+        ],
+        "fr": [
+          "As-tu déjà été le ou la nouvelle ?",
+          "Qu'est-ce qui t'a aidé·e alors ?"
+        ],
+        "es": [
+          "¿Alguna vez has sido tú el nuevo o la nueva?",
+          "¿Qué te ayudó entonces?"
+        ],
+        "it": [
+          "Sei mai stato/a tu il nuovo arrivato o la nuova arrivata?",
+          "Cosa ti ha aiutato allora?"
+        ],
+        "pt": [
+          "Já foste tu o novo ou a nova?",
+          "O que te ajudou nessa altura?"
+        ],
+        "tr": [
+          "Hiç yeni gelen sen oldun mu?",
+          "O zaman sana ne yardımcı oldu?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-animal-feelings",
+      "category": "values",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Hebben dieren gevoelens, denk je?",
+        "en": "Do you think animals have feelings?",
+        "de": "Haben Tiere Gefühle, glaubst du?",
+        "fr": "Les animaux ont-ils des sentiments, à ton avis ?",
+        "es": "¿Crees que los animales tienen sentimientos?",
+        "it": "Secondo te, gli animali hanno sentimenti?",
+        "pt": "Achas que os animais têm sentimentos?",
+        "tr": "Sence hayvanların duyguları var mı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe kun je dat zien?",
+          "Wat betekent dat voor hoe we met dieren omgaan?"
+        ],
+        "en": [
+          "How can you tell?",
+          "What does that mean for how we treat animals?"
+        ],
+        "de": [
+          "Woran kann man das sehen?",
+          "Was bedeutet das dafür, wie wir mit Tieren umgehen?"
+        ],
+        "fr": [
+          "Comment peut-on le voir ?",
+          "Qu'est-ce que ça change à notre façon de traiter les animaux ?"
+        ],
+        "es": [
+          "¿Cómo se nota?",
+          "¿Qué significa eso para cómo tratamos a los animales?"
+        ],
+        "it": [
+          "Come si capisce?",
+          "Cosa significa per il modo in cui trattiamo gli animali?"
+        ],
+        "pt": [
+          "Como é que se percebe?",
+          "O que significa isso para a forma como tratamos os animais?"
+        ],
+        "tr": [
+          "Bunu nasıl anlarsın?",
+          "Bu, hayvanlara nasıl davrandığımız için ne anlama geliyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-saying-no",
+      "category": "values",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wanneer is nee zeggen een goed idee?",
+        "en": "When is saying no a good idea?",
+        "de": "Wann ist es eine gute Idee, Nein zu sagen?",
+        "fr": "Quand est-ce une bonne idée de dire non ?",
+        "es": "¿Cuándo es buena idea decir que no?",
+        "it": "Quando è una buona idea dire di no?",
+        "pt": "Quando é que dizer que não é boa ideia?",
+        "tr": "Hayır demek ne zaman iyi bir fikirdir?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer zei je laatst nee?",
+          "Wat maakt nee zeggen soms moeilijk?"
+        ],
+        "en": [
+          "When did you last say no?",
+          "What makes saying no hard sometimes?"
+        ],
+        "de": [
+          "Wann hast du zuletzt Nein gesagt?",
+          "Was macht Neinsagen manchmal schwer?"
+        ],
+        "fr": [
+          "Quand as-tu dit non pour la dernière fois ?",
+          "Qu'est-ce qui rend parfois difficile de dire non ?"
+        ],
+        "es": [
+          "¿Cuándo dijiste que no por última vez?",
+          "¿Qué hace que a veces cueste decir que no?"
+        ],
+        "it": [
+          "Quando hai detto di no l'ultima volta?",
+          "Cosa rende a volte difficile dire di no?"
+        ],
+        "pt": [
+          "Quando foi a última vez que disseste que não?",
+          "O que torna às vezes difícil dizer que não?"
+        ],
+        "tr": [
+          "En son ne zaman hayır dedin?",
+          "Hayır demeyi bazen ne zorlaştırır?"
+        ]
+      }
+    },
+    {
+      "id": "q-va-small-deed",
+      "category": "values",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welke kleine goede daad kun je morgen doen?",
+        "en": "What small good deed could you do tomorrow?",
+        "de": "Welche kleine gute Tat kannst du morgen tun?",
+        "fr": "Quelle petite bonne action pourrais-tu faire demain ?",
+        "es": "¿Qué pequeña buena acción podrías hacer mañana?",
+        "it": "Quale piccola buona azione potresti fare domani?",
+        "pt": "Que pequena boa ação podias fazer amanhã?",
+        "tr": "Yarın hangi küçük iyiliği yapabilirsin?"
+      },
+      "young": {
+        "nl": "Hoe kun jij morgen iemand blij maken?",
+        "en": "How could you make someone happy tomorrow?",
+        "de": "Wie kannst du morgen jemandem eine Freude machen?",
+        "fr": "Comment pourrais-tu faire plaisir à quelqu'un demain ?",
+        "es": "¿Cómo podrías alegrar a alguien mañana?",
+        "it": "Come potresti far felice qualcuno domani?",
+        "pt": "Como é que podias deixar alguém feliz amanhã?",
+        "tr": "Yarın birini nasıl mutlu edebilirsin?"
+      },
+      "followUps": {
+        "nl": [
+          "Voor wie?",
+          "Hoe zal diegene reageren, denk je?"
+        ],
+        "en": [
+          "For whom?",
+          "How do you think they'll react?"
+        ],
+        "de": [
+          "Für wen?",
+          "Wie wird die Person wohl reagieren?"
+        ],
+        "fr": [
+          "Pour qui ?",
+          "Comment va-t-il ou elle réagir, à ton avis ?"
+        ],
+        "es": [
+          "¿Para quién?",
+          "¿Cómo crees que reaccionará?"
+        ],
+        "it": [
+          "Per chi?",
+          "Come pensi che reagirà?"
+        ],
+        "pt": [
+          "Para quem?",
+          "Como achas que vai reagir?"
+        ],
+        "tr": [
+          "Kimin için?",
+          "Sence nasıl tepki verecek?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,
