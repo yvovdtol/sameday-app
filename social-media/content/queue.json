@@ -260,7 +260,7 @@
       "manual": true
     },
     "A261214": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-12T09:00:56.144Z",
@@ -272,6 +272,12 @@
           "at": "2026-12-12T09:10:14.166Z",
           "by": "eigenaar (lokaal)",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-17T06:59:36.409Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "A261214",
@@ -280,7 +286,8 @@
       "kind": "reel",
       "slot": "feed",
       "story": true,
-      "approvedBy": "eigenaar (lokaal)"
+      "approvedBy": "eigenaar (lokaal)",
+      "manual": true
     },
     "R4": {
       "status": "rejected",
@@ -305,7 +312,7 @@
       "story": true
     },
     "P06": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -317,6 +324,12 @@
           "at": "2026-12-11T11:39:05.840Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-17T06:59:36.417Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "P06",
@@ -325,7 +338,8 @@
       "kind": "story",
       "story": true,
       "approvedBy": "eigenaar",
-      "slot": "story"
+      "slot": "story",
+      "manual": true
     },
     "P08": {
       "status": "published",
@@ -368,7 +382,7 @@
       }
     },
     "R3": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -380,6 +394,12 @@
           "at": "2026-12-12T09:00:52.948Z",
           "by": "eigenaar (lokaal)",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-17T06:59:36.417Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "R3",
@@ -388,7 +408,8 @@
       "kind": "reel",
       "story": true,
       "slot": "feed",
-      "approvedBy": "eigenaar (lokaal)"
+      "approvedBy": "eigenaar (lokaal)",
+      "manual": true
     },
     "P13": {
       "status": "approved",
