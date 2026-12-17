@@ -51755,6 +51755,1350 @@
       }
     },
     {
+      "id": "q-me-hug",
+      "category": "memories",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welke knuffel herinner je je nog goed?",
+        "en": "Which hug do you still remember well?",
+        "de": "An welche Umarmung erinnerst du dich noch gut?",
+        "fr": "De quel câlin te souviens-tu encore bien ?",
+        "es": "¿Qué abrazo recuerdas todavía muy bien?",
+        "it": "Quale abbraccio ricordi ancora bene?",
+        "pt": "De que abraço ainda te lembras bem?",
+        "tr": "Hâlâ iyi hatırladığın bir sarılma hangisi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Van wie was die?",
+          "Waarom was die zo bijzonder?"
+        ],
+        "en": [
+          "Who was it from?",
+          "Why was it so special?"
+        ],
+        "de": [
+          "Von wem war sie?",
+          "Warum war sie so besonders?"
+        ],
+        "fr": [
+          "De qui venait-il ?",
+          "Pourquoi était-il si spécial ?"
+        ],
+        "es": [
+          "¿De quién era?",
+          "¿Por qué fue tan especial?"
+        ],
+        "it": [
+          "Di chi era?",
+          "Perché era così speciale?"
+        ],
+        "pt": [
+          "De quem era?",
+          "Porque é que foi tão especial?"
+        ],
+        "tr": [
+          "Kimdendi?",
+          "Neden bu kadar özeldi?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-food-little",
+      "category": "memories",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat at je vroeger heel graag, maar eet je nu bijna nooit meer?",
+        "en": "What did you love eating when you were little that you hardly ever eat now?",
+        "de": "Was hast du früher sehr gern gegessen, isst es heute aber kaum noch?",
+        "fr": "Qu'aimais-tu manger quand tu étais petit·e et que tu ne manges presque plus ?",
+        "es": "¿Qué te encantaba comer de pequeño/a que ahora casi nunca comes?",
+        "it": "Cosa ti piaceva mangiare da piccolo/a che adesso non mangi quasi più?",
+        "pt": "O que é que adoravas comer quando eras pequeno/a e agora quase nunca comes?",
+        "tr": "Küçükken çok sevdiğin ama şimdi neredeyse hiç yemediğin şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie maakte het voor je?",
+          "Zou je het nog eens willen proeven?"
+        ],
+        "en": [
+          "Who made it for you?",
+          "Would you like to taste it again?"
+        ],
+        "de": [
+          "Wer hat es für dich gemacht?",
+          "Würdest du es gern noch einmal probieren?"
+        ],
+        "fr": [
+          "Qui te le préparait ?",
+          "Aimerais-tu y goûter à nouveau ?"
+        ],
+        "es": [
+          "¿Quién te lo preparaba?",
+          "¿Te gustaría volver a probarlo?"
+        ],
+        "it": [
+          "Chi te lo preparava?",
+          "Ti piacerebbe riassaggiarlo?"
+        ],
+        "pt": [
+          "Quem é que te fazia?",
+          "Gostavas de voltar a provar?"
+        ],
+        "tr": [
+          "Onu senin için kim yapardı?",
+          "Tekrar tatmak ister miydin?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-costume",
+      "category": "memories",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Welke verkleedpartij of welk kostuum herinner je je nog?",
+        "en": "Which dressing-up outfit or costume do you still remember?",
+        "de": "An welche Verkleidung oder welches Kostüm erinnerst du dich noch?",
+        "fr": "De quel déguisement te souviens-tu encore ?",
+        "es": "¿Qué disfraz recuerdas todavía?",
+        "it": "Quale travestimento o costume ricordi ancora?",
+        "pt": "De que disfarce ainda te lembras?",
+        "tr": "Hâlâ hatırladığın bir kostüm ya da kılık değiştirme var mı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie had het gemaakt?",
+          "Zou je het nu nog aandurven?"
+        ],
+        "en": [
+          "Who made it?",
+          "Would you still dare to wear it now?"
+        ],
+        "de": [
+          "Wer hat es gemacht?",
+          "Würdest du dich heute noch trauen, es zu tragen?"
+        ],
+        "fr": [
+          "Qui l'avait fabriqué ?",
+          "Oserais-tu encore le porter aujourd'hui ?"
+        ],
+        "es": [
+          "¿Quién lo hizo?",
+          "¿Te atreverías a ponértelo ahora?"
+        ],
+        "it": [
+          "Chi l'aveva fatto?",
+          "Avresti ancora il coraggio di indossarlo?"
+        ],
+        "pt": [
+          "Quem é que o fez?",
+          "Ainda tinhas coragem de o vestir agora?"
+        ],
+        "tr": [
+          "Onu kim yapmıştı?",
+          "Şimdi giymeye cesaret eder miydin?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-den",
+      "category": "memories",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Heb je weleens een hut gebouwd? Hoe zag die eruit?",
+        "en": "Have you ever built a den or a hut? What was it like?",
+        "de": "Hast du mal eine Hütte oder Bude gebaut? Wie sah sie aus?",
+        "fr": "As-tu déjà construit une cabane ? À quoi ressemblait-elle ?",
+        "es": "¿Alguna vez construiste una cabaña o un fuerte? ¿Cómo era?",
+        "it": "Hai mai costruito una capanna o un rifugio? Com'era?",
+        "pt": "Já construíste uma cabana ou um forte? Como era?",
+        "tr": "Hiç bir kulübe ya da sığınak yaptın mı? Nasıldı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Met wie bouwde je hem?",
+          "Wat deden jullie erin?"
+        ],
+        "en": [
+          "Who did you build it with?",
+          "What did you do inside?"
+        ],
+        "de": [
+          "Mit wem hast du sie gebaut?",
+          "Was habt ihr darin gemacht?"
+        ],
+        "fr": [
+          "Avec qui l'as-tu construite ?",
+          "Que faisiez-vous dedans ?"
+        ],
+        "es": [
+          "¿Con quién la construiste?",
+          "¿Qué hacíais dentro?"
+        ],
+        "it": [
+          "Con chi l'hai costruita?",
+          "Cosa facevate dentro?"
+        ],
+        "pt": [
+          "Com quem a construíste?",
+          "O que faziam lá dentro?"
+        ],
+        "tr": [
+          "Kiminle yaptın?",
+          "İçinde ne yapıyordunuz?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-nature-find",
+      "category": "memories",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat is het bijzonderste dat je ooit buiten hebt gevonden: een schelp, een veer, een steen?",
+        "en": "What's the most special thing you've ever found outside: a shell, a feather, a stone?",
+        "de": "Was ist das Besonderste, das du je draußen gefunden hast: eine Muschel, eine Feder, einen Stein?",
+        "fr": "Quelle est la chose la plus spéciale que tu aies trouvée dehors : un coquillage, une plume, un caillou ?",
+        "es": "¿Qué es lo más especial que has encontrado al aire libre: una concha, una pluma, una piedra?",
+        "it": "Qual è la cosa più speciale che hai trovato all'aperto: una conchiglia, una piuma, un sasso?",
+        "pt": "Qual foi a coisa mais especial que já encontraste lá fora: uma concha, uma pena, uma pedra?",
+        "tr": "Dışarıda bulduğun en özel şey neydi: bir deniz kabuğu, bir tüy, bir taş?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waar vond je het?",
+          "Heb je het nog?"
+        ],
+        "en": [
+          "Where did you find it?",
+          "Do you still have it?"
+        ],
+        "de": [
+          "Wo hast du es gefunden?",
+          "Hast du es noch?"
+        ],
+        "fr": [
+          "Où l'as-tu trouvée ?",
+          "L'as-tu encore ?"
+        ],
+        "es": [
+          "¿Dónde lo encontraste?",
+          "¿Todavía lo tienes?"
+        ],
+        "it": [
+          "Dove l'hai trovata?",
+          "Ce l'hai ancora?"
+        ],
+        "pt": [
+          "Onde é que a encontraste?",
+          "Ainda a tens?"
+        ],
+        "tr": [
+          "Nerede buldun?",
+          "Hâlâ sende mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-town-place",
+      "category": "memories",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Welke winkel, markt of plek in de buurt vond je als kind geweldig?",
+        "en": "Which shop, market or place nearby did you love as a child?",
+        "de": "Welchen Laden, Markt oder Ort in der Nähe fandest du als Kind toll?",
+        "fr": "Quel magasin, quel marché ou quel lieu du quartier adorais-tu enfant ?",
+        "es": "¿Qué tienda, mercado o lugar del barrio te encantaba de niño/a?",
+        "it": "Quale negozio, mercato o posto vicino a casa adoravi da bambino/a?",
+        "pt": "Que loja, mercado ou sítio perto de casa adoravas em criança?",
+        "tr": "Çocukken yakınlardaki hangi dükkânı, pazarı ya da yeri çok severdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat deed je daar?",
+          "Bestaat die plek nog?"
+        ],
+        "en": [
+          "What did you do there?",
+          "Is it still there?"
+        ],
+        "de": [
+          "Was hast du dort gemacht?",
+          "Gibt es ihn noch?"
+        ],
+        "fr": [
+          "Qu'y faisais-tu ?",
+          "Existe-t-il encore ?"
+        ],
+        "es": [
+          "¿Qué hacías allí?",
+          "¿Sigue existiendo?"
+        ],
+        "it": [
+          "Cosa facevi lì?",
+          "Esiste ancora?"
+        ],
+        "pt": [
+          "O que fazias lá?",
+          "Ainda existe?"
+        ],
+        "tr": [
+          "Orada ne yapardın?",
+          "Hâlâ duruyor mu?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-lullaby",
+      "category": "memories",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welk liedje werd er voor je gezongen toen je klein was?",
+        "en": "Which song was sung to you when you were little?",
+        "de": "Welches Lied wurde dir vorgesungen, als du klein warst?",
+        "fr": "Quelle chanson te chantait-on quand tu étais petit·e ?",
+        "es": "¿Qué canción te cantaban cuando eras pequeño/a?",
+        "it": "Quale canzone ti cantavano quando eri piccolo/a?",
+        "pt": "Que canção te cantavam quando eras pequeno/a?",
+        "tr": "Küçükken sana hangi şarkı söylenirdi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie zong het?",
+          "Kun je het nog zingen?"
+        ],
+        "en": [
+          "Who sang it?",
+          "Can you still sing it?"
+        ],
+        "de": [
+          "Wer hat es gesungen?",
+          "Kannst du es noch singen?"
+        ],
+        "fr": [
+          "Qui la chantait ?",
+          "Sais-tu encore la chanter ?"
+        ],
+        "es": [
+          "¿Quién la cantaba?",
+          "¿Todavía sabes cantarla?"
+        ],
+        "it": [
+          "Chi la cantava?",
+          "Sai ancora cantarla?"
+        ],
+        "pt": [
+          "Quem é que a cantava?",
+          "Ainda a sabes cantar?"
+        ],
+        "tr": [
+          "Kim söylerdi?",
+          "Hâlâ söyleyebiliyor musun?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-school-lesson",
+      "category": "memories",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Welke les van school herinner je je nog goed?",
+        "en": "Which lesson at school do you still remember well?",
+        "de": "An welche Unterrichtsstunde erinnerst du dich noch gut?",
+        "fr": "De quel cours à l'école te souviens-tu encore bien ?",
+        "es": "¿Qué clase del colegio recuerdas todavía bien?",
+        "it": "Quale lezione a scuola ricordi ancora bene?",
+        "pt": "De que aula da escola ainda te lembras bem?",
+        "tr": "Okulda hâlâ iyi hatırladığın bir ders hangisi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat maakte die les zo bijzonder?",
+          "Heb je er later nog iets aan gehad?"
+        ],
+        "en": [
+          "What made it so special?",
+          "Has it been useful to you since?"
+        ],
+        "de": [
+          "Was hat sie so besonders gemacht?",
+          "Hat sie dir später etwas gebracht?"
+        ],
+        "fr": [
+          "Qu'est-ce qui le rendait si spécial ?",
+          "T'a-t-il servi par la suite ?"
+        ],
+        "es": [
+          "¿Qué la hizo tan especial?",
+          "¿Te ha servido de algo después?"
+        ],
+        "it": [
+          "Cosa l'ha resa così speciale?",
+          "Ti è servita poi?"
+        ],
+        "pt": [
+          "O que é que a tornou tão especial?",
+          "Foi-te útil mais tarde?"
+        ],
+        "tr": [
+          "Onu bu kadar özel yapan neydi?",
+          "Sonradan işine yaradı mı?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-childhood-adventure",
+      "category": "memories",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wat was je grootste avontuur toen je klein was?",
+        "en": "What was your biggest adventure when you were little?",
+        "de": "Was war dein größtes Abenteuer, als du klein warst?",
+        "fr": "Quelle a été ta plus grande aventure quand tu étais petit·e ?",
+        "es": "¿Cuál fue tu mayor aventura cuando eras pequeño/a?",
+        "it": "Qual è stata la tua avventura più grande quando eri piccolo/a?",
+        "pt": "Qual foi a tua maior aventura quando eras pequeno/a?",
+        "tr": "Küçükken yaşadığın en büyük macera neydi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie was erbij?",
+          "Hoe groot lijkt het nu?"
+        ],
+        "en": [
+          "Who was with you?",
+          "How big does it seem now?"
+        ],
+        "de": [
+          "Wer war dabei?",
+          "Wie groß kommt es dir heute vor?"
+        ],
+        "fr": [
+          "Qui était avec toi ?",
+          "Te paraît-elle aussi grande aujourd'hui ?"
+        ],
+        "es": [
+          "¿Quién estaba contigo?",
+          "¿Te parece igual de grande ahora?"
+        ],
+        "it": [
+          "Chi era con te?",
+          "Ti sembra ancora così grande?"
+        ],
+        "pt": [
+          "Quem estava contigo?",
+          "Ainda te parece tão grande?"
+        ],
+        "tr": [
+          "Yanında kim vardı?",
+          "Şimdi sana ne kadar büyük görünüyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-me-celebration",
+      "category": "memories",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welk feest herinner je je het best, behalve een verjaardag?",
+        "en": "Which party or celebration do you remember best, apart from a birthday?",
+        "de": "An welches Fest erinnerst du dich am besten, abgesehen von einem Geburtstag?",
+        "fr": "De quelle fête te souviens-tu le mieux, à part un anniversaire ?",
+        "es": "¿Qué fiesta o celebración recuerdas mejor, aparte de un cumpleaños?",
+        "it": "Quale festa ricordi meglio, a parte un compleanno?",
+        "pt": "De que festa te lembras melhor, sem contar com aniversários?",
+        "tr": "Doğum günleri dışında en iyi hatırladığın kutlama hangisi?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat maakte het zo leuk?",
+          "Wie waren er allemaal?"
+        ],
+        "en": [
+          "What made it so fun?",
+          "Who was there?"
+        ],
+        "de": [
+          "Was hat es so schön gemacht?",
+          "Wer war alles da?"
+        ],
+        "fr": [
+          "Qu'est-ce qui la rendait si chouette ?",
+          "Qui était là ?"
+        ],
+        "es": [
+          "¿Qué la hizo tan divertida?",
+          "¿Quién estaba?"
+        ],
+        "it": [
+          "Cosa l'ha resa così bella?",
+          "Chi c'era?"
+        ],
+        "pt": [
+          "O que é que a tornou tão divertida?",
+          "Quem estava lá?"
+        ],
+        "tr": [
+          "Onu bu kadar eğlenceli yapan neydi?",
+          "Kimler vardı?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-most-alike",
+      "category": "family",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wie in ons gezin lijken het meest op elkaar, en waarin?",
+        "en": "Who in our family are most alike, and in what way?",
+        "de": "Wer in unserer Familie ist sich am ähnlichsten, und worin?",
+        "fr": "Qui se ressemble le plus dans notre famille, et en quoi ?",
+        "es": "¿Quiénes de nuestra familia se parecen más, y en qué?",
+        "it": "Chi nella nostra famiglia si somiglia di più, e in cosa?",
+        "pt": "Quem é que na nossa família é mais parecido, e em quê?",
+        "tr": "Ailemizde en çok kimler birbirine benziyor, hangi yönden?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "In uiterlijk of in karakter?",
+          "Waarin zijn ze juist heel anders?"
+        ],
+        "en": [
+          "In looks or in personality?",
+          "How are they completely different?"
+        ],
+        "de": [
+          "Im Aussehen oder im Charakter?",
+          "Worin sind sie ganz verschieden?"
+        ],
+        "fr": [
+          "Physiquement ou de caractère ?",
+          "En quoi sont-ils très différents ?"
+        ],
+        "es": [
+          "¿En el aspecto o en el carácter?",
+          "¿En qué son muy distintos?"
+        ],
+        "it": [
+          "Nell'aspetto o nel carattere?",
+          "In cosa sono molto diversi?"
+        ],
+        "pt": [
+          "No aspeto ou na personalidade?",
+          "Em que é que são muito diferentes?"
+        ],
+        "tr": [
+          "Görünüşte mi, karakterde mi?",
+          "Hangi yönden çok farklılar?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-roots",
+      "category": "family",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wat weet je over waar onze familie vandaan komt?",
+        "en": "What do you know about where our family comes from?",
+        "de": "Was weißt du darüber, woher unsere Familie stammt?",
+        "fr": "Que sais-tu des origines de notre famille ?",
+        "es": "¿Qué sabes de dónde viene nuestra familia?",
+        "it": "Cosa sai delle origini della nostra famiglia?",
+        "pt": "O que sabes sobre a origem da nossa família?",
+        "tr": "Ailemizin nereden geldiği hakkında ne biliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie kan er meer over vertellen?",
+          "Wat zou je nog willen weten?"
+        ],
+        "en": [
+          "Who could tell us more?",
+          "What would you still like to find out?"
+        ],
+        "de": [
+          "Wer könnte mehr darüber erzählen?",
+          "Was würdest du noch gern herausfinden?"
+        ],
+        "fr": [
+          "Qui pourrait nous en dire plus ?",
+          "Qu'aimerais-tu encore découvrir ?"
+        ],
+        "es": [
+          "¿Quién podría contarnos más?",
+          "¿Qué te gustaría averiguar todavía?"
+        ],
+        "it": [
+          "Chi potrebbe raccontarci di più?",
+          "Cosa vorresti ancora scoprire?"
+        ],
+        "pt": [
+          "Quem nos podia contar mais?",
+          "O que é que ainda gostavas de descobrir?"
+        ],
+        "tr": [
+          "Bize kim daha fazlasını anlatabilir?",
+          "Daha neyi öğrenmek isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-older-story",
+      "category": "family",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Welk verhaal van opa, oma of een ander ouder familielid zou je weleens willen horen?",
+        "en": "Which story from a grandparent or another older relative would you like to hear?",
+        "de": "Welche Geschichte von Oma, Opa oder einem anderen älteren Verwandten würdest du gern hören?",
+        "fr": "Quelle histoire d'un grand-parent ou d'un autre membre âgé de la famille aimerais-tu entendre ?",
+        "es": "¿Qué historia de un abuelo, una abuela u otro familiar mayor te gustaría oír?",
+        "it": "Quale storia di un nonno, una nonna o un altro parente anziano ti piacerebbe sentire?",
+        "pt": "Que história de um avô, uma avó ou outro familiar mais velho gostavas de ouvir?",
+        "tr": "Bir büyükanneden, büyükbabadan ya da yaşlı bir akrabadan hangi hikâyeyi dinlemek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie zou je het vragen?",
+          "Wat denk je dat je hoort?"
+        ],
+        "en": [
+          "Who would you ask?",
+          "What do you think you'd hear?"
+        ],
+        "de": [
+          "Wen würdest du fragen?",
+          "Was glaubst du, würdest du hören?"
+        ],
+        "fr": [
+          "À qui la demanderais-tu ?",
+          "Que penses-tu entendre ?"
+        ],
+        "es": [
+          "¿A quién se la pedirías?",
+          "¿Qué crees que oirías?"
+        ],
+        "it": [
+          "A chi la chiederesti?",
+          "Cosa pensi che sentiresti?"
+        ],
+        "pt": [
+          "A quem é que perguntavas?",
+          "O que achas que ias ouvir?"
+        ],
+        "tr": [
+          "Kime sorardın?",
+          "Sence ne duyardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-name-story",
+      "category": "family",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Weet je waarom je jouw naam hebt gekregen?",
+        "en": "Do you know why you were given your name?",
+        "de": "Weißt du, warum du deinen Namen bekommen hast?",
+        "fr": "Sais-tu pourquoi on t'a donné ton prénom ?",
+        "es": "¿Sabes por qué te pusieron tu nombre?",
+        "it": "Sai perché ti hanno dato il tuo nome?",
+        "pt": "Sabes porque é que te deram o teu nome?",
+        "tr": "Sana neden bu ismin verildiğini biliyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie heeft hem gekozen?",
+          "Welke andere namen waren er bijna gekozen?"
+        ],
+        "en": [
+          "Who chose it?",
+          "Which other names nearly got picked?"
+        ],
+        "de": [
+          "Wer hat ihn ausgesucht?",
+          "Welche anderen Namen standen noch zur Wahl?"
+        ],
+        "fr": [
+          "Qui l'a choisi ?",
+          "Quels autres prénoms ont failli être choisis ?"
+        ],
+        "es": [
+          "¿Quién lo eligió?",
+          "¿Qué otros nombres estuvieron a punto de elegirse?"
+        ],
+        "it": [
+          "Chi l'ha scelto?",
+          "Quali altri nomi stavano per essere scelti?"
+        ],
+        "pt": [
+          "Quem é que o escolheu?",
+          "Que outros nomes quase foram escolhidos?"
+        ],
+        "tr": [
+          "Onu kim seçti?",
+          "Neredeyse hangi başka isimler seçiliyordu?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-early-late",
+      "category": "family",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wie is bij ons altijd als eerste wakker, en wie als laatste?",
+        "en": "Who in our home is always first up, and who's last?",
+        "de": "Wer ist bei uns immer als Erstes wach, und wer als Letztes?",
+        "fr": "Qui est toujours le premier réveillé chez nous, et qui le dernier ?",
+        "es": "¿Quién se despierta siempre primero en casa, y quién el último?",
+        "it": "Chi in casa nostra si sveglia sempre per primo, e chi per ultimo?",
+        "pt": "Quem é que cá em casa acorda sempre primeiro, e quem acorda por último?",
+        "tr": "Evimizde her zaman ilk kim uyanıyor, en son kim?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat doet de eerste dan als iedereen nog slaapt?",
+          "Hoe krijg je de laatste uit bed?"
+        ],
+        "en": [
+          "What does the first one do while everyone's asleep?",
+          "How do you get the last one out of bed?"
+        ],
+        "de": [
+          "Was macht der Erste, während alle noch schlafen?",
+          "Wie bekommt man den Letzten aus dem Bett?"
+        ],
+        "fr": [
+          "Que fait le premier pendant que tout le monde dort ?",
+          "Comment fait-on sortir le dernier du lit ?"
+        ],
+        "es": [
+          "¿Qué hace el primero mientras los demás duermen?",
+          "¿Cómo se saca de la cama al último?"
+        ],
+        "it": [
+          "Cosa fa il primo mentre tutti dormono?",
+          "Come si fa ad alzare dal letto l'ultimo?"
+        ],
+        "pt": [
+          "O que faz o primeiro enquanto os outros dormem?",
+          "Como é que se tira o último da cama?"
+        ],
+        "tr": [
+          "Herkes uyurken ilk uyanan ne yapıyor?",
+          "En son uyananı yataktan nasıl kaldırıyorsunuz?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-family-games",
+      "category": "family",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als we een gezinsspelen-dag hielden, welke onderdelen zouden er zijn?",
+        "en": "If we held our own family games day, what events would there be?",
+        "de": "Wenn wir ein eigenes Familien-Sportfest machen würden, welche Disziplinen gäbe es?",
+        "fr": "Si on organisait nos propres jeux en famille, quelles épreuves y aurait-il ?",
+        "es": "Si hiciéramos nuestro propio día de juegos en familia, ¿qué pruebas habría?",
+        "it": "Se organizzassimo una nostra giornata di giochi in famiglia, quali gare ci sarebbero?",
+        "pt": "Se fizéssemos o nosso próprio dia de jogos em família, que provas havia?",
+        "tr": "Kendi aile oyunları günümüzü düzenleseydik hangi yarışmalar olurdu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie wint wat?",
+          "Wat is de prijs?"
+        ],
+        "en": [
+          "Who would win what?",
+          "What would the prize be?"
+        ],
+        "de": [
+          "Wer gewinnt was?",
+          "Was ist der Preis?"
+        ],
+        "fr": [
+          "Qui gagnerait quoi ?",
+          "Quel serait le prix ?"
+        ],
+        "es": [
+          "¿Quién ganaría qué?",
+          "¿Cuál sería el premio?"
+        ],
+        "it": [
+          "Chi vincerebbe cosa?",
+          "Quale sarebbe il premio?"
+        ],
+        "pt": [
+          "Quem ganhava o quê?",
+          "Qual era o prémio?"
+        ],
+        "tr": [
+          "Kim neyi kazanırdı?",
+          "Ödül ne olurdu?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-roles",
+      "category": "family",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wie is bij ons de regelaar, wie de grappenmaker en wie de vredestichter?",
+        "en": "Who's the organiser, the joker and the peacemaker in our family?",
+        "de": "Wer ist bei uns der Organisator, wer der Spaßvogel und wer der Friedensstifter?",
+        "fr": "Qui est l'organisateur, le farceur et le pacificateur de notre famille ?",
+        "es": "¿Quién es el organizador, el bromista y el pacificador de nuestra familia?",
+        "it": "Chi è l'organizzatore, il burlone e il paciere della nostra famiglia?",
+        "pt": "Quem é o organizador, o brincalhão e o pacificador da nossa família?",
+        "tr": "Ailemizde düzenleyici, şakacı ve arabulucu kim?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Klopt dat altijd?",
+          "Welke rol zou je weleens willen ruilen?"
+        ],
+        "en": [
+          "Is that always true?",
+          "Which role would you like to swap for a while?"
+        ],
+        "de": [
+          "Stimmt das immer?",
+          "Welche Rolle würdest du gern mal tauschen?"
+        ],
+        "fr": [
+          "Est-ce toujours vrai ?",
+          "Quel rôle aimerais-tu échanger un moment ?"
+        ],
+        "es": [
+          "¿Siempre es así?",
+          "¿Qué papel te gustaría cambiar un tiempo?"
+        ],
+        "it": [
+          "È sempre così?",
+          "Quale ruolo vorresti scambiare per un po'?"
+        ],
+        "pt": [
+          "É sempre assim?",
+          "Que papel gostavas de trocar durante uns tempos?"
+        ],
+        "tr": [
+          "Bu hep böyle mi?",
+          "Bir süreliğine hangi rolü değiştirmek isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-then-now",
+      "category": "family",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Wat doen wij nog net zo als onze opa's en oma's vroeger, en wat doen we heel anders?",
+        "en": "What do we still do the way our grandparents did, and what do we do very differently?",
+        "de": "Was machen wir noch genauso wie unsere Großeltern früher, und was ganz anders?",
+        "fr": "Que faisons-nous encore comme nos grands-parents, et que faisons-nous très différemment ?",
+        "es": "¿Qué seguimos haciendo como nuestros abuelos y qué hacemos de forma muy distinta?",
+        "it": "Cosa facciamo ancora come i nostri nonni, e cosa facciamo in modo molto diverso?",
+        "pt": "O que é que ainda fazemos como os nossos avós faziam, e o que fazemos de forma muito diferente?",
+        "tr": "Hangi şeyleri hâlâ büyükannelerimiz ve büyükbabalarımız gibi yapıyoruz, hangilerini çok farklı yapıyoruz?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je van vroeger terug willen?",
+          "Wat is nu beter?"
+        ],
+        "en": [
+          "What would you bring back from the old days?",
+          "What's better now?"
+        ],
+        "de": [
+          "Was würdest du von früher zurückholen?",
+          "Was ist heute besser?"
+        ],
+        "fr": [
+          "Que voudrais-tu faire revenir d'autrefois ?",
+          "Qu'est-ce qui est mieux aujourd'hui ?"
+        ],
+        "es": [
+          "¿Qué recuperarías de antes?",
+          "¿Qué es mejor ahora?"
+        ],
+        "it": [
+          "Cosa riporteresti dal passato?",
+          "Cosa è meglio adesso?"
+        ],
+        "pt": [
+          "O que é que trazias de volta dos velhos tempos?",
+          "O que é melhor agora?"
+        ],
+        "tr": [
+          "Eski günlerden neyi geri getirirdin?",
+          "Şimdi ne daha iyi?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-remembers-forgets",
+      "category": "family",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wie in ons gezin onthoudt alles, en wie vergeet juist alles?",
+        "en": "Who in our family remembers everything, and who forgets everything?",
+        "de": "Wer in unserer Familie merkt sich alles, und wer vergisst alles?",
+        "fr": "Qui dans notre famille se souvient de tout, et qui oublie tout ?",
+        "es": "¿Quién de nuestra familia se acuerda de todo, y quién se olvida de todo?",
+        "it": "Chi nella nostra famiglia si ricorda tutto, e chi dimentica tutto?",
+        "pt": "Quem é que na nossa família se lembra de tudo, e quem se esquece de tudo?",
+        "tr": "Ailemizde her şeyi kim hatırlıyor, her şeyi kim unutuyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat werd er laatst vergeten?",
+          "Hoe helpen we elkaar herinneren?"
+        ],
+        "en": [
+          "What got forgotten recently?",
+          "How do we help each other remember?"
+        ],
+        "de": [
+          "Was wurde zuletzt vergessen?",
+          "Wie helfen wir einander beim Erinnern?"
+        ],
+        "fr": [
+          "Qu'est-ce qui a été oublié récemment ?",
+          "Comment s'aide-t-on à se souvenir ?"
+        ],
+        "es": [
+          "¿Qué se olvidó hace poco?",
+          "¿Cómo nos ayudamos a recordar?"
+        ],
+        "it": [
+          "Cosa è stato dimenticato di recente?",
+          "Come ci aiutiamo a ricordare?"
+        ],
+        "pt": [
+          "O que é que foi esquecido há pouco tempo?",
+          "Como é que nos ajudamos a lembrar?"
+        ],
+        "tr": [
+          "Son zamanlarda ne unutuldu?",
+          "Hatırlamak için birbirimize nasıl yardım ediyoruz?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-family-promise",
+      "category": "family",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Welke belofte zouden we elkaar als gezin kunnen doen?",
+        "en": "What promise could we make to each other as a family?",
+        "de": "Welches Versprechen könnten wir uns als Familie gegenseitig geben?",
+        "fr": "Quelle promesse pourrions-nous nous faire en famille ?",
+        "es": "¿Qué promesa podríamos hacernos como familia?",
+        "it": "Quale promessa potremmo farci come famiglia?",
+        "pt": "Que promessa podíamos fazer uns aos outros como família?",
+        "tr": "Aile olarak birbirimize hangi sözü verebiliriz?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe houden we ons eraan?",
+          "Wanneer kijken we of het gelukt is?"
+        ],
+        "en": [
+          "How would we keep it?",
+          "When shall we check how it's going?"
+        ],
+        "de": [
+          "Wie halten wir es ein?",
+          "Wann schauen wir, ob es klappt?"
+        ],
+        "fr": [
+          "Comment la tiendrions-nous ?",
+          "Quand vérifie-t-on où on en est ?"
+        ],
+        "es": [
+          "¿Cómo la cumpliríamos?",
+          "¿Cuándo miramos qué tal va?"
+        ],
+        "it": [
+          "Come la manterremmo?",
+          "Quando controlliamo come sta andando?"
+        ],
+        "pt": [
+          "Como é que a íamos cumprir?",
+          "Quando é que vemos como está a correr?"
+        ],
+        "tr": [
+          "Sözümüzü nasıl tutarız?",
+          "Nasıl gittiğine ne zaman bakalım?"
+        ]
+      }
+    },
+    {
+      "id": "q-fa-coming-home",
+      "category": "family",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Hoe begroeten we elkaar als iemand thuiskomt?",
+        "en": "How do we greet each other when someone comes home?",
+        "de": "Wie begrüßen wir uns, wenn jemand nach Hause kommt?",
+        "fr": "Comment nous saluons-nous quand quelqu'un rentre à la maison ?",
+        "es": "¿Cómo nos saludamos cuando alguien llega a casa?",
+        "it": "Come ci salutiamo quando qualcuno torna a casa?",
+        "pt": "Como é que nos cumprimentamos quando alguém chega a casa?",
+        "tr": "Biri eve geldiğinde birbirimizi nasıl selamlıyoruz?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou je het het liefst hebben?",
+          "Hoe begroeten we bezoek?"
+        ],
+        "en": [
+          "How would you most like it to be?",
+          "How do we greet visitors?"
+        ],
+        "de": [
+          "Wie hättest du es am liebsten?",
+          "Wie begrüßen wir Besuch?"
+        ],
+        "fr": [
+          "Comment aimerais-tu que ce soit ?",
+          "Comment accueillons-nous les invités ?"
+        ],
+        "es": [
+          "¿Cómo te gustaría que fuera?",
+          "¿Cómo recibimos a las visitas?"
+        ],
+        "it": [
+          "Come ti piacerebbe che fosse?",
+          "Come accogliamo gli ospiti?"
+        ],
+        "pt": [
+          "Como é que gostavas que fosse?",
+          "Como é que recebemos as visitas?"
+        ],
+        "tr": [
+          "En çok nasıl olmasını isterdin?",
+          "Misafirleri nasıl karşılıyoruz?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,

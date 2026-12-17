@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-828 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+849 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -640,7 +640,7 @@ _Wensen, plannen en wat je later wilt worden._
   - vervolg (9+): Wat doe je daar nu al voor?
   - vervolg (12+): Wie zegt het nu al?
 
-## Gezin (`family`, 56)
+## Gezin (`family`, 67)
 
 _Wat jullie samen bijzonder maakt._
 
@@ -816,6 +816,39 @@ _Wat jullie samen bijzonder maakt._
 - **Wat kunnen we thuis voor elkaar makkelijker maken?** `q-fa-make-easier` · vanaf 8
   - vervolg (8+): Wat zou jou helpen?
   - vervolg (11+): Wat kun jij voor een ander doen?
+- **Wie in ons gezin lijken het meest op elkaar, en waarin?** `q-fa-most-alike` · vanaf 6
+  - vervolg (6+): In uiterlijk of in karakter?
+  - vervolg (9+): Waarin zijn ze juist heel anders?
+- **Wat weet je over waar onze familie vandaan komt?** `q-fa-roots` · vanaf 8
+  - vervolg (8+): Wie kan er meer over vertellen?
+  - vervolg (11+): Wat zou je nog willen weten?
+- **Welk verhaal van opa, oma of een ander ouder familielid zou je weleens willen horen?** `q-fa-older-story` · vanaf 7
+  - vervolg (7+): Wie zou je het vragen?
+  - vervolg (10+): Wat denk je dat je hoort?
+- **Weet je waarom je jouw naam hebt gekregen?** `q-fa-name-story` · vanaf 6
+  - vervolg (6+): Wie heeft hem gekozen?
+  - vervolg (9+): Welke andere namen waren er bijna gekozen?
+- **Wie is bij ons altijd als eerste wakker, en wie als laatste?** `q-fa-early-late` · vanaf 5
+  - vervolg (5+): Wat doet de eerste dan als iedereen nog slaapt?
+  - vervolg (8+): Hoe krijg je de laatste uit bed?
+- **Als we een gezinsspelen-dag hielden, welke onderdelen zouden er zijn?** `q-fa-family-games` · vanaf 5
+  - vervolg (5+): Wie wint wat?
+  - vervolg (8+): Wat is de prijs?
+- **Wie is bij ons de regelaar, wie de grappenmaker en wie de vredestichter?** `q-fa-roles` · vanaf 8
+  - vervolg (8+): Klopt dat altijd?
+  - vervolg (11+): Welke rol zou je weleens willen ruilen?
+- **Wat doen wij nog net zo als onze opa's en oma's vroeger, en wat doen we heel anders?** `q-fa-then-now` · vanaf 9
+  - vervolg (9+): Wat zou je van vroeger terug willen?
+  - vervolg (12+): Wat is nu beter?
+- **Wie in ons gezin onthoudt alles, en wie vergeet juist alles?** `q-fa-remembers-forgets` · vanaf 5
+  - vervolg (5+): Wat werd er laatst vergeten?
+  - vervolg (8+): Hoe helpen we elkaar herinneren?
+- **Welke belofte zouden we elkaar als gezin kunnen doen?** `q-fa-family-promise` · vanaf 7
+  - vervolg (7+): Hoe houden we ons eraan?
+  - vervolg (10+): Wanneer kijken we of het gelukt is?
+- **Hoe begroeten we elkaar als iemand thuiskomt?** `q-fa-coming-home` · vanaf 5
+  - vervolg (5+): Hoe zou je het het liefst hebben?
+  - vervolg (8+): Hoe begroeten we bezoek?
 
 ## Fantasie (`imagination`, 64)
 
@@ -1212,7 +1245,7 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - vervolg (8+): Wat is het verschil?
   - vervolg (11+): Hoe vertel je over iets waar je trots op bent?
 
-## Herinneringen (`memories`, 74)
+## Herinneringen (`memories`, 84)
 
 _Terugblikken op momenten die je niet wilt vergeten._
 
@@ -1445,6 +1478,36 @@ _Terugblikken op momenten die je niet wilt vergeten._
 - **Wanneer zag je een prachtige lucht: sterren, een zonsondergang of de maan?** `q-me-amazing-sky` · vanaf 5
   - vervolg (5+): Waar was je?
   - vervolg (8+): Met wie keek je?
+- **Welke knuffel herinner je je nog goed?** `q-me-hug` · vanaf 6
+  - vervolg (6+): Van wie was die?
+  - vervolg (9+): Waarom was die zo bijzonder?
+- **Wat at je vroeger heel graag, maar eet je nu bijna nooit meer?** `q-me-food-little` · vanaf 6
+  - vervolg (6+): Wie maakte het voor je?
+  - vervolg (9+): Zou je het nog eens willen proeven?
+- **Welke verkleedpartij of welk kostuum herinner je je nog?** `q-me-costume` · vanaf 5
+  - vervolg (5+): Wie had het gemaakt?
+  - vervolg (8+): Zou je het nu nog aandurven?
+- **Heb je weleens een hut gebouwd? Hoe zag die eruit?** `q-me-den` · vanaf 6
+  - vervolg (6+): Met wie bouwde je hem?
+  - vervolg (9+): Wat deden jullie erin?
+- **Wat is het bijzonderste dat je ooit buiten hebt gevonden: een schelp, een veer, een steen?** `q-me-nature-find` · vanaf 4
+  - vervolg (4+): Waar vond je het?
+  - vervolg (7+): Heb je het nog?
+- **Welke winkel, markt of plek in de buurt vond je als kind geweldig?** `q-me-town-place` · vanaf 8
+  - vervolg (8+): Wat deed je daar?
+  - vervolg (11+): Bestaat die plek nog?
+- **Welk liedje werd er voor je gezongen toen je klein was?** `q-me-lullaby` · vanaf 6
+  - vervolg (6+): Wie zong het?
+  - vervolg (9+): Kun je het nog zingen?
+- **Welke les van school herinner je je nog goed?** `q-me-school-lesson` · vanaf 8
+  - vervolg (8+): Wat maakte die les zo bijzonder?
+  - vervolg (11+): Heb je er later nog iets aan gehad?
+- **Wat was je grootste avontuur toen je klein was?** `q-me-childhood-adventure` · vanaf 7
+  - vervolg (7+): Wie was erbij?
+  - vervolg (10+): Hoe groot lijkt het nu?
+- **Welk feest herinner je je het best, behalve een verjaardag?** `q-me-celebration` · vanaf 6
+  - vervolg (6+): Wat maakte het zo leuk?
+  - vervolg (9+): Wie waren er allemaal?
 
 ## Toekomst (`future`, 48)
 
