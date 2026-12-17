@@ -14,6 +14,7 @@
   - De vraag van precies een jaar geleden komt alleen nog op zo'n terugblikdag terug; eerder kwam die bij dagelijks gebruik elke dag.
   - De instelling "Vragen komen terug" (halfjaar of jaar) blijft de minimale wachttijd.
   - De bevestiging na het opslaan zegt nu "Over een jaar of later komt deze vraag nog eens terug" (8 talen).
+  - Ook de uitleg bij "Vragen komen terug" in Instellingen en de tekst bij "Toen en nu" (als een vraag pas één keer is gesteld) zijn hierop aangepast, in alle 8 talen.
 - **Gevolg voor social media:** zeg niet dat een vraag "precies na een jaar" terugkomt. Wel: "Na een halfjaar of jaar komt een vraag soms terug, zodat je ziet wat er veranderd is."
 
 ## 2026-12-17 – Vragenbibliotheek: 1000 vragen

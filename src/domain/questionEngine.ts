@@ -190,7 +190,7 @@ export function nextSpecialDate(day: SpecialDay, date: string): string | null {
 // Question of the day
 // ---------------------------------------------------------------------------
 
-/** An answered question comes back after this many days (a year by default). */
+/** An answered question comes back no sooner than this many days (a year by default). */
 export const RESURFACE_DAYS: Record<ResurfaceAfter, number> = { halfYear: 182, year: 365 };
 
 /**
