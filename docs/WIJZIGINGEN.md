@@ -7,7 +7,7 @@
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
 ## 2026-12-17 – Uitleg bij hoogtepunten korter
-- **Wat:** het uitlegballonnetje bij hoogtepunten zegt nu alleen "Los van de vraag kan iedereen hier het mooiste moment van de dag opschrijven." De namen en "Helemaal vrijblijvend" zijn weggelaten, in alle 8 talen.
+- **Wat:** in de nieuwe app-bundel voor Google Play (versionCode 14, nog niet geüpload). Het uitlegballonnetje bij hoogtepunten zegt nu alleen "Los van de vraag kan iedereen hier het mooiste moment van de dag opschrijven." De namen en "Helemaal vrijblijvend" zijn weggelaten, in alle 8 talen.
 - **Gevolg voor social media:** geen.
 
 ## 2026-12-17 – Nieuwe onboarding, uitleg in kleine stukjes en antwoorden inspreken
