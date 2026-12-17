@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-849 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+872 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -2469,7 +2469,7 @@ _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij an
   - vervolg (9+): En wat kunnen wij van anderen leren?
   - vervolg (12+): Waar ben je trots op?
 
-## Stellingen (`statements`, 51)
+## Stellingen (`statements`, 74)
 
 _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen mag van mening verschillen._
 
@@ -2628,6 +2628,75 @@ _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen 
 - **Stelling: met muziek wordt alles leuker. Eens of oneens?** `q-st-music-better` · vanaf 5
   - vervolg (5+): Bij welk klusje zet jij muziek op?
   - vervolg (8+): Wanneer wil je juist stilte?
+- **Stelling: de ochtend is het fijnste deel van de dag. Eens of oneens?** `q-st-mornings-best` · vanaf 6
+  - vervolg (6+): Ben jij een ochtendmens of een avondmens?
+  - vervolg (9+): Wat maakt een ochtend goed?
+- **Stelling: van moeilijke dingen word je sterker. Eens of oneens?** `q-st-hard-stronger` · vanaf 8
+  - vervolg (8+): Welk moeilijk ding maakte jou sterker?
+  - vervolg (11+): Is dat altijd zo?
+- **Stelling: in het weekend mag iedereen uitslapen. Eens of oneens?** `q-st-sleep-in` · vanaf 6
+  - vervolg (6+): Hoe laat is uitslapen voor jou?
+  - vervolg (9+): Wie staat er toch altijd vroeg op?
+- **Stelling: iedereen zou een sport moeten doen. Eens of oneens?** `q-st-everyone-sport` · vanaf 6
+  - vervolg (6+): Welke sport past bij jou?
+  - vervolg (9+): Telt wandelen of dansen ook?
+- **Stelling: lezen is de beste manier om te ontspannen. Eens of oneens?** `q-st-reading-relax` · vanaf 7
+  - vervolg (7+): Wat lees je het liefst?
+  - vervolg (10+): Wat werkt voor jou nog beter?
+- **Stelling: oefening baart kunst. Eens of oneens?** `q-st-practice-perfect` · vanaf 7
+  - vervolg (7+): Waarin ben je door oefenen beter geworden?
+  - vervolg (10+): Bestaat er ook talent zonder oefenen?
+- **Stelling: de eerste indruk klopt meestal. Eens of oneens?** `q-st-first-impression` · vanaf 10
+  - vervolg (10+): Wanneer had je het mis over iemand?
+  - vervolg (13+): Wat bepaalt jouw eerste indruk?
+- **Stelling: een zelfgemaakt cadeau is mooier dan een gekocht cadeau. Eens of oneens?** `q-st-homemade-gift` · vanaf 6
+  - vervolg (6+): Wat heb jij weleens zelf gemaakt voor iemand?
+  - vervolg (9+): Welk zelfgemaakt cadeau zou je graag krijgen?
+- **Stelling: bordspellen zijn leuker dan computerspellen. Eens of oneens?** `q-st-board-games` · vanaf 6
+  - vervolg (6+): Welk bordspel spelen we te weinig?
+  - vervolg (9+): Wat is er leuk aan allebei?
+- **Stelling: je kunt meer dan één beste vriend of vriendin hebben. Eens of oneens?** `q-st-several-best-friends` · vanaf 7
+  - vervolg (7+): Wat maakt iemand een beste vriend?
+  - vervolg (10+): Verandert dat door de jaren?
+- **Stelling: soep is een echte avondmaaltijd. Eens of oneens?** `q-st-soup-dinner` · vanaf 5
+  - vervolg (5+): Welke soep is het lekkerst?
+  - vervolg (8+): Wat moet erbij?
+- **Stelling: de beste weekenden zijn die zonder plannen. Eens of oneens?** `q-st-no-plans` · vanaf 8
+  - vervolg (8+): Wat doe je als er niets gepland is?
+  - vervolg (11+): Welke plannen maken een weekend juist leuk?
+- **Stelling: iedereen moet nog met de hand leren schrijven. Eens of oneens?** `q-st-handwriting` · vanaf 8
+  - vervolg (8+): Wanneer schrijf jij nog met de hand?
+  - vervolg (11+): Wat is er anders aan dan typen?
+- **Stelling: kamperen is de leukste vakantie. Eens of oneens?** `q-st-camping` · vanaf 6
+  - vervolg (6+): Wat is het leukste aan kamperen?
+  - vervolg (9+): Wat juist niet?
+- **Stelling: het is oké om te stoppen met iets wat je niet leuk vindt. Eens of oneens?** `q-st-ok-to-stop` · vanaf 10
+  - vervolg (10+): Wanneer is doorzetten beter?
+  - vervolg (13+): Ben je weleens ergens mee gestopt en blij dat je het deed?
+- **Stelling: lachen is het beste medicijn. Eens of oneens?** `q-st-laughter` · vanaf 6
+  - vervolg (6+): Wie laat jou het hardst lachen?
+  - vervolg (9+): Wanneer hielp lachen jou echt?
+- **Stelling: binnen hoor je je schoenen uit te doen. Eens of oneens?** `q-st-shoes-off` · vanaf 5
+  - vervolg (5+): Hoe doen we het bij ons thuis?
+  - vervolg (8+): Hoe gaat het bij anderen?
+- **Stelling: op tijd komen is heel belangrijk. Eens of oneens?** `q-st-on-time` · vanaf 7
+  - vervolg (7+): Wie is bij ons altijd op tijd?
+  - vervolg (10+): Wanneer maakt een beetje te laat niet uit?
+- **Stelling: er is ergens anders in het heelal ook leven. Eens of oneens?** `q-st-life-elsewhere` · vanaf 8
+  - vervolg (8+): Hoe zou dat leven eruitzien?
+  - vervolg (11+): Zouden ze ons ooit vinden?
+- **Stelling: een rommelige kamer is prima, als je alles maar kunt vinden. Eens of oneens?** `q-st-messy-room` · vanaf 7
+  - vervolg (7+): Hoe ziet jouw kamer er nu uit?
+  - vervolg (10+): Wie is bij ons het netst?
+- **Stelling: je zou elke maand iets nieuws moeten proberen. Eens of oneens?** `q-st-try-new-monthly` · vanaf 8
+  - vervolg (8+): Wat probeerde jij laatst voor het eerst?
+  - vervolg (11+): Wat zou je volgende maand proberen?
+- **Stelling: je bent zo oud als je je voelt. Eens of oneens?** `q-st-old-as-feel` · vanaf 9
+  - vervolg (9+): Hoe oud voel jij je vandaag?
+  - vervolg (12+): Wie aan tafel voelt zich jonger dan hij of zij is?
+- **Stelling: het zou geweldig zijn als er nog dinosaurussen leefden. Eens of oneens?** `q-st-dinosaurs` · vanaf 4
+  - vervolg (4+): Welke dinosaurus zou je willen zien?
+  - vervolg (7+): Waar zouden ze moeten wonen?
 
 ## Feestdagen (`holidays`, 21)
 

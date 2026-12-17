@@ -53099,6 +53099,1478 @@
       }
     },
     {
+      "id": "q-st-mornings-best",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: de ochtend is het fijnste deel van de dag. Eens of oneens?",
+        "en": "Statement: morning is the best part of the day. Agree or disagree?",
+        "de": "These: Der Morgen ist der schönste Teil des Tages. Einverstanden oder nicht?",
+        "fr": "Affirmation : le matin est le meilleur moment de la journée. D'accord ou pas ?",
+        "es": "Afirmación: la mañana es la mejor parte del día. ¿De acuerdo o no?",
+        "it": "Affermazione: la mattina è la parte più bella della giornata. D'accordo o no?",
+        "pt": "Afirmação: a manhã é a melhor parte do dia. Concordas ou não?",
+        "tr": "Görüş: Sabah, günün en güzel kısmıdır. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Ben jij een ochtendmens of een avondmens?",
+          "Wat maakt een ochtend goed?"
+        ],
+        "en": [
+          "Are you a morning person or an evening person?",
+          "What makes a morning good?"
+        ],
+        "de": [
+          "Bist du ein Morgenmensch oder ein Abendmensch?",
+          "Was macht einen Morgen gut?"
+        ],
+        "fr": [
+          "Es-tu plutôt du matin ou du soir ?",
+          "Qu'est-ce qui fait un bon matin ?"
+        ],
+        "es": [
+          "¿Eres más de mañanas o de noches?",
+          "¿Qué hace que una mañana sea buena?"
+        ],
+        "it": [
+          "Sei più un tipo da mattina o da sera?",
+          "Cosa rende buona una mattina?"
+        ],
+        "pt": [
+          "És mais da manhã ou da noite?",
+          "O que é que faz uma boa manhã?"
+        ],
+        "tr": [
+          "Sabah insanı mısın, akşam insanı mı?",
+          "Bir sabahı güzel yapan ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-hard-stronger",
+      "category": "statements",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Stelling: van moeilijke dingen word je sterker. Eens of oneens?",
+        "en": "Statement: doing hard things makes you stronger. Agree or disagree?",
+        "de": "These: Schwierige Dinge machen dich stärker. Einverstanden oder nicht?",
+        "fr": "Affirmation : les choses difficiles nous rendent plus forts. D'accord ou pas ?",
+        "es": "Afirmación: las cosas difíciles te hacen más fuerte. ¿De acuerdo o no?",
+        "it": "Affermazione: le cose difficili ti rendono più forte. D'accordo o no?",
+        "pt": "Afirmação: as coisas difíceis tornam-nos mais fortes. Concordas ou não?",
+        "tr": "Görüş: Zor şeyler insanı güçlendirir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk moeilijk ding maakte jou sterker?",
+          "Is dat altijd zo?"
+        ],
+        "en": [
+          "Which hard thing made you stronger?",
+          "Is that always true?"
+        ],
+        "de": [
+          "Welche schwierige Sache hat dich stärker gemacht?",
+          "Stimmt das immer?"
+        ],
+        "fr": [
+          "Quelle chose difficile t'a rendu·e plus fort·e ?",
+          "Est-ce toujours vrai ?"
+        ],
+        "es": [
+          "¿Qué cosa difícil te hizo más fuerte?",
+          "¿Siempre es así?"
+        ],
+        "it": [
+          "Quale cosa difficile ti ha reso più forte?",
+          "È sempre vero?"
+        ],
+        "pt": [
+          "Que coisa difícil te tornou mais forte?",
+          "É sempre verdade?"
+        ],
+        "tr": [
+          "Hangi zor şey seni güçlendirdi?",
+          "Bu her zaman doğru mu?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-sleep-in",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: in het weekend mag iedereen uitslapen. Eens of oneens?",
+        "en": "Statement: everyone should be allowed to sleep in at the weekend. Agree or disagree?",
+        "de": "These: Am Wochenende sollte jeder ausschlafen dürfen. Einverstanden oder nicht?",
+        "fr": "Affirmation : le week-end, tout le monde devrait pouvoir faire la grasse matinée. D'accord ou pas ?",
+        "es": "Afirmación: el fin de semana todo el mundo debería poder dormir hasta tarde. ¿De acuerdo o no?",
+        "it": "Affermazione: nel fine settimana tutti dovrebbero poter dormire fino a tardi. D'accordo o no?",
+        "pt": "Afirmação: ao fim de semana toda a gente devia poder dormir até tarde. Concordas ou não?",
+        "tr": "Görüş: Hafta sonu herkes geç saate kadar uyuyabilmeli. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe laat is uitslapen voor jou?",
+          "Wie staat er toch altijd vroeg op?"
+        ],
+        "en": [
+          "What time counts as a lie-in for you?",
+          "Who always gets up early anyway?"
+        ],
+        "de": [
+          "Wie spät ist Ausschlafen für dich?",
+          "Wer steht trotzdem immer früh auf?"
+        ],
+        "fr": [
+          "À quelle heure, c'est une grasse matinée pour toi ?",
+          "Qui se lève quand même toujours tôt ?"
+        ],
+        "es": [
+          "¿A qué hora es dormir hasta tarde para ti?",
+          "¿Quién se levanta siempre temprano igualmente?"
+        ],
+        "it": [
+          "A che ora è tardi, per te?",
+          "Chi si alza comunque sempre presto?"
+        ],
+        "pt": [
+          "A que horas é dormir até tarde para ti?",
+          "Quem é que se levanta sempre cedo na mesma?"
+        ],
+        "tr": [
+          "Senin için geç kalkmak saat kaç demek?",
+          "Yine de hep erken kalkan kim?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-everyone-sport",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: iedereen zou een sport moeten doen. Eens of oneens?",
+        "en": "Statement: everyone should do a sport. Agree or disagree?",
+        "de": "These: Jeder sollte einen Sport machen. Einverstanden oder nicht?",
+        "fr": "Affirmation : tout le monde devrait faire du sport. D'accord ou pas ?",
+        "es": "Afirmación: todo el mundo debería hacer algún deporte. ¿De acuerdo o no?",
+        "it": "Affermazione: tutti dovrebbero fare uno sport. D'accordo o no?",
+        "pt": "Afirmação: toda a gente devia fazer um desporto. Concordas ou não?",
+        "tr": "Görüş: Herkes bir spor yapmalı. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welke sport past bij jou?",
+          "Telt wandelen of dansen ook?"
+        ],
+        "en": [
+          "Which sport suits you?",
+          "Do walking or dancing count too?"
+        ],
+        "de": [
+          "Welcher Sport passt zu dir?",
+          "Zählen Spazierengehen oder Tanzen auch?"
+        ],
+        "fr": [
+          "Quel sport te correspond ?",
+          "La marche ou la danse, ça compte aussi ?"
+        ],
+        "es": [
+          "¿Qué deporte va contigo?",
+          "¿Caminar o bailar también cuentan?"
+        ],
+        "it": [
+          "Quale sport fa per te?",
+          "Camminare o ballare valgono?"
+        ],
+        "pt": [
+          "Que desporto combina contigo?",
+          "Andar ou dançar também contam?"
+        ],
+        "tr": [
+          "Sana hangi spor uyar?",
+          "Yürümek ya da dans etmek de sayılır mı?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-reading-relax",
+      "category": "statements",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Stelling: lezen is de beste manier om te ontspannen. Eens of oneens?",
+        "en": "Statement: reading is the best way to relax. Agree or disagree?",
+        "de": "These: Lesen ist die beste Art, sich zu entspannen. Einverstanden oder nicht?",
+        "fr": "Affirmation : lire est la meilleure façon de se détendre. D'accord ou pas ?",
+        "es": "Afirmación: leer es la mejor manera de relajarse. ¿De acuerdo o no?",
+        "it": "Affermazione: leggere è il modo migliore per rilassarsi. D'accordo o no?",
+        "pt": "Afirmação: ler é a melhor maneira de relaxar. Concordas ou não?",
+        "tr": "Görüş: Okumak, rahatlamanın en iyi yoludur. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat lees je het liefst?",
+          "Wat werkt voor jou nog beter?"
+        ],
+        "en": [
+          "What do you most like to read?",
+          "What works even better for you?"
+        ],
+        "de": [
+          "Was liest du am liebsten?",
+          "Was funktioniert bei dir noch besser?"
+        ],
+        "fr": [
+          "Qu'aimes-tu lire le plus ?",
+          "Qu'est-ce qui marche encore mieux pour toi ?"
+        ],
+        "es": [
+          "¿Qué te gusta más leer?",
+          "¿Qué te funciona aún mejor?"
+        ],
+        "it": [
+          "Cosa ti piace leggere di più?",
+          "Cosa funziona ancora meglio per te?"
+        ],
+        "pt": [
+          "O que gostas mais de ler?",
+          "O que é que resulta ainda melhor para ti?"
+        ],
+        "tr": [
+          "En çok ne okumayı seversin?",
+          "Senin için daha iyi işe yarayan ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-practice-perfect",
+      "category": "statements",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Stelling: oefening baart kunst. Eens of oneens?",
+        "en": "Statement: practice makes perfect. Agree or disagree?",
+        "de": "These: Übung macht den Meister. Einverstanden oder nicht?",
+        "fr": "Affirmation : c'est en forgeant qu'on devient forgeron. D'accord ou pas ?",
+        "es": "Afirmación: la práctica hace al maestro. ¿De acuerdo o no?",
+        "it": "Affermazione: la pratica rende perfetti. D'accordo o no?",
+        "pt": "Afirmação: a prática leva à perfeição. Concordas ou não?",
+        "tr": "Görüş: Pratik mükemmelleştirir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarin ben je door oefenen beter geworden?",
+          "Bestaat er ook talent zonder oefenen?"
+        ],
+        "en": [
+          "What have you got better at by practising?",
+          "Is there such a thing as talent without practice?"
+        ],
+        "de": [
+          "Worin bist du durch Üben besser geworden?",
+          "Gibt es auch Talent ohne Üben?"
+        ],
+        "fr": [
+          "En quoi t'es-tu amélioré·e en t'entraînant ?",
+          "Le talent sans entraînement, ça existe ?"
+        ],
+        "es": [
+          "¿En qué has mejorado practicando?",
+          "¿Existe el talento sin práctica?"
+        ],
+        "it": [
+          "In cosa sei migliorato/a esercitandoti?",
+          "Esiste il talento senza esercizio?"
+        ],
+        "pt": [
+          "Em que é que melhoraste a praticar?",
+          "Existe talento sem prática?"
+        ],
+        "tr": [
+          "Pratik yaparak neyde daha iyi oldun?",
+          "Pratik olmadan yetenek olur mu?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-first-impression",
+      "category": "statements",
+      "minAge": 10,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        10,
+        13
+      ],
+      "text": {
+        "nl": "Stelling: de eerste indruk klopt meestal. Eens of oneens?",
+        "en": "Statement: first impressions are usually right. Agree or disagree?",
+        "de": "These: Der erste Eindruck stimmt meistens. Einverstanden oder nicht?",
+        "fr": "Affirmation : la première impression est généralement la bonne. D'accord ou pas ?",
+        "es": "Afirmación: la primera impresión suele ser la correcta. ¿De acuerdo o no?",
+        "it": "Affermazione: la prima impressione di solito è quella giusta. D'accordo o no?",
+        "pt": "Afirmação: a primeira impressão costuma estar certa. Concordas ou não?",
+        "tr": "Görüş: Ilk izlenim genelde doğrudur. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer had je het mis over iemand?",
+          "Wat bepaalt jouw eerste indruk?"
+        ],
+        "en": [
+          "When were you wrong about someone?",
+          "What shapes your first impression?"
+        ],
+        "de": [
+          "Wann hast du dich in jemandem getäuscht?",
+          "Was bestimmt deinen ersten Eindruck?"
+        ],
+        "fr": [
+          "Quand t'es-tu trompé·e sur quelqu'un ?",
+          "Qu'est-ce qui forme ta première impression ?"
+        ],
+        "es": [
+          "¿Cuándo te equivocaste con alguien?",
+          "¿Qué forma tu primera impresión?"
+        ],
+        "it": [
+          "Quando ti sei sbagliato/a su qualcuno?",
+          "Cosa forma la tua prima impressione?"
+        ],
+        "pt": [
+          "Quando é que te enganaste sobre alguém?",
+          "O que é que forma a tua primeira impressão?"
+        ],
+        "tr": [
+          "Biri hakkında ne zaman yanıldın?",
+          "İlk izlenimini ne belirler?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-homemade-gift",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: een zelfgemaakt cadeau is mooier dan een gekocht cadeau. Eens of oneens?",
+        "en": "Statement: a homemade present is better than a bought one. Agree or disagree?",
+        "de": "These: Ein selbst gemachtes Geschenk ist schöner als ein gekauftes. Einverstanden oder nicht?",
+        "fr": "Affirmation : un cadeau fait maison vaut mieux qu'un cadeau acheté. D'accord ou pas ?",
+        "es": "Afirmación: un regalo hecho a mano es mejor que uno comprado. ¿De acuerdo o no?",
+        "it": "Affermazione: un regalo fatto a mano è più bello di uno comprato. D'accordo o no?",
+        "pt": "Afirmação: um presente feito à mão é melhor do que um comprado. Concordas ou não?",
+        "tr": "Görüş: El yapımı bir hediye, satın alınandan daha güzeldir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat heb jij weleens zelf gemaakt voor iemand?",
+          "Welk zelfgemaakt cadeau zou je graag krijgen?"
+        ],
+        "en": [
+          "What have you made for someone yourself?",
+          "Which homemade present would you love to get?"
+        ],
+        "de": [
+          "Was hast du schon mal selbst für jemanden gemacht?",
+          "Welches selbst gemachte Geschenk würdest du gern bekommen?"
+        ],
+        "fr": [
+          "Qu'as-tu déjà fabriqué pour quelqu'un ?",
+          "Quel cadeau fait maison aimerais-tu recevoir ?"
+        ],
+        "es": [
+          "¿Qué has hecho tú para alguien?",
+          "¿Qué regalo hecho a mano te gustaría recibir?"
+        ],
+        "it": [
+          "Cosa hai fatto tu per qualcuno?",
+          "Quale regalo fatto a mano ti piacerebbe ricevere?"
+        ],
+        "pt": [
+          "O que é que já fizeste para alguém?",
+          "Que presente feito à mão gostavas de receber?"
+        ],
+        "tr": [
+          "Birisi için kendin ne yaptın?",
+          "Hangi el yapımı hediyeyi almak isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-board-games",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: bordspellen zijn leuker dan computerspellen. Eens of oneens?",
+        "en": "Statement: board games are more fun than video games. Agree or disagree?",
+        "de": "These: Brettspiele machen mehr Spaß als Videospiele. Einverstanden oder nicht?",
+        "fr": "Affirmation : les jeux de société sont plus amusants que les jeux vidéo. D'accord ou pas ?",
+        "es": "Afirmación: los juegos de mesa son más divertidos que los videojuegos. ¿De acuerdo o no?",
+        "it": "Affermazione: i giochi da tavolo sono più divertenti dei videogiochi. D'accordo o no?",
+        "pt": "Afirmação: os jogos de tabuleiro são mais divertidos do que os videojogos. Concordas ou não?",
+        "tr": "Görüş: Masa oyunları video oyunlarından daha eğlencelidir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk bordspel spelen we te weinig?",
+          "Wat is er leuk aan allebei?"
+        ],
+        "en": [
+          "Which board game don't we play enough?",
+          "What's fun about both?"
+        ],
+        "de": [
+          "Welches Brettspiel spielen wir zu selten?",
+          "Was macht an beiden Spaß?"
+        ],
+        "fr": [
+          "À quel jeu de société ne joue-t-on pas assez ?",
+          "Qu'est-ce qui est amusant dans les deux ?"
+        ],
+        "es": [
+          "¿A qué juego de mesa jugamos demasiado poco?",
+          "¿Qué tienen de divertido los dos?"
+        ],
+        "it": [
+          "A quale gioco da tavolo giochiamo troppo poco?",
+          "Cosa c'è di divertente in entrambi?"
+        ],
+        "pt": [
+          "A que jogo de tabuleiro jogamos pouco?",
+          "O que é que os dois têm de divertido?"
+        ],
+        "tr": [
+          "Hangi masa oyununu çok az oynuyoruz?",
+          "İkisinin de eğlenceli yanı ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-several-best-friends",
+      "category": "statements",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Stelling: je kunt meer dan één beste vriend of vriendin hebben. Eens of oneens?",
+        "en": "Statement: you can have more than one best friend. Agree or disagree?",
+        "de": "These: Man kann mehr als einen besten Freund oder eine beste Freundin haben. Einverstanden oder nicht?",
+        "fr": "Affirmation : on peut avoir plus d'un·e meilleur·e ami·e. D'accord ou pas ?",
+        "es": "Afirmación: se puede tener más de un mejor amigo o una mejor amiga. ¿De acuerdo o no?",
+        "it": "Affermazione: si può avere più di un migliore amico o una migliore amica. D'accordo o no?",
+        "pt": "Afirmação: podes ter mais do que um melhor amigo ou uma melhor amiga. Concordas ou não?",
+        "tr": "Görüş: Birden fazla en iyi arkadaşın olabilir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat maakt iemand een beste vriend?",
+          "Verandert dat door de jaren?"
+        ],
+        "en": [
+          "What makes someone a best friend?",
+          "Does that change over the years?"
+        ],
+        "de": [
+          "Was macht jemanden zum besten Freund?",
+          "Ändert sich das mit den Jahren?"
+        ],
+        "fr": [
+          "Qu'est-ce qui fait de quelqu'un un·e meilleur·e ami·e ?",
+          "Est-ce que ça change avec les années ?"
+        ],
+        "es": [
+          "¿Qué hace que alguien sea tu mejor amigo/a?",
+          "¿Eso cambia con los años?"
+        ],
+        "it": [
+          "Cosa rende qualcuno il tuo migliore amico/a?",
+          "Cambia con gli anni?"
+        ],
+        "pt": [
+          "O que é que faz de alguém o teu melhor amigo/a?",
+          "Isso muda com os anos?"
+        ],
+        "tr": [
+          "Birini en iyi arkadaş yapan ne?",
+          "Bu yıllar içinde değişir mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-soup-dinner",
+      "category": "statements",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Stelling: soep is een echte avondmaaltijd. Eens of oneens?",
+        "en": "Statement: soup counts as a proper dinner. Agree or disagree?",
+        "de": "These: Suppe ist ein richtiges Abendessen. Einverstanden oder nicht?",
+        "fr": "Affirmation : une soupe, c'est un vrai dîner. D'accord ou pas ?",
+        "es": "Afirmación: una sopa cuenta como una cena de verdad. ¿De acuerdo o no?",
+        "it": "Affermazione: una zuppa è una vera cena. D'accordo o no?",
+        "pt": "Afirmação: uma sopa é um jantar a sério. Concordas ou não?",
+        "tr": "Görüş: Çorba gerçek bir akşam yemeği sayılır. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welke soep is het lekkerst?",
+          "Wat moet erbij?"
+        ],
+        "en": [
+          "Which soup is the tastiest?",
+          "What should come with it?"
+        ],
+        "de": [
+          "Welche Suppe ist am leckersten?",
+          "Was gehört dazu?"
+        ],
+        "fr": [
+          "Quelle soupe est la meilleure ?",
+          "Qu'est-ce qu'il faut avec ?"
+        ],
+        "es": [
+          "¿Qué sopa es la más rica?",
+          "¿Qué debería acompañarla?"
+        ],
+        "it": [
+          "Qual è la zuppa più buona?",
+          "Cosa ci va insieme?"
+        ],
+        "pt": [
+          "Qual é a sopa mais saborosa?",
+          "O que é que deve acompanhar?"
+        ],
+        "tr": [
+          "En lezzetli çorba hangisi?",
+          "Yanında ne olmalı?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-no-plans",
+      "category": "statements",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Stelling: de beste weekenden zijn die zonder plannen. Eens of oneens?",
+        "en": "Statement: the best weekends are the ones without plans. Agree or disagree?",
+        "de": "These: Die besten Wochenenden sind die ohne Pläne. Einverstanden oder nicht?",
+        "fr": "Affirmation : les meilleurs week-ends sont ceux sans programme. D'accord ou pas ?",
+        "es": "Afirmación: los mejores fines de semana son los que no tienen planes. ¿De acuerdo o no?",
+        "it": "Affermazione: i fine settimana migliori sono quelli senza programmi. D'accordo o no?",
+        "pt": "Afirmação: os melhores fins de semana são os que não têm planos. Concordas ou não?",
+        "tr": "Görüş: En güzel hafta sonları plansız olanlardır. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat doe je als er niets gepland is?",
+          "Welke plannen maken een weekend juist leuk?"
+        ],
+        "en": [
+          "What do you do when nothing is planned?",
+          "Which plans actually make a weekend fun?"
+        ],
+        "de": [
+          "Was machst du, wenn nichts geplant ist?",
+          "Welche Pläne machen ein Wochenende erst schön?"
+        ],
+        "fr": [
+          "Que fais-tu quand rien n'est prévu ?",
+          "Quels projets rendent un week-end vraiment chouette ?"
+        ],
+        "es": [
+          "¿Qué haces cuando no hay nada planeado?",
+          "¿Qué planes hacen que un fin de semana sea divertido?"
+        ],
+        "it": [
+          "Cosa fai quando non c'è niente in programma?",
+          "Quali programmi rendono davvero bello un fine settimana?"
+        ],
+        "pt": [
+          "O que fazes quando não há nada planeado?",
+          "Que planos tornam um fim de semana divertido?"
+        ],
+        "tr": [
+          "Hiçbir şey planlanmamışken ne yaparsın?",
+          "Hangi planlar hafta sonunu asıl eğlenceli yapar?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-handwriting",
+      "category": "statements",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Stelling: iedereen moet nog met de hand leren schrijven. Eens of oneens?",
+        "en": "Statement: everyone should still learn to write by hand. Agree or disagree?",
+        "de": "These: Jeder sollte noch mit der Hand schreiben lernen. Einverstanden oder nicht?",
+        "fr": "Affirmation : tout le monde devrait encore apprendre à écrire à la main. D'accord ou pas ?",
+        "es": "Afirmación: todo el mundo debería seguir aprendiendo a escribir a mano. ¿De acuerdo o no?",
+        "it": "Affermazione: tutti dovrebbero ancora imparare a scrivere a mano. D'accordo o no?",
+        "pt": "Afirmação: toda a gente devia continuar a aprender a escrever à mão. Concordas ou não?",
+        "tr": "Görüş: Herkes hâlâ elle yazmayı öğrenmeli. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer schrijf jij nog met de hand?",
+          "Wat is er anders aan dan typen?"
+        ],
+        "en": [
+          "When do you still write by hand?",
+          "What's different about it compared with typing?"
+        ],
+        "de": [
+          "Wann schreibst du noch mit der Hand?",
+          "Was ist anders als beim Tippen?"
+        ],
+        "fr": [
+          "Quand écris-tu encore à la main ?",
+          "Qu'est-ce qui change par rapport au clavier ?"
+        ],
+        "es": [
+          "¿Cuándo escribes todavía a mano?",
+          "¿Qué tiene de diferente frente a teclear?"
+        ],
+        "it": [
+          "Quando scrivi ancora a mano?",
+          "Cosa cambia rispetto a scrivere sulla tastiera?"
+        ],
+        "pt": [
+          "Quando é que ainda escreves à mão?",
+          "O que é que muda em relação a escrever no teclado?"
+        ],
+        "tr": [
+          "Ne zaman hâlâ elle yazıyorsun?",
+          "Klavyeyle yazmaktan farkı ne?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-camping",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: kamperen is de leukste vakantie. Eens of oneens?",
+        "en": "Statement: camping is the best kind of holiday. Agree or disagree?",
+        "de": "These: Camping ist die schönste Art von Urlaub. Einverstanden oder nicht?",
+        "fr": "Affirmation : le camping, ce sont les meilleures vacances. D'accord ou pas ?",
+        "es": "Afirmación: ir de camping es el mejor tipo de vacaciones. ¿De acuerdo o no?",
+        "it": "Affermazione: il campeggio è il tipo di vacanza più bello. D'accordo o no?",
+        "pt": "Afirmação: acampar é o melhor tipo de férias. Concordas ou não?",
+        "tr": "Görüş: Kamp yapmak en güzel tatil türüdür. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is het leukste aan kamperen?",
+          "Wat juist niet?"
+        ],
+        "en": [
+          "What's the best thing about camping?",
+          "And the worst?"
+        ],
+        "de": [
+          "Was ist das Beste am Campen?",
+          "Und das Schlimmste?"
+        ],
+        "fr": [
+          "Qu'y a-t-il de mieux dans le camping ?",
+          "Et de moins bien ?"
+        ],
+        "es": [
+          "¿Qué es lo mejor de ir de camping?",
+          "¿Y lo peor?"
+        ],
+        "it": [
+          "Qual è la cosa più bella del campeggio?",
+          "E la peggiore?"
+        ],
+        "pt": [
+          "Qual é a melhor parte de acampar?",
+          "E a pior?"
+        ],
+        "tr": [
+          "Kampın en güzel yanı ne?",
+          "Peki en kötü yanı?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-ok-to-stop",
+      "category": "statements",
+      "minAge": 10,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        10,
+        13
+      ],
+      "text": {
+        "nl": "Stelling: het is oké om te stoppen met iets wat je niet leuk vindt. Eens of oneens?",
+        "en": "Statement: it's okay to stop doing something you don't enjoy. Agree or disagree?",
+        "de": "These: Es ist okay, mit etwas aufzuhören, das dir keinen Spaß macht. Einverstanden oder nicht?",
+        "fr": "Affirmation : c'est normal d'arrêter quelque chose qu'on n'aime pas. D'accord ou pas ?",
+        "es": "Afirmación: está bien dejar algo que no te gusta. ¿De acuerdo o no?",
+        "it": "Affermazione: va bene smettere di fare qualcosa che non ti piace. D'accordo o no?",
+        "pt": "Afirmação: não faz mal desistir de uma coisa de que não gostas. Concordas ou não?",
+        "tr": "Görüş: Sevmediğin bir şeyi bırakmak sorun değildir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer is doorzetten beter?",
+          "Ben je weleens ergens mee gestopt en blij dat je het deed?"
+        ],
+        "en": [
+          "When is it better to keep going?",
+          "Have you ever stopped something and been glad you did?"
+        ],
+        "de": [
+          "Wann ist Durchhalten besser?",
+          "Hast du mal mit etwas aufgehört und warst froh darüber?"
+        ],
+        "fr": [
+          "Quand vaut-il mieux persévérer ?",
+          "As-tu déjà arrêté quelque chose et en as-tu été content·e ?"
+        ],
+        "es": [
+          "¿Cuándo es mejor seguir?",
+          "¿Alguna vez dejaste algo y te alegraste?"
+        ],
+        "it": [
+          "Quando è meglio continuare?",
+          "Hai mai smesso di fare qualcosa e ne sei stato/a contento/a?"
+        ],
+        "pt": [
+          "Quando é que é melhor continuar?",
+          "Já desististe de alguma coisa e ficaste contente?"
+        ],
+        "tr": [
+          "Ne zaman devam etmek daha iyidir?",
+          "Hiç bir şeyi bırakıp buna sevindin mi?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-laughter",
+      "category": "statements",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stelling: lachen is het beste medicijn. Eens of oneens?",
+        "en": "Statement: laughter is the best medicine. Agree or disagree?",
+        "de": "These: Lachen ist die beste Medizin. Einverstanden oder nicht?",
+        "fr": "Affirmation : le rire est le meilleur des remèdes. D'accord ou pas ?",
+        "es": "Afirmación: la risa es la mejor medicina. ¿De acuerdo o no?",
+        "it": "Affermazione: ridere è la medicina migliore. D'accordo o no?",
+        "pt": "Afirmação: rir é o melhor remédio. Concordas ou não?",
+        "tr": "Görüş: Gülmek en iyi ilaçtır. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie laat jou het hardst lachen?",
+          "Wanneer hielp lachen jou echt?"
+        ],
+        "en": [
+          "Who makes you laugh the most?",
+          "When did laughing really help you?"
+        ],
+        "de": [
+          "Wer bringt dich am meisten zum Lachen?",
+          "Wann hat Lachen dir wirklich geholfen?"
+        ],
+        "fr": [
+          "Qui te fait le plus rire ?",
+          "Quand le rire t'a-t-il vraiment aidé·e ?"
+        ],
+        "es": [
+          "¿Quién te hace reír más?",
+          "¿Cuándo te ayudó de verdad reírte?"
+        ],
+        "it": [
+          "Chi ti fa ridere di più?",
+          "Quando ridere ti ha aiutato davvero?"
+        ],
+        "pt": [
+          "Quem é que te faz rir mais?",
+          "Quando é que rir te ajudou mesmo?"
+        ],
+        "tr": [
+          "Seni en çok kim güldürüyor?",
+          "Gülmek sana ne zaman gerçekten iyi geldi?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-shoes-off",
+      "category": "statements",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Stelling: binnen hoor je je schoenen uit te doen. Eens of oneens?",
+        "en": "Statement: you should take your shoes off indoors. Agree or disagree?",
+        "de": "These: Drinnen sollte man die Schuhe ausziehen. Einverstanden oder nicht?",
+        "fr": "Affirmation : on devrait enlever ses chaussures à l'intérieur. D'accord ou pas ?",
+        "es": "Afirmación: dentro de casa hay que quitarse los zapatos. ¿De acuerdo o no?",
+        "it": "Affermazione: in casa bisognerebbe togliersi le scarpe. D'accordo o no?",
+        "pt": "Afirmação: dentro de casa devíamos tirar os sapatos. Concordas ou não?",
+        "tr": "Görüş: Içeride ayakkabılar çıkarılmalı. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe doen we het bij ons thuis?",
+          "Hoe gaat het bij anderen?"
+        ],
+        "en": [
+          "What do we do at home?",
+          "How is it at other people's homes?"
+        ],
+        "de": [
+          "Wie machen wir es zu Hause?",
+          "Wie ist es bei anderen?"
+        ],
+        "fr": [
+          "Comment fait-on chez nous ?",
+          "Et chez les autres ?"
+        ],
+        "es": [
+          "¿Qué hacemos en nuestra casa?",
+          "¿Cómo es en casa de otros?"
+        ],
+        "it": [
+          "Come facciamo noi a casa?",
+          "Come fanno gli altri?"
+        ],
+        "pt": [
+          "Como é que fazemos cá em casa?",
+          "Como é em casa dos outros?"
+        ],
+        "tr": [
+          "Bizim evde nasıl yapıyoruz?",
+          "Başkalarının evinde nasıl?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-on-time",
+      "category": "statements",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Stelling: op tijd komen is heel belangrijk. Eens of oneens?",
+        "en": "Statement: being on time is really important. Agree or disagree?",
+        "de": "These: Pünktlichkeit ist sehr wichtig. Einverstanden oder nicht?",
+        "fr": "Affirmation : être à l'heure, c'est très important. D'accord ou pas ?",
+        "es": "Afirmación: llegar a tiempo es muy importante. ¿De acuerdo o no?",
+        "it": "Affermazione: essere puntuali è molto importante. D'accordo o no?",
+        "pt": "Afirmação: chegar a horas é muito importante. Concordas ou não?",
+        "tr": "Görüş: Zamanında gelmek çok önemlidir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie is bij ons altijd op tijd?",
+          "Wanneer maakt een beetje te laat niet uit?"
+        ],
+        "en": [
+          "Who in our family is always on time?",
+          "When doesn't being a bit late matter?"
+        ],
+        "de": [
+          "Wer ist bei uns immer pünktlich?",
+          "Wann macht ein bisschen zu spät nichts aus?"
+        ],
+        "fr": [
+          "Qui est toujours à l'heure chez nous ?",
+          "Quand un petit retard n'a-t-il pas d'importance ?"
+        ],
+        "es": [
+          "¿Quién de casa llega siempre a tiempo?",
+          "¿Cuándo no importa llegar un poco tarde?"
+        ],
+        "it": [
+          "Chi da noi è sempre puntuale?",
+          "Quando un piccolo ritardo non conta?"
+        ],
+        "pt": [
+          "Quem é que cá em casa chega sempre a horas?",
+          "Quando é que chegar um bocadinho atrasado não faz mal?"
+        ],
+        "tr": [
+          "Bizde hep zamanında olan kim?",
+          "Biraz geç kalmak ne zaman önemli değil?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-life-elsewhere",
+      "category": "statements",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Stelling: er is ergens anders in het heelal ook leven. Eens of oneens?",
+        "en": "Statement: there's life somewhere else in the universe. Agree or disagree?",
+        "de": "These: Irgendwo anders im Universum gibt es auch Leben. Einverstanden oder nicht?",
+        "fr": "Affirmation : il existe de la vie ailleurs dans l'univers. D'accord ou pas ?",
+        "es": "Afirmación: hay vida en algún otro lugar del universo. ¿De acuerdo o no?",
+        "it": "Affermazione: c'è vita da qualche altra parte nell'universo. D'accordo o no?",
+        "pt": "Afirmação: existe vida noutro sítio do universo. Concordas ou não?",
+        "tr": "Görüş: Evrende başka bir yerde de yaşam var. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou dat leven eruitzien?",
+          "Zouden ze ons ooit vinden?"
+        ],
+        "en": [
+          "What would that life look like?",
+          "Would they ever find us?"
+        ],
+        "de": [
+          "Wie würde dieses Leben aussehen?",
+          "Würden sie uns jemals finden?"
+        ],
+        "fr": [
+          "À quoi ressemblerait cette vie ?",
+          "Nous trouveraient-ils un jour ?"
+        ],
+        "es": [
+          "¿Cómo sería esa vida?",
+          "¿Nos encontrarían algún día?"
+        ],
+        "it": [
+          "Come sarebbe quella vita?",
+          "Ci troverebbero mai?"
+        ],
+        "pt": [
+          "Como seria essa vida?",
+          "Alguma vez nos iam encontrar?"
+        ],
+        "tr": [
+          "O yaşam neye benzerdi?",
+          "Bir gün bizi bulurlar mı?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-messy-room",
+      "category": "statements",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Stelling: een rommelige kamer is prima, als je alles maar kunt vinden. Eens of oneens?",
+        "en": "Statement: a messy room is fine as long as you can find everything. Agree or disagree?",
+        "de": "These: Ein unordentliches Zimmer ist in Ordnung, solange man alles findet. Einverstanden oder nicht?",
+        "fr": "Affirmation : une chambre en désordre, ça va, tant qu'on retrouve tout. D'accord ou pas ?",
+        "es": "Afirmación: una habitación desordenada está bien mientras encuentres todo. ¿De acuerdo o no?",
+        "it": "Affermazione: una camera in disordine va bene, purché trovi tutto. D'accordo o no?",
+        "pt": "Afirmação: um quarto desarrumado não faz mal, desde que encontres tudo. Concordas ou não?",
+        "tr": "Görüş: Her şeyi bulabildiğin sürece dağınık bir oda sorun değildir. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe ziet jouw kamer er nu uit?",
+          "Wie is bij ons het netst?"
+        ],
+        "en": [
+          "What does your room look like right now?",
+          "Who's the tidiest in our family?"
+        ],
+        "de": [
+          "Wie sieht dein Zimmer gerade aus?",
+          "Wer ist bei uns am ordentlichsten?"
+        ],
+        "fr": [
+          "À quoi ressemble ta chambre en ce moment ?",
+          "Qui est le plus ordonné chez nous ?"
+        ],
+        "es": [
+          "¿Cómo está tu habitación ahora mismo?",
+          "¿Quién es el más ordenado de casa?"
+        ],
+        "it": [
+          "Com'è la tua camera in questo momento?",
+          "Chi è il più ordinato da noi?"
+        ],
+        "pt": [
+          "Como está o teu quarto agora?",
+          "Quem é o mais arrumado cá em casa?"
+        ],
+        "tr": [
+          "Odan şu an nasıl görünüyor?",
+          "Bizde en düzenli kim?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-try-new-monthly",
+      "category": "statements",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Stelling: je zou elke maand iets nieuws moeten proberen. Eens of oneens?",
+        "en": "Statement: you should try something new every month. Agree or disagree?",
+        "de": "These: Man sollte jeden Monat etwas Neues ausprobieren. Einverstanden oder nicht?",
+        "fr": "Affirmation : on devrait essayer quelque chose de nouveau chaque mois. D'accord ou pas ?",
+        "es": "Afirmación: deberías probar algo nuevo cada mes. ¿De acuerdo o no?",
+        "it": "Affermazione: bisognerebbe provare qualcosa di nuovo ogni mese. D'accordo o no?",
+        "pt": "Afirmação: devíamos experimentar uma coisa nova todos os meses. Concordas ou não?",
+        "tr": "Görüş: Her ay yeni bir şey denemelisin. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat probeerde jij laatst voor het eerst?",
+          "Wat zou je volgende maand proberen?"
+        ],
+        "en": [
+          "What did you last try for the first time?",
+          "What would you try next month?"
+        ],
+        "de": [
+          "Was hast du zuletzt zum ersten Mal ausprobiert?",
+          "Was würdest du nächsten Monat ausprobieren?"
+        ],
+        "fr": [
+          "Qu'as-tu essayé pour la première fois récemment ?",
+          "Qu'essaierais-tu le mois prochain ?"
+        ],
+        "es": [
+          "¿Qué fue lo último que probaste por primera vez?",
+          "¿Qué probarías el mes que viene?"
+        ],
+        "it": [
+          "Qual è l'ultima cosa che hai provato per la prima volta?",
+          "Cosa proveresti il mese prossimo?"
+        ],
+        "pt": [
+          "Qual foi a última coisa que experimentaste pela primeira vez?",
+          "O que experimentavas no próximo mês?"
+        ],
+        "tr": [
+          "En son ilk kez ne denedin?",
+          "Gelecek ay ne denerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-old-as-feel",
+      "category": "statements",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Stelling: je bent zo oud als je je voelt. Eens of oneens?",
+        "en": "Statement: you're only as old as you feel. Agree or disagree?",
+        "de": "These: Man ist so alt, wie man sich fühlt. Einverstanden oder nicht?",
+        "fr": "Affirmation : on a l'âge qu'on se sent. D'accord ou pas ?",
+        "es": "Afirmación: tienes la edad que sientes. ¿De acuerdo o no?",
+        "it": "Affermazione: hai l'età che ti senti. D'accordo o no?",
+        "pt": "Afirmação: temos a idade que sentimos. Concordas ou não?",
+        "tr": "Görüş: Insan kendini kaç yaşında hissediyorsa o yaştadır. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe oud voel jij je vandaag?",
+          "Wie aan tafel voelt zich jonger dan hij of zij is?"
+        ],
+        "en": [
+          "How old do you feel today?",
+          "Who at the table feels younger than they are?"
+        ],
+        "de": [
+          "Wie alt fühlst du dich heute?",
+          "Wer am Tisch fühlt sich jünger, als er oder sie ist?"
+        ],
+        "fr": [
+          "Quel âge te sens-tu aujourd'hui ?",
+          "Qui à table se sent plus jeune que son âge ?"
+        ],
+        "es": [
+          "¿Cuántos años sientes que tienes hoy?",
+          "¿Quién de la mesa se siente más joven de lo que es?"
+        ],
+        "it": [
+          "Quanti anni ti senti oggi?",
+          "Chi a tavola si sente più giovane della sua età?"
+        ],
+        "pt": [
+          "Que idade sentes que tens hoje?",
+          "Quem aqui à mesa se sente mais novo do que é?"
+        ],
+        "tr": [
+          "Bugün kendini kaç yaşında hissediyorsun?",
+          "Masada kim kendini yaşından genç hissediyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-st-dinosaurs",
+      "category": "statements",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Stelling: het zou geweldig zijn als er nog dinosaurussen leefden. Eens of oneens?",
+        "en": "Statement: it would be amazing if dinosaurs were still alive. Agree or disagree?",
+        "de": "These: Es wäre toll, wenn es noch Dinosaurier gäbe. Einverstanden oder nicht?",
+        "fr": "Affirmation : ce serait génial si les dinosaures vivaient encore. D'accord ou pas ?",
+        "es": "Afirmación: sería genial que todavía vivieran dinosaurios. ¿De acuerdo o no?",
+        "it": "Affermazione: sarebbe fantastico se i dinosauri fossero ancora vivi. D'accordo o no?",
+        "pt": "Afirmação: era incrível se ainda houvesse dinossauros. Concordas ou não?",
+        "tr": "Görüş: Dinozorlar hâlâ yaşasaydı harika olurdu. Katılıyor musun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welke dinosaurus zou je willen zien?",
+          "Waar zouden ze moeten wonen?"
+        ],
+        "en": [
+          "Which dinosaur would you like to see?",
+          "Where should they live?"
+        ],
+        "de": [
+          "Welchen Dinosaurier würdest du gern sehen?",
+          "Wo sollten sie leben?"
+        ],
+        "fr": [
+          "Quel dinosaure aimerais-tu voir ?",
+          "Où devraient-ils vivre ?"
+        ],
+        "es": [
+          "¿Qué dinosaurio te gustaría ver?",
+          "¿Dónde deberían vivir?"
+        ],
+        "it": [
+          "Quale dinosauro vorresti vedere?",
+          "Dove dovrebbero vivere?"
+        ],
+        "pt": [
+          "Que dinossauro gostavas de ver?",
+          "Onde é que deviam viver?"
+        ],
+        "tr": [
+          "Hangi dinozoru görmek isterdin?",
+          "Nerede yaşamalılar?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,
