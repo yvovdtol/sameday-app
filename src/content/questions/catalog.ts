@@ -581,10 +581,8 @@ export const QUESTION_CATALOG: Question[] = [
   { id: 'q-di-cat-dog', category: 'dilemmas', minAge: 4, followUps: [4, 7] },
 
   { id: 'q-hu-comedy-show', category: 'humor', minAge: 6, followUps: [6, 9] },
-  { id: 'q-hu-misunderstanding', category: 'humor', minAge: 6, followUps: [6, 9] },
   { id: 'q-hu-entrance-sound', category: 'humor', minAge: 5, followUps: [5, 8] },
   { id: 'q-hu-table-joke', category: 'humor', minAge: 6, followUps: [6, 9] },
-  { id: 'q-hu-said-wrong', category: 'humor', minAge: 4, followUps: [4, 7] },
   { id: 'q-hu-funny-outfit', category: 'humor', minAge: 5, followUps: [5, 8] },
   { id: 'q-hu-worst-teacher', category: 'humor', minAge: 5, followUps: [5, 8] },
   { id: 'q-hu-talking-food', category: 'humor', minAge: 4, followUps: [4, 7] },

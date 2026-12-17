@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-592 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+590 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -1143,7 +1143,7 @@ _Vooruitkijken: morgen, volgend jaar en verder._
   - vervolg (9+): Waarom vind je die zo belangrijk?
   - vervolg (12+): Zou jij eraan willen meewerken?
 
-## Humor (`humor`, 35)
+## Humor (`humor`, 33)
 
 _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lachen is ook een herinnering._
 
@@ -1215,18 +1215,12 @@ _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lac
 - **Als ons gezin een komische serie was, hoe zou die heten?** `q-hu-comedy-show` · vanaf 6
   - vervolg (6+): Wie speelt de grappigste rol?
   - vervolg (9+): Wat gebeurt er in de eerste aflevering?
-- **Welk grappig misverstand heb je weleens meegemaakt?** `q-hu-misunderstanding` · vanaf 6
-  - vervolg (6+): Hoe kwam het uit?
-  - vervolg (9+): Moet je er nu om lachen?
 - **Welk geluidje zou er moeten klinken elke keer dat jij een kamer binnenloopt?** `q-hu-entrance-sound` · vanaf 5
   - vervolg (5+): Laat eens horen!
   - vervolg (8+): Welk geluidje past bij iemand anders aan tafel?
 - **Verzin een grapje over iets wat nu op tafel staat.** `q-hu-table-joke` · vanaf 6
   - vervolg (6+): Wie lacht het hardst?
   - vervolg (9+): Wie verzint er nog een?
-- **Welk woord zei je vroeger verkeerd, of zegt iemand aan tafel nog steeds grappig?** `q-hu-said-wrong` · vanaf 4
-  - vervolg (4+): Hoe zeg je het nu?
-  - vervolg (7+): Weet iemand nog meer van die woorden?
 - **Wat is het grappigste wat je ooit hebt aangehad?** `q-hu-funny-outfit` · vanaf 5
   - vervolg (5+): Waarom droeg je het?
   - vervolg (8+): Zou je het nog eens aandoen?
