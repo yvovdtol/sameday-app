@@ -84,7 +84,8 @@
           ]
         }
       ],
-      "expo-status-bar"
+      "./plugins/withOptionalMicrophone",
+    "expo-status-bar"
     ],
     "scheme": "sameday",
     "description": "Same table. Same question. A little older.",
