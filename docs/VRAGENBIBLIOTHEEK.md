@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-584 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+623 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -176,7 +176,7 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
   - vervolg (6+): Wat was het?
   - vervolg (9+): Hoe leerde diegene het je?
 
-## Gevoelens (`feelings`, 44)
+## Gevoelens (`feelings`, 63)
 
 _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 
@@ -330,6 +330,63 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
   - jong: Waar word je mopperig van?
   - vervolg (4+): Wat helpt dan?
   - vervolg (7+): Waar wordt iemand anders aan tafel chagrijnig van, denk je?
+- **Wanneer voel je je weleens alleen, ook als er mensen om je heen zijn?** `q-fe-lonely` · vanaf 8
+  - vervolg (8+): Wat helpt dan?
+  - vervolg (11+): Hoe kunnen wij het merken?
+- **Wat maakt je ongeduldig of gefrustreerd als je iets nieuws leert?** `q-fe-frustrated-learning` · vanaf 6
+  - vervolg (6+): Wat doe je dan?
+  - vervolg (9+): Wie helpt je het best?
+- **Hoe voelt je lijf als je heel erg blij of opgewonden bent?** `q-fe-excited-body` · vanaf 4
+  - vervolg (4+): Waar voel je het het meest?
+  - vervolg (7+): Laat eens zien hoe je springt van blijdschap!
+- **Verberg je weleens hoe je je echt voelt? Wanneer?** `q-fe-hide-feeling` · vanaf 9
+  - vervolg (9+): Waarom doe je dat?
+  - vervolg (12+): Bij wie hoeft dat niet?
+- **Hoe troost jij iemand die verdrietig is?** `q-fe-comfort-others` · vanaf 5
+  - vervolg (5+): Wanneer deed je dat laatst?
+  - vervolg (8+): Hoe wil jij zelf getroost worden?
+- **Welk cijfer van 1 tot 10 geef je je dag?** `q-fe-day-score` · vanaf 5
+  - vervolg (5+): Wat maakte het geen 1?
+  - vervolg (8+): Wat had er een 10 van gemaakt?
+- **Wanneer voelde je je laatst een beetje gegeneerd?** `q-fe-embarrassed` · vanaf 7
+  - vervolg (7+): Kun je er nu om lachen?
+  - vervolg (10+): Wat zou je tegen iemand zeggen die zich zo voelt?
+- **Waar ben je nu heel nieuwsgierig naar?** `q-fe-curious` · vanaf 5
+  - vervolg (5+): Hoe kun je het te weten komen?
+  - vervolg (8+): Wie zou het weten?
+- **Is er iets van vandaag dat je achteraf anders had willen doen?** `q-fe-do-differently` · vanaf 7
+  - vervolg (7+): Wat zou je nu doen?
+  - vervolg (10+): Kun je het morgen nog goedmaken?
+- **Wanneer voelde je twee dingen tegelijk, zoals blij en verdrietig?** `q-fe-mixed` · vanaf 8
+  - vervolg (8+): Welk gevoel was het sterkst?
+  - vervolg (11+): Is dat raar, of juist heel normaal?
+- **Wanneer vind je het moeilijk om nee te zeggen?** `q-fe-say-no` · vanaf 8
+  - vervolg (8+): Wat gebeurt er als je toch ja zegt?
+  - vervolg (11+): Hoe kun je vriendelijk nee zeggen?
+- **Waar denk je aan vlak voordat je in slaap valt?** `q-fe-before-sleep` · vanaf 5
+  - vervolg (5+): Is dat meestal fijn?
+  - vervolg (8+): Wat helpt jou om rustig in slaap te vallen?
+- **Hoe voel je je meestal als je wakker wordt?** `q-fe-waking-up` · vanaf 6
+  - vervolg (6+): Wat helpt je op gang te komen?
+  - vervolg (9+): Hoe was het vanochtend?
+- **Wanneer voel je je het meest jezelf?** `q-fe-most-yourself` · vanaf 9
+  - vervolg (9+): Wat doe je dan?
+  - vervolg (12+): Wanneer voelt het juist alsof je een rol speelt?
+- **Als je één zorg in een pot kon stoppen en de deksel erop kon doen, welke zou dat zijn?** `q-fe-worry-jar` · vanaf 7
+  - vervolg (7+): Hoe groot is die zorg?
+  - vervolg (10+): Wie kan je helpen hem kleiner te maken?
+- **Waarvoor was je weleens zo opgewonden dat je niet kon slapen?** `q-fe-too-excited` · vanaf 5
+  - vervolg (5+): Was het het wachten waard?
+  - vervolg (8+): Wat deed je om toch te slapen?
+- **Aan wie vertel je het als eerste als er iets heel leuks gebeurt?** `q-fe-tell-first` · vanaf 6
+  - vervolg (6+): En als er iets naars gebeurt?
+  - vervolg (9+): Waarom juist aan diegene?
+- **Hoe voel je je meestal op zondagavond?** `q-fe-sunday-evening` · vanaf 7
+  - vervolg (7+): Waar kijk je naar uit deze week?
+  - vervolg (10+): Wat zou de zondagavond fijner maken?
+- **Waar heb je deze week wat meer van nodig: rust, plezier of aandacht?** `q-fe-need-more` · vanaf 6
+  - vervolg (6+): Hoe kunnen we daarvoor zorgen?
+  - vervolg (9+): Wat heeft iemand anders aan tafel nodig?
 
 ## Dromen (`dreams`, 34)
 
@@ -845,7 +902,7 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - vervolg (6+): Wat is beleefd, volgens jou?
   - vervolg (9+): Is beleefd overal hetzelfde?
 
-## Herinneringen (`memories`, 55)
+## Herinneringen (`memories`, 75)
 
 _Terugblikken op momenten die je niet wilt vergeten._
 
@@ -1021,6 +1078,66 @@ _Terugblikken op momenten die je niet wilt vergeten._
   - jong: Welke vraag stel jij heel vaak?
   - vervolg (4+): Wat was het antwoord?
   - vervolg (7+): Welke vraag stel je nu vaak?
+- **Welk spannend of eng moment liep gelukkig goed af?** `q-me-scary-ended-well` · vanaf 6
+  - vervolg (6+): Hoe oud was je?
+  - vervolg (9+): Wat heb je ervan geleerd?
+- **Welk cadeau dat je kreeg, vergeet je nooit?** `q-me-present-received` · vanaf 5
+  - vervolg (5+): Van wie kreeg je het?
+  - vervolg (8+): Heb je het nog?
+- **Wat herinner je je van een lange autorit of treinreis?** `q-me-long-trip` · vanaf 5
+  - vervolg (5+): Wat deed je onderweg?
+  - vervolg (8+): Wat gebeurde er onderweg dat je nooit vergeet?
+- **Op welk moment van toen je jonger was ben je nog steeds trots?** `q-me-proud-young` · vanaf 6
+  - vervolg (6+): Wie was erbij?
+  - vervolg (9+): Wat zou je jongere ik ervan vinden?
+- **Welk schoolreisje of welke excursie herinner je je het best?** `q-me-school-trip` · vanaf 6
+  - vervolg (6+): Wat was het hoogtepunt?
+  - vervolg (9+): Wat ging er mis?
+- **Welk litteken of welke blauwe plek heeft een verhaal?** `q-me-scar-story` · vanaf 6
+  - vervolg (6+): Wat gebeurde er?
+  - vervolg (9+): Wie hielp je toen?
+- **Wat weet je nog van je eerste losse tand?** `q-me-first-tooth` · vanaf 4
+  - vervolg (4+): Hoe kwam hij eruit?
+  - vervolg (7+): Wat gebeurde er daarna mee?
+- **Bij welke volwassene ging je vroeger graag op bezoek?** `q-me-grownup-visit` · vanaf 7
+  - vervolg (7+): Wat deden jullie samen?
+  - vervolg (10+): Wat rook, proefde of hoorde je daar?
+- **Naar welk tv-programma keek je graag toen je klein was?** `q-me-young-show` · vanaf 5
+  - vervolg (5+): Weet je het liedje nog?
+  - vervolg (8+): Kijkt iemand anders aan tafel het ook?
+- **Welke vaste gewoonte of traditie had je toen je jonger was?** `q-me-young-tradition` · vanaf 7
+  - vervolg (7+): Wanneer deed je het?
+  - vervolg (10+): Zou je hem willen terugbrengen?
+- **Wat was je allerleukste dag op school ooit?** `q-me-best-school-day` · vanaf 5
+  - vervolg (5+): Wat maakte hem zo leuk?
+  - vervolg (8+): Wie was erbij?
+- **Welke buren herinner je je van vroeger?** `q-me-neighbour` · vanaf 7
+  - vervolg (7+): Wat deden ze?
+  - vervolg (10+): Wat zou je ze nu willen vertellen?
+- **Welke geur brengt je meteen terug naar een herinnering?** `q-me-smell-memory` · vanaf 6
+  - vervolg (6+): Welke herinnering is dat?
+  - vervolg (9+): Wanneer rook je hem laatst?
+- **Wat deed je vroeger het liefst op regenachtige dagen?** `q-me-rainy-days` · vanaf 5
+  - vervolg (5+): Met wie?
+  - vervolg (8+): Doe je dat nog steeds?
+- **Hoe voelden de zomers toen je jonger was?** `q-me-summers` · vanaf 6
+  - vervolg (6+): Wat deed je de hele dag?
+  - vervolg (9+): Wat at of dronk je dan?
+- **Welke herinnering was je bijna vergeten, tot nu?** `q-me-almost-forgot` · vanaf 8
+  - vervolg (8+): Waardoor schoot hij je te binnen?
+  - vervolg (11+): Wie weet er nog meer van?
+- **Wat mocht je voor het eerst helemaal alleen doen?** `q-me-first-alone` · vanaf 6
+  - vervolg (6+): Hoe voelde dat?
+  - vervolg (9+): Wie liet je het doen?
+- **Welke wedstrijd of welk spel herinner je je nog goed, gewonnen of verloren?** `q-me-match` · vanaf 6
+  - vervolg (6+): Wat gebeurde er op het laatst?
+  - vervolg (9+): Hoe vierde of verwerkte je het?
+- **Wat heeft een ouder iemand je ooit geleerd dat je nog steeds gebruikt?** `q-me-older-taught` · vanaf 7
+  - vervolg (7+): Hoe leerde diegene het je?
+  - vervolg (10+): Aan wie zou jij het doorgeven?
+- **Wanneer zag je een prachtige lucht: sterren, een zonsondergang of de maan?** `q-me-amazing-sky` · vanaf 5
+  - vervolg (5+): Waar was je?
+  - vervolg (8+): Met wie keek je?
 
 ## Toekomst (`future`, 33)
 
