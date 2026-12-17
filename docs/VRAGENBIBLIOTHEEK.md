@@ -2,11 +2,11 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-369 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+410 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
-## Dankbaarheid (`gratitude`, 34)
+## Dankbaarheid (`gratitude`, 50)
 
 _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 
@@ -125,6 +125,56 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
   - jong: Noem één ding waar je vandaag blij mee bent.
   - vervolg (3+): Welke van de drie is het grootst?
   - vervolg (7+): Welke van de drie had je bijna niet gezien?
+- **Welk oud of versleten ding ben je nog steeds blij mee?** `q-gr-old-favourite` · vanaf 6
+  - vervolg (6+): Wat heb je er allemaal mee meegemaakt?
+  - vervolg (9+): Wat zou je doen als het kapotging?
+- **Wie hebben er allemaal geholpen om het eten op tafel te krijgen?** `q-gr-meal-helpers` · vanaf 5
+  - vervolg (5+): Aan wie denk je het eerst?
+  - vervolg (8+): Wie vergeten we vaak?
+- **Welke moeilijke periode heeft je toch iets goeds gebracht?** `q-gr-hard-time-good` · vanaf 10
+  - vervolg (10+): Wat was dat goede?
+  - vervolg (13+): Wie stond toen naast je?
+- **Wat is het mooiste dat niets kost?** `q-gr-free-things` · vanaf 5
+  - vervolg (5+): Wanneer genoot je daar laatst van?
+  - vervolg (8+): Wat kunnen we deze week samen doen dat niets kost?
+- **Wat gebruik je elke dag zonder erbij stil te staan?** `q-gr-every-day` · vanaf 6
+  - vervolg (6+): Hoe zou je dag zijn zonder?
+  - vervolg (9+): Wie zorgt ervoor dat het er is?
+- **Welk dier of welke plant maakt jouw leven fijner?** `q-gr-animal-plant` · vanaf 4
+  - vervolg (4+): Wat doet het voor je?
+  - vervolg (7+): Hoe zorg jij ervoor?
+- **Voor welke eigenschap van jezelf ben je dankbaar?** `q-gr-own-quality` · vanaf 7
+  - vervolg (7+): Wanneer had je er laatst iets aan?
+  - vervolg (10+): Van wie heb je die, denk je?
+- **Wie maakte jouw week een stukje makkelijker?** `q-gr-easier-week` · vanaf 5
+  - vervolg (5+): Wat deed diegene?
+  - vervolg (8+): Hoe maak jij de week van iemand anders makkelijker?
+- **Welk moment in de natuur maakte je laatst even stil?** `q-gr-nature-hush` · vanaf 6
+  - vervolg (6+): Waar was je?
+  - vervolg (9+): Wie zou je het willen laten zien?
+- **Voor welke herinnering ben je extra dankbaar?** `q-gr-memory` · vanaf 6
+  - vervolg (6+): Waarom juist die?
+  - vervolg (9+): Wie hoort erbij?
+- **Wat heb je geleerd van iemand die jonger is dan jij?** `q-gr-learned-younger` · vanaf 8
+  - vervolg (8+): Hoe leerde diegene het je?
+  - vervolg (11+): Weet diegene dat?
+- **Wat maakt het voor jou echt gezellig?** `q-gr-cosy` · vanaf 3
+  - jong: Wanneer is het lekker knus?
+  - vervolg (3+): Wat hoort er altijd bij?
+  - vervolg (6+): Wanneer was het laatst echt gezellig?
+- **Wanneer had je vandaag een beetje geluk?** `q-gr-bit-of-luck` · vanaf 5
+  - vervolg (5+): Wat gebeurde er?
+  - vervolg (8+): Wat deed je toen?
+- **Wiens stem hoor je graag?** `q-gr-voice` · vanaf 3
+  - jong: Van wiens stem word je rustig?
+  - vervolg (3+): Wat zegt diegene vaak?
+  - vervolg (6+): Wanneer hoor je die stem het liefst?
+- **Waarvoor wil je jezelf vandaag eens bedanken?** `q-gr-thank-yourself` · vanaf 6
+  - vervolg (6+): Wat deed je goed?
+  - vervolg (9+): Hoe beloon je jezelf?
+- **Wie leerde jou iets waar je nog elke dag iets aan hebt?** `q-gr-daily-lesson` · vanaf 6
+  - vervolg (6+): Wat was het?
+  - vervolg (9+): Hoe leerde diegene het je?
 
 ## Gevoelens (`feelings`, 44)
 
@@ -1157,7 +1207,7 @@ _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij an
   - vervolg (8+): Waar heb je dat gezien of gehoord?
   - vervolg (11+): Wat doen wij juist goed?
 
-## Stellingen (`statements`, 6)
+## Stellingen (`statements`, 31)
 
 _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen mag van mening verschillen._
 
@@ -1181,6 +1231,81 @@ _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen 
   - jong: Is het toetje het lekkerste van het eten?
   - vervolg (3+): Wat is jouw lievelingstoetje?
   - vervolg (6+): Welk toetje zouden we samen kunnen maken?
+- **Stelling: dieren zijn net zo belangrijk als mensen. Eens of oneens?** `q-st-animals-people` · vanaf 6
+  - vervolg (6+): Waarom denk je dat?
+  - vervolg (9+): Wat zou er veranderen als iedereen het met je eens was?
+- **Stelling: fouten maken is goed. Eens of oneens?** `q-st-mistakes` · vanaf 6
+  - vervolg (6+): Van welke fout leerde je het meest?
+  - vervolg (9+): Wanneer is een fout níet goed?
+- **Stelling: je moet altijd de waarheid vertellen. Eens of oneens?** `q-st-always-truth` · vanaf 6
+  - vervolg (6+): Bestaan er uitzonderingen?
+  - vervolg (9+): Wanneer was dat lastig voor jou?
+- **Stelling: kinderen zouden mogen stemmen bij verkiezingen. Eens of oneens?** `q-st-kids-vote` · vanaf 8
+  - vervolg (8+): Vanaf welke leeftijd dan?
+  - vervolg (11+): Wat zou jij belangrijk vinden?
+- **Stelling: winnen is niet belangrijk, meedoen wel. Eens of oneens?** `q-st-taking-part` · vanaf 6
+  - vervolg (6+): Hoe voel jij je als je verliest?
+  - vervolg (9+): Wanneer is winnen wél belangrijk?
+- **Stelling: een school- of werkweek zou maar vier dagen moeten duren. Eens of oneens?** `q-st-four-day-week` · vanaf 6
+  - vervolg (6+): Wat doe je met die extra dag?
+  - vervolg (9+): Wat zou je missen?
+- **Stelling: volwassenen zouden veel meer moeten spelen. Eens of oneens?** `q-st-adults-play` · vanaf 5
+  - vervolg (5+): Welk spel zouden ze moeten spelen?
+  - vervolg (8+): Wat zou er dan veranderen?
+- **Stelling: robots zouden al het saaie werk moeten doen. Eens of oneens?** `q-st-robots-chores` · vanaf 7
+  - vervolg (7+): Welk werk vind jij saai?
+  - vervolg (10+): Wat blijft er dan voor mensen over?
+- **Stelling: iedereen kan leren zingen. Eens of oneens?** `q-st-anyone-can-sing` · vanaf 6
+  - vervolg (6+): Kun jij zingen?
+  - vervolg (9+): Wat kun je leren door veel te oefenen?
+- **Stelling: oudere mensen weten altijd meer. Eens of oneens?** `q-st-older-knows-more` · vanaf 7
+  - vervolg (7+): Wat weet jij beter dan een volwassene?
+  - vervolg (10+): Wat heb je van iemand die ouder is geleerd?
+- **Stelling: katten zijn leuker dan honden. Eens of oneens?** `q-st-cats-dogs` · vanaf 5
+  - vervolg (5+): Waarom vind je dat?
+  - vervolg (8+): Welk dier is nog leuker dan allebei?
+- **Stelling: regen is eigenlijk geweldig. Eens of oneens?** `q-st-rain` · vanaf 5
+  - vervolg (5+): Wat kun je het best doen als het regent?
+  - vervolg (8+): Wat vind je juist niet leuk aan regen?
+- **Stelling: een geheim bewaren is soms goed. Eens of oneens?** `q-st-secrets` · vanaf 8
+  - vervolg (8+): Wanneer is een geheim oké?
+  - vervolg (11+): Wanneer moet je een geheim juist wél vertellen?
+- **Stelling: de hele wereld zou één taal moeten spreken. Eens of oneens?** `q-st-one-language` · vanaf 8
+  - vervolg (8+): Wat zou er beter worden?
+  - vervolg (11+): Wat zouden we kwijtraken?
+- **Stelling: het boek is altijd beter dan de film. Eens of oneens?** `q-st-book-film` · vanaf 7
+  - vervolg (7+): Welk voorbeeld kun je bedenken?
+  - vervolg (10+): Welke film was beter dan het boek?
+- **Stelling: sorry zeggen maakt alles weer goed. Eens of oneens?** `q-st-sorry-fixes` · vanaf 6
+  - vervolg (6+): Wat is er soms nog meer nodig?
+  - vervolg (9+): Wanneer is sorry zeggen moeilijk?
+- **Stelling: iedereen in huis moet evenveel klusjes doen. Eens of oneens?** `q-st-equal-chores` · vanaf 6
+  - vervolg (6+): Wat is een eerlijke verdeling?
+  - vervolg (9+): Welk klusje doe jij het liefst?
+- **Stelling: ontbijt is de lekkerste maaltijd van de dag. Eens of oneens?** `q-st-breakfast-best` · vanaf 4
+  - vervolg (4+): Wat zou je bij elke maaltijd willen eten?
+  - vervolg (7+): Welke maaltijd vind jij het fijnst?
+- **Stelling: mensen zouden op Mars moeten gaan wonen. Eens of oneens?** `q-st-live-on-mars` · vanaf 7
+  - vervolg (7+): Zou jij gaan?
+  - vervolg (10+): Wat neem je mee?
+- **Stelling: stil zijn is net zo goed als veel praten. Eens of oneens?** `q-st-quiet-ok` · vanaf 7
+  - vervolg (7+): Ben jij meer stil of meer druk?
+  - vervolg (10+): Wat merk je op als je stil bent?
+- **Stelling: dierentuinen zouden niet moeten bestaan. Eens of oneens?** `q-st-zoos` · vanaf 8
+  - vervolg (8+): Wat is er goed aan een dierentuin?
+  - vervolg (11+): Wat zou een goede plek voor dieren zijn?
+- **Stelling: verrassingen zijn altijd leuk. Eens of oneens?** `q-st-surprises` · vanaf 5
+  - vervolg (5+): Wanneer was een verrassing níet leuk?
+  - vervolg (8+): Hoe maak je een goede verrassing?
+- **Stelling: iedereen op school zou dezelfde kleren moeten dragen. Eens of oneens?** `q-st-same-clothes` · vanaf 7
+  - vervolg (7+): Wat is er goed aan?
+  - vervolg (10+): Hoe laat je dan zien wie je bent?
+- **Stelling: je moet altijd helemaal jezelf kunnen zijn. Eens of oneens?** `q-st-be-yourself` · vanaf 8
+  - vervolg (8+): Wanneer lukt dat het best?
+  - vervolg (11+): Wanneer is het lastig?
+- **Stelling: geluk is belangrijker dan hard werken. Eens of oneens?** `q-st-luck-effort` · vanaf 9
+  - vervolg (9+): Kun je een voorbeeld noemen?
+  - vervolg (12+): Wat heb jij bereikt door te oefenen?
 
 ## Feestdagen (`holidays`, 21)
 
