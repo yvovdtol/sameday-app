@@ -910,6 +910,22 @@ export const QUESTION_CATALOG: Question[] = [
   { id: 'q-st-old-as-feel', category: 'statements', minAge: 9, followUps: [9, 12] },
   { id: 'q-st-dinosaurs', category: 'statements', minAge: 4, followUps: [4, 7] },
 
+  { id: 'q-dr-photograph', category: 'dreams', minAge: 7, followUps: [7, 10] },
+  { id: 'q-dr-letter-from', category: 'dreams', minAge: 7, followUps: [7, 10] },
+  { id: 'q-dr-friend-day', category: 'dreams', minAge: 6, followUps: [6, 9] },
+  { id: 'q-dr-join-team', category: 'dreams', minAge: 7, followUps: [7, 10] },
+  { id: 'q-dr-big-surprise', category: 'dreams', minAge: 6, followUps: [6, 9] },
+  { id: 'q-dr-sunrise', category: 'dreams', minAge: 8, followUps: [8, 11] },
+  { id: 'q-dr-learn-dance', category: 'dreams', minAge: 6, followUps: [6, 9] },
+  { id: 'q-dr-nature-sight', category: 'dreams', minAge: 6, followUps: [6, 9] },
+  { id: 'q-fu-next-school-year', category: 'future', minAge: 8, followUps: [8, 11] },
+  { id: 'q-fu-kids-play', category: 'future', minAge: 5, followUps: [5, 8] },
+  { id: 'q-fu-ready-now', category: 'future', minAge: 8, followUps: [8, 11] },
+  { id: 'q-fu-new-chapter', category: 'future', minAge: 11, followUps: [11, 14] },
+  { id: 'q-fu-help-next-week', category: 'future', minAge: 6, followUps: [6, 9] },
+  { id: 'q-fu-more-time', category: 'future', minAge: 9, followUps: [9, 12] },
+  { id: 'q-fu-word-next-year', category: 'future', minAge: 9, followUps: [9, 12] },
+
   // Holidays (asked around the holiday that refers to them)
   { id: 'h-newyear', category: 'holidays', minAge: 4, followUps: [4, 7], holiday: true },
   { id: 'h-epiphany', category: 'holidays', minAge: 4, followUps: [4, 7], holiday: true },

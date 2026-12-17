@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-872 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+887 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -464,7 +464,7 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
   - vervolg (6+): Wat doet diegene dan?
   - vervolg (9+): Bij wie ben jij zo iemand?
 
-## Dromen (`dreams`, 53)
+## Dromen (`dreams`, 61)
 
 _Wensen, plannen en wat je later wilt worden._
 
@@ -639,6 +639,30 @@ _Wensen, plannen en wat je later wilt worden._
 - **Wat hoop je dat mensen later over jou zeggen?** `q-dr-people-say` · vanaf 9
   - vervolg (9+): Wat doe je daar nu al voor?
   - vervolg (12+): Wie zegt het nu al?
+- **Wat zou je ooit weleens willen fotograferen?** `q-dr-photograph` · vanaf 7
+  - vervolg (7+): Waar zou je daarvoor heen moeten?
+  - vervolg (10+): Aan wie zou je de foto laten zien?
+- **Van wie zou je dolgraag eens een brief krijgen?** `q-dr-letter-from` · vanaf 7
+  - vervolg (7+): Wat zou erin staan?
+  - vervolg (10+): Wat zou je terugschrijven?
+- **Wat zou je ooit dolgraag met je beste vriend of vriendin willen doen?** `q-dr-friend-day` · vanaf 6
+  - vervolg (6+): Waar zou het zijn?
+  - vervolg (9+): Wat is er nodig om het te laten gebeuren?
+- **Bij welk bekend team, orkest of gezelschap zou je ooit willen meedoen?** `q-dr-join-team` · vanaf 7
+  - vervolg (7+): Welke rol zou je hebben?
+  - vervolg (10+): Wat zou je daarvoor moeten oefenen?
+- **Wie zou je ooit een grote verrassing willen geven, en welke?** `q-dr-big-surprise` · vanaf 6
+  - vervolg (6+): Hoe zou diegene reageren?
+  - vervolg (9+): Wie helpt je ermee?
+- **Waar zou je ooit de zon willen zien opkomen?** `q-dr-sunrise` · vanaf 8
+  - vervolg (8+): Met wie?
+  - vervolg (11+): Wat neem je mee?
+- **Welke dans zou je weleens goed willen leren?** `q-dr-learn-dance` · vanaf 6
+  - vervolg (6+): Met wie zou je hem dansen?
+  - vervolg (9+): Waar zou je hem laten zien?
+- **Wat zou je het liefst één keer in het echt zien: het noorderlicht, een vulkaan of een walvis?** `q-dr-nature-sight` · vanaf 6
+  - vervolg (6+): Waarom juist dat?
+  - vervolg (9+): Wie neem je mee?
 
 ## Gezin (`family`, 67)
 
@@ -1509,7 +1533,7 @@ _Terugblikken op momenten die je niet wilt vergeten._
   - vervolg (6+): Wat maakte het zo leuk?
   - vervolg (9+): Wie waren er allemaal?
 
-## Toekomst (`future`, 48)
+## Toekomst (`future`, 55)
 
 _Vooruitkijken: morgen, volgend jaar en verder._
 
@@ -1659,6 +1683,27 @@ _Vooruitkijken: morgen, volgend jaar en verder._
 - **Wat zal je later verrassen, denk je?** `q-fu-future-surprise` · vanaf 7
   - vervolg (7+): Waarom denk je dat?
   - vervolg (10+): Wat zal juist precies zo zijn als je verwacht?
+- **Wat denk je dat het volgende school- of werkjaar gaat brengen?** `q-fu-next-school-year` · vanaf 8
+  - vervolg (8+): Waar kijk je naar uit?
+  - vervolg (11+): Waar zie je een beetje tegenop?
+- **Waarmee denk je dat kinderen over vijftig jaar spelen?** `q-fu-kids-play` · vanaf 5
+  - vervolg (5+): Speel jij dat dan ook nog?
+  - vervolg (8+): Welk spel van nu blijft altijd bestaan?
+- **Waar voel je je nu klaar voor, wat vorig jaar nog niet zo was?** `q-fu-ready-now` · vanaf 8
+  - vervolg (8+): Wat is er veranderd?
+  - vervolg (11+): Wanneer ga je het doen?
+- **Welk nieuw hoofdstuk komt eraan in je leven?** `q-fu-new-chapter` · vanaf 11
+  - vervolg (11+): Hoe bereid je je erop voor?
+  - vervolg (14+): Wat neem je mee uit het vorige hoofdstuk?
+- **Wie zou je volgende week een handje kunnen helpen?** `q-fu-help-next-week` · vanaf 6
+  - vervolg (6+): Waarmee?
+  - vervolg (9+): Hoe zou je het aanpakken?
+- **Waar wil je de komende maanden meer tijd voor maken?** `q-fu-more-time` · vanaf 9
+  - vervolg (9+): En waar wat minder?
+  - vervolg (12+): Wie kan je daarbij helpen?
+- **Welk woord hoop je dat volgend jaar het best beschrijft?** `q-fu-word-next-year` · vanaf 9
+  - vervolg (9+): Wat moet er gebeuren om dat waar te maken?
+  - vervolg (12+): Welk woord past bij dit jaar?
 
 ## Humor (`humor`, 43)
 
