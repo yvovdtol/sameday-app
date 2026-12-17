@@ -9,7 +9,7 @@
 ## 2026-12-17 – Vragenbibliotheek groeit (in batches)
 - **Wat:** de vragenbibliotheek wordt in batches uitgebreid naar meer dan 1000 vragen, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen.
   - Bestaande vragen en ID's blijven ongewijzigd.
-  - Stand: **733 vragen**; er kwamen vragen bij over dankbaarheid (45), gevoelens (58), dromen (47), de toekomst (44), herinneringen (71), het gezin (49), elkaar kennen (62), waarden (56), fantasie (40), dilemma's (38), humor (26), favorieten (26), de wereld (25) en stellingen (45).
+  - Stand: **770 vragen**; er kwamen vragen bij over dankbaarheid (45), gevoelens (58), dromen (47), de toekomst (44), herinneringen (71), het gezin (49), elkaar kennen (62), waarden (56), fantasie (59), dilemma's (56), humor (26), favorieten (26), de wereld (25) en stellingen (45).
   - De bronnen die als inspiratie dienden staan in `docs/VRAGEN-INSPIRATIE.md`. Er is niets letterlijk overgenomen.
   - `docs/content/questions.json` en `docs/VRAGENBIBLIOTHEEK.md` zijn opnieuw gegenereerd.
 - **Gevolg voor social media:** er zijn meer vragen om uit te kiezen, uit `docs/content/questions.json`. Noem nog geen aantal ("1000 vragen") zolang de uitbreiding niet klaar is.
