@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { devWarn } from '@/utils/log';
+import { pickSpeechLocale } from '@/utils/speechText';
 
 /**
  * Speaking an answer (Tap to Speak). Only the phone's own on-device speech
@@ -43,6 +44,15 @@ export async function speechAvailable(): Promise<boolean> {
   }
 }
 
+/** Whether the microphone may already be used (never asks). */
+export async function hasSpeechPermission(): Promise<boolean> {
+  try {
+    return !!(await speechModule()?.ExpoSpeechRecognitionModule.getPermissionsAsync())?.granted;
+  } catch {
+    return false;
+  }
+}
+
 /** Asks for the microphone (and on iOS speech recognition) on the first tap only. */
 export async function requestSpeechPermission(): Promise<boolean> {
   const mod = speechModule();
@@ -56,6 +66,28 @@ export async function requestSpeechPermission(): Promise<boolean> {
     devWarn('Could not ask for the microphone', err);
     return false;
   }
+}
+
+/**
+ * The language tag to listen in (see pickSpeechLocale). Asks the phone which
+ * languages it has; on Android that is Google's on-device service.
+ */
+export async function speechLocale(wanted: string, fallback: string): Promise<string> {
+  const mod = speechModule();
+  let installed: string[] = [];
+  let supported: string[] = [];
+  if (mod) {
+    try {
+      const r = await mod.ExpoSpeechRecognitionModule.getSupportedLocales(
+        Platform.OS === 'android' ? { androidRecognitionServicePackage: 'com.google.android.as' } : {},
+      );
+      installed = r.installedLocales ?? [];
+      supported = r.locales ?? [];
+    } catch (err) {
+      devWarn('Could not list speech languages', err);
+    }
+  }
+  return pickSpeechLocale(wanted, fallback, installed, supported);
 }
 
 export function startListening(lang: string) {

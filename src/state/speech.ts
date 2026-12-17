@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   abortListening,
   downloadSpeechLanguage,
+  hasSpeechPermission,
   requestSpeechPermission,
   speechAvailable,
+  speechLocale,
   speechModule,
   startListening,
   stopListening,
@@ -20,10 +22,11 @@ export type SpeechStatus = 'idle' | 'listening' | 'denied' | 'failed' | 'missing
  * Tap to Speak for one text field. The text appears in the field while
  * speaking and can be edited afterwards; no sound is kept.
  *
- * `lang` is a language tag such as nl-NL. `text` / `setText` are the field's
+ * `lang` is the app language with the family's country (nl-BE); `fallback`
+ * the language's usual tag (nl-NL), used where the phone has no model for `lang`. `text` / `setText` are the field's
  * value. Returns `available: false` wherever on-device recognition is missing.
  */
-export function useSpeechInput(lang: string, text: string, setText: (v: string) => void) {
+export function useSpeechInput(lang: string, fallback: string, text: string, setText: (v: string) => void) {
   const [available, setAvailable] = useState(false);
   const [status, setStatus] = useState<SpeechStatus>('idle');
   /** The phone's own error code, shown small with "failed" to help testing. */
@@ -45,10 +48,8 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
     };
   }, []);
 
+  /** The tag actually used for listening (chosen on each start). */
   const langRef = useRef(lang);
-  useEffect(() => {
-    langRef.current = lang;
-  });
 
   useEffect(() => {
     const mod = speechModule();
@@ -67,7 +68,12 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
       m.addListener('end', () => setStatus((s) => (s === 'listening' ? 'idle' : s))),
       m.addListener('error', (e) => {
         if (e.error === 'aborted' || e.error === 'no-speech') return setStatus('idle');
-        if (e.error === 'not-allowed') return setStatus('denied');
+        if (e.error === 'not-allowed') {
+          // iOS also says this when the language cannot be recognised on the
+          // phone itself; with the permission given, that is the reason.
+          void hasSpeechPermission().then((ok) => setStatus(ok ? 'missing' : 'denied'));
+          return;
+        }
         if (e.error === 'language-not-supported' || e.error === 'service-not-allowed') {
           // The language is not on the phone for on-device use: ask the phone
           // to fetch it. Never falls back to an online service.
@@ -103,11 +109,12 @@ export function useSpeechInput(lang: string, text: string, setText: (v: string) 
     setCode('');
     setStatus('listening');
     try {
-      startListening(lang);
+      langRef.current = await speechLocale(lang, fallback);
+      startListening(langRef.current);
     } catch {
       setStatus('failed');
     }
-  }, [status, lang]);
+  }, [status, lang, fallback]);
 
   /** Stop without keeping the half-heard text (e.g. when the turn passes on). */
   const cancel = useCallback(() => {

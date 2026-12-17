@@ -10,6 +10,7 @@ import Animated, {
 import { CoachMark } from '@/components/CoachMark';
 import { AppText, Icon, PressableScale } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
+import { localeInfo } from '@/i18n/locales';
 import { useSpeechInput } from '@/state/speech';
 import { motion } from '@/theme/motion';
 import { colors, spacing } from '@/theme/tokens';
@@ -34,8 +35,8 @@ export function SpeakButton({
   /** Show the explanation bubble the first time. */
   explain?: boolean;
 }) {
-  const { t, dateLocale } = useApp();
-  const speech = useSpeechInput(dateLocale, text, onText);
+  const { t, locale, dateLocale } = useApp();
+  const speech = useSpeechInput(dateLocale, localeInfo(locale).defaultTag, text, onText);
   const ref = useRef<ComponentRef<typeof View>>(null);
   const listening = speech.status === 'listening';
 

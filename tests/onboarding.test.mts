@@ -4,7 +4,7 @@ import { createDemoData, createEmptyData, DEFAULT_SETTINGS } from '@/data/demoFa
 import { cleanGuide, guideDone, guideReplay, guideRestart, guideShows, guideStop, GUIDE_STEPS } from '@/domain/guide';
 import { placeBubble, targetUsable, type Rect } from '@/domain/coachLayout';
 import { familyStats } from '@/domain/stats';
-import { joinSpoken } from '@/utils/speechText';
+import { joinSpoken, pickSpeechLocale } from '@/utils/speechText';
 import { createTranslator } from '@/i18n';
 import { SUPPORTED_LOCALES } from '@/i18n/locales';
 import type { AppData } from '@/domain/types';
@@ -96,6 +96,30 @@ check(tall.maxHeight < 2000, 'a very long text scrolls inside the bubble instead
 // 5. Spoken text joins what was typed.
 check(joinSpoken('', ' hallo ') === 'hallo' && joinSpoken('Ik vond', 'het leuk') === 'Ik vond het leuk', 'spoken text is added with one space');
 check(joinSpoken('Al getypt ', '') === 'Al getypt ', 'nothing heard → nothing changes');
+
+// 5b. Speech language: works for every app language, with or without the family's country.
+{
+  const { LOCALES } = await import('@/i18n/locales');
+  const COUNTRIES = ['NL', 'BE', 'DE', 'FR', 'ES', 'IT', 'PT', 'TR', 'GB', 'US', 'BR', 'CH'];
+  for (const { code, defaultTag } of LOCALES) {
+    for (const c of COUNTRIES) {
+      const wanted = `${code}-${c}`;
+      // Phone gives no list (Android 12, or an error): a real model tag, same language.
+      const blind = pickSpeechLocale(wanted, defaultTag, [], []);
+      check(blind.split('-')[0] === code && (blind === wanted || blind === defaultTag), `${wanted}: no list → ${blind}`);
+      // Phone has only the usual variant installed: use it.
+      check(pickSpeechLocale(wanted, defaultTag, [defaultTag], [defaultTag]) === defaultTag, `${wanted}: installed ${defaultTag}`);
+      // Phone has another variant of the same language installed (iOS style tag): use that, never another language.
+      const other = `${code}_ZZ`;
+      check(pickSpeechLocale(wanted, defaultTag, [other], ['en-US', other]) === `${code}-ZZ`, `${wanted}: same language only`);
+    }
+  }
+  check(pickSpeechLocale('en-NL', 'en-GB', [], []) === 'en-GB', 'English family in NL → en-GB');
+  check(pickSpeechLocale('nl-BE', 'nl-NL', [], []) === 'nl-BE', 'Flemish family keeps nl-BE');
+  check(pickSpeechLocale('nl-BE', 'nl-NL', ['nl-NL'], ['nl-NL', 'nl-BE']) === 'nl-NL', 'installed beats merely supported');
+  check(pickSpeechLocale('pt-BR', 'pt-PT', [], ['pt-BR', 'pt-PT']) === 'pt-BR', 'Brazilian family keeps pt-BR');
+  check(pickSpeechLocale('tr-DE', 'tr-TR', [], ['de-DE', 'tr-TR']) === 'tr-TR', 'Turkish family in DE → tr-TR');
+}
 
 // 6. Every explanation text exists, is filled in and keeps its placeholders in all 8 languages.
 const nl = createTranslator('nl');
