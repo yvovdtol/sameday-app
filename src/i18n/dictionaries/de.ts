@@ -171,7 +171,7 @@ export const de: Dictionary = {
     orderTitle: 'Reihenfolge für heute Abend',
     passed: 'Übersprungen',
     savedTitle: 'Für später gespeichert',
-    savedBody: 'In einem Jahr kommt diese Frage zurück. Wir sind gespannt, was sich dann verändert hat.',
+    savedBody: 'In einem Jahr oder später kommt diese Frage zurück. Gespannt, was sich dann verändert hat.',
     backToToday: 'Zurück zu heute',
     viewCompare: 'Neben letztem Jahr ansehen',
     progress: '{current} / {total}',
@@ -187,7 +187,7 @@ export const de: Dictionary = {
     guestPlaceholder: 'Name des Gasts',
     guestAdd: 'Hinzufügen',
     guestHint: 'Nur für heute Abend. Ein Gast gehört nicht zur Familie und bekommt kein Alter.',
-    savedBodyHalfYear: 'In einem halben Jahr kommt diese Frage wieder. Gespannt, was sich bis dahin verändert hat.',
+    savedBodyHalfYear: 'In einem halben Jahr oder später kommt diese Frage wieder. Gespannt, was sich bis dahin verändert hat.',
   },
   memories: {
     title: 'Erinnerungen',

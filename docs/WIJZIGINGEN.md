@@ -6,6 +6,16 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Terugblikken: vast ritme
+- **Wat:** hoe vaak een eerder beantwoorde vraag terugkomt, is aangepast (met akkoord van de eigenaar).
+  - Het eerste halfjaar van gebruik krijgt een gezin alleen nieuwe vragen.
+  - Daarna is ongeveer 1 op de 7 vraagdagen een terugblik, vanaf ongeveer een jaar gebruik 1 op de 4.
+  - Er komen nooit twee terugblikken achter elkaar.
+  - De vraag van precies een jaar geleden komt alleen nog op zo'n terugblikdag terug; eerder kwam die bij dagelijks gebruik elke dag.
+  - De instelling "Vragen komen terug" (halfjaar of jaar) blijft de minimale wachttijd.
+  - De bevestiging na het opslaan zegt nu "Over een jaar of later komt deze vraag nog eens terug" (8 talen).
+- **Gevolg voor social media:** zeg niet dat een vraag "precies na een jaar" terugkomt. Wel: "Na een halfjaar of jaar komt een vraag soms terug, zodat je ziet wat er veranderd is."
+
 ## 2026-12-17 – Vragenbibliotheek: 1000 vragen
 - **Wat:** de vragenbibliotheek is in batches uitgebreid naar **1000 gewone vragen**, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen. Daarnaast zijn er 26 vragen voor feestdagen en bijzondere momenten; die tellen niet mee.
   - Bestaande vragen en ID's blijven ongewijzigd.

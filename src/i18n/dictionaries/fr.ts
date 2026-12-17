@@ -171,7 +171,7 @@ export const fr: Dictionary = {
     orderTitle: 'Ordre de parole de ce soir',
     passed: 'Passé',
     savedTitle: 'Gardé pour plus tard',
-    savedBody: 'Cette question reviendra dans un an. Curieux de voir ce qui aura changé.',
+    savedBody: 'Cette question reviendra dans un an ou plus. Curieux de voir ce qui aura changé.',
     backToToday: "Retour à aujourd'hui",
     viewCompare: "Voir à côté de l'an dernier",
     progress: '{current} / {total}',
@@ -187,7 +187,7 @@ export const fr: Dictionary = {
     guestPlaceholder: 'Prénom de l\'invité',
     guestAdd: 'Ajouter',
     guestHint: 'Pour ce soir seulement. Un invité ne fait pas partie de la famille et n\'a pas d\'âge.',
-    savedBodyHalfYear: 'Cette question reviendra dans six mois. Curieux de voir ce qui aura changé.',
+    savedBodyHalfYear: 'Cette question reviendra dans six mois ou plus. Curieux de voir ce qui aura changé.',
   },
   memories: {
     title: 'Souvenirs',

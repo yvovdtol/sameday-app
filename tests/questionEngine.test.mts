@@ -76,4 +76,23 @@ check(!migrateData(m.data).changed, 'migration is idempotent');
 
 // 7. Dates per country
 console.log('     dates:', [['en', 'US'], ['en', 'GB'], ['tr', 'TR'], ['nl', 'BE'], ['de', 'INT']].map(([l, c]) => formatDate('2026-12-08', dateLocaleTag(l as never, c))).join(' | '));
+// 5. Look-back rhythm: none in the first half year, never two in a row,
+//    about 1 in 7 days after half a year and about 1 in 4 around a year.
+{
+  const half: Settings = { ...nl, resurfaceAfter: 'halfYear', categories: nl.categories.filter((c) => c !== 'holidays' && c !== 'special') };
+  const list: Entry[] = []; const back: boolean[] = []; let d = '2025-01-01';
+  for (let i = 0; i < 730; i++) {
+    const q = questionForDay(d, older, half, list);
+    back.push(q.reason === 'returning' || q.reason === 'anniversary');
+    list.push({ id: String(i), date: d, questionId: q.question.id, speakingOrder: [], answers: [] });
+    d = addDays(d, 1);
+  }
+  const share = (a: number, b: number) => back.slice(a, b).filter(Boolean).length / (b - a);
+  check(back.slice(0, 182).every((x) => !x), 'no look-backs in the first half year');
+  check(!back.some((x, i) => x && back[i - 1]), 'never two look-backs in a row');
+  const mid = share(182, 330), year = share(330, 730);
+  check(mid > 0.08 && mid < 0.2, `about 1 in 7 after half a year (${mid.toFixed(2)})`);
+  check(year > 0.15 && year < 0.3, `about 1 in 4 from a year (${year.toFixed(2)})`);
+}
+
 process.exit(ok ? 0 : 1);

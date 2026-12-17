@@ -171,7 +171,7 @@ export const tr: Dictionary = {
     orderTitle: 'Bu akşamın konuşma sırası',
     passed: 'Atlandı',
     savedTitle: 'Sonrası için saklandı',
-    savedBody: 'Bu soru bir yıl sonra geri gelecek. Neyin değişeceğini merak ediyoruz.',
+    savedBody: 'Bu soru bir yıl ya da biraz daha sonra geri gelecek. Neyin değişeceğini merak ediyoruz.',
     backToToday: 'Bugüne dön',
     viewCompare: 'Geçen yılla yan yana gör',
     progress: '{current} / {total}',
@@ -187,7 +187,7 @@ export const tr: Dictionary = {
     guestPlaceholder: 'Misafirin adı',
     guestAdd: 'Ekle',
     guestHint: 'Sadece bu akşam için. Misafir aileden sayılmaz ve yaşı kaydedilmez.',
-    savedBodyHalfYear: 'Bu soru altı ay sonra geri gelecek. O zamana kadar neyin değişeceğini merak ediyoruz.',
+    savedBodyHalfYear: 'Bu soru altı ay ya da biraz daha sonra geri gelecek. O zamana kadar neyin değişeceğini merak ediyoruz.',
   },
   memories: {
     title: 'Anılar',

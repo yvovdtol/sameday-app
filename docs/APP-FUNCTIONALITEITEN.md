@@ -52,7 +52,7 @@
 |--------|--------|-------------|
 | Vragenbibliotheek | ✅ | 1000 gewone vragen in 14 categorieën, plus 26 vragen voor feestdagen en bijzondere momenten; alle in 8 talen, met vervolgvragen (`docs/VRAGENBIBLIOTHEEK.md`) |
 | Categorieën aan/uit | ✅ | Elke categorie heeft een beschrijving, voorbeelden en een schakelaar |
-| Terugkerende vragen | ✅ | Een beantwoorde vraag komt terug na een jaar, of na een halfjaar (keuze in Instellingen) |
+| Terugkerende vragen | ✅ | Een beantwoorde vraag komt op z'n vroegst terug na een jaar, of na een halfjaar (keuze in Instellingen). Nieuwe vragen blijven de regel: het eerste halfjaar alleen nieuwe vragen, daarna ongeveer 1 op de 7 vraagdagen een terugblik, vanaf ongeveer een jaar 1 op de 4, en nooit twee terugblikken achter elkaar. Op een terugblikdag gaat de vraag van precies een jaar geleden voor |
 | Oude antwoorden pas na afloop | ✅ | Eerst antwoordt iedereen opnieuw. Daarna volgt "Een beetje ouder.": de antwoorden van toen verschijnen rustig één voor één naast die van nu, ook over meerdere jaren. Eerdere antwoorden worden nooit overschreven |
 | Ontwikkeltest terugkerende vragen | 🟡 | Alleen in de ontwikkelomgeving en in test-updates: "tijdreizen" naar een halfjaar of jaar later. Niet in de publieke app |
 | Duimpjes op vragen | ✅ | Optioneel en wijzigbaar. Ze sturen de vraagkeuze een beetje bij, zonder categorieën uit te zetten |

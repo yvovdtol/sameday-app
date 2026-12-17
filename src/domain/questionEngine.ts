@@ -199,6 +199,7 @@ export const RESURFACE_DAYS: Record<ResurfaceAfter, number> = { halfYear: 182, y
  * - special / holiday: a family day or holiday
  * - anniversary: asked exactly one (or more) years ago today
  * - returning: answered before, and the chosen period (6 or 12 months) has passed
+ *   (only on a look-back day: see lookBackDay)
  * - rotation: a question the family has not had yet
  */
 export type QuestionReason = 'chosen' | 'special' | 'holiday' | 'anniversary' | 'returning' | 'rotation';
@@ -244,6 +245,41 @@ function lastAskedMap(entries: Entry[], date: string): Map<string, string> {
   return map;
 }
 
+/** Look-backs start once the family has used SameDay for half a year. */
+export const LOOK_BACK_START_DAYS = 182;
+/** From about a year of use, look-backs come more often. */
+const LOOK_BACK_YEAR_DAYS = 330;
+/**
+ * Chance on a day that may have a look-back. Because a look-back day is never
+ * followed by another, this nets out at about 1 in 7 question days, and from
+ * a year of use about 1 in 4.
+ */
+const LOOK_BACK_CHANCE = { halfYear: 1 / 5, year: 1 / 3 };
+
+const isLookBackEntry = (entry: Entry, entries: Entry[]) => {
+  const q = QUESTIONS_BY_ID[entry.questionId];
+  return !!q && !isDayQuestion(q) && entries.some((e) => e.questionId === entry.questionId && e.date < entry.date);
+};
+
+/**
+ * Is `date` a day for a look-back (a question answered before)? Never in the
+ * first half year of use, never two in a row, otherwise about 1 in 7 days and
+ * from about a year of use 1 in 4. Deterministic per date, so every device of
+ * the family agrees. Which question comes back still depends on the period
+ * (6 or 12 months) the family chose.
+ */
+export function lookBackDay(date: string, entries: Entry[]): boolean {
+  const earlier = entries.filter((e) => e.date < date);
+  if (earlier.length === 0) return false;
+  const first = earlier.reduce((a, b) => (a.date < b.date ? a : b)).date;
+  const usage = daysBetween(first, date);
+  if (usage < LOOK_BACK_START_DAYS) return false;
+  const latest = earlier.reduce((a, b) => (a.date > b.date ? a : b));
+  if (isLookBackEntry(latest, earlier)) return false;
+  const chance = usage >= LOOK_BACK_YEAR_DAYS ? LOOK_BACK_CHANCE.year : LOOK_BACK_CHANCE.halfYear;
+  return seededRandom(dayNumber(date) * 4243 + 17)() < chance;
+}
+
 interface Pick {
   question: Question;
   reason: 'returning' | 'rotation';
@@ -262,6 +298,7 @@ function rotationPick(
   entries: Entry[],
   exclude: Set<string>,
   salt = 0,
+  lookBack = lookBackDay(date, entries),
 ): Pick | null {
   const pool = eligibleQuestions(family, settings, date);
   const base = pool.length > 0 ? pool : QUESTION_CATALOG.filter((q) => !isDayQuestion(q));
@@ -288,8 +325,7 @@ function rotationPick(
   const yesterday = [...entries].filter((e) => e.date < date).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
   const avoidCategory = yesterday ? QUESTIONS_BY_ID[yesterday.questionId]?.category : undefined;
 
-  const roll = rand();
-  if (due.length > 0 && (fresh.length === 0 || roll < 0.35)) {
+  if (due.length > 0 && (fresh.length === 0 || lookBack)) {
     // The longest-waiting questions come back first.
     return { question: pickFrom(due.slice(0, 3)), reason: 'returning' };
   }
@@ -337,9 +373,11 @@ export function questionForDay(
   // 3. The SameDay ritual: the question of exactly one (or more) years ago returns,
   //    as long as its category is still on. Ids are language independent, so
   //    this works even after a language switch, and age variants are the same question.
+  //    Only on a look-back day (see lookBackDay), so new questions stay the rule.
+  const lookBack = lookBackDay(date, entries);
   const last = lastAskedMap(entries, date);
   const period = RESURFACE_DAYS[settings.resurfaceAfter ?? 'year'];
-  for (let years = 1; years <= 10; years++) {
+  for (let years = 1; lookBack && years <= 10; years++) {
     const past = entries.find((e) => e.date === addYears(date, -years));
     const q = past && QUESTIONS_BY_ID[past.questionId];
     const lastAsked = q && last.get(q.id);
@@ -349,7 +387,7 @@ export function questionForDay(
   }
 
   // 4. Rotation with returning questions.
-  const pick = rotationPick(date, family, settings, entries, new Set())!;
+  const pick = rotationPick(date, family, settings, entries, new Set(), 0, lookBack)!;
   return { question: pick.question, reason: pick.reason, previous: previousOf(pick.question) };
 }
 

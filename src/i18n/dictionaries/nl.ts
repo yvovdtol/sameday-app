@@ -173,7 +173,7 @@ export const nl = {
     orderTitle: 'Spreekvolgorde van vanavond',
     passed: 'Overgeslagen',
     savedTitle: 'Bewaard voor later',
-    savedBody: 'Over een jaar komt deze vraag terug. Benieuwd wat er dan veranderd is.',
+    savedBody: 'Over een jaar of later komt deze vraag nog eens terug. Benieuwd wat er dan veranderd is.',
     backToToday: 'Terug naar vandaag',
     viewCompare: 'Bekijk naast vorig jaar',
     progress: '{current} / {total}',
@@ -189,7 +189,7 @@ export const nl = {
     guestPlaceholder: 'Naam van de gast',
     guestAdd: 'Toevoegen',
     guestHint: 'Alleen voor vanavond. Een gast hoort niet bij het gezin en krijgt geen leeftijd.',
-    savedBodyHalfYear: 'Over een halfjaar komt deze vraag terug. Benieuwd wat er dan veranderd is.',
+    savedBodyHalfYear: 'Over een halfjaar of later komt deze vraag nog eens terug. Benieuwd wat er dan veranderd is.',
   },
   memories: {
     title: 'Herinneringen',

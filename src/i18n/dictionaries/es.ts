@@ -171,7 +171,7 @@ export const es: Dictionary = {
     orderTitle: 'Turno de palabra de esta noche',
     passed: 'Saltado',
     savedTitle: 'Guardado para más adelante',
-    savedBody: 'Esta pregunta volverá dentro de un año. Qué ganas de ver qué habrá cambiado.',
+    savedBody: 'Esta pregunta volverá dentro de un año o más. Qué ganas de ver qué habrá cambiado.',
     backToToday: 'Volver a hoy',
     viewCompare: 'Ver junto al año pasado',
     progress: '{current} / {total}',
@@ -187,7 +187,7 @@ export const es: Dictionary = {
     guestPlaceholder: 'Nombre del invitado',
     guestAdd: 'Añadir',
     guestHint: 'Solo para esta noche. Un invitado no forma parte de la familia y no tiene edad.',
-    savedBodyHalfYear: 'Esta pregunta volverá dentro de seis meses. A ver qué habrá cambiado.',
+    savedBodyHalfYear: 'Esta pregunta volverá dentro de seis meses o más. A ver qué habrá cambiado.',
   },
   memories: {
     title: 'Recuerdos',
