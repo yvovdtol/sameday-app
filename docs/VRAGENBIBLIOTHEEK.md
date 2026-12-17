@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-169 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+209 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -281,7 +281,7 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
   - vervolg (4+): Wat helpt dan?
   - vervolg (7+): Waar wordt iemand anders aan tafel chagrijnig van, denk je?
 
-## Dromen (`dreams`, 5)
+## Dromen (`dreams`, 25)
 
 _Wensen, plannen en wat je later wilt worden._
 
@@ -306,6 +306,72 @@ _Wensen, plannen en wat je later wilt worden._
 - **Hoe ziet jouw droomhuis eruit?** `q-dream-house` · vanaf 4
   - vervolg (4+): Welke kamer zou het leukst zijn?
   - vervolg (7+): Wie zou er bij je komen wonen of logeren?
+- **Als je één ding meteen perfect zou kunnen, wat zou het zijn?** `q-dr-instant-skill` · vanaf 4
+  - jong: Wat zou je heel graag kunnen?
+  - vervolg (4+): Wat zou je er als eerste mee doen?
+  - vervolg (7+): Hoe zou je het in het echt kunnen leren?
+- **Welk beroep zou je graag één dag uitproberen?** `q-dr-job-for-a-day` · vanaf 4
+  - jong: Wat zou je één dag willen zijn?
+  - vervolg (4+): Wat zou je die dag doen?
+  - vervolg (7+): Wat lijkt je juist moeilijk aan dat werk?
+- **Als je een eigen winkel, café of werkplaats had, wat zou het dan zijn?** `q-dr-own-place` · vanaf 5
+  - vervolg (5+): Hoe zou het heten?
+  - vervolg (8+): Wie zouden er langskomen?
+- **Welk avontuur wil je ooit nog beleven?** `q-dr-adventure` · vanaf 5
+  - vervolg (5+): Wie neem je mee?
+  - vervolg (8+): Wat zou de eerste stap zijn?
+- **Wie zou je weleens willen ontmoeten, echt of uit een boek of film?** `q-dr-meet` · vanaf 6
+  - vervolg (6+): Wat zou je diegene vragen?
+  - vervolg (9+): Wat zou je over jezelf vertellen?
+- **Wat heb je laatst gedroomd?** `q-dr-night-dream` · vanaf 3
+  - jong: Wat droomde je vannacht?
+  - vervolg (3+): Was het een fijne of een rare droom?
+  - vervolg (6+): Hoe zou de droom verder gaan?
+- **Wat zou je ooit graag zelf willen maken of bouwen?** `q-dr-build` · vanaf 4
+  - jong: Wat wil jij een keer bouwen?
+  - vervolg (4+): Wat heb je daarvoor nodig?
+  - vervolg (7+): Wie zou je willen helpen?
+- **In welk wereldrecord zou je de kampioen willen zijn?** `q-dr-record` · vanaf 4
+  - vervolg (4+): Hoe zou je ervoor trainen?
+  - vervolg (7+): Welk gek record zou je nog meer willen halen?
+- **Wat staat er bovenaan jouw lijstje van dingen die je ooit wilt doen?** `q-dr-someday-list` · vanaf 7
+  - vervolg (7+): Sinds wanneer wil je dat al?
+  - vervolg (10+): Wat staat er op nummer twee?
+- **Welke droom vind je een beetje spannend om hardop te zeggen?** `q-dr-secret-dream` · vanaf 9
+  - vervolg (9+): Wat zou er gebeuren als het lukt?
+  - vervolg (12+): Hoe kunnen wij je helpen?
+- **Wat zou jij anderen graag willen leren?** `q-dr-teach` · vanaf 5
+  - vervolg (5+): Hoe zou je het uitleggen?
+  - vervolg (8+): Aan wie zou je het als eerste leren?
+- **Als je ergens bekend om zou worden, waarom zou dat dan zijn?** `q-dr-known-for` · vanaf 6
+  - vervolg (6+): Waarom juist dat?
+  - vervolg (9+): Zou je eigenlijk wel bekend willen zijn?
+- **Wat wilde je vroeger worden, en wat vind je daar nu van?** `q-dr-used-to-want` · vanaf 6
+  - vervolg (6+): Wat is er van die droom overgebleven?
+  - vervolg (9+): Wat wilde iemand anders aan tafel vroeger worden?
+- **Welk muziekinstrument zou je meteen willen kunnen bespelen?** `q-dr-instrument` · vanaf 4
+  - vervolg (4+): Welk liedje zou je als eerste spelen?
+  - vervolg (7+): Met wie zou je samen muziek maken?
+- **Op welke bijzondere plek zou je één nacht willen slapen?** `q-dr-special-night` · vanaf 3
+  - jong: Waar zou je een nachtje willen slapen?
+  - vervolg (3+): Wat neem je mee?
+  - vervolg (6+): Wie mag er mee?
+- **Hoe zou je later mensen of dieren willen helpen?** `q-dr-help-later` · vanaf 5
+  - vervolg (5+): Waarom vind je dat belangrijk?
+  - vervolg (8+): Kun je nu al een klein beetje helpen?
+- **Wat zouden we als gezin ooit eens samen moeten doen?** `q-dr-family-someday` · vanaf 3
+  - jong: Wat moeten we een keer samen doen?
+  - vervolg (3+): Wanneer zouden we dat kunnen doen?
+  - vervolg (6+): Wat is ervoor nodig?
+- **Welke sport of manier van bewegen zou je weleens willen proberen?** `q-dr-try-sport` · vanaf 4
+  - vervolg (4+): Wat lijkt je er leuk aan?
+  - vervolg (7+): Wie zou er mee willen doen?
+- **Als je een hele lange reis zou maken, hoe zou je reizen: lopend, fietsend, met een boot of anders?** `q-dr-long-journey` · vanaf 5
+  - vervolg (5+): Wat neem je zeker mee?
+  - vervolg (8+): Waar stop je als eerste?
+- **Als je een boek zou schrijven, waar zou het over gaan?** `q-dr-write-book` · vanaf 5
+  - vervolg (5+): Wie is de hoofdpersoon?
+  - vervolg (8+): Hoe loopt het af?
 
 ## Gezin (`family`, 5)
 
@@ -395,7 +461,7 @@ _Terugblikken op momenten die je niet wilt vergeten._
   - vervolg (5+): Wat deden jullie daar het liefst?
   - vervolg (7+): Wat ging er onverwacht anders dan gepland?
 
-## Toekomst (`future`, 5)
+## Toekomst (`future`, 25)
 
 _Vooruitkijken: morgen, volgend jaar en verder._
 
@@ -414,6 +480,68 @@ _Vooruitkijken: morgen, volgend jaar en verder._
 - **Hoe ziet de wereld eruit als jij zo oud bent als opa of oma?** `q-future-world` · vanaf 8
   - vervolg (8+): Wat hoop je dat er dan nog precies zo is?
   - vervolg (10+): Welke uitvinding bestaat er dan, denk je?
+- **Wat denk je dat er over een jaar anders is aan jou?** `q-fu-in-a-year` · vanaf 4
+  - jong: Wat kun jij over een jaar, denk je?
+  - vervolg (4+): Wat blijft juist hetzelfde?
+  - vervolg (7+): Zullen we het over een jaar navragen?
+- **Wat wil je deze week voor elkaar krijgen?** `q-fu-week-goal` · vanaf 5
+  - vervolg (5+): Wat is de eerste stap?
+  - vervolg (8+): Wie kan je helpen?
+- **Wat voorspel je voor de komende week?** `q-fu-predict-week` · vanaf 6
+  - vervolg (6+): Wat hoop je dat er gebeurt?
+  - vervolg (9+): Wat voorspel je voor iemand anders aan tafel?
+- **Hoe zie jij jezelf als je heel oud bent?** `q-fu-very-old` · vanaf 4
+  - jong: Hoe ben jij als je heel oud bent?
+  - vervolg (4+): Wat doe je dan de hele dag?
+  - vervolg (7+): Wat wil je dan nog steeds graag doen?
+- **Welke uitvinding is over twintig jaar heel gewoon, denk je?** `q-fu-normal-invention` · vanaf 7
+  - vervolg (7+): Zou jij hem gebruiken?
+  - vervolg (10+): Wat moet er juist niet veranderen?
+- **Welke nieuwe gewoonte wil je proberen?** `q-fu-new-habit` · vanaf 6
+  - vervolg (6+): Hoe lang wil je het volhouden?
+  - vervolg (9+): Wie doet er mee?
+- **Hoe zou school er later uitzien, denk je?** `q-fu-school-later` · vanaf 6
+  - vervolg (6+): Wat zou er dan beter zijn?
+  - vervolg (9+): Wat zou je missen van school zoals het nu is?
+- **Wat wil je in de volgende vakantie zeker doen?** `q-fu-next-break` · vanaf 4
+  - vervolg (4+): Waarom juist dat?
+  - vervolg (7+): Wat wil iemand anders aan tafel graag doen?
+- **Welke belofte wil je aan jezelf doen voor de komende tijd?** `q-fu-self-promise` · vanaf 8
+  - vervolg (8+): Hoe ga je die onthouden?
+  - vervolg (11+): Wanneer kijken we of het gelukt is?
+- **Wat wil je later doorgeven aan kinderen die jonger zijn dan jij?** `q-fu-pass-on` · vanaf 8
+  - vervolg (8+): Waarom vind je dat belangrijk?
+  - vervolg (11+): Van wie heb jij het geleerd?
+- **Wat kun je zelf doen om van morgen een goede dag te maken?** `q-fu-good-tomorrow` · vanaf 5
+  - vervolg (5+): Wat kunnen wij doen?
+  - vervolg (8+): Hoe voel je je als je daaraan denkt?
+- **Welke vraag zou je over vijf jaar aan jezelf willen stellen?** `q-fu-ask-in-five` · vanaf 9
+  - vervolg (9+): Wat hoop je dat je dan antwoordt?
+  - vervolg (12+): Welke vraag zou je over vijf jaar aan iemand aan tafel stellen?
+- **Hoe zien huizen er in de toekomst uit, denk je?** `q-fu-future-homes` · vanaf 5
+  - vervolg (5+): Wat kan zo'n huis allemaal?
+  - vervolg (8+): Zou jij erin willen wonen?
+- **Wat mag je nu nog niet, maar wil je later meteen doen?** `q-fu-not-yet-allowed` · vanaf 4
+  - vervolg (4+): Waarom wil je dat zo graag?
+  - vervolg (7+): Hoe oud moet je daarvoor zijn, denk je?
+- **Wat wil je dit seizoen nog doen voordat het voorbij is?** `q-fu-this-season` · vanaf 4
+  - vervolg (4+): Met wie?
+  - vervolg (7+): Wat moet er daarvoor gebeuren?
+- **Met wie denk je dat je later nog steeds bevriend bent?** `q-fu-friends-later` · vanaf 7
+  - vervolg (7+): Waarom denk je dat?
+  - vervolg (10+): Wat doe je om die vriendschap goed te houden?
+- **Welke nieuwe traditie zouden we als gezin kunnen beginnen?** `q-fu-new-tradition` · vanaf 4
+  - vervolg (4+): Wanneer zouden we die doen?
+  - vervolg (7+): Wat moet er altijd bij horen?
+- **Wat hoop je voor iemand anders aan tafel?** `q-fu-hope-for-other` · vanaf 5
+  - vervolg (5+): Waarom hoop je dat?
+  - vervolg (8+): Kun jij daarbij helpen?
+- **Wat doen we over tien jaar als gezin, denk je?** `q-fu-us-in-ten` · vanaf 6
+  - vervolg (6+): Wat is er dan veranderd?
+  - vervolg (9+): Wat is er nog precies hetzelfde?
+- **Wat wil je dit jaar voor het eerst proberen?** `q-fu-first-time-year` · vanaf 4
+  - vervolg (4+): Wat lijkt je er spannend aan?
+  - vervolg (7+): Wanneer ga je het doen?
 
 ## Humor (`humor`, 6)
 

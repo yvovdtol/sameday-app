@@ -9579,6 +9579,2566 @@
       }
     },
     {
+      "id": "q-dr-instant-skill",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Als je één ding meteen perfect zou kunnen, wat zou het zijn?",
+        "en": "If you could do one thing perfectly straight away, what would it be?",
+        "de": "Wenn du eine Sache sofort perfekt könntest, welche wäre es?",
+        "fr": "Si tu pouvais savoir faire une chose parfaitement tout de suite, ce serait quoi ?",
+        "es": "Si pudieras hacer una cosa perfectamente desde ya, ¿cuál sería?",
+        "it": "Se potessi saper fare una cosa alla perfezione da subito, quale sarebbe?",
+        "pt": "Se pudesses fazer uma coisa na perfeição já a partir de hoje, qual seria?",
+        "tr": "Bir şeyi hemen mükemmel yapabilseydin, ne olurdu?"
+      },
+      "young": {
+        "nl": "Wat zou je heel graag kunnen?",
+        "en": "What would you really love to be able to do?",
+        "de": "Was würdest du gern richtig gut können?",
+        "fr": "Qu'est-ce que tu aimerais vraiment savoir faire ?",
+        "es": "¿Qué te encantaría saber hacer?",
+        "it": "Cosa ti piacerebbe tanto saper fare?",
+        "pt": "O que é que adoravas saber fazer?",
+        "tr": "Neyi yapabilmeyi çok isterdin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je er als eerste mee doen?",
+          "Hoe zou je het in het echt kunnen leren?"
+        ],
+        "en": [
+          "What would you do with it first?",
+          "How could you learn it for real?"
+        ],
+        "de": [
+          "Was würdest du als Erstes damit machen?",
+          "Wie könntest du es in echt lernen?"
+        ],
+        "fr": [
+          "Que ferais-tu en premier avec ça ?",
+          "Comment pourrais-tu l'apprendre pour de vrai ?"
+        ],
+        "es": [
+          "¿Qué harías primero con eso?",
+          "¿Cómo podrías aprenderlo de verdad?"
+        ],
+        "it": [
+          "Cosa faresti per prima cosa?",
+          "Come potresti impararlo davvero?"
+        ],
+        "pt": [
+          "O que farias primeiro com isso?",
+          "Como é que o podias aprender a sério?"
+        ],
+        "tr": [
+          "Onunla ilk ne yapardın?",
+          "Bunu gerçekte nasıl öğrenebilirsin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-job-for-a-day",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welk beroep zou je graag één dag uitproberen?",
+        "en": "Which job would you like to try out for one day?",
+        "de": "Welchen Beruf würdest du gern einen Tag lang ausprobieren?",
+        "fr": "Quel métier aimerais-tu essayer pendant une journée ?",
+        "es": "¿Qué trabajo te gustaría probar durante un día?",
+        "it": "Quale lavoro ti piacerebbe provare per un giorno?",
+        "pt": "Que profissão gostavas de experimentar durante um dia?",
+        "tr": "Bir günlüğüne hangi mesleği denemek isterdin?"
+      },
+      "young": {
+        "nl": "Wat zou je één dag willen zijn?",
+        "en": "What would you like to be for one day?",
+        "de": "Was wärst du gern einen Tag lang?",
+        "fr": "Qu'est-ce que tu aimerais être pendant une journée ?",
+        "es": "¿Qué te gustaría ser durante un día?",
+        "it": "Cosa ti piacerebbe essere per un giorno?",
+        "pt": "O que gostavas de ser durante um dia?",
+        "tr": "Bir günlüğüne ne olmak isterdin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je die dag doen?",
+          "Wat lijkt je juist moeilijk aan dat werk?"
+        ],
+        "en": [
+          "What would you do that day?",
+          "What do you think would be hard about that job?"
+        ],
+        "de": [
+          "Was würdest du an dem Tag machen?",
+          "Was wäre an dieser Arbeit wohl schwer?"
+        ],
+        "fr": [
+          "Que ferais-tu ce jour-là ?",
+          "Qu'est-ce qui serait difficile dans ce métier, à ton avis ?"
+        ],
+        "es": [
+          "¿Qué harías ese día?",
+          "¿Qué crees que sería difícil de ese trabajo?"
+        ],
+        "it": [
+          "Cosa faresti quel giorno?",
+          "Cosa pensi che sarebbe difficile di quel lavoro?"
+        ],
+        "pt": [
+          "O que farias nesse dia?",
+          "O que achas que seria difícil nesse trabalho?"
+        ],
+        "tr": [
+          "O gün ne yapardın?",
+          "Sence o işin zor yanı ne olurdu?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-own-place",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als je een eigen winkel, café of werkplaats had, wat zou het dan zijn?",
+        "en": "If you had your own shop, café or workshop, what would it be?",
+        "de": "Wenn du einen eigenen Laden, ein Café oder eine Werkstatt hättest, was wäre es?",
+        "fr": "Si tu avais ta propre boutique, ton café ou ton atelier, ce serait quoi ?",
+        "es": "Si tuvieras tu propia tienda, cafetería o taller, ¿qué sería?",
+        "it": "Se avessi un tuo negozio, un bar o un laboratorio, cosa sarebbe?",
+        "pt": "Se tivesses a tua própria loja, café ou oficina, o que seria?",
+        "tr": "Kendi dükkânın, kafen ya da atölyen olsaydı, ne olurdu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou het heten?",
+          "Wie zouden er langskomen?"
+        ],
+        "en": [
+          "What would it be called?",
+          "Who would come by?"
+        ],
+        "de": [
+          "Wie würde es heißen?",
+          "Wer würde vorbeikommen?"
+        ],
+        "fr": [
+          "Comment s'appellerait-il ?",
+          "Qui viendrait ?"
+        ],
+        "es": [
+          "¿Cómo se llamaría?",
+          "¿Quién vendría?"
+        ],
+        "it": [
+          "Come si chiamerebbe?",
+          "Chi passerebbe a trovarti?"
+        ],
+        "pt": [
+          "Como se chamaria?",
+          "Quem é que lá ia?"
+        ],
+        "tr": [
+          "Adı ne olurdu?",
+          "Kimler uğrardı?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-adventure",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Welk avontuur wil je ooit nog beleven?",
+        "en": "What adventure do you want to have one day?",
+        "de": "Welches Abenteuer möchtest du irgendwann erleben?",
+        "fr": "Quelle aventure aimerais-tu vivre un jour ?",
+        "es": "¿Qué aventura te gustaría vivir algún día?",
+        "it": "Quale avventura vorresti vivere un giorno?",
+        "pt": "Que aventura gostavas de viver um dia?",
+        "tr": "Bir gün hangi maceraya atılmak istersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie neem je mee?",
+          "Wat zou de eerste stap zijn?"
+        ],
+        "en": [
+          "Who would you take with you?",
+          "What would the first step be?"
+        ],
+        "de": [
+          "Wen nimmst du mit?",
+          "Was wäre der erste Schritt?"
+        ],
+        "fr": [
+          "Qui emmènerais-tu ?",
+          "Quelle serait la première étape ?"
+        ],
+        "es": [
+          "¿A quién te llevarías?",
+          "¿Cuál sería el primer paso?"
+        ],
+        "it": [
+          "Chi porteresti con te?",
+          "Quale sarebbe il primo passo?"
+        ],
+        "pt": [
+          "Quem levavas contigo?",
+          "Qual seria o primeiro passo?"
+        ],
+        "tr": [
+          "Yanına kimi alırsın?",
+          "İlk adım ne olurdu?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-meet",
+      "category": "dreams",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wie zou je weleens willen ontmoeten, echt of uit een boek of film?",
+        "en": "Who would you love to meet, real or from a book or film?",
+        "de": "Wen würdest du gern einmal treffen, echt oder aus einem Buch oder Film?",
+        "fr": "Qui aimerais-tu rencontrer, en vrai ou tiré d'un livre ou d'un film ?",
+        "es": "¿A quién te encantaría conocer, real o de un libro o una película?",
+        "it": "Chi ti piacerebbe incontrare, vero o di un libro o di un film?",
+        "pt": "Quem gostavas de conhecer, real ou de um livro ou filme?",
+        "tr": "Gerçek ya da bir kitaptan veya filmden, kiminle tanışmak isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je diegene vragen?",
+          "Wat zou je over jezelf vertellen?"
+        ],
+        "en": [
+          "What would you ask them?",
+          "What would you tell them about yourself?"
+        ],
+        "de": [
+          "Was würdest du fragen?",
+          "Was würdest du über dich erzählen?"
+        ],
+        "fr": [
+          "Que lui demanderais-tu ?",
+          "Que lui raconterais-tu sur toi ?"
+        ],
+        "es": [
+          "¿Qué le preguntarías?",
+          "¿Qué le contarías de ti?"
+        ],
+        "it": [
+          "Cosa gli chiederesti?",
+          "Cosa racconteresti di te?"
+        ],
+        "pt": [
+          "O que lhe perguntavas?",
+          "O que lhe contavas sobre ti?"
+        ],
+        "tr": [
+          "Ona ne sorardın?",
+          "Kendinle ilgili ne anlatırdın?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-night-dream",
+      "category": "dreams",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Wat heb je laatst gedroomd?",
+        "en": "What did you dream about recently?",
+        "de": "Was hast du zuletzt geträumt?",
+        "fr": "De quoi as-tu rêvé récemment ?",
+        "es": "¿Qué has soñado últimamente?",
+        "it": "Cosa hai sognato di recente?",
+        "pt": "Com que é que sonhaste ultimamente?",
+        "tr": "Son zamanlarda ne rüya gördün?"
+      },
+      "young": {
+        "nl": "Wat droomde je vannacht?",
+        "en": "What did you dream last night?",
+        "de": "Was hast du heute Nacht geträumt?",
+        "fr": "De quoi as-tu rêvé cette nuit ?",
+        "es": "¿Qué soñaste anoche?",
+        "it": "Cosa hai sognato stanotte?",
+        "pt": "Com que é que sonhaste esta noite?",
+        "tr": "Dün gece ne rüya gördün?"
+      },
+      "followUps": {
+        "nl": [
+          "Was het een fijne of een rare droom?",
+          "Hoe zou de droom verder gaan?"
+        ],
+        "en": [
+          "Was it a nice dream or a strange one?",
+          "How would the dream carry on?"
+        ],
+        "de": [
+          "War es ein schöner oder ein komischer Traum?",
+          "Wie würde der Traum weitergehen?"
+        ],
+        "fr": [
+          "C'était un beau rêve ou un rêve bizarre ?",
+          "Comment le rêve continuerait-il ?"
+        ],
+        "es": [
+          "¿Fue un sueño bonito o raro?",
+          "¿Cómo seguiría el sueño?"
+        ],
+        "it": [
+          "Era un sogno bello o strano?",
+          "Come continuerebbe il sogno?"
+        ],
+        "pt": [
+          "Foi um sonho bom ou estranho?",
+          "Como é que o sonho continuaria?"
+        ],
+        "tr": [
+          "Güzel bir rüya mıydı yoksa tuhaf mı?",
+          "Rüya nasıl devam ederdi?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-build",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat zou je ooit graag zelf willen maken of bouwen?",
+        "en": "What would you love to make or build yourself one day?",
+        "de": "Was würdest du gern einmal selbst machen oder bauen?",
+        "fr": "Qu'aimerais-tu fabriquer ou construire toi-même un jour ?",
+        "es": "¿Qué te encantaría hacer o construir tú mismo/a algún día?",
+        "it": "Cosa ti piacerebbe fare o costruire da solo/a un giorno?",
+        "pt": "O que gostavas de fazer ou construir tu próprio/a um dia?",
+        "tr": "Bir gün kendi başına ne yapmak ya da inşa etmek isterdin?"
+      },
+      "young": {
+        "nl": "Wat wil jij een keer bouwen?",
+        "en": "What would you like to build?",
+        "de": "Was willst du mal bauen?",
+        "fr": "Qu'est-ce que tu voudrais construire ?",
+        "es": "¿Qué te gustaría construir?",
+        "it": "Cosa vorresti costruire?",
+        "pt": "O que gostavas de construir?",
+        "tr": "Ne inşa etmek isterdin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat heb je daarvoor nodig?",
+          "Wie zou je willen helpen?"
+        ],
+        "en": [
+          "What would you need for it?",
+          "Who would you like to help you?"
+        ],
+        "de": [
+          "Was brauchst du dafür?",
+          "Wer soll dir helfen?"
+        ],
+        "fr": [
+          "De quoi aurais-tu besoin ?",
+          "Qui aimerais-tu qu'il t'aide ?"
+        ],
+        "es": [
+          "¿Qué necesitarías?",
+          "¿Quién te gustaría que te ayudara?"
+        ],
+        "it": [
+          "Cosa ti servirebbe?",
+          "Chi vorresti che ti aiutasse?"
+        ],
+        "pt": [
+          "De que é que precisavas?",
+          "Quem gostavas que te ajudasse?"
+        ],
+        "tr": [
+          "Bunun için neye ihtiyacın olur?",
+          "Kimin yardım etmesini isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-record",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "In welk wereldrecord zou je de kampioen willen zijn?",
+        "en": "Which world record would you like to hold?",
+        "de": "In welchem Weltrekord möchtest du gern der Champion sein?",
+        "fr": "Dans quel record du monde aimerais-tu être champion·ne ?",
+        "es": "¿Qué récord mundial te gustaría tener?",
+        "it": "Quale record del mondo ti piacerebbe detenere?",
+        "pt": "Que recorde mundial gostavas de ter?",
+        "tr": "Hangi dünya rekorunun sahibi olmak isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou je ervoor trainen?",
+          "Welk gek record zou je nog meer willen halen?"
+        ],
+        "en": [
+          "How would you train for it?",
+          "What silly record would you also like to set?"
+        ],
+        "de": [
+          "Wie würdest du dafür trainieren?",
+          "Welchen verrückten Rekord würdest du noch gern aufstellen?"
+        ],
+        "fr": [
+          "Comment t'entraînerais-tu ?",
+          "Quel record farfelu voudrais-tu battre aussi ?"
+        ],
+        "es": [
+          "¿Cómo entrenarías?",
+          "¿Qué récord loco te gustaría batir también?"
+        ],
+        "it": [
+          "Come ti alleneresti?",
+          "Quale record strampalato vorresti battere?"
+        ],
+        "pt": [
+          "Como é que treinavas?",
+          "Que recorde maluco gostavas também de bater?"
+        ],
+        "tr": [
+          "Bunun için nasıl antrenman yapardın?",
+          "Başka hangi çılgın rekoru kırmak isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-someday-list",
+      "category": "dreams",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Wat staat er bovenaan jouw lijstje van dingen die je ooit wilt doen?",
+        "en": "What's at the top of your list of things you want to do one day?",
+        "de": "Was steht ganz oben auf deiner Liste von Dingen, die du irgendwann machen willst?",
+        "fr": "Qu'y a-t-il en haut de ta liste de choses à faire un jour ?",
+        "es": "¿Qué está en lo más alto de tu lista de cosas que quieres hacer algún día?",
+        "it": "Cosa c'è in cima alla tua lista di cose da fare un giorno?",
+        "pt": "O que está no topo da tua lista de coisas que queres fazer um dia?",
+        "tr": "Bir gün yapmak istediklerin listesinin en başında ne var?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Sinds wanneer wil je dat al?",
+          "Wat staat er op nummer twee?"
+        ],
+        "en": [
+          "How long have you wanted that?",
+          "What's number two?"
+        ],
+        "de": [
+          "Seit wann willst du das schon?",
+          "Was steht auf Platz zwei?"
+        ],
+        "fr": [
+          "Depuis quand en as-tu envie ?",
+          "Qu'y a-t-il en numéro deux ?"
+        ],
+        "es": [
+          "¿Desde cuándo lo quieres?",
+          "¿Qué está en el número dos?"
+        ],
+        "it": [
+          "Da quanto tempo lo desideri?",
+          "Cosa c'è al numero due?"
+        ],
+        "pt": [
+          "Há quanto tempo é que queres isso?",
+          "O que está em segundo lugar?"
+        ],
+        "tr": [
+          "Bunu ne zamandır istiyorsun?",
+          "İkinci sırada ne var?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-secret-dream",
+      "category": "dreams",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Welke droom vind je een beetje spannend om hardop te zeggen?",
+        "en": "Which dream feels a little scary to say out loud?",
+        "de": "Welchen Traum findest du ein bisschen aufregend, laut auszusprechen?",
+        "fr": "Quel rêve est un peu intimidant à dire à voix haute ?",
+        "es": "¿Qué sueño te da un poco de vergüenza decir en voz alta?",
+        "it": "Quale sogno ti fa un po' paura dire ad alta voce?",
+        "pt": "Que sonho te custa um bocadinho dizer em voz alta?",
+        "tr": "Hangi hayalini yüksek sesle söylemek seni biraz heyecanlandırıyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou er gebeuren als het lukt?",
+          "Hoe kunnen wij je helpen?"
+        ],
+        "en": [
+          "What would happen if it came true?",
+          "How can we help you?"
+        ],
+        "de": [
+          "Was würde passieren, wenn er wahr wird?",
+          "Wie können wir dir helfen?"
+        ],
+        "fr": [
+          "Que se passerait-il s'il se réalisait ?",
+          "Comment pouvons-nous t'aider ?"
+        ],
+        "es": [
+          "¿Qué pasaría si se cumpliera?",
+          "¿Cómo podemos ayudarte?"
+        ],
+        "it": [
+          "Cosa succederebbe se si avverasse?",
+          "Come possiamo aiutarti?"
+        ],
+        "pt": [
+          "O que aconteceria se se realizasse?",
+          "Como te podemos ajudar?"
+        ],
+        "tr": [
+          "Gerçekleşirse ne olurdu?",
+          "Sana nasıl yardım edebiliriz?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-teach",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat zou jij anderen graag willen leren?",
+        "en": "What would you like to teach other people?",
+        "de": "Was würdest du anderen gern beibringen?",
+        "fr": "Qu'aimerais-tu apprendre aux autres ?",
+        "es": "¿Qué te gustaría enseñar a los demás?",
+        "it": "Cosa ti piacerebbe insegnare agli altri?",
+        "pt": "O que gostavas de ensinar aos outros?",
+        "tr": "Başkalarına ne öğretmek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou je het uitleggen?",
+          "Aan wie zou je het als eerste leren?"
+        ],
+        "en": [
+          "How would you explain it?",
+          "Who would you teach first?"
+        ],
+        "de": [
+          "Wie würdest du es erklären?",
+          "Wem würdest du es zuerst beibringen?"
+        ],
+        "fr": [
+          "Comment l'expliquerais-tu ?",
+          "À qui l'apprendrais-tu en premier ?"
+        ],
+        "es": [
+          "¿Cómo lo explicarías?",
+          "¿A quién se lo enseñarías primero?"
+        ],
+        "it": [
+          "Come lo spiegheresti?",
+          "A chi lo insegneresti per primo?"
+        ],
+        "pt": [
+          "Como é que o explicavas?",
+          "A quem ensinavas primeiro?"
+        ],
+        "tr": [
+          "Nasıl anlatırdın?",
+          "İlk kime öğretirdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-known-for",
+      "category": "dreams",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Als je ergens bekend om zou worden, waarom zou dat dan zijn?",
+        "en": "If you became known for something, what would it be?",
+        "de": "Wenn du für etwas bekannt würdest, wofür wäre das?",
+        "fr": "Si tu devenais connu·e pour quelque chose, ce serait pour quoi ?",
+        "es": "Si te hicieras conocido/a por algo, ¿por qué sería?",
+        "it": "Se diventassi famoso/a per qualcosa, per cosa sarebbe?",
+        "pt": "Se ficasses conhecido/a por alguma coisa, o que seria?",
+        "tr": "Bir şeyle tanınsaydın, bu ne olurdu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom juist dat?",
+          "Zou je eigenlijk wel bekend willen zijn?"
+        ],
+        "en": [
+          "Why that?",
+          "Would you actually want to be famous?"
+        ],
+        "de": [
+          "Warum gerade das?",
+          "Würdest du eigentlich berühmt sein wollen?"
+        ],
+        "fr": [
+          "Pourquoi ça ?",
+          "Aimerais-tu vraiment être célèbre ?"
+        ],
+        "es": [
+          "¿Por qué eso?",
+          "¿De verdad te gustaría ser famoso/a?"
+        ],
+        "it": [
+          "Perché proprio quello?",
+          "Ti piacerebbe davvero essere famoso/a?"
+        ],
+        "pt": [
+          "Porquê isso?",
+          "Gostavas mesmo de ser famoso/a?"
+        ],
+        "tr": [
+          "Neden o?",
+          "Gerçekten ünlü olmak ister miydin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-used-to-want",
+      "category": "dreams",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat wilde je vroeger worden, en wat vind je daar nu van?",
+        "en": "What did you want to be when you were younger, and what do you think of that now?",
+        "de": "Was wolltest du früher werden, und was hältst du heute davon?",
+        "fr": "Que voulais-tu faire plus tard quand tu étais plus jeune, et qu'en penses-tu maintenant ?",
+        "es": "¿Qué querías ser de pequeño/a y qué piensas de eso ahora?",
+        "it": "Cosa volevi diventare da piccolo/a, e cosa ne pensi adesso?",
+        "pt": "O que querias ser quando eras mais novo/a, e o que pensas disso agora?",
+        "tr": "Küçükken ne olmak istiyordun, şimdi bu konuda ne düşünüyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is er van die droom overgebleven?",
+          "Wat wilde iemand anders aan tafel vroeger worden?"
+        ],
+        "en": [
+          "What's left of that dream?",
+          "What did someone else at the table want to be?"
+        ],
+        "de": [
+          "Was ist von diesem Traum übrig?",
+          "Was wollte jemand anderes am Tisch früher werden?"
+        ],
+        "fr": [
+          "Que reste-t-il de ce rêve ?",
+          "Que voulait faire quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Qué queda de ese sueño?",
+          "¿Qué quería ser otra persona de la mesa?"
+        ],
+        "it": [
+          "Cosa resta di quel sogno?",
+          "Cosa voleva diventare qualcun altro a tavola?"
+        ],
+        "pt": [
+          "O que resta desse sonho?",
+          "O que queria ser outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "O hayalden geriye ne kaldı?",
+          "Masadaki başka biri küçükken ne olmak istiyordu?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-instrument",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welk muziekinstrument zou je meteen willen kunnen bespelen?",
+        "en": "Which musical instrument would you love to be able to play right away?",
+        "de": "Welches Instrument würdest du gern sofort spielen können?",
+        "fr": "De quel instrument aimerais-tu savoir jouer tout de suite ?",
+        "es": "¿Qué instrumento te gustaría saber tocar ya mismo?",
+        "it": "Quale strumento musicale vorresti saper suonare subito?",
+        "pt": "Que instrumento musical gostavas de saber tocar já?",
+        "tr": "Hangi müzik aletini hemen çalabilmek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk liedje zou je als eerste spelen?",
+          "Met wie zou je samen muziek maken?"
+        ],
+        "en": [
+          "Which song would you play first?",
+          "Who would you make music with?"
+        ],
+        "de": [
+          "Welches Lied würdest du zuerst spielen?",
+          "Mit wem würdest du zusammen Musik machen?"
+        ],
+        "fr": [
+          "Quelle chanson jouerais-tu en premier ?",
+          "Avec qui ferais-tu de la musique ?"
+        ],
+        "es": [
+          "¿Qué canción tocarías primero?",
+          "¿Con quién harías música?"
+        ],
+        "it": [
+          "Quale canzone suoneresti per prima?",
+          "Con chi faresti musica?"
+        ],
+        "pt": [
+          "Que canção tocavas primeiro?",
+          "Com quem fazias música?"
+        ],
+        "tr": [
+          "İlk hangi şarkıyı çalardın?",
+          "Kiminle birlikte müzik yapardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-special-night",
+      "category": "dreams",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Op welke bijzondere plek zou je één nacht willen slapen?",
+        "en": "In which unusual place would you like to sleep for one night?",
+        "de": "An welchem besonderen Ort würdest du gern eine Nacht schlafen?",
+        "fr": "Dans quel endroit insolite aimerais-tu dormir une nuit ?",
+        "es": "¿En qué lugar especial te gustaría dormir una noche?",
+        "it": "In quale posto speciale ti piacerebbe dormire per una notte?",
+        "pt": "Em que sítio especial gostavas de dormir uma noite?",
+        "tr": "Hangi sıra dışı yerde bir gece uyumak isterdin?"
+      },
+      "young": {
+        "nl": "Waar zou je een nachtje willen slapen?",
+        "en": "Where would you like to sleep for one night?",
+        "de": "Wo würdest du gern mal eine Nacht schlafen?",
+        "fr": "Où aimerais-tu dormir une nuit ?",
+        "es": "¿Dónde te gustaría dormir una noche?",
+        "it": "Dove ti piacerebbe dormire per una notte?",
+        "pt": "Onde gostavas de dormir uma noite?",
+        "tr": "Bir gece nerede uyumak isterdin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat neem je mee?",
+          "Wie mag er mee?"
+        ],
+        "en": [
+          "What would you bring?",
+          "Who can come with you?"
+        ],
+        "de": [
+          "Was nimmst du mit?",
+          "Wer darf mit?"
+        ],
+        "fr": [
+          "Qu'emporterais-tu ?",
+          "Qui peut venir avec toi ?"
+        ],
+        "es": [
+          "¿Qué te llevarías?",
+          "¿Quién puede venir contigo?"
+        ],
+        "it": [
+          "Cosa porteresti?",
+          "Chi può venire con te?"
+        ],
+        "pt": [
+          "O que levavas?",
+          "Quem pode ir contigo?"
+        ],
+        "tr": [
+          "Yanına ne alırdın?",
+          "Kim seninle gelebilir?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-help-later",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Hoe zou je later mensen of dieren willen helpen?",
+        "en": "How would you like to help people or animals when you're older?",
+        "de": "Wie möchtest du später Menschen oder Tieren helfen?",
+        "fr": "Comment aimerais-tu aider les gens ou les animaux plus tard ?",
+        "es": "¿Cómo te gustaría ayudar a personas o animales cuando seas mayor?",
+        "it": "Come ti piacerebbe aiutare persone o animali da grande?",
+        "pt": "Como gostavas de ajudar pessoas ou animais quando fores mais velho/a?",
+        "tr": "İleride insanlara ya da hayvanlara nasıl yardım etmek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom vind je dat belangrijk?",
+          "Kun je nu al een klein beetje helpen?"
+        ],
+        "en": [
+          "Why does that matter to you?",
+          "Could you already help a little now?"
+        ],
+        "de": [
+          "Warum ist dir das wichtig?",
+          "Kannst du jetzt schon ein bisschen helfen?"
+        ],
+        "fr": [
+          "Pourquoi est-ce important pour toi ?",
+          "Pourrais-tu déjà aider un peu maintenant ?"
+        ],
+        "es": [
+          "¿Por qué es importante para ti?",
+          "¿Podrías ayudar un poquito ya ahora?"
+        ],
+        "it": [
+          "Perché è importante per te?",
+          "Potresti già aiutare un po' adesso?"
+        ],
+        "pt": [
+          "Porque é que isso é importante para ti?",
+          "Podias já ajudar um bocadinho agora?"
+        ],
+        "tr": [
+          "Bu senin için neden önemli?",
+          "Şimdiden biraz yardım edebilir misin?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-family-someday",
+      "category": "dreams",
+      "minAge": 3,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        3,
+        6
+      ],
+      "text": {
+        "nl": "Wat zouden we als gezin ooit eens samen moeten doen?",
+        "en": "What should we do together as a family one day?",
+        "de": "Was sollten wir als Familie irgendwann einmal zusammen machen?",
+        "fr": "Que devrions-nous faire ensemble en famille un jour ?",
+        "es": "¿Qué deberíamos hacer juntos como familia algún día?",
+        "it": "Cosa dovremmo fare insieme come famiglia un giorno?",
+        "pt": "O que devíamos fazer juntos em família um dia?",
+        "tr": "Bir gün aile olarak birlikte ne yapmalıyız?"
+      },
+      "young": {
+        "nl": "Wat moeten we een keer samen doen?",
+        "en": "What should we do together sometime?",
+        "de": "Was sollten wir mal zusammen machen?",
+        "fr": "Qu'est-ce qu'on devrait faire ensemble un jour ?",
+        "es": "¿Qué deberíamos hacer juntos alguna vez?",
+        "it": "Cosa dovremmo fare insieme una volta?",
+        "pt": "O que devíamos fazer juntos uma vez?",
+        "tr": "Bir gün birlikte ne yapmalıyız?"
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer zouden we dat kunnen doen?",
+          "Wat is ervoor nodig?"
+        ],
+        "en": [
+          "When could we do it?",
+          "What would we need?"
+        ],
+        "de": [
+          "Wann könnten wir das machen?",
+          "Was brauchen wir dafür?"
+        ],
+        "fr": [
+          "Quand pourrions-nous le faire ?",
+          "De quoi aurions-nous besoin ?"
+        ],
+        "es": [
+          "¿Cuándo podríamos hacerlo?",
+          "¿Qué necesitaríamos?"
+        ],
+        "it": [
+          "Quando potremmo farlo?",
+          "Cosa ci servirebbe?"
+        ],
+        "pt": [
+          "Quando é que podíamos fazer isso?",
+          "Do que é que precisávamos?"
+        ],
+        "tr": [
+          "Bunu ne zaman yapabiliriz?",
+          "Bunun için neye ihtiyacımız var?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-try-sport",
+      "category": "dreams",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welke sport of manier van bewegen zou je weleens willen proberen?",
+        "en": "Which sport or kind of movement would you like to try?",
+        "de": "Welche Sportart oder Bewegung würdest du gern mal ausprobieren?",
+        "fr": "Quel sport ou quelle activité physique aimerais-tu essayer ?",
+        "es": "¿Qué deporte o forma de moverte te gustaría probar?",
+        "it": "Quale sport o attività di movimento ti piacerebbe provare?",
+        "pt": "Que desporto ou forma de te mexeres gostavas de experimentar?",
+        "tr": "Hangi sporu ya da hareket türünü denemek isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat lijkt je er leuk aan?",
+          "Wie zou er mee willen doen?"
+        ],
+        "en": [
+          "What appeals to you about it?",
+          "Who would join you?"
+        ],
+        "de": [
+          "Was gefällt dir daran?",
+          "Wer würde mitmachen?"
+        ],
+        "fr": [
+          "Qu'est-ce qui te plaît là-dedans ?",
+          "Qui viendrait avec toi ?"
+        ],
+        "es": [
+          "¿Qué te atrae de eso?",
+          "¿Quién se apuntaría contigo?"
+        ],
+        "it": [
+          "Cosa ti attira?",
+          "Chi verrebbe con te?"
+        ],
+        "pt": [
+          "O que é que te atrai nisso?",
+          "Quem é que ia contigo?"
+        ],
+        "tr": [
+          "Seni ne cezbediyor?",
+          "Sana kim katılırdı?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-long-journey",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als je een hele lange reis zou maken, hoe zou je reizen: lopend, fietsend, met een boot of anders?",
+        "en": "If you went on a really long journey, how would you travel: on foot, by bike, by boat or another way?",
+        "de": "Wenn du eine ganz lange Reise machen würdest, wie würdest du reisen: zu Fuß, mit dem Rad, mit dem Boot oder anders?",
+        "fr": "Si tu faisais un très long voyage, comment voyagerais-tu : à pied, à vélo, en bateau ou autrement ?",
+        "es": "Si hicieras un viaje muy largo, ¿cómo viajarías: a pie, en bici, en barco o de otra forma?",
+        "it": "Se facessi un viaggio lunghissimo, come viaggeresti: a piedi, in bici, in barca o in un altro modo?",
+        "pt": "Se fizesses uma viagem mesmo longa, como viajavas: a pé, de bicicleta, de barco ou de outra forma?",
+        "tr": "Çok uzun bir yolculuğa çıksaydın nasıl giderdin: yürüyerek, bisikletle, tekneyle ya da başka türlü?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat neem je zeker mee?",
+          "Waar stop je als eerste?"
+        ],
+        "en": [
+          "What would you definitely bring?",
+          "Where would you stop first?"
+        ],
+        "de": [
+          "Was nimmst du auf jeden Fall mit?",
+          "Wo hältst du zuerst?"
+        ],
+        "fr": [
+          "Qu'emporterais-tu à coup sûr ?",
+          "Où t'arrêterais-tu en premier ?"
+        ],
+        "es": [
+          "¿Qué te llevarías seguro?",
+          "¿Dónde pararías primero?"
+        ],
+        "it": [
+          "Cosa porteresti di sicuro?",
+          "Dove ti fermeresti per primo?"
+        ],
+        "pt": [
+          "O que levavas de certeza?",
+          "Onde paravas primeiro?"
+        ],
+        "tr": [
+          "Yanına kesin ne alırdın?",
+          "İlk nerede dururdun?"
+        ]
+      }
+    },
+    {
+      "id": "q-dr-write-book",
+      "category": "dreams",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als je een boek zou schrijven, waar zou het over gaan?",
+        "en": "If you wrote a book, what would it be about?",
+        "de": "Wenn du ein Buch schreiben würdest, worum ginge es?",
+        "fr": "Si tu écrivais un livre, de quoi parlerait-il ?",
+        "es": "Si escribieras un libro, ¿de qué trataría?",
+        "it": "Se scrivessi un libro, di cosa parlerebbe?",
+        "pt": "Se escrevesses um livro, sobre o que seria?",
+        "tr": "Bir kitap yazsaydın, ne hakkında olurdu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie is de hoofdpersoon?",
+          "Hoe loopt het af?"
+        ],
+        "en": [
+          "Who is the main character?",
+          "How does it end?"
+        ],
+        "de": [
+          "Wer ist die Hauptfigur?",
+          "Wie geht es aus?"
+        ],
+        "fr": [
+          "Qui est le personnage principal ?",
+          "Comment se termine-t-il ?"
+        ],
+        "es": [
+          "¿Quién es el personaje principal?",
+          "¿Cómo termina?"
+        ],
+        "it": [
+          "Chi è il protagonista?",
+          "Come finisce?"
+        ],
+        "pt": [
+          "Quem é a personagem principal?",
+          "Como é que acaba?"
+        ],
+        "tr": [
+          "Ana karakter kim?",
+          "Nasıl bitiyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-in-a-year",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat denk je dat er over een jaar anders is aan jou?",
+        "en": "What do you think will be different about you a year from now?",
+        "de": "Was glaubst du, ist in einem Jahr anders an dir?",
+        "fr": "Qu'est-ce qui sera différent chez toi dans un an, à ton avis ?",
+        "es": "¿Qué crees que será diferente en ti dentro de un año?",
+        "it": "Cosa pensi che sarà diverso in te tra un anno?",
+        "pt": "O que achas que vai estar diferente em ti daqui a um ano?",
+        "tr": "Sence bir yıl sonra sende ne farklı olacak?"
+      },
+      "young": {
+        "nl": "Wat kun jij over een jaar, denk je?",
+        "en": "What do you think you'll be able to do in a year?",
+        "de": "Was kannst du wohl in einem Jahr?",
+        "fr": "Que sauras-tu faire dans un an, à ton avis ?",
+        "es": "¿Qué crees que sabrás hacer dentro de un año?",
+        "it": "Cosa pensi che saprai fare tra un anno?",
+        "pt": "O que achas que vais saber fazer daqui a um ano?",
+        "tr": "Sence bir yıl sonra neler yapabileceksin?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat blijft juist hetzelfde?",
+          "Zullen we het over een jaar navragen?"
+        ],
+        "en": [
+          "What will stay the same?",
+          "Shall we check again in a year?"
+        ],
+        "de": [
+          "Was bleibt gleich?",
+          "Sollen wir in einem Jahr nachfragen?"
+        ],
+        "fr": [
+          "Qu'est-ce qui restera pareil ?",
+          "On revérifie dans un an ?"
+        ],
+        "es": [
+          "¿Qué seguirá igual?",
+          "¿Lo volvemos a preguntar dentro de un año?"
+        ],
+        "it": [
+          "Cosa resterà uguale?",
+          "Lo richiediamo tra un anno?"
+        ],
+        "pt": [
+          "O que vai ficar igual?",
+          "Voltamos a perguntar daqui a um ano?"
+        ],
+        "tr": [
+          "Ne aynı kalacak?",
+          "Bir yıl sonra tekrar soralım mı?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-week-goal",
+      "category": "future",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat wil je deze week voor elkaar krijgen?",
+        "en": "What do you want to get done this week?",
+        "de": "Was möchtest du diese Woche schaffen?",
+        "fr": "Qu'aimerais-tu réussir cette semaine ?",
+        "es": "¿Qué quieres conseguir esta semana?",
+        "it": "Cosa vuoi riuscire a fare questa settimana?",
+        "pt": "O que queres conseguir fazer esta semana?",
+        "tr": "Bu hafta neyi başarmak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is de eerste stap?",
+          "Wie kan je helpen?"
+        ],
+        "en": [
+          "What's the first step?",
+          "Who can help you?"
+        ],
+        "de": [
+          "Was ist der erste Schritt?",
+          "Wer kann dir helfen?"
+        ],
+        "fr": [
+          "Quelle est la première étape ?",
+          "Qui peut t'aider ?"
+        ],
+        "es": [
+          "¿Cuál es el primer paso?",
+          "¿Quién te puede ayudar?"
+        ],
+        "it": [
+          "Qual è il primo passo?",
+          "Chi ti può aiutare?"
+        ],
+        "pt": [
+          "Qual é o primeiro passo?",
+          "Quem te pode ajudar?"
+        ],
+        "tr": [
+          "İlk adım ne?",
+          "Sana kim yardım edebilir?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-predict-week",
+      "category": "future",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat voorspel je voor de komende week?",
+        "en": "What do you predict for the coming week?",
+        "de": "Was sagst du für die kommende Woche voraus?",
+        "fr": "Que prédis-tu pour la semaine à venir ?",
+        "es": "¿Qué predices para la semana que viene?",
+        "it": "Cosa prevedi per la settimana che arriva?",
+        "pt": "O que prevês para a próxima semana?",
+        "tr": "Önümüzdeki hafta için ne tahmin ediyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat hoop je dat er gebeurt?",
+          "Wat voorspel je voor iemand anders aan tafel?"
+        ],
+        "en": [
+          "What do you hope will happen?",
+          "What do you predict for someone else at the table?"
+        ],
+        "de": [
+          "Was hoffst du, dass passiert?",
+          "Was sagst du für jemand anderen am Tisch voraus?"
+        ],
+        "fr": [
+          "Qu'espères-tu qu'il se passe ?",
+          "Que prédis-tu pour quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Qué esperas que pase?",
+          "¿Qué predices para otra persona de la mesa?"
+        ],
+        "it": [
+          "Cosa speri che succeda?",
+          "Cosa prevedi per qualcun altro a tavola?"
+        ],
+        "pt": [
+          "O que esperas que aconteça?",
+          "O que prevês para outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "Ne olmasını umuyorsun?",
+          "Masadaki başka biri için ne tahmin ediyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-very-old",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Hoe zie jij jezelf als je heel oud bent?",
+        "en": "How do you picture yourself when you're very old?",
+        "de": "Wie stellst du dich vor, wenn du ganz alt bist?",
+        "fr": "Comment t'imagines-tu quand tu seras très âgé·e ?",
+        "es": "¿Cómo te imaginas cuando seas muy mayor?",
+        "it": "Come ti immagini quando sarai molto anziano/a?",
+        "pt": "Como te imaginas quando fores muito velhinho/a?",
+        "tr": "Çok yaşlandığında kendini nasıl hayal ediyorsun?"
+      },
+      "young": {
+        "nl": "Hoe ben jij als je heel oud bent?",
+        "en": "What will you be like when you're very old?",
+        "de": "Wie bist du, wenn du ganz alt bist?",
+        "fr": "Comment seras-tu quand tu seras très vieux ou très vieille ?",
+        "es": "¿Cómo serás cuando seas muy mayor?",
+        "it": "Come sarai quando sarai molto vecchio/a?",
+        "pt": "Como vais ser quando fores muito velhinho/a?",
+        "tr": "Çok yaşlanınca nasıl biri olacaksın?"
+      },
+      "followUps": {
+        "nl": [
+          "Wat doe je dan de hele dag?",
+          "Wat wil je dan nog steeds graag doen?"
+        ],
+        "en": [
+          "What will you do all day?",
+          "What will you still love doing?"
+        ],
+        "de": [
+          "Was machst du dann den ganzen Tag?",
+          "Was machst du dann immer noch gern?"
+        ],
+        "fr": [
+          "Que feras-tu toute la journée ?",
+          "Qu'aimeras-tu encore faire ?"
+        ],
+        "es": [
+          "¿Qué harás todo el día?",
+          "¿Qué te seguirá gustando hacer?"
+        ],
+        "it": [
+          "Cosa farai tutto il giorno?",
+          "Cosa ti piacerà ancora fare?"
+        ],
+        "pt": [
+          "O que vais fazer o dia todo?",
+          "O que vais continuar a gostar de fazer?"
+        ],
+        "tr": [
+          "Bütün gün ne yapacaksın?",
+          "Hâlâ neyi yapmayı seveceksin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-normal-invention",
+      "category": "future",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Welke uitvinding is over twintig jaar heel gewoon, denk je?",
+        "en": "Which invention do you think will be completely normal in twenty years?",
+        "de": "Welche Erfindung ist in zwanzig Jahren ganz normal, glaubst du?",
+        "fr": "Quelle invention sera tout à fait banale dans vingt ans, à ton avis ?",
+        "es": "¿Qué invento crees que será normalísimo dentro de veinte años?",
+        "it": "Quale invenzione pensi che sarà normalissima tra vent'anni?",
+        "pt": "Que invenção achas que vai ser perfeitamente normal daqui a vinte anos?",
+        "tr": "Sence yirmi yıl sonra hangi icat sıradan olacak?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Zou jij hem gebruiken?",
+          "Wat moet er juist niet veranderen?"
+        ],
+        "en": [
+          "Would you use it?",
+          "What should definitely not change?"
+        ],
+        "de": [
+          "Würdest du sie benutzen?",
+          "Was sollte sich auf keinen Fall ändern?"
+        ],
+        "fr": [
+          "L'utiliserais-tu ?",
+          "Qu'est-ce qui ne devrait surtout pas changer ?"
+        ],
+        "es": [
+          "¿Lo usarías?",
+          "¿Qué no debería cambiar nunca?"
+        ],
+        "it": [
+          "La useresti?",
+          "Cosa invece non dovrebbe cambiare?"
+        ],
+        "pt": [
+          "Usavas?",
+          "O que é que não devia mesmo mudar?"
+        ],
+        "tr": [
+          "Sen kullanır mıydın?",
+          "Ne kesinlikle değişmemeli?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-new-habit",
+      "category": "future",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Welke nieuwe gewoonte wil je proberen?",
+        "en": "What new habit would you like to try?",
+        "de": "Welche neue Gewohnheit möchtest du ausprobieren?",
+        "fr": "Quelle nouvelle habitude aimerais-tu essayer ?",
+        "es": "¿Qué hábito nuevo te gustaría probar?",
+        "it": "Quale nuova abitudine vorresti provare?",
+        "pt": "Que novo hábito gostavas de experimentar?",
+        "tr": "Hangi yeni alışkanlığı denemek istersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe lang wil je het volhouden?",
+          "Wie doet er mee?"
+        ],
+        "en": [
+          "How long do you want to keep it up?",
+          "Who will join you?"
+        ],
+        "de": [
+          "Wie lange willst du durchhalten?",
+          "Wer macht mit?"
+        ],
+        "fr": [
+          "Combien de temps veux-tu tenir ?",
+          "Qui le fera avec toi ?"
+        ],
+        "es": [
+          "¿Cuánto tiempo quieres mantenerlo?",
+          "¿Quién se apunta contigo?"
+        ],
+        "it": [
+          "Per quanto tempo vuoi mantenerla?",
+          "Chi la proverà con te?"
+        ],
+        "pt": [
+          "Durante quanto tempo queres mantê-lo?",
+          "Quem é que alinha contigo?"
+        ],
+        "tr": [
+          "Ne kadar süre devam ettirmek istiyorsun?",
+          "Sana kim katılacak?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-school-later",
+      "category": "future",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Hoe zou school er later uitzien, denk je?",
+        "en": "What do you think school will look like in the future?",
+        "de": "Wie sieht die Schule in der Zukunft wohl aus?",
+        "fr": "À quoi ressemblera l'école dans le futur, à ton avis ?",
+        "es": "¿Cómo crees que será el colegio en el futuro?",
+        "it": "Come pensi che sarà la scuola in futuro?",
+        "pt": "Como achas que vai ser a escola no futuro?",
+        "tr": "Sence gelecekte okullar nasıl olacak?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou er dan beter zijn?",
+          "Wat zou je missen van school zoals het nu is?"
+        ],
+        "en": [
+          "What would be better?",
+          "What would you miss about school as it is now?"
+        ],
+        "de": [
+          "Was wäre dann besser?",
+          "Was würdest du an der Schule von heute vermissen?"
+        ],
+        "fr": [
+          "Qu'est-ce qui serait mieux ?",
+          "Qu'est-ce qui te manquerait de l'école d'aujourd'hui ?"
+        ],
+        "es": [
+          "¿Qué sería mejor?",
+          "¿Qué echarías de menos del colegio de ahora?"
+        ],
+        "it": [
+          "Cosa sarebbe meglio?",
+          "Cosa ti mancherebbe della scuola di oggi?"
+        ],
+        "pt": [
+          "O que seria melhor?",
+          "O que é que ias ter saudades da escola de agora?"
+        ],
+        "tr": [
+          "Ne daha iyi olurdu?",
+          "Bugünkü okulda neyi özlerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-next-break",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat wil je in de volgende vakantie zeker doen?",
+        "en": "What do you definitely want to do in the next school holidays?",
+        "de": "Was willst du in den nächsten Ferien auf jeden Fall machen?",
+        "fr": "Que veux-tu absolument faire pendant les prochaines vacances ?",
+        "es": "¿Qué quieres hacer sí o sí en las próximas vacaciones?",
+        "it": "Cosa vuoi fare di sicuro nelle prossime vacanze?",
+        "pt": "O que queres mesmo fazer nas próximas férias?",
+        "tr": "Bir sonraki tatilde kesinlikle ne yapmak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom juist dat?",
+          "Wat wil iemand anders aan tafel graag doen?"
+        ],
+        "en": [
+          "Why that?",
+          "What would someone else at the table like to do?"
+        ],
+        "de": [
+          "Warum gerade das?",
+          "Was möchte jemand anderes am Tisch gern machen?"
+        ],
+        "fr": [
+          "Pourquoi ça ?",
+          "Qu'aimerait faire quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Por qué eso?",
+          "¿Qué le gustaría hacer a otra persona de la mesa?"
+        ],
+        "it": [
+          "Perché proprio quello?",
+          "Cosa vorrebbe fare qualcun altro a tavola?"
+        ],
+        "pt": [
+          "Porquê isso?",
+          "O que gostava de fazer outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "Neden o?",
+          "Masadaki başka biri ne yapmak ister?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-self-promise",
+      "category": "future",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Welke belofte wil je aan jezelf doen voor de komende tijd?",
+        "en": "What promise would you like to make to yourself for the coming weeks?",
+        "de": "Welches Versprechen möchtest du dir für die nächste Zeit geben?",
+        "fr": "Quelle promesse aimerais-tu te faire pour les semaines à venir ?",
+        "es": "¿Qué promesa te gustaría hacerte para las próximas semanas?",
+        "it": "Quale promessa vorresti fare a te stesso/a per le prossime settimane?",
+        "pt": "Que promessa gostavas de fazer a ti próprio/a para as próximas semanas?",
+        "tr": "Önümüzdeki haftalar için kendine hangi sözü vermek istersin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe ga je die onthouden?",
+          "Wanneer kijken we of het gelukt is?"
+        ],
+        "en": [
+          "How will you remember it?",
+          "When shall we check whether it worked?"
+        ],
+        "de": [
+          "Wie wirst du daran denken?",
+          "Wann schauen wir, ob es geklappt hat?"
+        ],
+        "fr": [
+          "Comment vas-tu t'en souvenir ?",
+          "Quand vérifierons-nous si ça a marché ?"
+        ],
+        "es": [
+          "¿Cómo te vas a acordar?",
+          "¿Cuándo miramos si ha funcionado?"
+        ],
+        "it": [
+          "Come farai a ricordartela?",
+          "Quando controlliamo se ha funzionato?"
+        ],
+        "pt": [
+          "Como é que te vais lembrar?",
+          "Quando é que vemos se resultou?"
+        ],
+        "tr": [
+          "Bunu nasıl hatırlayacaksın?",
+          "İşe yarayıp yaramadığına ne zaman bakalım?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-pass-on",
+      "category": "future",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Wat wil je later doorgeven aan kinderen die jonger zijn dan jij?",
+        "en": "What would you like to pass on to children younger than you?",
+        "de": "Was möchtest du später an Kinder weitergeben, die jünger sind als du?",
+        "fr": "Que voudrais-tu transmettre plus tard à des enfants plus jeunes que toi ?",
+        "es": "¿Qué te gustaría transmitir a niños y niñas más pequeños que tú?",
+        "it": "Cosa vorresti trasmettere un giorno a bambini più piccoli di te?",
+        "pt": "O que gostavas de passar a crianças mais novas do que tu?",
+        "tr": "İleride senden küçük çocuklara neyi aktarmak isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom vind je dat belangrijk?",
+          "Van wie heb jij het geleerd?"
+        ],
+        "en": [
+          "Why is that important to you?",
+          "Who did you learn it from?"
+        ],
+        "de": [
+          "Warum ist dir das wichtig?",
+          "Von wem hast du es gelernt?"
+        ],
+        "fr": [
+          "Pourquoi est-ce important pour toi ?",
+          "De qui l'as-tu appris ?"
+        ],
+        "es": [
+          "¿Por qué es importante para ti?",
+          "¿De quién lo aprendiste?"
+        ],
+        "it": [
+          "Perché è importante per te?",
+          "Da chi l'hai imparato?"
+        ],
+        "pt": [
+          "Porque é que isso é importante para ti?",
+          "Com quem é que aprendeste?"
+        ],
+        "tr": [
+          "Bu senin için neden önemli?",
+          "Bunu kimden öğrendin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-good-tomorrow",
+      "category": "future",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat kun je zelf doen om van morgen een goede dag te maken?",
+        "en": "What can you do yourself to make tomorrow a good day?",
+        "de": "Was kannst du selbst tun, damit morgen ein guter Tag wird?",
+        "fr": "Que peux-tu faire toi-même pour que demain soit une bonne journée ?",
+        "es": "¿Qué puedes hacer tú para que mañana sea un buen día?",
+        "it": "Cosa puoi fare tu perché domani sia una bella giornata?",
+        "pt": "O que podes fazer tu para que amanhã seja um bom dia?",
+        "tr": "Yarının güzel bir gün olması için sen ne yapabilirsin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat kunnen wij doen?",
+          "Hoe voel je je als je daaraan denkt?"
+        ],
+        "en": [
+          "What can we do?",
+          "How do you feel when you think about it?"
+        ],
+        "de": [
+          "Was können wir tun?",
+          "Wie fühlst du dich, wenn du daran denkst?"
+        ],
+        "fr": [
+          "Que pouvons-nous faire ?",
+          "Que ressens-tu quand tu y penses ?"
+        ],
+        "es": [
+          "¿Qué podemos hacer nosotros?",
+          "¿Cómo te sientes al pensarlo?"
+        ],
+        "it": [
+          "Cosa possiamo fare noi?",
+          "Come ti senti quando ci pensi?"
+        ],
+        "pt": [
+          "O que podemos fazer nós?",
+          "Como te sentes quando pensas nisso?"
+        ],
+        "tr": [
+          "Biz ne yapabiliriz?",
+          "Bunu düşününce nasıl hissediyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-ask-in-five",
+      "category": "future",
+      "minAge": 9,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        9,
+        12
+      ],
+      "text": {
+        "nl": "Welke vraag zou je over vijf jaar aan jezelf willen stellen?",
+        "en": "What question would you like to ask yourself five years from now?",
+        "de": "Welche Frage würdest du dir in fünf Jahren gern stellen?",
+        "fr": "Quelle question aimerais-tu te poser dans cinq ans ?",
+        "es": "¿Qué pregunta te gustaría hacerte dentro de cinco años?",
+        "it": "Quale domanda vorresti farti tra cinque anni?",
+        "pt": "Que pergunta gostavas de te fazer daqui a cinco anos?",
+        "tr": "Beş yıl sonra kendine hangi soruyu sormak isterdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat hoop je dat je dan antwoordt?",
+          "Welke vraag zou je over vijf jaar aan iemand aan tafel stellen?"
+        ],
+        "en": [
+          "What do you hope you'll answer?",
+          "What question would you ask someone at the table in five years?"
+        ],
+        "de": [
+          "Was hoffst du, wirst du dann antworten?",
+          "Welche Frage würdest du in fünf Jahren jemandem am Tisch stellen?"
+        ],
+        "fr": [
+          "Qu'espères-tu répondre ?",
+          "Quelle question poserais-tu dans cinq ans à quelqu'un à table ?"
+        ],
+        "es": [
+          "¿Qué esperas responder?",
+          "¿Qué pregunta le harías dentro de cinco años a alguien de la mesa?"
+        ],
+        "it": [
+          "Cosa speri di rispondere?",
+          "Quale domanda faresti tra cinque anni a qualcuno a tavola?"
+        ],
+        "pt": [
+          "O que esperas responder?",
+          "Que pergunta farias daqui a cinco anos a alguém aqui à mesa?"
+        ],
+        "tr": [
+          "Ne cevap vermeyi umuyorsun?",
+          "Beş yıl sonra masadaki birine hangi soruyu sorardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-future-homes",
+      "category": "future",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Hoe zien huizen er in de toekomst uit, denk je?",
+        "en": "What do you think homes will look like in the future?",
+        "de": "Wie sehen Häuser in der Zukunft wohl aus?",
+        "fr": "À quoi ressembleront les maisons dans le futur, à ton avis ?",
+        "es": "¿Cómo crees que serán las casas en el futuro?",
+        "it": "Come pensi che saranno le case in futuro?",
+        "pt": "Como achas que vão ser as casas no futuro?",
+        "tr": "Sence gelecekte evler nasıl olacak?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat kan zo'n huis allemaal?",
+          "Zou jij erin willen wonen?"
+        ],
+        "en": [
+          "What could such a home do?",
+          "Would you want to live in one?"
+        ],
+        "de": [
+          "Was kann so ein Haus alles?",
+          "Würdest du darin wohnen wollen?"
+        ],
+        "fr": [
+          "Que pourrait faire une telle maison ?",
+          "Aimerais-tu y habiter ?"
+        ],
+        "es": [
+          "¿Qué podría hacer una casa así?",
+          "¿Te gustaría vivir en una?"
+        ],
+        "it": [
+          "Cosa potrebbe fare una casa così?",
+          "Ti piacerebbe abitarci?"
+        ],
+        "pt": [
+          "O que é que uma casa dessas podia fazer?",
+          "Gostavas de morar numa?"
+        ],
+        "tr": [
+          "Öyle bir ev neler yapabilir?",
+          "Orada yaşamak ister miydin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-not-yet-allowed",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat mag je nu nog niet, maar wil je later meteen doen?",
+        "en": "What aren't you allowed to do yet, but want to do as soon as you can?",
+        "de": "Was darfst du noch nicht, willst es aber sofort machen, sobald du darfst?",
+        "fr": "Qu'est-ce que tu n'as pas encore le droit de faire, mais que tu feras dès que possible ?",
+        "es": "¿Qué no te dejan hacer todavía, pero quieres hacer en cuanto puedas?",
+        "it": "Cosa non puoi ancora fare, ma vuoi fare appena potrai?",
+        "pt": "O que é que ainda não podes fazer, mas queres fazer assim que puderes?",
+        "tr": "Şu an henüz yapmana izin verilmeyen ama ilk fırsatta yapmak istediğin şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom wil je dat zo graag?",
+          "Hoe oud moet je daarvoor zijn, denk je?"
+        ],
+        "en": [
+          "Why do you want it so much?",
+          "How old do you think you need to be?"
+        ],
+        "de": [
+          "Warum willst du das so gern?",
+          "Wie alt muss man dafür wohl sein?"
+        ],
+        "fr": [
+          "Pourquoi en as-tu tellement envie ?",
+          "À ton avis, quel âge faut-il avoir ?"
+        ],
+        "es": [
+          "¿Por qué lo quieres tanto?",
+          "¿Cuántos años crees que hay que tener?"
+        ],
+        "it": [
+          "Perché lo desideri così tanto?",
+          "Quanti anni pensi che servano?"
+        ],
+        "pt": [
+          "Porque é que queres tanto?",
+          "Que idade achas que é preciso ter?"
+        ],
+        "tr": [
+          "Neden bu kadar çok istiyorsun?",
+          "Sence bunun için kaç yaşında olmak gerekiyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-this-season",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat wil je dit seizoen nog doen voordat het voorbij is?",
+        "en": "What do you still want to do this season before it's over?",
+        "de": "Was möchtest du in dieser Jahreszeit noch machen, bevor sie vorbei ist?",
+        "fr": "Que veux-tu encore faire cette saison avant qu'elle se termine ?",
+        "es": "¿Qué quieres hacer todavía esta estación antes de que se acabe?",
+        "it": "Cosa vuoi ancora fare in questa stagione prima che finisca?",
+        "pt": "O que queres ainda fazer esta estação antes de acabar?",
+        "tr": "Bu mevsim bitmeden önce daha ne yapmak istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Met wie?",
+          "Wat moet er daarvoor gebeuren?"
+        ],
+        "en": [
+          "With whom?",
+          "What needs to happen first?"
+        ],
+        "de": [
+          "Mit wem?",
+          "Was muss dafür passieren?"
+        ],
+        "fr": [
+          "Avec qui ?",
+          "Que faut-il pour ça ?"
+        ],
+        "es": [
+          "¿Con quién?",
+          "¿Qué tiene que pasar antes?"
+        ],
+        "it": [
+          "Con chi?",
+          "Cosa deve succedere prima?"
+        ],
+        "pt": [
+          "Com quem?",
+          "O que tem de acontecer primeiro?"
+        ],
+        "tr": [
+          "Kiminle?",
+          "Bunun için ne olması gerekiyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-friends-later",
+      "category": "future",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Met wie denk je dat je later nog steeds bevriend bent?",
+        "en": "Who do you think you'll still be friends with when you're older?",
+        "de": "Mit wem bist du später wohl immer noch befreundet?",
+        "fr": "Avec qui penses-tu être encore ami·e plus tard ?",
+        "es": "¿Con quién crees que seguirás siendo amigo/a de mayor?",
+        "it": "Con chi pensi che sarai ancora amico/a da grande?",
+        "pt": "Com quem achas que ainda vais ser amigo/a quando fores mais velho/a?",
+        "tr": "Sence ileride kiminle hâlâ arkadaş olacaksın?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom denk je dat?",
+          "Wat doe je om die vriendschap goed te houden?"
+        ],
+        "en": [
+          "Why do you think so?",
+          "What do you do to keep that friendship good?"
+        ],
+        "de": [
+          "Warum glaubst du das?",
+          "Was tust du, damit die Freundschaft gut bleibt?"
+        ],
+        "fr": [
+          "Pourquoi penses-tu ça ?",
+          "Que fais-tu pour que cette amitié reste belle ?"
+        ],
+        "es": [
+          "¿Por qué lo crees?",
+          "¿Qué haces para cuidar esa amistad?"
+        ],
+        "it": [
+          "Perché lo pensi?",
+          "Cosa fai per mantenere bella quell'amicizia?"
+        ],
+        "pt": [
+          "Porque achas isso?",
+          "O que fazes para manter essa amizade boa?"
+        ],
+        "tr": [
+          "Neden öyle düşünüyorsun?",
+          "O arkadaşlığı iyi tutmak için ne yapıyorsun?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-new-tradition",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Welke nieuwe traditie zouden we als gezin kunnen beginnen?",
+        "en": "What new tradition could we start as a family?",
+        "de": "Welche neue Tradition könnten wir als Familie anfangen?",
+        "fr": "Quelle nouvelle tradition pourrions-nous lancer en famille ?",
+        "es": "¿Qué nueva tradición podríamos empezar en familia?",
+        "it": "Quale nuova tradizione potremmo iniziare come famiglia?",
+        "pt": "Que nova tradição podíamos começar em família?",
+        "tr": "Aile olarak hangi yeni geleneği başlatabiliriz?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer zouden we die doen?",
+          "Wat moet er altijd bij horen?"
+        ],
+        "en": [
+          "When would we do it?",
+          "What should always be part of it?"
+        ],
+        "de": [
+          "Wann würden wir sie machen?",
+          "Was muss immer dazugehören?"
+        ],
+        "fr": [
+          "Quand la ferions-nous ?",
+          "Qu'est-ce qui devrait toujours en faire partie ?"
+        ],
+        "es": [
+          "¿Cuándo la haríamos?",
+          "¿Qué no debería faltar nunca?"
+        ],
+        "it": [
+          "Quando la faremmo?",
+          "Cosa non dovrebbe mai mancare?"
+        ],
+        "pt": [
+          "Quando é que a faríamos?",
+          "O que é que nunca podia faltar?"
+        ],
+        "tr": [
+          "Bunu ne zaman yapardık?",
+          "İçinde her zaman ne olmalı?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-hope-for-other",
+      "category": "future",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat hoop je voor iemand anders aan tafel?",
+        "en": "What do you hope for someone else at the table?",
+        "de": "Was wünschst du dir für jemand anderen am Tisch?",
+        "fr": "Que souhaites-tu à quelqu'un d'autre à table ?",
+        "es": "¿Qué le deseas a otra persona de la mesa?",
+        "it": "Cosa speri per qualcun altro a tavola?",
+        "pt": "O que desejas para outra pessoa aqui à mesa?",
+        "tr": "Masadaki başka biri için ne diliyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waarom hoop je dat?",
+          "Kun jij daarbij helpen?"
+        ],
+        "en": [
+          "Why do you hope that?",
+          "Could you help with it?"
+        ],
+        "de": [
+          "Warum wünschst du dir das?",
+          "Kannst du dabei helfen?"
+        ],
+        "fr": [
+          "Pourquoi souhaites-tu ça ?",
+          "Pourrais-tu l'y aider ?"
+        ],
+        "es": [
+          "¿Por qué le deseas eso?",
+          "¿Podrías ayudar con eso?"
+        ],
+        "it": [
+          "Perché lo speri?",
+          "Potresti aiutare?"
+        ],
+        "pt": [
+          "Porque desejas isso?",
+          "Podias ajudar nisso?"
+        ],
+        "tr": [
+          "Neden bunu diliyorsun?",
+          "Bunda yardım edebilir misin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-us-in-ten",
+      "category": "future",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat doen we over tien jaar als gezin, denk je?",
+        "en": "What do you think we'll be doing as a family ten years from now?",
+        "de": "Was machen wir in zehn Jahren als Familie, glaubst du?",
+        "fr": "Que ferons-nous en famille dans dix ans, à ton avis ?",
+        "es": "¿Qué crees que estaremos haciendo como familia dentro de diez años?",
+        "it": "Cosa pensi che faremo come famiglia tra dieci anni?",
+        "pt": "O que achas que vamos estar a fazer em família daqui a dez anos?",
+        "tr": "Sence on yıl sonra aile olarak ne yapıyor olacağız?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is er dan veranderd?",
+          "Wat is er nog precies hetzelfde?"
+        ],
+        "en": [
+          "What will have changed?",
+          "What will be exactly the same?"
+        ],
+        "de": [
+          "Was hat sich dann verändert?",
+          "Was ist noch genau gleich?"
+        ],
+        "fr": [
+          "Qu'est-ce qui aura changé ?",
+          "Qu'est-ce qui sera exactement pareil ?"
+        ],
+        "es": [
+          "¿Qué habrá cambiado?",
+          "¿Qué seguirá exactamente igual?"
+        ],
+        "it": [
+          "Cosa sarà cambiato?",
+          "Cosa sarà rimasto esattamente uguale?"
+        ],
+        "pt": [
+          "O que terá mudado?",
+          "O que vai estar exatamente igual?"
+        ],
+        "tr": [
+          "Ne değişmiş olacak?",
+          "Ne tamamen aynı kalacak?"
+        ]
+      }
+    },
+    {
+      "id": "q-fu-first-time-year",
+      "category": "future",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat wil je dit jaar voor het eerst proberen?",
+        "en": "What do you want to try for the first time this year?",
+        "de": "Was willst du dieses Jahr zum ersten Mal ausprobieren?",
+        "fr": "Qu'aimerais-tu essayer pour la première fois cette année ?",
+        "es": "¿Qué quieres probar por primera vez este año?",
+        "it": "Cosa vuoi provare per la prima volta quest'anno?",
+        "pt": "O que queres experimentar pela primeira vez este ano?",
+        "tr": "Bu yıl ilk kez neyi denemek istiyorsun?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat lijkt je er spannend aan?",
+          "Wanneer ga je het doen?"
+        ],
+        "en": [
+          "What's exciting about it?",
+          "When will you do it?"
+        ],
+        "de": [
+          "Was ist daran aufregend?",
+          "Wann machst du es?"
+        ],
+        "fr": [
+          "Qu'est-ce qui est excitant là-dedans ?",
+          "Quand vas-tu le faire ?"
+        ],
+        "es": [
+          "¿Qué te emociona de eso?",
+          "¿Cuándo lo vas a hacer?"
+        ],
+        "it": [
+          "Cosa ti emoziona?",
+          "Quando lo farai?"
+        ],
+        "pt": [
+          "O que é que te entusiasma nisso?",
+          "Quando é que vais fazer?"
+        ],
+        "tr": [
+          "Seni heyecanlandıran ne?",
+          "Ne zaman yapacaksın?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,
