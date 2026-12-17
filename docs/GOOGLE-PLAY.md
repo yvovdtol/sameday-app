@@ -142,6 +142,7 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
 | Gegevensveiligheid: app-updates | Niet van toepassing: de build voor Google Play vraagt niet bij Expo naar updates (`SAMEDAY_UPDATES=off`; in de bèta-APK gecontroleerd: `expo.modules.updates.ENABLED=false`) | Nog niet gemeten met netwerkverkeer op een echt toestel. Doe dat vóór je het formulier indient |
 | Gegevensveiligheid: samenvatting | Voorstel: *Er worden geen gebruikersgegevens verzameld of gedeeld*. **Laten controleren** | Google telt gegevens die alleen op het toestel blijven niet als verzameld. Wat Google Play zelf verzamelt (crashgegevens, installaties), valt onder Google. Opnieuw invullen zodra cloud, feedback of updates aangaan |
+| Gegevensveiligheid: audio (inspreken) | Voorstel: niet verzameld. De app bewaart geen geluid en verstuurt niets; de herkenning gebeurt op het toestel (`requiresOnDeviceRecognition`). **Laten controleren** en op een echt toestel meten (vliegtuigmodus) voordat je het formulier bijwerkt | Bij de eerste build met inspreken: rechtenoverzicht in Play Console bijwerken (`RECORD_AUDIO`) |
 | Gegevensveiligheid: back-up | Niet verzameld en niet gedeeld door SameDay: de gebruiker maakt zelf een versleuteld bestand en kiest zelf waar het heen gaat (deelmenu van het toestel) | Google telt door de gebruiker gestarte overdracht naar een dienst naar keuze niet als "gedeeld" (te controleren in de actuele Play-hulp; die pagina was in deze sessie niet bereikbaar) |
 | Abonnementen (later) | Nog niet van toepassing. Zie `docs/ABONNEMENT-EN-WINKELS.md` voor Google Play Billing en de App Store | |
 | Gegevensveiligheid: versleuteling onderweg | Niet van toepassing als er geen gegevens worden verzonden | |
@@ -205,6 +206,7 @@ Stuur dit pas als de gesloten test door Google is goedgekeurd en je de aanmeldli
 |---|---|---|
 | `INTERNET`, `ACCESS_NETWORK_STATE` | Door React Native en Expo standaard opgenomen. De app maakt in de bèta geen verbindingen (cloud en updates uit) | Laten staan; netwerk op toestel meten |
 | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK` | Herinneringen (lokale meldingen) en herplannen na een herstart | Nodig |
+| `RECORD_AUDIO` (nieuw, 17-12-2026, nog niet in een build) | Antwoord inspreken: de spraakherkenning van het toestel zelf zet het om in tekst. Gevraagd bij de eerste tik op de microfoon; er wordt geen geluid bewaard of verstuurd | Nodig. Controleer na de volgende build dat dit het enige nieuwe recht is |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Uit expo-secure-store; de app gebruikt geen biometrie | Geblokkeerd |
 | `READ_APP_BADGE` en badge-rechten van launchers (Samsung, Huawei, HTC, Sony, Oppo en andere) | Uit expo-notifications; de app zet geen badges (`shouldSetBadge: false`) | Geblokkeerd |
 | `com.google.android.c2dm.permission.RECEIVE` | Pushmeldingen via Firebase; de app gebruikt alleen lokale meldingen | Geblokkeerd |

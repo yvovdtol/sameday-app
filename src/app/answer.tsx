@@ -15,6 +15,7 @@ import type { Answer, Entry, FamilyMember, Guest } from '@/domain/types';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { useApp } from '@/state/AppProvider';
 import { usePersistentDrafts } from '@/state/drafts';
+import { SpeakButton } from '@/components/SpeakButton';
 import { useToday } from '@/state/useToday';
 import { GUEST_NAME_MAX, MAX_GUESTS, activeMembers, guestAsMember, isGuest, peopleOf } from '@/domain/family';
 import { fadeIn, fadeOut, useCrossfade, usePop } from '@/theme/motion';
@@ -299,6 +300,14 @@ export default function AnswerScreen() {
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
               </View>
+              {/* Tap to Speak: only where the phone can do it on the device itself. */}
+              <SpeakButton
+                key={activeMember!.id}
+                text={drafts[activeMember!.id] ?? ''}
+                onText={(v) => setDraft(activeMember!.id, v)}
+                name={activeMember!.firstName}
+                explain
+              />
 
               <Animated.View style={[personFade.style, { gap: spacing.sm }]}>
                 <TurnExtras

@@ -6,7 +6,7 @@ assert.deepEqual(outdated(), [], 'site/ is out of date: run npm run site:build')
 const privacy = render()['site/privacy/index.html'] as string;
 for (const l of ['nl', 'en', 'de', 'fr', 'es', 'it', 'pt', 'tr']) assert.ok(privacy.includes(`<section id="${l}" lang="${l}">`), l);
 assert.ok(privacy.includes('Concept · nog niet juridisch gecontroleerd'), 'draft marking stays visible');
-for (const must of ['Updates via Expo', 'Afweging gerechtvaardigd belang', 'Autoriteit Persoonsgegevens', 'Voor kinderen, in het kort', 'Versie 1.2 · 2026-12-12', 'Back-up en herstel', 'Een vergeten code kunnen wij dus niet herstellen', 'Verplicht of vrijwillig', 'Deze website', 'Een kind mag dat zelf doen', 'Het stopt pas als die versie is bijgewerkt', 'Onze rol bij de gegevens op jullie toestel', '6 maanden nadat de vraag is afgehandeld', 'tot 30 dagen na afloop van de test', 'Yvo van der Tol', 'nog te bevestigen']) {
+for (const must of ['Updates via Expo', 'Afweging gerechtvaardigd belang', 'Autoriteit Persoonsgegevens', 'Voor kinderen, in het kort', 'Versie 1.3 · 2026-12-17', 'Antwoorden inspreken', 'Back-up en herstel', 'Een vergeten code kunnen wij dus niet herstellen', 'Verplicht of vrijwillig', 'Deze website', 'Een kind mag dat zelf doen', 'Het stopt pas als die versie is bijgewerkt', 'Onze rol bij de gegevens op jullie toestel', '6 maanden nadat de vraag is afgehandeld', 'tot 30 dagen na afloop van de test', 'Yvo van der Tol', 'nog te bevestigen']) {
   assert.ok(privacy.includes(must), must);
 }
 assert.ok(!/\{(email|name|version|date)\}/.test(privacy), 'all placeholders filled');

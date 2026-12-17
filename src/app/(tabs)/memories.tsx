@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { memo, useDeferredValue, useMemo, useState } from 'react';
+import { type ComponentRef, memo, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { ScrollView, SectionList, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +8,9 @@ import { FadeIn } from '@/components/FadeIn';
 import { LogoMark } from '@/components/Logo';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
-import { AppText, Card, Chip, Icon, NO_WEB_OUTLINE, PressableScale } from '@/components/ui';
+import { AppText, Card, Chip, Icon, NO_WEB_OUTLINE, PressableScale, ScreenScrollContext } from '@/components/ui';
+import { CoachMark } from '@/components/CoachMark';
+import { useGuide } from '@/state/guide';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
   buildMemoryDays,
@@ -255,14 +257,36 @@ export default function MemoriesScreen() {
     </PressableScale>
   );
 
+  // Explanation on the first visit with a memory: the first card is lit up.
+  const firstRef = useRef<ComponentRef<typeof View>>(null);
+  const guide = useGuide();
+  const listRef = useRef<SectionList<MemoryDay>>(null);
+  const listOffset = useRef(0);
+  const scroller = useMemo(
+    () => ({
+      scrollBy: (dy: number) =>
+        listRef.current?.getScrollResponder()?.scrollTo({ y: Math.max(0, listOffset.current + dy), animated: true }),
+    }),
+    [],
+  );
+  const firstDate = sections[0]?.data[0]?.date;
+  const explainMemories = !!firstDate && !query && evenings > 0;
+  const explainFirst = explainMemories && guide.shows('memories');
+
   return (
-    <>
+    <ScreenScrollContext.Provider value={scroller}>
       <SectionList
+        ref={listRef}
+        onScroll={(e) => {
+          listOffset.current = e.nativeEvent.contentOffset.y;
+        }}
+        scrollEventThrottle={32}
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           paddingTop: insets.top + spacing.md,
           paddingHorizontal: spacing.xl,
-          paddingBottom: spacing.xxl,
+          // While the first card is being explained, leave room to scroll it up, so the bubble fits below it.
+          paddingBottom: spacing.xxl + (explainFirst ? 480 : 0),
         }}
         sections={sections}
         keyExtractor={(d) => d.date}
@@ -290,16 +314,25 @@ export default function MemoriesScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <MemoryCard
-            day={item}
-            members={members}
-            timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
-            onShare={setSharing}
-          />
+          <View ref={item.date === firstDate ? firstRef : undefined} collapsable={false}>
+            <MemoryCard
+              day={item}
+              members={members}
+              timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
+              onShare={setSharing}
+            />
+          </View>
         )}
       />
       <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
-    </>
+      <CoachMark
+        step="memories"
+        target={firstRef}
+        active={explainMemories}
+        title={t('guide.memoriesTitle')}
+        body={t('guide.memoriesBody')}
+      />
+    </ScreenScrollContext.Provider>
   );
 }
 

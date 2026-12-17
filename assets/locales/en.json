@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Lets you speak an answer. Your phone turns it into text; no sound is kept.",
+    "NSSpeechRecognitionUsageDescription": "Your phone turns spoken answers into text on the device itself."
+  }
+}

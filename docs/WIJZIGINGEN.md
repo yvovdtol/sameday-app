@@ -6,6 +6,21 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-17 – Nieuwe onboarding, uitleg in kleine stukjes en antwoorden inspreken
+- **Wat:**
+  - **Welkom:** na het akkoord met de voorwaarden eerst een kort, warm welkom over waarom SameDay bestaat. Daarna vier stappen: gezin, herinnering, taal en feestdagen, en "Het mooiste komt later".
+  - **Herinnering in de eerste stappen:** staat daar al aan om 18:00, met tijd en vraagdagen. Pas na "Ja, herinner ons" vraagt de telefoon om toestemming. "Zonder herinnering verder" laat hem uit.
+  - **"Het mooiste komt later":** een duidelijk fictief voorbeeld van twee antwoorden op dezelfde vraag, een jaar uit elkaar. Alleen op het scherm, nooit bewaard, telt nergens mee.
+  - **Uitleg in kleine stukjes:** één onderdeel licht op met een ballonnetje (de vraag, inspreken, hoogtepunten, herinneringen, de eerste echte terugblik). Persoonlijk, met de namen van het gezin. "Sla dit over" of "Alle uitleg stoppen".
+  - **De eerste echte terugblik** (na een halfjaar of een jaar) krijgt eenmalig een warme ring, een hartje dat zich tekent en een persoonlijke boodschap.
+  - **Instellingen → Uitleg:** alles opnieuw bekijken of één onderdeel.
+  - **Antwoord inspreken:** microfoonknop bij het antwoord. Het toestel zet het om in tekst; geen geluid bewaard, geen online dienst. Alleen als het toestel dat op het toestel zelf kan.
+  - Bestaande gebruikers zien de uitleg niet vanzelf; hun instellingen blijven staan.
+  - Privacyverklaring en voorwaarden: versie 1.3 (concept), met een kopje over inspreken. Bestaande gebruikers zien een kaart om opnieuw akkoord te geven.
+  - Alles in 8 talen. Geen nieuwe kleuren, lettertypen, pictogrammen of doodles.
+  - Nog niet op echte toestellen getest en nog niet in een build.
+- **Gevolg voor social media:** nog niets aankondigen. Zodra dit in een build zit en op toestellen getest is, mag je zeggen dat SameDay je stap voor stap op weg helpt en dat je een antwoord kunt inspreken. Gebruik dan alleen het fictieve voorbeeld uit de app, geen gezinsgegevens. Doe geen claims over offline werken tot dat op toestellen bevestigd is.
+
 ## 2026-12-17 – Slimmere dagelijkse herinnering
 - **Wat:** de herinnering op vraagdagen is slimmer geworden.
   - Hooguit één melding per dag, op het gekozen tijdstip.

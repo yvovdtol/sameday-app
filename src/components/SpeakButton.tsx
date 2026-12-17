@@ -1,0 +1,109 @@
+import { type ComponentRef, useEffect, useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
+import { CoachMark } from '@/components/CoachMark';
+import { AppText, Icon, PressableScale } from '@/components/ui';
+import { useApp } from '@/state/AppProvider';
+import { useSpeechInput } from '@/state/speech';
+import { motion } from '@/theme/motion';
+import { colors, spacing } from '@/theme/tokens';
+
+/**
+ * Tap to Speak: a microphone beside an answer field. The phone turns speech
+ * into text on the device itself; the text lands in the field and can be
+ * edited. No sound is kept. Hidden where on-device recognition is missing.
+ *
+ * Mount it with `key` set to the speaker, so a new turn always starts fresh.
+ */
+export function SpeakButton({
+  text,
+  onText,
+  name,
+  explain,
+}: {
+  text: string;
+  onText: (v: string) => void;
+  /** Whose answer it is, for the spoken label and the explanation. */
+  name: string;
+  /** Show the explanation bubble the first time. */
+  explain?: boolean;
+}) {
+  const { t, dateLocale } = useApp();
+  const speech = useSpeechInput(dateLocale, text, onText);
+  const ref = useRef<ComponentRef<typeof View>>(null);
+  const listening = speech.status === 'listening';
+
+  if (!speech.available) return null;
+  return (
+    <View style={styles.wrap}>
+      <View ref={ref} collapsable={false} style={styles.target}>
+        <PressableScale
+          onPress={() => void speech.toggle()}
+          accessibilityRole="button"
+          accessibilityState={{ selected: listening }}
+          accessibilityLabel={listening ? t('speak.stop') : t('speak.start', { name })}
+          hitSlop={6}
+          style={[styles.button, listening && styles.buttonOn]}
+        >
+          {listening ? <Listening /> : null}
+          <Icon name="mic" size={22} color={listening ? colors.onAccent : colors.terracotta} strokeWidth={2} />
+        </PressableScale>
+      </View>
+      {speech.status !== 'idle' ? (
+        <AppText
+          variant="caption"
+          color={speech.status === 'listening' ? colors.terracotta : colors.inkMuted}
+          style={styles.status}
+          accessibilityLiveRegion="polite"
+        >
+          {speech.status === 'listening'
+            ? t('speak.listening')
+            : speech.status === 'denied'
+              ? t('speak.denied')
+              : t('speak.failed')}
+        </AppText>
+      ) : null}
+      <CoachMark
+        step="speak"
+        target={ref}
+        active={!!explain}
+        pulse
+        title={t('guide.speakTitle')}
+        body={t('guide.speakBody', { name })}
+      />
+    </View>
+  );
+}
+
+/** A slow, soft ring while listening (still with "Reduce motion"). */
+function Listening() {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => {
+    if (!reduce) p.set(withRepeat(withTiming(1, { duration: 1600, easing: motion.easing }), -1));
+  }, [reduce, p]);
+  const style = useAnimatedStyle(() => ({ opacity: 0.45 * (1 - p.get()), transform: [{ scale: 1 + p.get() * 0.45 }] }));
+  return <Animated.View pointerEvents="none" style={[styles.halo, style]} />;
+}
+
+const styles = StyleSheet.create({
+  wrap: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  target: { borderRadius: 24 },
+  button: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.terracottaSoft,
+  },
+  buttonOn: { backgroundColor: colors.terracotta },
+  halo: { position: 'absolute', width: 48, height: 48, borderRadius: 24, backgroundColor: colors.terracotta },
+  status: { flex: 1 },
+});

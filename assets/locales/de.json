@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Damit kannst du eine Antwort einsprechen. Dein Handy macht daraus Text; es wird kein Ton gespeichert.",
+    "NSSpeechRecognitionUsageDescription": "Dein Handy wandelt eingesprochene Antworten direkt auf dem Gerät in Text um."
+  }
+}

@@ -1,6 +1,14 @@
 # Spraak naar tekst – onderzoek en advies
 
-> Status: **onderzocht, nog niet gebouwd.** Wacht op akkoord van de eigenaar, omdat het een nieuwe native module, een nieuwe build en aanpassingen aan de privacyteksten en winkelverklaringen vraagt.
+> Status: **gebouwd op 17-12-2026, nog niet op echte toestellen getest.** De eigenaar gaf akkoord. Er is nog geen nieuwe build gemaakt: dat gebeurt pas na akkoord van de eigenaar.
+>
+> Wat er gebouwd is:
+> - `expo-speech-recognition` met de config-plugin in `app.json` (Android: `RECORD_AUDIO`; iOS: uitleg voor microfoon en spraakherkenning, vertaald in `assets/locales/`).
+> - `src/services/speech.ts`: alleen herkenning op het toestel (`requiresOnDeviceRecognition: true`), `recordingOptions.persist: false`, geen terugval naar een online dienst. Op Android 13+ wordt gecontroleerd of de taal op het toestel staat.
+> - `src/components/SpeakButton.tsx`: microfoonknop onder het antwoordveld, alleen zichtbaar als het toestel dit kan. Toestemming pas bij de eerste tik. De tekst komt in het veld en blijft aan te passen.
+> - Privacyverklaring versie 1.3 met een eigen kopje "Antwoorden inspreken" (8 talen).
+>
+> Nog te testen op echte toestellen: toestemming geven en weigeren, een taal die niet op het toestel staat, vliegtuigmodus (werkt het echt zonder internet), het piepje op Android, en of iOS bij `requiresOnDeviceRecognition` netjes `not-allowed` geeft als het niet kan.
 > Datum: 17 december 2026.
 
 ## Wat de briefing vraagt

@@ -45,8 +45,10 @@ export default function WelcomeScreen() {
                 label={t('welcome.start')}
                 icon="arrowRight"
                 onPress={() => {
-                  if (!hasDraft) actions.startOnboarding();
-                  router.push('/onboarding');
+                  // New families start with a short "why"; a family half-way picks up where it was.
+                  if (hasDraft) return router.push('/onboarding');
+                  actions.startOnboarding();
+                  router.push('/onboarding/welcome');
                 }}
               />
               {/* The fictional example family is for development and tests only:

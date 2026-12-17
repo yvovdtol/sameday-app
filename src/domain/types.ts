@@ -216,6 +216,20 @@ export interface Settings {
   backupReminderSince?: string;
   /** The "no backup for a while" card on Today stays away until this day (yyyy-mm-dd). */
   backupNudgeAfter?: string;
+  /** Step-by-step explanation (coach marks); see src/domain/guide.ts. */
+  guide?: GuideState;
+}
+
+/** Parts of the step-by-step explanation, each shown once when it becomes relevant. */
+export type GuideStep = 'today' | 'speak' | 'highlights' | 'memories' | 'lookBack';
+
+export interface GuideState {
+  /** Parts already shown or skipped with "Skip this". */
+  seen: GuideStep[];
+  /** "Stop all explanations": nothing shows automatically any more. */
+  off?: boolean;
+  /** One part asked for again from Settings; shown even when `off`. */
+  pending?: GuideStep;
 }
 
 export interface Answer {

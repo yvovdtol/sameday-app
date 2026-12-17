@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
+import { CoachMark } from '@/components/CoachMark';
+import { REAL_LOOK_BACK_DAYS } from '@/domain/guide';
 import Animated from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -18,7 +20,7 @@ import { useToday } from '@/state/useToday';
 import { revealSubtitle } from '@/domain/reveal';
 import { fadeIn, useFlip, useReducedMotion } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { formatDate } from '@/utils/date';
+import { daysBetween, formatDate } from '@/utils/date';
 import { childAge } from '@/domain/age';
 import { goBack } from '@/utils/navigation';
 
@@ -32,6 +34,8 @@ export default function CompareScreen() {
   const revealing = reveal === '1';
   const [sharing, setSharing] = useState<string | null>(null);
   const { data, t, locale, dateLocale } = useApp();
+  const guideState = data.settings.guide;
+  const lookBackRef = useRef<ComponentRef<typeof View>>(null);
   const today = useToday();
   const family = data.family?.members ?? [];
   const question = QUESTIONS_BY_ID[questionId ?? ''];
@@ -67,6 +71,17 @@ export default function CompareScreen() {
   const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
   // Tonight's family answers first: earlier answers stay hidden until everyone had their turn.
   const hidden = isTonight && !today.complete;
+
+  // The first real look-back (half a year or more between the two evenings):
+  // lit up once, addressed to someone who answered both times, a child first.
+  const answeredBoth = rowMembers.filter((m) => answerFor(now, m.id)?.answer && answerFor(then, m.id)?.answer);
+  const lookBackStar = answeredBoth.find((m) => m.role === 'child') ?? answeredBoth[0];
+  const realLookBack =
+    !hidden &&
+    !!now &&
+    !!then &&
+    !!lookBackStar &&
+    (daysBetween(then.date, now.date) >= REAL_LOOK_BACK_DAYS || guideState?.pending === 'lookBack');
 
   return (
     <Screen>
@@ -126,6 +141,7 @@ export default function CompareScreen() {
 
           {rowMembers.map((m, i) => (
             <FadeIn key={m.id} index={2 + i}>
+              <View ref={m.id === lookBackStar?.id ? lookBackRef : undefined} collapsable={false}>
               <CompareRow
                 member={m}
                 then={answerFor(then, m.id)}
@@ -133,8 +149,23 @@ export default function CompareScreen() {
                 nowAge={now ? undefined : childAge(m)}
                 revealAfter={revealing ? REVEAL_START + i * REVEAL_STEP : undefined}
               />
+              </View>
             </FadeIn>
           ))}
+          {/* The first real look-back: a warm, personal moment, once. */}
+          {lookBackStar && now && then ? (
+            <CoachMark
+              step="lookBack"
+              target={lookBackRef}
+              active={realLookBack}
+              celebrate
+              delay={(revealing ? REVEAL_START + rowMembers.length * REVEAL_STEP : 0) + 1200}
+              title={t('guide.lookBackTitle')}
+              body={t(daysBetween(then.date, now.date) >= 300 ? 'guide.lookBackYear' : 'guide.lookBackHalfYear', {
+                name: lookBackStar.firstName,
+              })}
+            />
+          ) : null}
 
           {now && !revealing ? (
             <Pressable onPress={() => editDay(now.date)} hitSlop={8} accessibilityRole="button" style={styles.editLink}>
