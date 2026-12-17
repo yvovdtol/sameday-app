@@ -2,11 +2,11 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-928 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+950 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
-## Dankbaarheid (`gratitude`, 63)
+## Dankbaarheid (`gratitude`, 64)
 
 _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 
@@ -214,8 +214,11 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 - **Wanneer kon je deze week echt even uitrusten?** `q-gr-real-rest` · vanaf 8
   - vervolg (8+): Wat maakte het zo fijn?
   - vervolg (11+): Hoe kunnen we vaker zo'n moment maken?
+- **Wanneer nam iemand jouw sorry echt goed aan?** `q-gr-apology-accepted` · vanaf 8
+  - vervolg (8+): Wat deed diegene?
+  - vervolg (11+): Hoe voelde dat?
 
-## Gevoelens (`feelings`, 75)
+## Gevoelens (`feelings`, 77)
 
 _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 
@@ -463,6 +466,13 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 - **Bij wie word je rustig als diegene in de buurt is?** `q-fe-calm-person` · vanaf 6
   - vervolg (6+): Wat doet diegene dan?
   - vervolg (9+): Bij wie ben jij zo iemand?
+- **Is er een ding dat je troost als je verdrietig bent?** `q-fe-comfort-object` · vanaf 4
+  - jong: Welk knuffel of ding maakt je weer blij?
+  - vervolg (4+): Sinds wanneer heb je het?
+  - vervolg (7+): Waar bewaar je het?
+- **Wanneer voelde je hart zich de laatste tijd helemaal vol, op een fijne manier?** `q-fe-full-heart` · vanaf 8
+  - vervolg (8+): Wat gebeurde er?
+  - vervolg (11+): Met wie deelde je het?
 
 ## Dromen (`dreams`, 61)
 
@@ -1323,7 +1333,7 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - vervolg (8+): Wanneer ging dat bij jou weleens mis?
   - vervolg (11+): Wat helpt je om even te wachten?
 
-## Herinneringen (`memories`, 84)
+## Herinneringen (`memories`, 89)
 
 _Terugblikken op momenten die je niet wilt vergeten._
 
@@ -1586,6 +1596,21 @@ _Terugblikken op momenten die je niet wilt vergeten._
 - **Welk feest herinner je je het best, behalve een verjaardag?** `q-me-celebration` · vanaf 6
   - vervolg (6+): Wat maakte het zo leuk?
   - vervolg (9+): Wie waren er allemaal?
+- **Wanneer was je voor het laatst helemaal modderig of doornat?** `q-me-muddy` · vanaf 5
+  - vervolg (5+): Hoe kwam dat?
+  - vervolg (8+): Wat zeiden de anderen?
+- **Welk spel heb je vroeger zelf verzonnen?** `q-me-own-game` · vanaf 6
+  - vervolg (6+): Wat waren de regels?
+  - vervolg (9+): Kunnen we het nu samen spelen?
+- **Had je vroeger een denkbeeldig vriendje, of ken je iemand die er een had?** `q-me-imaginary-friend` · vanaf 6
+  - vervolg (6+): Hoe heette het?
+  - vervolg (9+): Wat deden jullie samen?
+- **Wat is het eerste dat je ooit zelf hebt gekookt of gebakken?** `q-me-first-cooked` · vanaf 7
+  - vervolg (7+): Hoe smaakte het?
+  - vervolg (10+): Wie mocht het proeven?
+- **Heb je weleens iets teruggevonden waarvan je dacht dat het voorgoed kwijt was?** `q-me-found-again` · vanaf 6
+  - vervolg (6+): Waar lag het?
+  - vervolg (9+): Hoe blij was je?
 
 ## Toekomst (`future`, 55)
 
@@ -1759,7 +1784,7 @@ _Vooruitkijken: morgen, volgend jaar en verder._
   - vervolg (9+): Wat moet er gebeuren om dat waar te maken?
   - vervolg (12+): Welk woord past bij dit jaar?
 
-## Humor (`humor`, 43)
+## Humor (`humor`, 51)
 
 _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lachen is ook een herinnering._
 
@@ -1895,6 +1920,30 @@ _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lac
 - **Beeld zonder woorden iets uit wat je vandaag hebt gedaan. Kunnen de anderen het raden?** `q-hu-mime` · vanaf 4
   - vervolg (4+): Wie raadde het als eerste?
   - vervolg (7+): Wie is de volgende?
+- **Wat is de raarste vraag die iemand je ooit heeft gesteld?** `q-hu-weird-question` · vanaf 7
+  - vervolg (7+): Wat antwoordde je?
+  - vervolg (10+): Welke rare vraag stel jij nu aan iemand aan tafel?
+- **Wat is de grappigste typfout of autocorrectie die je ooit hebt gezien?** `q-hu-typo` · vanaf 10
+  - vervolg (10+): Aan wie was het bericht?
+  - vervolg (13+): Wat had er moeten staan?
+- **Geef iets in ons huis een naam, zoals de koelkast of de stofzuiger.** `q-hu-name-object` · vanaf 4
+  - vervolg (4+): Waarom past die naam?
+  - vervolg (7+): Wat zou het zeggen als het kon praten?
+- **Wie vertelt in ons gezin de flauwste grappen?** `q-hu-worst-jokes` · vanaf 6
+  - vervolg (6+): Vertel er eentje van diegene!
+  - vervolg (9+): Moet je er stiekem toch om lachen?
+- **Heb je weleens teruggezwaaid naar iemand die helemaal niet naar jou zwaaide?** `q-hu-wave-back` · vanaf 7
+  - vervolg (7+): Wat deed je daarna?
+  - vervolg (10+): Welk ander gênant moment kun je nu om lachen?
+- **Kun je je naam achterstevoren zeggen?** `q-hu-name-backwards` · vanaf 5
+  - vervolg (5+): Wie heeft de grappigste achterstevoren naam?
+  - vervolg (8+): Zeg nog iets achterstevoren!
+- **Als jij een tekenfilmfiguur was, hoe zou je eruitzien?** `q-hu-cartoon-you` · vanaf 5
+  - vervolg (5+): Wat is je catchphrase?
+  - vervolg (8+): Wie aan tafel zou je vaste maatje zijn?
+- **Wat is het grappigste smoesje dat je ooit hebt gehoord of verzonnen?** `q-hu-funny-excuse` · vanaf 8
+  - vervolg (8+): Werkte het?
+  - vervolg (11+): Verzin er nu een voor waarom je je bord niet leeg hebt!
 
 ## Dilemma’s (`dilemmas`, 72)
 
@@ -2506,7 +2555,7 @@ _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardee
   - vervolg (5+): Wie weet het nog?
   - vervolg (8+): Kun je je er zelf iets van herinneren?
 
-## De wereld (`world`, 41)
+## De wereld (`world`, 47)
 
 _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij anders zou doen._
 
@@ -2636,6 +2685,24 @@ _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij an
 - **Wat zou ons land de rest van de wereld kunnen leren?** `q-wo-teach-world` · vanaf 9
   - vervolg (9+): En wat kunnen wij van anderen leren?
   - vervolg (12+): Waar ben je trots op?
+- **Als je een ansichtkaart kon sturen vanaf elke plek op aarde, waar kwam hij dan vandaan?** `q-wo-postcard` · vanaf 6
+  - vervolg (6+): Aan wie stuur je hem?
+  - vervolg (9+): Wat schrijf je erop?
+- **Welke vlag uit de wereld vind jij het mooist?** `q-wo-flag` · vanaf 6
+  - vervolg (6+): Van welk land is die?
+  - vervolg (9+): Wat weet je over dat land?
+- **Welk spel of welke sport uit een ander land zou je willen leren?** `q-wo-game-elsewhere` · vanaf 6
+  - vervolg (6+): Hoe gaat het, denk je?
+  - vervolg (9+): Wie speelt het met je mee?
+- **Met welke ontdekkingsreiziger of wetenschapper uit de geschiedenis zou je mee op reis willen?** `q-wo-explorer` · vanaf 9
+  - vervolg (9+): Wat zou je samen ontdekken?
+  - vervolg (12+): Wat zou je spannend vinden?
+- **Aan de andere kant van de wereld is het nu een ander seizoen. Wat zou je daar vandaag doen?** `q-wo-other-season` · vanaf 7
+  - vervolg (7+): Welk seizoen is het daar?
+  - vervolg (10+): Wat zou je missen van hier?
+- **In welk soort huis van ergens anders zou je weleens willen wonen: een iglo, een joert of een huis op palen?** `q-wo-homes-elsewhere` · vanaf 5
+  - vervolg (5+): Wat zou er anders zijn?
+  - vervolg (8+): Wat neem je mee van thuis?
 
 ## Stellingen (`statements`, 74)
 
