@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-451 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+492 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -624,7 +624,7 @@ _Speelse wat-als-vragen waar iedereen op los kan gaan._
   - vervolg (5+): Hoe maakt hij het leuk?
   - vervolg (8+): Hoe ziet hij eruit?
 
-## Waarden (`values`, 25)
+## Waarden (`values`, 41)
 
 _Vriendschap, eerlijkheid en wat je belangrijk vindt._
 
@@ -709,6 +709,54 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - jong: Hoe kun jij morgen iemand blij maken?
   - vervolg (4+): Voor wie?
   - vervolg (7+): Hoe zal diegene reageren, denk je?
+- **Wat betekent moed volgens jou?** `q-va-courage` · vanaf 7
+  - vervolg (7+): Wie vind jij moedig?
+  - vervolg (10+): Kun je moedig zijn als je bang bent?
+- **Hoe verdeel je iets eerlijk als er niet genoeg is voor iedereen?** `q-va-not-enough` · vanaf 6
+  - vervolg (6+): Wat deed je de laatste keer?
+  - vervolg (9+): Wie mag er dan als eerste kiezen?
+- **Wat doe je als iemand roddelt over een ander?** `q-va-gossip` · vanaf 8
+  - vervolg (8+): Waarom roddelen mensen, denk je?
+  - vervolg (11+): Wat zou je willen dat anderen doen als er over jou wordt geroddeld?
+- **Waarom hebben we regels?** `q-va-why-rules` · vanaf 5
+  - vervolg (5+): Welke regel is echt nodig?
+  - vervolg (8+): Welke regel zou weg mogen?
+- **Wat is saai, maar toch belangrijk?** `q-va-boring-important` · vanaf 6
+  - vervolg (6+): Waarom doe je het toch?
+  - vervolg (9+): Hoe maak je het minder saai?
+- **Hoe maak je het weer goed met een vriend of vriendin?** `q-va-make-up-friend` · vanaf 6
+  - vervolg (6+): Wanneer moest dat laatst?
+  - vervolg (9+): Wat werkt het best?
+- **Wanneer deed je iets goeds terwijl niemand het zag?** `q-va-unseen-good` · vanaf 6
+  - vervolg (6+): Waarom deed je het?
+  - vervolg (9+): Hoe voelde het?
+- **Wanneer hielp je iemand zonder dat het gevraagd werd?** `q-va-helped-unasked` · vanaf 5
+  - vervolg (5+): Hoe wist je dat diegene hulp nodig had?
+  - vervolg (8+): Wat zei diegene?
+- **Wat maakt iemand een goede luisteraar?** `q-va-good-listener` · vanaf 7
+  - vervolg (7+): Wie luistert goed naar jou?
+  - vervolg (10+): Hoe merk je dat iemand echt luistert?
+- **Mag je alles denken wat je wilt?** `q-va-think-anything` · vanaf 8
+  - vervolg (8+): En mag je ook alles zeggen?
+  - vervolg (11+): Wanneer kun je iets beter niet zeggen?
+- **Waarom is het fijn dat mensen verschillend zijn?** `q-va-differences` · vanaf 5
+  - vervolg (5+): Wat zou er gebeuren als iedereen hetzelfde was?
+  - vervolg (8+): Waarin ben jij anders dan je vrienden?
+- **Zijn alle gevoelens oké?** `q-va-all-feelings-ok` · vanaf 6
+  - vervolg (6+): Ook boosheid?
+  - vervolg (9+): Wat doe je met een gevoel dat niet fijn is?
+- **Hoe weet je of je iemand kunt vertrouwen?** `q-va-trust` · vanaf 8
+  - vervolg (8+): Wie vertrouw jij helemaal?
+  - vervolg (11+): Hoe laat jij zien dat anderen jou kunnen vertrouwen?
+- **Wanneer probeerde je iets opnieuw nadat het eerst mislukte?** `q-va-tried-again` · vanaf 5
+  - vervolg (5+): Lukte het de tweede keer?
+  - vervolg (8+): Wat hielp je om door te zetten?
+- **Wie zou bij ons thuis wat mogen beslissen?** `q-va-who-decides` · vanaf 7
+  - vervolg (7+): Wat zou jij willen beslissen?
+  - vervolg (10+): Wanneer beslissen we samen?
+- **Is beleefd zijn belangrijk?** `q-va-polite` · vanaf 6
+  - vervolg (6+): Wat is beleefd, volgens jou?
+  - vervolg (9+): Is beleefd overal hetzelfde?
 
 ## Herinneringen (`memories`, 55)
 
@@ -1193,7 +1241,7 @@ _Lievelingsliedjes, eten, spelletjes en hobby’s. Gewone antwoorden die later j
   - vervolg (3+): Kun je het nu even tekenen?
   - vervolg (6+): Voor wie maak je het graag?
 
-## Elkaar leren kennen (`knowing`, 26)
+## Elkaar leren kennen (`knowing`, 51)
 
 _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardeert._
 
@@ -1279,6 +1327,81 @@ _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardee
 - **Wat heb jij nodig als je moe of verdrietig bent, wat anderen misschien niet weten?** `q-kn-what-i-need` · vanaf 8
   - vervolg (8+): Hoe kunnen we dat onthouden?
   - vervolg (11+): Wat heeft iemand anders aan tafel dan nodig?
+- **Wat heb je deze week nieuw ontdekt over iemand aan tafel?** `q-kn-new-discovery` · vanaf 6
+  - vervolg (6+): Hoe kwam je erachter?
+  - vervolg (9+): Wat wil je nog meer over diegene weten?
+- **Hoe ziet de perfecte dag van iemand anders aan tafel eruit, denk je?** `q-kn-their-perfect-day` · vanaf 6
+  - vervolg (6+): Klopt het?
+  - vervolg (9+): Kunnen we die dag een keer waarmaken?
+- **Wat vindt iemand aan tafel moeilijk, terwijl het voor jou makkelijk is?** `q-kn-easy-for-me` · vanaf 7
+  - vervolg (7+): Kun je diegene helpen?
+  - vervolg (10+): En wat is voor jou moeilijk, maar voor diegene makkelijk?
+- **Voor welke klus of welk team zou je iemand aan tafel als eerste kiezen?** `q-kn-pick-first` · vanaf 5
+  - vervolg (5+): Waarom diegene?
+  - vervolg (8+): Voor welke klus zouden ze jou kiezen?
+- **Welk liedje past bij iemand aan tafel?** `q-kn-their-song` · vanaf 5
+  - vervolg (5+): Waarom dat liedje?
+  - vervolg (8+): Welk liedje kiest diegene voor jou?
+- **Welke eigenschap van iemand aan tafel zou je zelf ook willen hebben?** `q-kn-admire-trait` · vanaf 6
+  - vervolg (6+): Wanneer zag je die laatst?
+  - vervolg (9+): Hoe zou je het kunnen leren?
+- **Wat is een grappige herinnering aan iemand aan tafel?** `q-kn-funny-memory-of` · vanaf 5
+  - vervolg (5+): Weet diegene het nog?
+  - vervolg (8+): Moet je er nog steeds om lachen?
+- **Maak de zin af en zeg hem tegen iemand aan tafel: 'Ik vind het fijn als jij…'** `q-kn-i-like-when` · vanaf 4
+  - vervolg (4+): Wat zegt diegene terug?
+  - vervolg (7+): Wie wil er nog een zin afmaken?
+- **Wat doe je het liefst samen met één iemand aan tafel?** `q-kn-one-on-one` · vanaf 4
+  - vervolg (4+): Wanneer deden jullie dat laatst?
+  - vervolg (7+): Wanneer doen jullie het weer?
+- **Welke droom van iemand aan tafel ken jij?** `q-kn-their-dream` · vanaf 7
+  - vervolg (7+): Hoe kunnen we diegene helpen?
+  - vervolg (10+): Kent iemand jouw droom?
+- **Om welke dingen moeten jij en iemand anders aan tafel allebei lachen?** `q-kn-shared-laugh` · vanaf 6
+  - vervolg (6+): Waarom vinden jullie dat zo grappig?
+  - vervolg (9+): Wie snapt jullie grap niet?
+- **Wat zou je de oudste aan tafel willen vragen?** `q-kn-ask-oldest` · vanaf 5
+  - vervolg (5+): Vraag het maar!
+  - vervolg (8+): Wat vraagt de oudste aan de jongste?
+- **Wat doet iemand aan tafel eigenlijk de hele dag, op school of op het werk?** `q-kn-their-daytime` · vanaf 5
+  - vervolg (5+): Klopt het?
+  - vervolg (8+): Wat wist je nog niet?
+- **Welk cadeautje dat niets kost zou je iemand aan tafel geven?** `q-kn-free-gift` · vanaf 5
+  - vervolg (5+): Waarom past dat bij diegene?
+  - vervolg (8+): Wanneer geef je het?
+- **Wie aan tafel heeft een drukke of zware week, en hoe kunnen we helpen?** `q-kn-busy-week` · vanaf 7
+  - vervolg (7+): Wat zou diegene fijn vinden?
+  - vervolg (10+): Wie heeft er juist een rustige week?
+- **Welke herinnering heb jij aan alleen jij en iemand anders aan tafel?** `q-kn-just-us-two` · vanaf 6
+  - vervolg (6+): Hoe oud was je toen?
+  - vervolg (9+): Wat zouden jullie weer samen willen doen?
+- **Wat zou je iemand aan tafel willen vragen om jou te leren?** `q-kn-teach-me` · vanaf 5
+  - vervolg (5+): Wanneer gaan jullie beginnen?
+  - vervolg (8+): Wat kun jij diegene leren?
+- **Wat weet je van de hobby van iemand aan tafel?** `q-kn-their-hobby` · vanaf 6
+  - vervolg (6+): Heb je het weleens samen gedaan?
+  - vervolg (9+): Wat zou je ervan willen proberen?
+- **Beschrijf iemand aan tafel zonder de naam te noemen. Wie raadt wie het is?** `q-kn-who-is-it` · vanaf 5
+  - vervolg (5+): Wat was de beste hint?
+  - vervolg (8+): Wie beschrijft jou nu?
+- **Waar kan iemand aan tafel eindeloos over praten?** `q-kn-endless-topic` · vanaf 6
+  - vervolg (6+): Vraag er eens naar!
+  - vervolg (9+): Waar kun jij eindeloos over praten?
+- **Welke grappige gewoonte heb jij, die anderen misschien niet weten?** `q-kn-quirky-habit` · vanaf 5
+  - vervolg (5+): Sinds wanneer doe je dat?
+  - vervolg (8+): Wie heeft er ook zo'n gewoonte?
+- **Wat was volgens jou de mooiste dag van iemand anders aan tafel dit jaar?** `q-kn-their-best-day` · vanaf 7
+  - vervolg (7+): Vraag of het klopt.
+  - vervolg (10+): Wat was jouw mooiste dag?
+- **Welk eten vindt iemand anders aan tafel echt niet lekker?** `q-kn-guess-dislike` · vanaf 4
+  - vervolg (4+): Klopt het?
+  - vervolg (7+): Wat vind jij echt niet lekker?
+- **Geef iedereen aan tafel een compliment.** `q-kn-compliment-round` · vanaf 4
+  - vervolg (4+): Welk compliment kreeg jij?
+  - vervolg (7+): Welk compliment verraste je het meest?
+- **Wat maakt iemand aan tafel helemaal zichzelf?** `q-kn-truly-them` · vanaf 8
+  - vervolg (8+): Waaraan zie je dat?
+  - vervolg (11+): Wat maakt jou helemaal jezelf?
 
 ## De wereld (`world`, 15)
 
