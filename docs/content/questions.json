@@ -56811,6 +56811,1350 @@
       }
     },
     {
+      "id": "q-im-hero-name",
+      "category": "imagination",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Als je een superheld was, wat zou dan je naam zijn en hoe zou je pak eruitzien?",
+        "en": "If you were a superhero, what would your name be and what would your costume look like?",
+        "de": "Wenn du ein Superheld wärst, wie würdest du heißen und wie sähe dein Kostüm aus?",
+        "fr": "Si tu étais un super-héros, quel serait ton nom et à quoi ressemblerait ton costume ?",
+        "es": "Si fueras un superhéroe, ¿cómo te llamarías y cómo sería tu traje?",
+        "it": "Se fossi un supereroe, come ti chiameresti e com'è il tuo costume?",
+        "pt": "Se fosses um super-herói, como te chamavas e como era o teu fato?",
+        "tr": "Bir süper kahraman olsaydın adın ne olurdu ve kostümün nasıl görünürdü?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is je kracht?",
+          "Wie is je hulpje?"
+        ],
+        "en": [
+          "What's your power?",
+          "Who's your sidekick?"
+        ],
+        "de": [
+          "Was ist deine Kraft?",
+          "Wer ist dein Helfer?"
+        ],
+        "fr": [
+          "Quel est ton pouvoir ?",
+          "Qui est ton acolyte ?"
+        ],
+        "es": [
+          "¿Cuál es tu poder?",
+          "¿Quién es tu ayudante?"
+        ],
+        "it": [
+          "Qual è il tuo potere?",
+          "Chi è la tua spalla?"
+        ],
+        "pt": [
+          "Qual é o teu poder?",
+          "Quem é o teu ajudante?"
+        ],
+        "tr": [
+          "Gücün ne?",
+          "Yardımcın kim?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-old-tree",
+      "category": "imagination",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Een heel oude boom mag je één verhaal vertellen. Waar gaat het over?",
+        "en": "A very old tree can tell you one story. What's it about?",
+        "de": "Ein uralter Baum darf dir eine Geschichte erzählen. Worum geht es?",
+        "fr": "Un très vieil arbre peut te raconter une histoire. De quoi parle-t-elle ?",
+        "es": "Un árbol muy viejo puede contarte una historia. ¿De qué trata?",
+        "it": "Un albero antichissimo può raccontarti una storia. Di cosa parla?",
+        "pt": "Uma árvore muito velha pode contar-te uma história. Sobre o que é?",
+        "tr": "Çok yaşlı bir ağaç sana bir hikâye anlatabilir. Hikâye ne hakkında?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat heeft hij allemaal zien gebeuren?",
+          "Wat zou jij hem vragen?"
+        ],
+        "en": [
+          "What has it seen happen?",
+          "What would you ask it?"
+        ],
+        "de": [
+          "Was hat er alles miterlebt?",
+          "Was würdest du ihn fragen?"
+        ],
+        "fr": [
+          "Qu'a-t-il vu se passer ?",
+          "Que lui demanderais-tu ?"
+        ],
+        "es": [
+          "¿Qué ha visto pasar?",
+          "¿Qué le preguntarías?"
+        ],
+        "it": [
+          "Cosa ha visto succedere?",
+          "Cosa gli chiederesti?"
+        ],
+        "pt": [
+          "O que é que ela viu acontecer?",
+          "O que é que lhe perguntavas?"
+        ],
+        "tr": [
+          "Neler olduğunu görmüş?",
+          "Ona ne sorardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-two-of-you",
+      "category": "imagination",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Stel dat er morgen twee van jou zijn. Wat doet de ene, en wat de andere?",
+        "en": "Imagine there were two of you tomorrow. What would each of you do?",
+        "de": "Stell dir vor, es gäbe dich morgen zweimal. Was macht der eine, was der andere?",
+        "fr": "Imagine que demain, il y ait deux toi. Que ferait chacun ?",
+        "es": "Imagina que mañana hubiera dos como tú. ¿Qué haría cada uno?",
+        "it": "Immagina che domani ci fossero due te. Cosa farebbe ciascuno?",
+        "pt": "Imagina que amanhã havia dois de ti. O que é que cada um fazia?",
+        "tr": "Yarın senden iki tane olduğunu düşün. Her biri ne yapardı?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie merkt het verschil?",
+          "Wat zouden jullie samen doen?"
+        ],
+        "en": [
+          "Who would notice the difference?",
+          "What would you do together?"
+        ],
+        "de": [
+          "Wer würde den Unterschied merken?",
+          "Was würdet ihr zusammen machen?"
+        ],
+        "fr": [
+          "Qui remarquerait la différence ?",
+          "Que feriez-vous ensemble ?"
+        ],
+        "es": [
+          "¿Quién notaría la diferencia?",
+          "¿Qué haríais juntos?"
+        ],
+        "it": [
+          "Chi noterebbe la differenza?",
+          "Cosa fareste insieme?"
+        ],
+        "pt": [
+          "Quem é que ia notar a diferença?",
+          "O que é que faziam juntos?"
+        ],
+        "tr": [
+          "Farkı kim anlardı?",
+          "Birlikte ne yapardınız?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-song-colour",
+      "category": "imagination",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Als muziek kleuren had, welke kleur zou je lievelingsliedje dan zijn?",
+        "en": "If music had colours, what colour would your favourite song be?",
+        "de": "Wenn Musik Farben hätte, welche Farbe hätte dein Lieblingslied?",
+        "fr": "Si la musique avait des couleurs, de quelle couleur serait ta chanson préférée ?",
+        "es": "Si la música tuviera colores, ¿de qué color sería tu canción favorita?",
+        "it": "Se la musica avesse dei colori, di che colore sarebbe la tua canzone preferita?",
+        "pt": "Se a música tivesse cores, de que cor era a tua canção preferida?",
+        "tr": "Müziğin renkleri olsaydı, en sevdiğin şarkı ne renk olurdu?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "En welke kleur heeft een slaapliedje?",
+          "Welk liedje is knalgeel?"
+        ],
+        "en": [
+          "And what colour is a lullaby?",
+          "Which song is bright yellow?"
+        ],
+        "de": [
+          "Und welche Farbe hat ein Schlaflied?",
+          "Welches Lied ist knallgelb?"
+        ],
+        "fr": [
+          "Et de quelle couleur est une berceuse ?",
+          "Quelle chanson est jaune vif ?"
+        ],
+        "es": [
+          "¿Y de qué color es una nana?",
+          "¿Qué canción es amarillo chillón?"
+        ],
+        "it": [
+          "E di che colore è una ninna nanna?",
+          "Quale canzone è giallo acceso?"
+        ],
+        "pt": [
+          "E de que cor é uma canção de embalar?",
+          "Que canção é amarelo-vivo?"
+        ],
+        "tr": [
+          "Peki bir ninni ne renk?",
+          "Hangi şarkı parlak sarı?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-magic-bag",
+      "category": "imagination",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Je hebt een tas waar alles in past, hoe groot ook. Wat neem je overal mee naartoe?",
+        "en": "You have a bag that can hold anything, however big. What do you take everywhere?",
+        "de": "Du hast eine Tasche, in die alles passt, egal wie groß. Was nimmst du überallhin mit?",
+        "fr": "Tu as un sac où tout rentre, même les choses énormes. Qu'emportes-tu partout ?",
+        "es": "Tienes una bolsa donde cabe cualquier cosa, por grande que sea. ¿Qué llevas a todas partes?",
+        "it": "Hai una borsa in cui sta qualsiasi cosa, per quanto grande. Cosa porti ovunque?",
+        "pt": "Tens um saco onde cabe tudo, por maior que seja. O que levas para todo o lado?",
+        "tr": "Ne kadar büyük olursa olsun her şeyin sığdığı bir çantan var. Her yere ne götürürsün?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zit er al in?",
+          "Wat zou je eruit halen op school of je werk?"
+        ],
+        "en": [
+          "What's already in it?",
+          "What would you pull out at school or work?"
+        ],
+        "de": [
+          "Was ist schon drin?",
+          "Was würdest du in der Schule oder bei der Arbeit herausholen?"
+        ],
+        "fr": [
+          "Qu'y a-t-il déjà dedans ?",
+          "Que sortirais-tu à l'école ou au travail ?"
+        ],
+        "es": [
+          "¿Qué hay ya dentro?",
+          "¿Qué sacarías en el colegio o en el trabajo?"
+        ],
+        "it": [
+          "Cosa c'è già dentro?",
+          "Cosa tireresti fuori a scuola o al lavoro?"
+        ],
+        "pt": [
+          "O que é que já lá está dentro?",
+          "O que tiravas na escola ou no trabalho?"
+        ],
+        "tr": [
+          "İçinde şimdiden ne var?",
+          "Okulda ya da işte içinden ne çıkarırdın?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-night-at-school",
+      "category": "imagination",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat gebeurt er 's nachts op jouw school of werk als iedereen weg is?",
+        "en": "What happens at your school or workplace at night when everyone has gone?",
+        "de": "Was passiert nachts in deiner Schule oder an deinem Arbeitsplatz, wenn alle weg sind?",
+        "fr": "Que se passe-t-il la nuit dans ton école ou ton lieu de travail quand tout le monde est parti ?",
+        "es": "¿Qué pasa por la noche en tu colegio o en tu trabajo cuando todos se han ido?",
+        "it": "Cosa succede di notte nella tua scuola o al lavoro quando se ne sono andati tutti?",
+        "pt": "O que acontece à noite na tua escola ou no teu trabalho quando toda a gente já foi embora?",
+        "tr": "Herkes gittikten sonra gece okulunda ya da iş yerinde neler oluyor?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie is er de baas?",
+          "Wat ligt er de volgende ochtend anders?"
+        ],
+        "en": [
+          "Who's in charge?",
+          "What's different the next morning?"
+        ],
+        "de": [
+          "Wer hat das Sagen?",
+          "Was ist am nächsten Morgen anders?"
+        ],
+        "fr": [
+          "Qui commande ?",
+          "Qu'est-ce qui a changé le lendemain matin ?"
+        ],
+        "es": [
+          "¿Quién manda?",
+          "¿Qué está diferente a la mañana siguiente?"
+        ],
+        "it": [
+          "Chi comanda?",
+          "Cosa è diverso la mattina dopo?"
+        ],
+        "pt": [
+          "Quem é que manda?",
+          "O que é que está diferente na manhã seguinte?"
+        ],
+        "tr": [
+          "Orada kim patron?",
+          "Ertesi sabah ne farklı?"
+        ]
+      }
+    },
+    {
+      "id": "q-im-royal-dinner",
+      "category": "imagination",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Je moet koken voor een koning of koningin. Wat staat er op het menu?",
+        "en": "You have to cook dinner for a king or queen. What's on the menu?",
+        "de": "Du musst für einen König oder eine Königin kochen. Was steht auf dem Menü?",
+        "fr": "Tu dois cuisiner pour un roi ou une reine. Qu'y a-t-il au menu ?",
+        "es": "Tienes que cocinar para un rey o una reina. ¿Qué hay en el menú?",
+        "it": "Devi cucinare per un re o una regina. Cosa c'è nel menù?",
+        "pt": "Tens de cozinhar para um rei ou uma rainha. O que há no menu?",
+        "tr": "Bir kral ya da kraliçe için yemek pişirmen gerekiyor. Menüde ne var?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat als ze het niet lekker vinden?",
+          "Wie helpt je in de keuken?"
+        ],
+        "en": [
+          "What if they don't like it?",
+          "Who helps you in the kitchen?"
+        ],
+        "de": [
+          "Was, wenn es nicht schmeckt?",
+          "Wer hilft dir in der Küche?"
+        ],
+        "fr": [
+          "Et si ça ne lui plaît pas ?",
+          "Qui t'aide en cuisine ?"
+        ],
+        "es": [
+          "¿Y si no le gusta?",
+          "¿Quién te ayuda en la cocina?"
+        ],
+        "it": [
+          "E se non gli piace?",
+          "Chi ti aiuta in cucina?"
+        ],
+        "pt": [
+          "E se não gostarem?",
+          "Quem te ajuda na cozinha?"
+        ],
+        "tr": [
+          "Ya beğenmezse?",
+          "Mutfakta sana kim yardım ediyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-hop-skip",
+      "category": "dilemmas",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Zou je liever altijd hinkelen of altijd huppelen?",
+        "en": "Would you rather always have to hop or always have to skip?",
+        "de": "Würdest du lieber immer auf einem Bein hüpfen oder immer hopsen?",
+        "fr": "Préférerais-tu toujours sauter à cloche-pied ou toujours sautiller ?",
+        "es": "¿Preferirías ir siempre a la pata coja o ir siempre dando saltitos?",
+        "it": "Preferiresti andare sempre su un piede solo o sempre saltellando?",
+        "pt": "Preferias andar sempre ao pé-coxinho ou andar sempre aos saltinhos?",
+        "tr": "Hep tek ayak üstünde mi zıplamak isterdin, yoksa hep sekerek mi yürümek?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Doe het eens voor!",
+          "Hoe kom je dan de trap op?"
+        ],
+        "en": [
+          "Show us!",
+          "How would you get up the stairs?"
+        ],
+        "de": [
+          "Zeig mal!",
+          "Wie kommst du dann die Treppe hoch?"
+        ],
+        "fr": [
+          "Montre-nous !",
+          "Comment monterais-tu l'escalier ?"
+        ],
+        "es": [
+          "¡Enséñanoslo!",
+          "¿Cómo subirías las escaleras?"
+        ],
+        "it": [
+          "Facci vedere!",
+          "Come saliresti le scale?"
+        ],
+        "pt": [
+          "Mostra lá!",
+          "Como é que subias as escadas?"
+        ],
+        "tr": [
+          "Göster bakalım!",
+          "Merdivenleri nasıl çıkardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-read-listen",
+      "category": "dilemmas",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Zou je liever een boek lezen of een luisterboek luisteren?",
+        "en": "Would you rather read a book or listen to an audiobook?",
+        "de": "Würdest du lieber ein Buch lesen oder ein Hörbuch hören?",
+        "fr": "Préférerais-tu lire un livre ou écouter un livre audio ?",
+        "es": "¿Preferirías leer un libro o escuchar un audiolibro?",
+        "it": "Preferiresti leggere un libro o ascoltare un audiolibro?",
+        "pt": "Preferias ler um livro ou ouvir um audiolivro?",
+        "tr": "Kitap okumayı mı yoksa sesli kitap dinlemeyi mi tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welk boek zou je zo willen beleven?",
+          "Waar luister of lees je het liefst?"
+        ],
+        "en": [
+          "Which book would you choose?",
+          "Where do you most like to read or listen?"
+        ],
+        "de": [
+          "Welches Buch würdest du wählen?",
+          "Wo liest oder hörst du am liebsten?"
+        ],
+        "fr": [
+          "Quel livre choisirais-tu ?",
+          "Où aimes-tu le plus lire ou écouter ?"
+        ],
+        "es": [
+          "¿Qué libro elegirías?",
+          "¿Dónde te gusta más leer o escuchar?"
+        ],
+        "it": [
+          "Quale libro sceglieresti?",
+          "Dove ti piace di più leggere o ascoltare?"
+        ],
+        "pt": [
+          "Que livro escolhias?",
+          "Onde é que gostas mais de ler ou ouvir?"
+        ],
+        "tr": [
+          "Hangi kitabı seçerdin?",
+          "En çok nerede okumayı ya da dinlemeyi seversin?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-sour-chocolate",
+      "category": "dilemmas",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Zou je liever zure snoepjes of chocolade?",
+        "en": "Would you rather sour sweets or chocolate?",
+        "de": "Würdest du lieber saure Süßigkeiten oder Schokolade?",
+        "fr": "Préférerais-tu des bonbons acidulés ou du chocolat ?",
+        "es": "¿Preferirías chuches ácidas o chocolate?",
+        "it": "Preferiresti caramelle aspre o cioccolato?",
+        "pt": "Preferias gomas ácidas ou chocolate?",
+        "tr": "Ekşi şekerleri mi yoksa çikolatayı mı tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is het allerzuurste dat je ooit at?",
+          "Wie aan tafel kiest het andere?"
+        ],
+        "en": [
+          "What's the sourest thing you've ever eaten?",
+          "Who at the table would pick the other one?"
+        ],
+        "de": [
+          "Was ist das Sauerste, das du je gegessen hast?",
+          "Wer am Tisch würde das andere wählen?"
+        ],
+        "fr": [
+          "Quelle est la chose la plus acide que tu aies mangée ?",
+          "Qui à table choisirait l'autre ?"
+        ],
+        "es": [
+          "¿Qué es lo más ácido que has comido?",
+          "¿Quién de la mesa elegiría lo otro?"
+        ],
+        "it": [
+          "Qual è la cosa più aspra che hai mai mangiato?",
+          "Chi a tavola sceglierebbe l'altro?"
+        ],
+        "pt": [
+          "Qual foi a coisa mais ácida que já comeste?",
+          "Quem aqui à mesa escolhia a outra?"
+        ],
+        "tr": [
+          "Yediğin en ekşi şey neydi?",
+          "Masada kim diğerini seçerdi?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-oldest-youngest",
+      "category": "dilemmas",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Zou je liever de oudste of de jongste zijn in een groep vrienden?",
+        "en": "Would you rather be the oldest or the youngest in a group of friends?",
+        "de": "Würdest du lieber der oder die Älteste oder der oder die Jüngste in einer Freundesgruppe sein?",
+        "fr": "Préférerais-tu être le ou la plus âgé·e ou le ou la plus jeune d'un groupe d'amis ?",
+        "es": "¿Preferirías ser el mayor o el más pequeño de un grupo de amigos?",
+        "it": "Preferiresti essere il più grande o il più piccolo di un gruppo di amici?",
+        "pt": "Preferias ser o mais velho ou o mais novo de um grupo de amigos?",
+        "tr": "Bir arkadaş grubunda en büyük mü yoksa en küçük mü olmayı tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat is het voordeel van allebei?",
+          "Welke ben je nu meestal?"
+        ],
+        "en": [
+          "What's good about each?",
+          "Which are you usually now?"
+        ],
+        "de": [
+          "Was ist an beidem gut?",
+          "Was bist du jetzt meistens?"
+        ],
+        "fr": [
+          "Qu'y a-t-il de bien dans chaque cas ?",
+          "Lequel es-tu en général ?"
+        ],
+        "es": [
+          "¿Qué tiene de bueno cada cosa?",
+          "¿Qué sueles ser ahora?"
+        ],
+        "it": [
+          "Cosa c'è di bello in ciascuno?",
+          "Cosa sei di solito adesso?"
+        ],
+        "pt": [
+          "O que é que cada um tem de bom?",
+          "O que é que costumas ser agora?"
+        ],
+        "tr": [
+          "İkisinin de iyi yanı ne?",
+          "Şu an genelde hangisisin?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-teach-learn",
+      "category": "dilemmas",
+      "minAge": 8,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        8,
+        11
+      ],
+      "text": {
+        "nl": "Zou je liever een dag lesgeven aan een klas of nog een dag leerling zijn?",
+        "en": "Would you rather teach a class for a day or be a pupil again for a day?",
+        "de": "Würdest du lieber einen Tag lang eine Klasse unterrichten oder noch einmal einen Tag Schüler sein?",
+        "fr": "Préférerais-tu faire cours à une classe pendant une journée ou redevenir élève pour un jour ?",
+        "es": "¿Preferirías dar clase un día o volver a ser alumno un día?",
+        "it": "Preferiresti insegnare a una classe per un giorno o tornare alunno per un giorno?",
+        "pt": "Preferias dar aulas a uma turma durante um dia ou voltar a ser aluno por um dia?",
+        "tr": "Bir gün bir sınıfa ders vermeyi mi yoksa bir gün yeniden öğrenci olmayı mı tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je de klas leren?",
+          "Welke les zou je nog eens willen volgen?"
+        ],
+        "en": [
+          "What would you teach the class?",
+          "Which lesson would you like to sit in on again?"
+        ],
+        "de": [
+          "Was würdest du der Klasse beibringen?",
+          "Welche Stunde würdest du gern noch einmal mitmachen?"
+        ],
+        "fr": [
+          "Qu'apprendrais-tu à la classe ?",
+          "À quel cours aimerais-tu assister à nouveau ?"
+        ],
+        "es": [
+          "¿Qué le enseñarías a la clase?",
+          "¿A qué clase te gustaría volver a ir?"
+        ],
+        "it": [
+          "Cosa insegneresti alla classe?",
+          "A quale lezione vorresti partecipare di nuovo?"
+        ],
+        "pt": [
+          "O que ensinavas à turma?",
+          "A que aula gostavas de voltar a assistir?"
+        ],
+        "tr": [
+          "Sınıfa ne öğretirdin?",
+          "Hangi derse tekrar girmek isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-room-garden",
+      "category": "dilemmas",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Zou je liever een grotere slaapkamer of een grotere tuin?",
+        "en": "Would you rather have a bigger bedroom or a bigger garden?",
+        "de": "Würdest du lieber ein größeres Zimmer oder einen größeren Garten?",
+        "fr": "Préférerais-tu avoir une chambre plus grande ou un jardin plus grand ?",
+        "es": "¿Preferirías tener un dormitorio más grande o un jardín más grande?",
+        "it": "Preferiresti avere una camera più grande o un giardino più grande?",
+        "pt": "Preferias ter um quarto maior ou um jardim maior?",
+        "tr": "Daha büyük bir yatak odasını mı yoksa daha büyük bir bahçeyi mi tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat zou je ermee doen?",
+          "Wat zou je er als eerste in zetten?"
+        ],
+        "en": [
+          "What would you do with it?",
+          "What would you put in it first?"
+        ],
+        "de": [
+          "Was würdest du damit machen?",
+          "Was würdest du als Erstes hineinstellen?"
+        ],
+        "fr": [
+          "Qu'en ferais-tu ?",
+          "Qu'y mettrais-tu en premier ?"
+        ],
+        "es": [
+          "¿Qué harías con él?",
+          "¿Qué pondrías primero?"
+        ],
+        "it": [
+          "Cosa ne faresti?",
+          "Cosa ci metteresti per primo?"
+        ],
+        "pt": [
+          "O que fazias com ele?",
+          "O que é que lá punhas primeiro?"
+        ],
+        "tr": [
+          "Onunla ne yapardın?",
+          "İçine ilk ne koyardın?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-icecream-cake",
+      "category": "dilemmas",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Zou je liever ijs of taart op een feestje?",
+        "en": "Would you rather have ice cream or cake at a party?",
+        "de": "Würdest du lieber auf einer Feier Eis oder Kuchen?",
+        "fr": "Préférerais-tu une glace ou un gâteau à une fête ?",
+        "es": "¿Preferirías helado o tarta en una fiesta?",
+        "it": "Preferiresti il gelato o la torta a una festa?",
+        "pt": "Preferias gelado ou bolo numa festa?",
+        "tr": "Bir partide dondurmayı mı yoksa pastayı mı tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Welke smaak?",
+          "Wat als je allebei mag?"
+        ],
+        "en": [
+          "Which flavour?",
+          "What if you could have both?"
+        ],
+        "de": [
+          "Welche Sorte?",
+          "Und wenn du beides haben darfst?"
+        ],
+        "fr": [
+          "Quel parfum ?",
+          "Et si tu pouvais avoir les deux ?"
+        ],
+        "es": [
+          "¿De qué sabor?",
+          "¿Y si pudieras tomar las dos cosas?"
+        ],
+        "it": [
+          "Quale gusto?",
+          "E se potessi avere entrambi?"
+        ],
+        "pt": [
+          "De que sabor?",
+          "E se pudesses ter os dois?"
+        ],
+        "tr": [
+          "Hangi tat?",
+          "İkisini de alabilseydin?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-animal-planet",
+      "category": "dilemmas",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Zou je liever een nieuwe diersoort ontdekken of een nieuwe planeet?",
+        "en": "Would you rather discover a new kind of animal or a new planet?",
+        "de": "Würdest du lieber eine neue Tierart entdecken oder einen neuen Planeten?",
+        "fr": "Préférerais-tu découvrir une nouvelle espèce animale ou une nouvelle planète ?",
+        "es": "¿Preferirías descubrir una nueva especie animal o un nuevo planeta?",
+        "it": "Preferiresti scoprire una nuova specie animale o un nuovo pianeta?",
+        "pt": "Preferias descobrir uma nova espécie animal ou um novo planeta?",
+        "tr": "Yeni bir hayvan türü mü yoksa yeni bir gezegen mi keşfetmeyi tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Hoe zou je hem noemen?",
+          "Wat zou je als eerste onderzoeken?"
+        ],
+        "en": [
+          "What would you call it?",
+          "What would you investigate first?"
+        ],
+        "de": [
+          "Wie würdest du sie oder ihn nennen?",
+          "Was würdest du zuerst untersuchen?"
+        ],
+        "fr": [
+          "Comment l'appellerais-tu ?",
+          "Qu'étudierais-tu en premier ?"
+        ],
+        "es": [
+          "¿Cómo lo llamarías?",
+          "¿Qué investigarías primero?"
+        ],
+        "it": [
+          "Come lo chiameresti?",
+          "Cosa studieresti per primo?"
+        ],
+        "pt": [
+          "Que nome lhe davas?",
+          "O que investigavas primeiro?"
+        ],
+        "tr": [
+          "Ona ne ad verirdin?",
+          "İlk neyi araştırırdın?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-rainbow-glow",
+      "category": "dilemmas",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Zou je liever een week regenboogharen of een week schoenen die in het donker oplichten?",
+        "en": "Would you rather have rainbow hair for a week or glow-in-the-dark shoes for a week?",
+        "de": "Würdest du lieber eine Woche Regenbogenhaare oder eine Woche Schuhe, die im Dunkeln leuchten?",
+        "fr": "Préférerais-tu avoir les cheveux arc-en-ciel pendant une semaine ou des chaussures qui brillent dans le noir pendant une semaine ?",
+        "es": "¿Preferirías tener el pelo de arcoíris una semana o zapatos que brillan en la oscuridad una semana?",
+        "it": "Preferiresti avere i capelli arcobaleno per una settimana o scarpe che si illuminano al buio per una settimana?",
+        "pt": "Preferias ter o cabelo cor de arco-íris durante uma semana ou sapatos que brilham no escuro durante uma semana?",
+        "tr": "Bir hafta gökkuşağı renkli saçları mı yoksa bir hafta karanlıkta parlayan ayakkabıları mı tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wie zou het als eerste zien?",
+          "Wat zeggen ze op school of je werk?"
+        ],
+        "en": [
+          "Who would notice first?",
+          "What would people say at school or work?"
+        ],
+        "de": [
+          "Wer würde es zuerst bemerken?",
+          "Was würden sie in der Schule oder bei der Arbeit sagen?"
+        ],
+        "fr": [
+          "Qui le remarquerait en premier ?",
+          "Que dirait-on à l'école ou au travail ?"
+        ],
+        "es": [
+          "¿Quién lo notaría primero?",
+          "¿Qué dirían en el colegio o en el trabajo?"
+        ],
+        "it": [
+          "Chi se ne accorgerebbe per primo?",
+          "Cosa direbbero a scuola o al lavoro?"
+        ],
+        "pt": [
+          "Quem é que reparava primeiro?",
+          "O que diziam na escola ou no trabalho?"
+        ],
+        "tr": [
+          "İlk kim fark ederdi?",
+          "Okulda ya da işte ne derlerdi?"
+        ]
+      }
+    },
+    {
+      "id": "q-di-sunrise-sunset",
+      "category": "dilemmas",
+      "minAge": 7,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        7,
+        10
+      ],
+      "text": {
+        "nl": "Zou je liever de zonsopkomst of de zonsondergang zien?",
+        "en": "Would you rather watch the sunrise or the sunset?",
+        "de": "Würdest du lieber den Sonnenaufgang oder den Sonnenuntergang anschauen?",
+        "fr": "Préférerais-tu regarder le lever ou le coucher du soleil ?",
+        "es": "¿Preferirías ver el amanecer o la puesta de sol?",
+        "it": "Preferiresti guardare l'alba o il tramonto?",
+        "pt": "Preferias ver o nascer ou o pôr do sol?",
+        "tr": "Gün doğumunu mu yoksa gün batımını mı izlemeyi tercih ederdin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waar is het op z'n mooist?",
+          "Met wie zou je kijken?"
+        ],
+        "en": [
+          "Where is it most beautiful?",
+          "Who would you watch it with?"
+        ],
+        "de": [
+          "Wo ist er am schönsten?",
+          "Mit wem würdest du schauen?"
+        ],
+        "fr": [
+          "Où est-ce le plus beau ?",
+          "Avec qui le regarderais-tu ?"
+        ],
+        "es": [
+          "¿Dónde es más bonito?",
+          "¿Con quién lo verías?"
+        ],
+        "it": [
+          "Dov'è più bello?",
+          "Con chi lo guarderesti?"
+        ],
+        "pt": [
+          "Onde é que é mais bonito?",
+          "Com quem é que vias?"
+        ],
+        "tr": [
+          "En güzel nerede?",
+          "Kiminle izlerdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fv-bakery",
+      "category": "favorites",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Wat haal je het liefst bij de bakker?",
+        "en": "What's your favourite thing from the bakery?",
+        "de": "Was holst du am liebsten beim Bäcker?",
+        "fr": "Que préfères-tu à la boulangerie ?",
+        "es": "¿Qué es lo que más te gusta de la panadería?",
+        "it": "Qual è la cosa che preferisci dal fornaio?",
+        "pt": "Qual é a tua coisa preferida da padaria ou pastelaria?",
+        "tr": "Fırından en sevdiğin şey ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat neem je mee voor iemand anders?",
+          "Wat wil je nog eens proberen?"
+        ],
+        "en": [
+          "What would you bring back for someone else?",
+          "What would you like to try sometime?"
+        ],
+        "de": [
+          "Was bringst du jemand anderem mit?",
+          "Was möchtest du mal probieren?"
+        ],
+        "fr": [
+          "Que rapporterais-tu pour quelqu'un d'autre ?",
+          "Qu'aimerais-tu goûter un jour ?"
+        ],
+        "es": [
+          "¿Qué le llevarías a otra persona?",
+          "¿Qué te gustaría probar algún día?"
+        ],
+        "it": [
+          "Cosa porteresti a qualcun altro?",
+          "Cosa vorresti provare?"
+        ],
+        "pt": [
+          "O que é que levavas para outra pessoa?",
+          "O que gostavas de provar um dia?"
+        ],
+        "tr": [
+          "Başka biri için ne götürürdün?",
+          "Bir gün neyi denemek isterdin?"
+        ]
+      }
+    },
+    {
+      "id": "q-fv-souvenir",
+      "category": "favorites",
+      "minAge": 6,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        6,
+        9
+      ],
+      "text": {
+        "nl": "Wat is je liefste aandenken aan een reis of uitje?",
+        "en": "What's your favourite keepsake from a trip or a day out?",
+        "de": "Was ist dein liebstes Andenken an eine Reise oder einen Ausflug?",
+        "fr": "Quel est ton souvenir préféré rapporté d'un voyage ou d'une sortie ?",
+        "es": "¿Cuál es tu recuerdo favorito de un viaje o una excursión?",
+        "it": "Qual è il tuo ricordino preferito di un viaggio o di una gita?",
+        "pt": "Qual é a tua recordação preferida de uma viagem ou de um passeio?",
+        "tr": "Bir geziden ya da günübirlik bir çıkıştan en sevdiğin hatıra eşyası ne?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Waar heb je het gekregen of gevonden?",
+          "Waar staat of ligt het nu?"
+        ],
+        "en": [
+          "Where did you get or find it?",
+          "Where is it now?"
+        ],
+        "de": [
+          "Wo hast du es bekommen oder gefunden?",
+          "Wo steht oder liegt es jetzt?"
+        ],
+        "fr": [
+          "Où l'as-tu eu ou trouvé ?",
+          "Où est-il maintenant ?"
+        ],
+        "es": [
+          "¿Dónde lo conseguiste o lo encontraste?",
+          "¿Dónde está ahora?"
+        ],
+        "it": [
+          "Dove l'hai preso o trovato?",
+          "Dov'è adesso?"
+        ],
+        "pt": [
+          "Onde é que a arranjaste ou encontraste?",
+          "Onde é que está agora?"
+        ],
+        "tr": [
+          "Onu nereden aldın ya da buldun?",
+          "Şimdi nerede duruyor?"
+        ]
+      }
+    },
+    {
+      "id": "q-fv-pattern",
+      "category": "favorites",
+      "minAge": 4,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        4,
+        7
+      ],
+      "text": {
+        "nl": "Waar hou je het meest van: strepen, stippen, ruitjes of effen?",
+        "en": "Which do you like best: stripes, spots, checks or plain?",
+        "de": "Was magst du am liebsten: Streifen, Punkte, Karos oder einfarbig?",
+        "fr": "Que préfères-tu : les rayures, les pois, les carreaux ou l'uni ?",
+        "es": "¿Qué te gusta más: rayas, lunares, cuadros o liso?",
+        "it": "Cosa ti piace di più: righe, pois, quadretti o tinta unita?",
+        "pt": "De que gostas mais: riscas, bolinhas, xadrez ou liso?",
+        "tr": "En çok hangisini seversin: çizgili, puantiyeli, kareli mi yoksa düz mü?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wat heb je nu aan?",
+          "Welk patroon past bij iemand anders aan tafel?"
+        ],
+        "en": [
+          "What are you wearing now?",
+          "Which pattern suits someone else at the table?"
+        ],
+        "de": [
+          "Was hast du gerade an?",
+          "Welches Muster passt zu jemand anderem am Tisch?"
+        ],
+        "fr": [
+          "Que portes-tu en ce moment ?",
+          "Quel motif irait à quelqu'un d'autre à table ?"
+        ],
+        "es": [
+          "¿Qué llevas puesto ahora?",
+          "¿Qué estampado le va a otra persona de la mesa?"
+        ],
+        "it": [
+          "Cosa indossi adesso?",
+          "Quale fantasia sta bene a qualcun altro a tavola?"
+        ],
+        "pt": [
+          "O que tens vestido agora?",
+          "Que padrão combina com outra pessoa aqui à mesa?"
+        ],
+        "tr": [
+          "Şu an ne giyiyorsun?",
+          "Masadaki başka birine hangi desen yakışır?"
+        ]
+      }
+    },
+    {
+      "id": "q-fv-season-food",
+      "category": "favorites",
+      "minAge": 5,
+      "dayQuestion": false,
+      "followUpMinAges": [
+        5,
+        8
+      ],
+      "text": {
+        "nl": "Wat eet je het liefst in deze tijd van het jaar?",
+        "en": "What do you most like eating at this time of year?",
+        "de": "Was isst du zu dieser Jahreszeit am liebsten?",
+        "fr": "Qu'aimes-tu le plus manger à cette période de l'année ?",
+        "es": "¿Qué es lo que más te gusta comer en esta época del año?",
+        "it": "Cosa ti piace di più mangiare in questo periodo dell'anno?",
+        "pt": "O que é que gostas mais de comer nesta altura do ano?",
+        "tr": "Yılın bu zamanında en çok ne yemeyi seversin?"
+      },
+      "young": {
+        "nl": null,
+        "en": null,
+        "de": null,
+        "fr": null,
+        "es": null,
+        "it": null,
+        "pt": null,
+        "tr": null
+      },
+      "followUps": {
+        "nl": [
+          "Wanneer eten we het weer?",
+          "Wat eet je in een ander seizoen het liefst?"
+        ],
+        "en": [
+          "When shall we have it again?",
+          "What's your favourite food in another season?"
+        ],
+        "de": [
+          "Wann essen wir es wieder?",
+          "Was isst du in einer anderen Jahreszeit am liebsten?"
+        ],
+        "fr": [
+          "Quand en remangeons-nous ?",
+          "Et quel est ton plat préféré à une autre saison ?"
+        ],
+        "es": [
+          "¿Cuándo lo volvemos a comer?",
+          "¿Cuál es tu comida favorita en otra estación?"
+        ],
+        "it": [
+          "Quando lo mangiamo di nuovo?",
+          "Qual è il tuo piatto preferito in un'altra stagione?"
+        ],
+        "pt": [
+          "Quando é que voltamos a comer isso?",
+          "Qual é a tua comida preferida noutra estação?"
+        ],
+        "tr": [
+          "Onu ne zaman yine yiyelim?",
+          "Başka bir mevsimde en sevdiğin yemek ne?"
+        ]
+      }
+    },
+    {
       "id": "h-newyear",
       "category": "holidays",
       "minAge": 4,
