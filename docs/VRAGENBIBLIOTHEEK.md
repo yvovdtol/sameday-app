@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-329 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+369 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -793,7 +793,7 @@ _Vooruitkijken: morgen, volgend jaar en verder._
   - vervolg (4+): Wat lijkt je er spannend aan?
   - vervolg (7+): Wanneer ga je het doen?
 
-## Humor (`humor`, 6)
+## Humor (`humor`, 21)
 
 _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lachen is ook een herinnering._
 
@@ -817,6 +817,51 @@ _Luchtige en grappige vragen. Niet iedere avond hoeft serieus te zijn: samen lac
   - jong: Vertel eens een mop!
   - vervolg (4+): Van wie heb je die geleerd?
   - vervolg (8+): Waarom vinden we sommige dingen zo grappig, denk je?
+- **Wat was het grappigste dat je vandaag zag of hoorde?** `q-hu-funniest-today` · vanaf 4
+  - vervolg (4+): Kun je het nadoen?
+  - vervolg (7+): Wie moest er nog meer om lachen?
+- **Trek je gekste gezicht! Wie aan tafel doet het het best na?** `q-hu-silly-face` · vanaf 3
+  - vervolg (3+): Wie trekt het allergekste gezicht?
+  - vervolg (6+): Bij welk gevoel hoort dit gezicht?
+- **Verzin een nieuw woord en vertel wat het betekent.** `q-hu-new-word` · vanaf 5
+  - vervolg (5+): Gebruik het in een zin.
+  - vervolg (8+): Wie gebruikt het deze week als eerste?
+- **Wat is het onhandigste dat je ooit hebt gedaan?** `q-hu-clumsy` · vanaf 6
+  - vervolg (6+): Wie zag het?
+  - vervolg (9+): Kun je er nu om lachen?
+- **Heeft iemand jou ooit per ongeluk bij de verkeerde naam genoemd, of jij iemand anders?** `q-hu-wrong-name` · vanaf 6
+  - vervolg (6+): Hoe reageerde je?
+  - vervolg (9+): Wat is de gekste naamverwisseling bij ons thuis?
+- **Welke gekke regel zou je thuis een dag lang willen invoeren?** `q-hu-silly-rule` · vanaf 4
+  - vervolg (4+): Wie houdt zich er het slechtst aan?
+  - vervolg (7+): Wat gebeurt er als iemand de regel breekt?
+- **Ken je een tongbreker? Zeg hem drie keer snel!** `q-hu-tongue-twister` · vanaf 5
+  - vervolg (5+): Wie aan tafel kan het het snelst?
+  - vervolg (8+): Kun je er zelf een verzinnen?
+- **Hoe klinkt jouw lach, en wie heeft de leukste lach aan tafel?** `q-hu-laugh` · vanaf 4
+  - vervolg (4+): Kun je iemands lach nadoen?
+  - vervolg (7+): Wanneer moest je laatst zo hard lachen dat je niet meer kon stoppen?
+- **Wat is de raarste combinatie van eten die je toch lekker vond?** `q-hu-food-combo` · vanaf 5
+  - vervolg (5+): Wie durft het te proberen?
+  - vervolg (8+): Welke combinatie zou je nooit proberen?
+- **Welke danspas hoort bij jou? Laat eens zien!** `q-hu-dance-move` · vanaf 3
+  - vervolg (3+): Hoe heet die danspas?
+  - vervolg (6+): Wie doet hem na?
+- **Welk liedje zong je lang met de verkeerde woorden mee?** `q-hu-misheard-lyrics` · vanaf 6
+  - vervolg (6+): Wat dacht je dat ze zongen?
+  - vervolg (9+): Wat zingt iemand anders aan tafel verkeerd?
+- **Als je een superheld met een hele onhandige superkracht was, wat zou die kracht zijn?** `q-hu-useless-power` · vanaf 5
+  - vervolg (5+): Hoe zou je heten?
+  - vervolg (8+): Wanneer komt die kracht toch van pas?
+- **Welk personage of welke bekende stem kun jij goed nadoen?** `q-hu-impression` · vanaf 6
+  - vervolg (6+): Doe het eens!
+  - vervolg (9+): Wie aan tafel doet het het best na?
+- **Wanneer moest je lachen op een moment dat het eigenlijk niet kon?** `q-hu-wrong-moment` · vanaf 7
+  - vervolg (7+): Hoe hield je het in?
+  - vervolg (10+): Wie maakte het nog erger?
+- **Verzin een grappige voorspelling voor iemand aan tafel.** `q-hu-prediction` · vanaf 6
+  - vervolg (6+): Wat voorspelt diegene voor jou?
+  - vervolg (9+): Welke voorspelling hoop je dat uitkomt?
 
 ## Dilemma’s (`dilemmas`, 26)
 
@@ -902,7 +947,7 @@ _Zou je liever…? Twee keuzes, en dan uitleggen waarom. Er is geen goed of fout
   - vervolg (5+): Zing of rijm je antwoord nu!
   - vervolg (8+): Wie aan tafel zou het het best kunnen?
 
-## Favorieten (`favorites`, 6)
+## Favorieten (`favorites`, 21)
 
 _Lievelingsliedjes, eten, spelletjes en hobby’s. Gewone antwoorden die later juist bijzonder zijn om terug te lezen._
 
@@ -925,6 +970,52 @@ _Lievelingsliedjes, eten, spelletjes en hobby’s. Gewone antwoorden die later j
   - jong: Wat doe je het allerliefst?
   - vervolg (3+): Wie doet het met je mee?
   - vervolg (8+): Hoe ben je daarmee begonnen?
+- **Wat is je lievelingsontbijt?** `q-fv-breakfast` · vanaf 3
+  - vervolg (3+): Wanneer eet je dat?
+  - vervolg (6+): Hoe ziet het perfecte ontbijt op bed eruit?
+- **Wat is je lievelingsseizoen, en waarom?** `q-fv-season` · vanaf 4
+  - vervolg (4+): Wat doe je dan het liefst?
+  - vervolg (7+): Welk seizoen vind je het minst leuk?
+- **Wat is op dit moment je lievelingsdier?** `q-fv-animal` · vanaf 3
+  - vervolg (3+): Wat vind je er zo leuk aan?
+  - vervolg (6+): Wat weet je erover?
+- **Wat is je lievelingskleur, en is die ooit veranderd?** `q-fv-colour` · vanaf 3
+  - jong: Wat is je lievelingskleur?
+  - vervolg (3+): Wat heb je in die kleur?
+  - vervolg (6+): Wat was vroeger je lievelingskleur?
+- **Heb je een lievelingsgetal? Waarom juist dat getal?** `q-fv-number` · vanaf 5
+  - vervolg (5+): Waar zie je het vaak?
+  - vervolg (8+): Welk getal vind je juist niet leuk?
+- **Wat is je lievelingsvak op school, of wat was het vroeger?** `q-fv-subject` · vanaf 5
+  - vervolg (5+): Wat maakt dat vak leuk?
+  - vervolg (8+): Welk vak zou je erbij willen?
+- **Wat eet je het liefst bij een filmavond?** `q-fv-film-snack` · vanaf 4
+  - vervolg (4+): Welke film kijken we erbij?
+  - vervolg (7+): Wie maakt het klaar?
+- **Wie is je favoriete personage uit een boek, film of spel?** `q-fv-character` · vanaf 5
+  - vervolg (5+): Wat vind je zo goed aan hem of haar?
+  - vervolg (8+): Op welk personage lijk je zelf het meest?
+- **Wat is je lievelingsdag van de week?** `q-fv-weekday` · vanaf 4
+  - vervolg (4+): Waarom die dag?
+  - vervolg (7+): Welke dag vind je het minst leuk?
+- **Welk moment van de dag vind je het fijnst?** `q-fv-time-of-day` · vanaf 4
+  - vervolg (4+): Wat doe je dan meestal?
+  - vervolg (7+): Welk moment vind je het lastigst?
+- **Heb je een lievelingsuitspraak of een motto?** `q-fv-motto` · vanaf 9
+  - vervolg (9+): Waar heb je die vandaan?
+  - vervolg (12+): Wanneer had je er iets aan?
+- **Welke sport kijk of doe je het liefst?** `q-fv-sport` · vanaf 4
+  - vervolg (4+): Wat maakt het spannend?
+  - vervolg (7+): Wie doet of kijkt met je mee?
+- **Wat is je lievelingsfruit of je lievelingsgroente?** `q-fv-fruit-veg` · vanaf 3
+  - vervolg (3+): Hoe eet je het het liefst?
+  - vervolg (6+): Welke groente of welk fruit vind je echt niet lekker?
+- **Wat is je lievelingsding op je kamer of op je eigen plekje?** `q-fv-treasure` · vanaf 4
+  - vervolg (4+): Waar komt het vandaan?
+  - vervolg (7+): Waarom zou je het nooit weggooien?
+- **Wat teken of maak je het liefst?** `q-fv-draw-make` · vanaf 3
+  - vervolg (3+): Kun je het nu even tekenen?
+  - vervolg (6+): Voor wie maak je het graag?
 
 ## Elkaar leren kennen (`knowing`, 26)
 
@@ -1013,7 +1104,7 @@ _Ontdekken wat je nog niet van elkaar wist, en zeggen wat je in de ander waardee
   - vervolg (8+): Hoe kunnen we dat onthouden?
   - vervolg (11+): Wat heeft iemand anders aan tafel dan nodig?
 
-## De wereld (`world`, 5)
+## De wereld (`world`, 15)
 
 _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij anders zou doen._
 
@@ -1035,6 +1126,36 @@ _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij an
 - **Hoe zou een dag eruitzien voor een kind aan de andere kant van de wereld?** `q-other-child` · vanaf 6
   - vervolg (5+): Wat zou hetzelfde zijn als bij ons?
   - vervolg (8+): Wat zou je dat kind willen vragen?
+- **Welke taal zou je graag willen spreken?** `q-wo-language` · vanaf 5
+  - vervolg (5+): Wat zou je als eerste zeggen?
+  - vervolg (8+): Met wie zou je dan kunnen praten?
+- **Welk gerecht uit een ander land wil je eens proeven?** `q-wo-dish` · vanaf 5
+  - vervolg (5+): Waar komt het vandaan?
+  - vervolg (8+): Kunnen we het zelf maken?
+- **Wat heb je deze week over de wereld gehoord dat je bezighoudt?** `q-wo-on-your-mind` · vanaf 9
+  - vervolg (9+): Wat vind je ervan?
+  - vervolg (12+): Is er iets wat wij kunnen doen?
+- **Welk dier zou je willen beschermen?** `q-wo-protect-animal` · vanaf 5
+  - vervolg (5+): Waarom heeft het hulp nodig?
+  - vervolg (8+): Wat kunnen wij doen?
+- **Op welke manieren zeggen mensen over de hele wereld hallo, en welke vind je het leukst?** `q-wo-greetings` · vanaf 5
+  - vervolg (5+): Doe het eens voor!
+  - vervolg (8+): Welke begroeting zou je zelf bedenken?
+- **Wat vind je het mooist aan de lucht: de zon, de maan, de sterren of de wolken?** `q-wo-sky` · vanaf 3
+  - vervolg (3+): Wanneer keek je laatst lang omhoog?
+  - vervolg (6+): Wat zie je in de wolken?
+- **Welke vraag over de wereld zou je aan een wetenschapper willen stellen?** `q-wo-ask-scientist` · vanaf 6
+  - vervolg (6+): Wat denk je zelf dat het antwoord is?
+  - vervolg (9+): Hoe zouden we het kunnen uitzoeken?
+- **Wat doen mensen ergens anders op de wereld op dit eigen moment?** `q-wo-right-now` · vanaf 6
+  - vervolg (6+): Wie zit er nu ook aan tafel?
+  - vervolg (9+): Wie ligt er nu te slapen?
+- **Wat zou je willen verbeteren in de buurt waar we wonen?** `q-wo-neighbourhood` · vanaf 6
+  - vervolg (6+): Wie zou je daarbij nodig hebben?
+  - vervolg (9+): Wat kunnen we zelf doen?
+- **Wat zouden we kunnen leren van hoe mensen ergens anders leven?** `q-wo-learn-elsewhere` · vanaf 8
+  - vervolg (8+): Waar heb je dat gezien of gehoord?
+  - vervolg (11+): Wat doen wij juist goed?
 
 ## Stellingen (`statements`, 6)
 
