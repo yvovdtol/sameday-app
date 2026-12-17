@@ -769,7 +769,7 @@ export const de: Dictionary = {
     speakTitle: 'Lieber reden als tippen?',
     speakBody: 'Tippe auf das Mikrofon und erzähl deine Antwort, {name}. Dein Handy macht daraus Text. Es wird kein Ton gespeichert, und du kannst den Text danach noch ändern.',
     highlightsTitle: 'Etwas Schönes erlebt?',
-    highlightsBody: 'Unabhängig von der Frage kann hier jede und jeder den schönsten Moment des Tages aufschreiben: {names}, je einen pro Tag. Ganz freiwillig.',
+    highlightsBody: 'Unabhängig von der Frage kann hier jede und jeder den schönsten Moment des Tages aufschreiben.',
     memoriesTitle: 'Eure erste Erinnerung ist gespeichert',
     memoriesBody: 'Hier findet ihr jedes Gespräch wieder. Sucht nach einem Wort oder gebt einem Moment ein Herz. Jeden Abend wächst eure Geschichte ein kleines Stück.',
     lookBackTitle: 'Euer erster Rückblick!',

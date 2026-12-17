@@ -10,7 +10,6 @@ import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
 import { CoachMark } from '@/components/CoachMark';
 import { useGuide } from '@/state/guide';
-import { listNames } from '@/utils/names';
 import { LEGAL } from '@/config/legal';
 import { termsCurrent } from '@/services/terms';
 import { activeMembers, ageCheckDue, backupNudgeDue } from '@/domain/family';
@@ -67,7 +66,6 @@ export default function TodayScreen() {
   const questionTextRef = useRef<ComponentRef<typeof View>>(null);
   const firstSpeaker = first?.firstName ?? '';
   const talkedBefore = data.entries.some((e) => e.answers.some((a) => a.answer?.trim()));
-  const everyone = today.members.map((m) => m.firstName);
 
   // Questions already shown today, so "another question" never repeats one.
   const [tried, setTried] = useState<string[]>([]);
@@ -318,7 +316,7 @@ export default function TodayScreen() {
         // After the first conversation, and never at the same time as the first part.
         active={(talkedBefore || guide.state?.pending === 'highlights') && !guide.shows('today')}
         title={t('guide.highlightsTitle')}
-        body={t('guide.highlightsBody', { names: listNames(everyone, t('guide.and')) })}
+        body={t('guide.highlightsBody')}
       />
 
       {/* Updated terms: shown until the new version is explicitly accepted (stored on this device only). */}

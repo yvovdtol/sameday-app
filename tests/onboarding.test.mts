@@ -100,7 +100,7 @@ check(joinSpoken('Al getypt ', '') === 'Al getypt ', 'nothing heard → nothing 
 // 6. Every explanation text exists, is filled in and keeps its placeholders in all 8 languages.
 const nl = createTranslator('nl');
 const keys = [
-  ['guide.todayBody', '{name}'], ['guide.speakBody', '{name}'], ['guide.highlightsBody', '{names}'],
+  ['guide.todayBody', '{name}'], ['guide.speakBody', '{name}'],
   ['guide.lookBackYear', '{name}'], ['guide.lookBackHalfYear', '{name}'], ['guide.membersTip', '{name}'],
   ['guide.reminderLead', '{family}'], ['guide.reminderYes', '{time}'], ['guide.laterYours', '{names}'], ['speak.start', '{name}'],
 ] as const;

@@ -769,7 +769,7 @@ export const tr: Dictionary = {
     speakTitle: 'Yazmak yerine konuşmak mı istersin?',
     speakBody: 'Mikrofona dokun ve cevabını söyle, {name}. Telefonun bunu yazıya çevirir. Hiçbir ses saklanmaz ve yazıyı sonra yine değiştirebilirsin.',
     highlightsTitle: 'Güzel bir şey mi yaşadın?',
-    highlightsBody: 'Sorudan bağımsız olarak herkes günün en güzel anını buraya yazabilir: {names}, her biri günde bir tane. Tamamen isteğe bağlı.',
+    highlightsBody: 'Sorudan bağımsız olarak herkes günün en güzel anını buraya yazabilir.',
     memoriesTitle: 'İlk anınız kaydedildi',
     memoriesBody: 'Her sohbeti burada bulursunuz. Bir kelime arayın ya da bir ana kalp verin. Her akşam hikâyeniz biraz daha büyür.',
     lookBackTitle: 'İlk geriye bakışınız!',

@@ -769,7 +769,7 @@ export const en: Dictionary = {
     speakTitle: 'Rather talk than type?',
     speakBody: 'Tap the microphone and say your answer, {name}. Your phone turns it into text. No sound is kept, and you can still edit the text afterwards.',
     highlightsTitle: 'Something lovely happen today?',
-    highlightsBody: 'Apart from the question, everyone can write down the best moment of their day here: {names}, one each per day. Completely optional.',
+    highlightsBody: 'Apart from the question, everyone can write down the best moment of their day here.',
     memoriesTitle: 'Your first memory is saved',
     memoriesBody: 'Every conversation can be found here. Search for a word or give a moment a heart. Every evening your story grows a little.',
     lookBackTitle: 'Your first look back!',

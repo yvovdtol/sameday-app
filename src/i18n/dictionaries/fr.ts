@@ -769,7 +769,7 @@ export const fr: Dictionary = {
     speakTitle: 'Tu préfères parler plutôt qu’écrire ?',
     speakBody: 'Touche le micro et dis ta réponse, {name}. Ton téléphone la transforme en texte. Aucun son n’est conservé, et tu peux encore modifier le texte ensuite.',
     highlightsTitle: 'Un beau moment aujourd’hui ?',
-    highlightsBody: 'En dehors de la question, chacun peut noter ici le plus beau moment de sa journée : {names}, un par jour chacun. Sans aucune obligation.',
+    highlightsBody: 'En dehors de la question, chacun peut noter ici le plus beau moment de sa journée.',
     memoriesTitle: 'Votre premier souvenir est enregistré',
     memoriesBody: 'Ici, vous retrouvez chaque conversation. Cherchez un mot ou mettez un cœur à un moment. Chaque soir, votre histoire grandit un peu.',
     lookBackTitle: 'Votre premier regard en arrière !',

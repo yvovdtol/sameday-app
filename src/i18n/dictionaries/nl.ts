@@ -771,7 +771,7 @@ export const nl = {
     speakTitle: 'Liever praten dan typen?',
     speakBody: 'Tik op de microfoon en vertel je antwoord, {name}. Je telefoon zet het om in tekst. Er wordt geen geluid bewaard, en je kunt de tekst daarna nog aanpassen.',
     highlightsTitle: 'Iets moois meegemaakt?',
-    highlightsBody: 'Los van de vraag kan iedereen hier het mooiste moment van de dag opschrijven: {names}, ieder één per dag. Helemaal vrijblijvend.',
+    highlightsBody: 'Los van de vraag kan iedereen hier het mooiste moment van de dag opschrijven.',
     memoriesTitle: 'Jullie eerste herinnering is bewaard',
     memoriesBody: 'Hier vinden jullie elk gesprek terug. Zoek op een woord of geef een moment een hartje. Elke avond groeit jullie verhaal een beetje.',
     lookBackTitle: 'Jullie eerste terugblik!',
