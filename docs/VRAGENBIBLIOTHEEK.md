@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-209 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+249 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -373,7 +373,7 @@ _Wensen, plannen en wat je later wilt worden._
   - vervolg (5+): Wie is de hoofdpersoon?
   - vervolg (8+): Hoe loopt het af?
 
-## Gezin (`family`, 5)
+## Gezin (`family`, 20)
 
 _Wat jullie samen bijzonder maakt._
 
@@ -394,6 +394,52 @@ _Wat jullie samen bijzonder maakt._
 - **Waar zijn wij als gezin samen goed in?** `q-family-strength` · vanaf 8
   - vervolg (8+): Wanneer merkten we dat het laatst?
   - vervolg (10+): Waar zouden we samen nog beter in willen worden?
+- **Welk zinnetje of grapje hoor je bij ons thuis heel vaak?** `q-fa-saying` · vanaf 4
+  - vervolg (4+): Wie zegt het het meest?
+  - vervolg (7+): Hoe is het ontstaan?
+- **Hoe ziet een fijne vrije dag bij ons thuis eruit?** `q-fa-day-off` · vanaf 4
+  - vervolg (4+): Wat mag er nooit ontbreken?
+  - vervolg (7+): Wat zou je eraan toevoegen?
+- **Wanneer hielpen we elkaar laatst echt goed?** `q-fa-helped-each-other` · vanaf 5
+  - vervolg (5+): Wie hielp wie?
+  - vervolg (8+): Hoe voelde dat?
+- **Als ons gezin een team was, hoe zou het team dan heten?** `q-fa-team` · vanaf 4
+  - vervolg (4+): Wat zou ons teamlied zijn?
+  - vervolg (7+): Wie doet wat in het team?
+- **Welke afspraak bij ons thuis vind je goed, en welke zou je willen veranderen?** `q-fa-house-rules` · vanaf 6
+  - vervolg (6+): Waarom juist die?
+  - vervolg (9+): Welke nieuwe afspraak zou je erbij willen?
+- **Wat is jouw favoriete rustige moment samen met ons?** `q-fa-quiet-moment` · vanaf 5
+  - vervolg (5+): Wanneer was dat laatst?
+  - vervolg (8+): Wat maakt het zo fijn?
+- **Wat zouden we eens samen moeten koken of bakken?** `q-fa-cook-together` · vanaf 3
+  - jong: Wat wil jij een keer samen bakken?
+  - vervolg (3+): Wie doet wat?
+  - vervolg (6+): Voor wie maken we het?
+- **Wat zou je iemand die ons net leert kennen over ons gezin vertellen?** `q-fa-tell-newcomer` · vanaf 6
+  - vervolg (6+): Wat zou diegene verbazen?
+  - vervolg (9+): Wat houd je liever nog even voor jezelf?
+- **Hoe maken wij het weer goed als we ruzie hebben gehad?** `q-fa-make-up` · vanaf 6
+  - vervolg (6+): Wat werkt het best?
+  - vervolg (9+): Wat zou nog beter kunnen?
+- **Als ons gezin een dier was, welk dier zou het dan zijn?** `q-fa-family-animal` · vanaf 4
+  - vervolg (4+): Waarom dat dier?
+  - vervolg (7+): Welk dier past bij iedereen aan tafel?
+- **Bij wie in ons gezin ga je als je advies nodig hebt, en waarom?** `q-fa-ask-advice` · vanaf 7
+  - vervolg (7+): Waarover vraag je het dan?
+  - vervolg (10+): Bij wie ga je voor iets heel anders?
+- **Wat gaat er 's ochtends bij ons altijd mis, of juist altijd goed?** `q-fa-mornings` · vanaf 5
+  - vervolg (5+): Hoe zou het makkelijker kunnen?
+  - vervolg (8+): Wie is 's ochtends het vrolijkst?
+- **Wat doen we het liefst samen buiten?** `q-fa-outside-together` · vanaf 3
+  - vervolg (3+): Wanneer deden we dat laatst?
+  - vervolg (6+): Wat zouden we buiten nog eens moeten proberen?
+- **Als er een film over ons gezin werd gemaakt, hoe zou die heten?** `q-fa-film` · vanaf 6
+  - vervolg (6+): Wie speelt de hoofdrol?
+  - vervolg (9+): Wat is de grappigste scène?
+- **Wat zou je dit weekend graag samen doen?** `q-fa-weekend-wish` · vanaf 3
+  - vervolg (3+): Wie bedenkt het plan?
+  - vervolg (6+): Wat hebben we daarvoor nodig?
 
 ## Fantasie (`imagination`, 5)
 
@@ -440,7 +486,7 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - vervolg (6+): Hoe voelde dat?
   - vervolg (9+): Wat zou er eerlijker zijn geweest?
 
-## Herinneringen (`memories`, 5)
+## Herinneringen (`memories`, 30)
 
 _Terugblikken op momenten die je niet wilt vergeten._
 
@@ -460,6 +506,85 @@ _Terugblikken op momenten die je niet wilt vergeten._
 - **Welke vakantie of welk uitje herinner je je het best?** `q-holiday-memory` · vanaf 5
   - vervolg (5+): Wat deden jullie daar het liefst?
   - vervolg (7+): Wat ging er onverwacht anders dan gepland?
+- **Wat weet je nog van je allereerste schooldag?** `q-me-first-school-day` · vanaf 5
+  - vervolg (5+): Wie zat er naast je?
+  - vervolg (8+): Hoe voelde je je aan het eind van de dag?
+- **Wat deed jij graag toen je zo oud was als de jongste aan tafel?** `q-me-as-old-as-youngest` · vanaf 7
+  - vervolg (7+): Wat is er hetzelfde gebleven?
+  - vervolg (10+): Wat zou je de jongste daarover willen vertellen?
+- **Welk liedje brengt je meteen terug naar een bepaald moment?** `q-me-song-back` · vanaf 6
+  - vervolg (6+): Welk moment is dat?
+  - vervolg (9+): Wie was erbij?
+- **Welk ding ben je ooit kwijtgeraakt dat je nog steeds jammer vindt?** `q-me-lost-thing` · vanaf 5
+  - vervolg (5+): Wat was er zo bijzonder aan?
+  - vervolg (8+): Is het ooit teruggevonden?
+- **Wie was je allereerste vriend of vriendin?** `q-me-first-friend` · vanaf 5
+  - vervolg (5+): Wat deden jullie samen?
+  - vervolg (8+): Weet je wat diegene nu doet?
+- **Welke dag met bijzonder weer weet je nog: sneeuw, storm of juist hitte?** `q-me-weather-day` · vanaf 5
+  - vervolg (5+): Wat deed je die dag?
+  - vervolg (8+): Wie was erbij?
+- **Ben je ooit verdwaald, of iemand kwijtgeraakt?** `q-me-got-lost` · vanaf 6
+  - vervolg (6+): Hoe liep het af?
+  - vervolg (9+): Wat zou je nu anders doen?
+- **Welk cadeau dat jij zelf gaf, vergeet je nooit?** `q-me-gift-given` · vanaf 6
+  - vervolg (6+): Voor wie was het?
+  - vervolg (9+): Hoe reageerde diegene?
+- **Wat deed je laatst voor het allereerst?** `q-me-first-time-recent` · vanaf 4
+  - vervolg (4+): Hoe was het?
+  - vervolg (7+): Zou je het nog eens doen?
+- **Wat was vroeger jouw geheime plekje?** `q-me-secret-spot` · vanaf 4
+  - jong: Waar verstop jij je het liefst?
+  - vervolg (4+): Wat deed je daar?
+  - vervolg (7+): Weet iemand anders aan tafel waar het was?
+- **Welke foto van vroeger vind je het mooist?** `q-me-photo` · vanaf 5
+  - vervolg (5+): Wat gebeurde er op dat moment?
+  - vervolg (8+): Wie heeft hem gemaakt?
+- **Welk grappig misverstand weet je nog?** `q-me-mixup` · vanaf 7
+  - vervolg (7+): Hoe kwam het uit?
+  - vervolg (10+): Moet je er nu nog om lachen?
+- **Welke maaltijd vergeet je nooit meer?** `q-me-meal` · vanaf 5
+  - vervolg (5+): Waar was het?
+  - vervolg (8+): Wat maakte het zo bijzonder?
+- **Wat deed je ongeveer deze tijd vorig jaar?** `q-me-last-year-now` · vanaf 6
+  - vervolg (6+): Wat is er sindsdien veranderd?
+  - vervolg (9+): Wat is hetzelfde gebleven?
+- **Hoe leerde je fietsen, zwemmen of iets anders dat je nu gewoon kunt?** `q-me-learned-skill` · vanaf 4
+  - jong: Wat heb je geleerd dat eerst heel moeilijk was?
+  - vervolg (4+): Wie leerde het je?
+  - vervolg (7+): Was het moeilijk?
+- **Welk spel speelde je vroeger eindeloos?** `q-me-endless-game` · vanaf 6
+  - vervolg (6+): Met wie speelde je het?
+  - vervolg (9+): Zouden we het nu samen kunnen spelen?
+- **Wat weet je nog van een dag dat je ziek thuis was?** `q-me-sick-day` · vanaf 5
+  - vervolg (5+): Wie zorgde er voor je?
+  - vervolg (8+): Wat maakte het toch een beetje fijn?
+- **Welke aardige daad van iemand ben je nooit vergeten?** `q-me-kind-act` · vanaf 7
+  - vervolg (7+): Wat deed diegene precies?
+  - vervolg (10+): Heb je diegene ooit bedankt?
+- **Welk kattenkwaad van vroeger kun je nu om lachen?** `q-me-mischief` · vanaf 8
+  - vervolg (8+): Wie ontdekte het?
+  - vervolg (11+): Wat vind je er nu van?
+- **Welk kledingstuk vond je vroeger het allermooist?** `q-me-favorite-clothes` · vanaf 4
+  - jong: Wat trek je het liefst aan?
+  - vervolg (4+): Waarom vond je het zo mooi?
+  - vervolg (7+): Heb je het nog?
+- **Hoe zag de plek waar je vroeger sliep eruit?** `q-me-old-bedroom` · vanaf 8
+  - vervolg (8+): Wat hing er aan de muur?
+  - vervolg (11+): Wat hoorde je 's avonds als je in bed lag?
+- **Welke dag van de afgelopen maand zou je nog eens willen overdoen?** `q-me-redo-day` · vanaf 5
+  - vervolg (5+): Wat gebeurde er?
+  - vervolg (8+): Wat zou je precies hetzelfde houden?
+- **Wat is je eerste herinnering aan iemand hier aan tafel?** `q-me-first-memory-of` · vanaf 6
+  - vervolg (6+): Hoe oud was je toen?
+  - vervolg (9+): Weet diegene het zelf nog?
+- **Waar werd vroeger bij jou thuis altijd om gelachen?** `q-me-home-laugh` · vanaf 8
+  - vervolg (8+): Is het nog steeds grappig?
+  - vervolg (11+): Wie zorgde er meestal voor?
+- **Welk woord zei je vroeger verkeerd?** `q-me-mixed-word` · vanaf 4
+  - jong: Welk woord vind je lastig om te zeggen?
+  - vervolg (4+): Wie weet nog hoe je het zei?
+  - vervolg (7+): Welk woord zegt iemand anders aan tafel nog steeds verkeerd?
 
 ## Toekomst (`future`, 25)
 
