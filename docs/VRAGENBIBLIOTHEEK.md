@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-589 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+584 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -331,7 +331,7 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
   - vervolg (4+): Wat helpt dan?
   - vervolg (7+): Waar wordt iemand anders aan tafel chagrijnig van, denk je?
 
-## Dromen (`dreams`, 37)
+## Dromen (`dreams`, 34)
 
 _Wensen, plannen en wat je later wilt worden._
 
@@ -425,9 +425,6 @@ _Wensen, plannen en wat je later wilt worden._
 - **Naar welke plek wil je ooit echt een keer toe?** `q-dr-dream-trip` · vanaf 5
   - vervolg (5+): Wat wil je daar doen?
   - vervolg (8+): Wie neem je mee?
-- **Wie zou je dolgraag een keer ontmoeten?** `q-dr-meet-anyone` · vanaf 6
-  - vervolg (6+): Wat zou je diegene vragen?
-  - vervolg (9+): Wat zou je laten zien?
 - **Hoe ziet een dag in jouw droombaan eruit?** `q-dr-dream-job-day` · vanaf 6
   - vervolg (6+): Wat doe je 's ochtends als eerste?
   - vervolg (9+): Wat is het leukste moment van die dag?
@@ -437,9 +434,6 @@ _Wensen, plannen en wat je later wilt worden._
 - **Waar zou je later trots op willen terugkijken?** `q-dr-make-proud` · vanaf 8
   - vervolg (8+): Wat doe je daar nu al voor?
   - vervolg (11+): Wie hoop je dat het ziet?
-- **Wat zouden we als gezin ooit samen willen doen?** `q-dr-together-dream` · vanaf 5
-  - vervolg (5+): Wat moeten we daarvoor regelen?
-  - vervolg (8+): Wanneer zou het kunnen?
 - **Waar dagdroom je weleens over?** `q-dr-daydream` · vanaf 7
   - vervolg (7+): Wanneer dagdroom je het meest?
   - vervolg (10+): Komt er iets van uit, denk je?
@@ -452,9 +446,6 @@ _Wensen, plannen en wat je later wilt worden._
 - **Welk dier zou je dromen te hebben, als alles kon?** `q-dr-dream-pet` · vanaf 4
   - vervolg (4+): Hoe zou je het noemen?
   - vervolg (7+): Wat zouden jullie samen doen?
-- **Welke droom durf je eigenlijk nog niet hardop te zeggen?** `q-dr-courage-dream` · vanaf 9
-  - vervolg (9+): Wat zou helpen om het wel te durven?
-  - vervolg (12+): Wat zou de eerste stap zijn?
 - **Welke droom had je vroeger, die nu anders is?** `q-dr-changed-dream` · vanaf 7
   - vervolg (7+): Waarom veranderde hij?
   - vervolg (10+): Wat is er van overgebleven?
@@ -1031,7 +1022,7 @@ _Terugblikken op momenten die je niet wilt vergeten._
   - vervolg (4+): Wat was het antwoord?
   - vervolg (7+): Welke vraag stel je nu vaak?
 
-## Toekomst (`future`, 35)
+## Toekomst (`future`, 33)
 
 _Vooruitkijken: morgen, volgend jaar en verder._
 
@@ -1118,18 +1109,12 @@ _Vooruitkijken: morgen, volgend jaar en verder._
 - **Hoe ben je als je achttien bent, denk je?** `q-fu-at-eighteen` · vanaf 7
   - vervolg (7+): Wat is er dan hetzelfde gebleven?
   - vervolg (10+): Wat zou je achttienjarige ik tegen je zeggen?
-- **Wat zal er over twintig jaar beter zijn in de wereld, denk je?** `q-fu-world-better` · vanaf 8
-  - vervolg (8+): Wat kun jij eraan bijdragen?
-  - vervolg (11+): Waar maak je je wel zorgen over?
 - **Hoe reizen mensen over vijftig jaar, denk je?** `q-fu-transport` · vanaf 5
   - vervolg (5+): Welk vervoer zou jij willen uitproberen?
   - vervolg (8+): Waar zou je als eerste heen gaan?
 - **Wat wil je voor altijd blijven doen, hoe oud je ook wordt?** `q-fu-keep-forever` · vanaf 7
   - vervolg (7+): Waarom juist dat?
   - vervolg (10+): Wie doet het met je mee?
-- **Wat heb je over een jaar geleerd, hoop je?** `q-fu-new-skill-year` · vanaf 6
-  - vervolg (6+): Hoe ga je het oefenen?
-  - vervolg (9+): Hoe vieren we het als het lukt?
 - **Wat hoop je dat volgend jaar precies hetzelfde blijft?** `q-fu-next-year-same` · vanaf 6
   - vervolg (6+): Waarom is dat zo fijn?
   - vervolg (9+): Hoe zorgen we dat het zo blijft?
