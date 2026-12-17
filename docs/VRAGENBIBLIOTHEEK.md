@@ -2,7 +2,7 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-623 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+662 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
@@ -507,7 +507,7 @@ _Wensen, plannen en wat je later wilt worden._
   - vervolg (7+): Waarom veranderde hij?
   - vervolg (10+): Wat is er van overgebleven?
 
-## Gezin (`family`, 36)
+## Gezin (`family`, 56)
 
 _Wat jullie samen bijzonder maakt._
 
@@ -623,6 +623,66 @@ _Wat jullie samen bijzonder maakt._
 - **Welk liedje is echt van ons gezin?** `q-fa-our-song` · vanaf 4
   - vervolg (4+): Wanneer zetten we het op?
   - vervolg (7+): Wie danst het gekst?
+- **Wat brengt ieder van ons mee in het gezin?** `q-fa-each-brings` · vanaf 6
+  - vervolg (6+): Wat breng jij mee?
+  - vervolg (9+): Wat zouden we missen als iemand er niet was?
+- **Wat maakt samen eten voor jou gezellig?** `q-fa-nice-dinner` · vanaf 5
+  - vervolg (5+): Wat zou het nog fijner maken?
+  - vervolg (8+): Wat stoort je weleens aan tafel?
+- **Welk klusje in huis vind je eigenlijk best leuk?** `q-fa-chore-like` · vanaf 5
+  - vervolg (5+): Waarom?
+  - vervolg (8+): Welk klusje mag iemand anders altijd doen?
+- **Als ons gezin een vlag had, wat zou erop staan?** `q-fa-flag` · vanaf 5
+  - vervolg (5+): Welke kleuren kies je?
+  - vervolg (8+): Waar hangen we hem op?
+- **Hoe vieren we het thuis als iets goed is gegaan?** `q-fa-celebrate-wins` · vanaf 6
+  - vervolg (6+): Welke viering vond je het leukst?
+  - vervolg (9+): Hoe zouden we het vaker kunnen doen?
+- **Wie in ons gezin kan de anderen het best opvrolijken?** `q-fa-cheer-up` · vanaf 5
+  - vervolg (5+): Hoe doet diegene dat?
+  - vervolg (8+): Hoe vrolijk jij anderen op?
+- **Welke gewoonte van ons zouden anderen misschien gek vinden?** `q-fa-quirky` · vanaf 6
+  - vervolg (6+): Hoe is die ontstaan?
+  - vervolg (9+): Zouden we hem ooit opgeven?
+- **Als we een band waren, wie speelde dan wat?** `q-fa-band` · vanaf 5
+  - vervolg (5+): Hoe heet onze band?
+  - vervolg (8+): Wat is ons eerste nummer?
+- **Wat zouden we samen als gezin kunnen leren?** `q-fa-learn-together` · vanaf 6
+  - vervolg (6+): Wie zou het snelst leren?
+  - vervolg (9+): Wanneer beginnen we?
+- **Beschrijf ons gezin in drie woorden.** `q-fa-three-words` · vanaf 6
+  - vervolg (6+): Welk woord past het best?
+  - vervolg (9+): Welke woorden kiezen de anderen?
+- **Welk gerecht moeten we opschrijven zodat we nooit vergeten hoe het moet?** `q-fa-recipe-keep` · vanaf 7
+  - vervolg (7+): Wie weet het recept?
+  - vervolg (10+): Wat is het geheime ingrediënt?
+- **Waar hebben we weleens om iets heel onbenulligs ruzie over gehad?** `q-fa-silly-argument` · vanaf 6
+  - vervolg (6+): Wie had er gelijk?
+  - vervolg (9+): Kunnen we er nu om lachen?
+- **Wat doen we graag samen zonder schermen?** `q-fa-no-screens` · vanaf 5
+  - vervolg (5+): Wanneer deden we dat laatst?
+  - vervolg (8+): Wat zouden we vaker kunnen doen?
+- **Wat valt bezoekers altijd op bij ons thuis?** `q-fa-guests-notice` · vanaf 7
+  - vervolg (7+): Vinden ze dat leuk of raar?
+  - vervolg (10+): Wat zouden ze nooit merken?
+- **Als we met z'n allen een week overal heen konden, waar zou het dan zijn?** `q-fa-week-anywhere` · vanaf 5
+  - vervolg (5+): Wat doet ieder van ons daar?
+  - vervolg (8+): Wat nemen we zeker mee?
+- **Welk klusje zou je een week willen ruilen met iemand anders aan tafel?** `q-fa-chore-swap` · vanaf 6
+  - vervolg (6+): Wat krijg je ervoor terug?
+  - vervolg (9+): Wie zou het zwaarst hebben?
+- **Als ons huis een naam had, wat zou die dan zijn?** `q-fa-home-name` · vanaf 5
+  - vervolg (5+): Waarom die naam?
+  - vervolg (8+): Waar zetten we hem neer?
+- **Om welk moment van nu zullen we over twintig jaar nog samen lachen?** `q-fa-laugh-later` · vanaf 8
+  - vervolg (8+): Wie vertelt het verhaal dan?
+  - vervolg (11+): Wat maakt het zo grappig?
+- **Hoe laten we elkaar zonder woorden merken dat we van elkaar houden?** `q-fa-love-no-words` · vanaf 7
+  - vervolg (7+): Wat doe jij?
+  - vervolg (10+): Wat merk jij het meest van anderen?
+- **Wat kunnen we thuis voor elkaar makkelijker maken?** `q-fa-make-easier` · vanaf 8
+  - vervolg (8+): Wat zou jou helpen?
+  - vervolg (11+): Wat kun jij voor een ander doen?
 
 ## Fantasie (`imagination`, 45)
 
@@ -902,7 +962,7 @@ _Vriendschap, eerlijkheid en wat je belangrijk vindt._
   - vervolg (6+): Wat is beleefd, volgens jou?
   - vervolg (9+): Is beleefd overal hetzelfde?
 
-## Herinneringen (`memories`, 75)
+## Herinneringen (`memories`, 74)
 
 _Terugblikken op momenten die je niet wilt vergeten._
 
@@ -1132,9 +1192,6 @@ _Terugblikken op momenten die je niet wilt vergeten._
 - **Welke wedstrijd of welk spel herinner je je nog goed, gewonnen of verloren?** `q-me-match` · vanaf 6
   - vervolg (6+): Wat gebeurde er op het laatst?
   - vervolg (9+): Hoe vierde of verwerkte je het?
-- **Wat heeft een ouder iemand je ooit geleerd dat je nog steeds gebruikt?** `q-me-older-taught` · vanaf 7
-  - vervolg (7+): Hoe leerde diegene het je?
-  - vervolg (10+): Aan wie zou jij het doorgeven?
 - **Wanneer zag je een prachtige lucht: sterren, een zonsondergang of de maan?** `q-me-amazing-sky` · vanaf 5
   - vervolg (5+): Waar was je?
   - vervolg (8+): Met wie keek je?
@@ -1849,7 +1906,7 @@ _Grote en kleine vragen over de wereld om ons heen: natuur, mensen en wat jij an
   - vervolg (8+): Waar zou je beginnen?
   - vervolg (11+): Wie zou je om hulp vragen?
 
-## Stellingen (`statements`, 31)
+## Stellingen (`statements`, 51)
 
 _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen mag van mening verschillen._
 
@@ -1948,6 +2005,66 @@ _Een stelling om over te praten: ben je het eens of oneens, en waarom? Iedereen 
 - **Stelling: geluk is belangrijker dan hard werken. Eens of oneens?** `q-st-luck-effort` · vanaf 9
   - vervolg (9+): Kun je een voorbeeld noemen?
   - vervolg (12+): Wat heb jij bereikt door te oefenen?
+- **Stelling: iedereen moet leren koken. Eens of oneens?** `q-st-everyone-cook` · vanaf 6
+  - vervolg (6+): Wat kun jij al koken?
+  - vervolg (9+): Wat wil je nog leren maken?
+- **Stelling: vakantie thuis is net zo leuk als op reis gaan. Eens of oneens?** `q-st-holiday-home` · vanaf 6
+  - vervolg (6+): Wat is het leukste aan thuisblijven?
+  - vervolg (9+): Wat mis je dan?
+- **Stelling: van games kun je veel leren. Eens of oneens?** `q-st-games-teach` · vanaf 8
+  - vervolg (8+): Wat heb jij ervan geleerd?
+  - vervolg (11+): Wanneer wordt het te veel?
+- **Stelling: volwassenen zouden ook een bedtijd moeten hebben. Eens of oneens?** `q-st-adult-bedtime` · vanaf 5
+  - vervolg (5+): Hoe laat dan?
+  - vervolg (8+): Wie zou het moeilijk vinden?
+- **Stelling: je af en toe vervelen is goed. Eens of oneens?** `q-st-bored-ok` · vanaf 7
+  - vervolg (7+): Wat bedenk jij als je je verveelt?
+  - vervolg (10+): Wanneer is vervelen echt niet leuk?
+- **Stelling: iedereen zou een muziekinstrument moeten leren spelen. Eens of oneens?** `q-st-instrument-all` · vanaf 7
+  - vervolg (7+): Welk instrument past bij jou?
+  - vervolg (10+): Wat is er moeilijk aan?
+- **Stelling: vrienden zijn net zo belangrijk als familie. Eens of oneens?** `q-st-friends-family` · vanaf 9
+  - vervolg (9+): Wat geven vrienden je?
+  - vervolg (12+): Wat is anders aan familie?
+- **Stelling: je moet altijd je bord leegeten. Eens of oneens?** `q-st-finish-plate` · vanaf 5
+  - vervolg (5+): Waarom vinden mensen dat belangrijk?
+  - vervolg (8+): Wat doen we met restjes?
+- **Stelling: ananas hoort op pizza. Eens of oneens?** `q-st-pineapple-pizza` · vanaf 5
+  - vervolg (5+): Wat is jouw favoriete topping?
+  - vervolg (8+): Welke gekke topping zou je willen proberen?
+- **Stelling: kleding zegt veel over wie je bent. Eens of oneens?** `q-st-clothes-say` · vanaf 10
+  - vervolg (10+): Wat zegt jouw kleding vandaag?
+  - vervolg (13+): Oordelen mensen te snel op uiterlijk?
+- **Stelling: kinderen moeten één keer per week het eten mogen kiezen. Eens of oneens?** `q-st-kids-choose-dinner` · vanaf 5
+  - vervolg (5+): Wat zou jij kiezen?
+  - vervolg (8+): Moet je dan ook helpen koken?
+- **Stelling: de natuur is de beste speeltuin. Eens of oneens?** `q-st-nature-playground` · vanaf 5
+  - vervolg (5+): Wat speel je het liefst buiten in de natuur?
+  - vervolg (8+): Wat heeft een echte speeltuin wat de natuur niet heeft?
+- **Stelling: alle kinderen zouden vanaf jonge leeftijd een tweede taal moeten leren. Eens of oneens?** `q-st-second-language` · vanaf 8
+  - vervolg (8+): Welke taal zou jij kiezen?
+  - vervolg (11+): Wat is er makkelijk aan als je jong bent?
+- **Stelling: samen opruimen is leuker dan alleen. Eens of oneens?** `q-st-tidy-together` · vanaf 5
+  - vervolg (5+): Hoe maak je opruimen leuker?
+  - vervolg (8+): Welke muziek zetten we dan op?
+- **Stelling: je moet je snoepjes altijd delen. Eens of oneens?** `q-st-share-sweets` · vanaf 4
+  - vervolg (4+): Wanneer deel je graag?
+  - vervolg (7+): Wanneer wil je liever niet delen?
+- **Stelling: dromen betekenen iets. Eens of oneens?** `q-st-dreams-mean` · vanaf 8
+  - vervolg (8+): Welke droom bleef je bij?
+  - vervolg (11+): Waarom dromen we, denk je?
+- **Stelling: volwassenen maken zich te veel zorgen. Eens of oneens?** `q-st-adults-worry` · vanaf 8
+  - vervolg (8+): Waarover dan?
+  - vervolg (11+): Waar maken kinderen zich zorgen over?
+- **Stelling: iedereen heeft een talent. Eens of oneens?** `q-st-everyone-talent` · vanaf 6
+  - vervolg (6+): Wat is jouw talent?
+  - vervolg (9+): Hoe ontdek je een talent?
+- **Stelling: een paar mooie spullen is beter dan heel veel spullen. Eens of oneens?** `q-st-fewer-things` · vanaf 9
+  - vervolg (9+): Welk spulletje zou je nooit weggeven?
+  - vervolg (12+): Wat zou je makkelijk kunnen missen?
+- **Stelling: met muziek wordt alles leuker. Eens of oneens?** `q-st-music-better` · vanaf 5
+  - vervolg (5+): Bij welk klusje zet jij muziek op?
+  - vervolg (8+): Wanneer wil je juist stilte?
 
 ## Feestdagen (`holidays`, 21)
 
