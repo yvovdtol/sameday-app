@@ -2,11 +2,11 @@
 
 > Gegenereerd door scripts/brand/build.mts – niet met de hand aanpassen (npm run brand:build).
 
-803 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
+828 vragen in 16 categorieën, elk in 8 talen (nl, en, de, fr, es, it, pt, tr). Alle talen en vervolgvragen staan in `docs/content/questions.json`. Hieronder de Nederlandse tekst.
 
 Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.
 
-## Dankbaarheid (`gratitude`, 50)
+## Dankbaarheid (`gratitude`, 63)
 
 _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 
@@ -175,8 +175,47 @@ _Stilstaan bij kleine en grote dingen waar je blij mee bent._
 - **Wie leerde jou iets waar je nog elke dag iets aan hebt?** `q-gr-daily-lesson` · vanaf 6
   - vervolg (6+): Wat was het?
   - vervolg (9+): Hoe leerde diegene het je?
+- **Wanneer kreeg je van iemand een tweede kans?** `q-gr-second-chance` · vanaf 7
+  - vervolg (7+): Wat deed je ermee?
+  - vervolg (10+): Heb jij weleens iemand een tweede kans gegeven?
+- **Wie heeft recent echt goed naar je geluisterd?** `q-gr-listened` · vanaf 6
+  - vervolg (6+): Waarover praatte je?
+  - vervolg (9+): Hoe voelde dat?
+- **Wat mag je nu wat vroeger nog niet mocht, en waar ben je blij mee?** `q-gr-allowed-now` · vanaf 5
+  - vervolg (5+): Hoe voelde het de eerste keer?
+  - vervolg (8+): Wat hoop je dat je straks ook mag?
+- **Waar ben je dankbaar voor als je denkt aan je opa's en oma's of andere ouderen in je leven?** `q-gr-older-people` · vanaf 6
+  - vervolg (6+): Wat heb je van hen geleerd?
+  - vervolg (9+): Wat zou je hen willen vertellen?
+- **Wie hielp je ooit uit een lastige situatie?** `q-gr-tricky-help` · vanaf 7
+  - vervolg (7+): Wat gebeurde er?
+  - vervolg (10+): Weet diegene hoe blij je ermee was?
+- **Van welke kleine luxe geniet je echt, zoals een warme douche of schone lakens?** `q-gr-small-luxury` · vanaf 8
+  - vervolg (8+): Wanneer geniet je er het meest van?
+  - vervolg (11+): Welke kleine luxe zou je iemand anders gunnen?
+- **Voor welk familielid buiten ons huis ben je dankbaar?** `q-gr-wider-family` · vanaf 5
+  - vervolg (5+): Wat maakt diegene zo fijn?
+  - vervolg (8+): Wanneer zien we diegene weer?
+- **Wat is er fijn aan je school of werk, ook op lastige dagen?** `q-gr-good-days-work` · vanaf 8
+  - vervolg (8+): Wie maakt het daar leuker?
+  - vervolg (11+): Wat zou je missen als het er niet meer was?
+- **Van welk ding dat iemand anders heeft gemaakt geniet je echt: een liedje, een gebouw, een spel?** `q-gr-made-by-others` · vanaf 8
+  - vervolg (8+): Weet je wie het heeft gemaakt?
+  - vervolg (11+): Wat zou je diegene willen zeggen?
+- **Wat is het liefste briefje of berichtje dat je ooit kreeg?** `q-gr-kind-message` · vanaf 7
+  - vervolg (7+): Van wie kwam het?
+  - vervolg (10+): Heb je het bewaard?
+- **Bij welke groep hoor je graag: een club, team, klas of vriendengroep?** `q-gr-belong` · vanaf 7
+  - vervolg (7+): Wat maakt die groep fijn?
+  - vervolg (10+): Wat breng jij mee in die groep?
+- **Wie heb je dit jaar leren kennen en ben je blij dat je hebt ontmoet?** `q-gr-glad-met` · vanaf 6
+  - vervolg (6+): Hoe leerden jullie elkaar kennen?
+  - vervolg (9+): Wat doen jullie graag samen?
+- **Wanneer kon je deze week echt even uitrusten?** `q-gr-real-rest` · vanaf 8
+  - vervolg (8+): Wat maakte het zo fijn?
+  - vervolg (11+): Hoe kunnen we vaker zo'n moment maken?
 
-## Gevoelens (`feelings`, 63)
+## Gevoelens (`feelings`, 75)
 
 _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 
@@ -387,6 +426,43 @@ _Praten over hoe je je voelt, ook als dat niet altijd zonnig is._
 - **Waar heb je deze week wat meer van nodig: rust, plezier of aandacht?** `q-fe-need-more` · vanaf 6
   - vervolg (6+): Hoe kunnen we daarvoor zorgen?
   - vervolg (9+): Wat heeft iemand anders aan tafel nodig?
+- **Wanneer vind je het moeilijk om stil te zitten?** `q-fe-sit-still` · vanaf 5
+  - vervolg (5+): Wat helpt dan?
+  - vervolg (8+): Wanneer lukt het juist heel goed?
+- **Hoe laat je iemand weten dat diegene je heeft gekwetst?** `q-fe-hurt-feelings` · vanaf 8
+  - vervolg (8+): Lukt dat meestal?
+  - vervolg (11+): Wat helpt om het goed te maken?
+- **Wat veranderde vandaag je stemming?** `q-fe-mood-change` · vanaf 6
+  - vervolg (6+): Werd het beter of minder?
+  - vervolg (9+): Hoe voel je je nu?
+- **Wat doe je om je dapperder te voelen vlak voor iets spannends?** `q-fe-feel-braver` · vanaf 6
+  - vervolg (6+): Werkt dat altijd?
+  - vervolg (9+): Wat kan iemand anders dan voor je doen?
+- **Hoe kunnen anderen merken dat je boos begint te worden?** `q-fe-anger-signs` · vanaf 7
+  - vervolg (7+): Wat zou je willen dat ze dan doen?
+  - vervolg (10+): En wat liever niet?
+- **Hoe voel je je als je afscheid moet nemen, bijvoorbeeld na een logeerpartij of vakantie?** `q-fe-goodbye` · vanaf 5
+  - vervolg (5+): Wat helpt dan?
+  - vervolg (8+): Van wie vond je afscheid nemen het moeilijkst?
+- **Wanneer voelt alles je een beetje te veel?** `q-fe-too-much` · vanaf 8
+  - vervolg (8+): Hoe merk je dat?
+  - vervolg (11+): Wat helpt je dan weer rustig te worden?
+- **Wanneer voelde je je voor het laatst schuldig, en wat deed je toen?** `q-fe-guilty` · vanaf 9
+  - vervolg (9+): Hielp het om erover te praten?
+  - vervolg (12+): Wat heb je ervan geleerd?
+- **Welk gevoel vind je moeilijk onder woorden te brengen?** `q-fe-no-words` · vanaf 10
+  - vervolg (10+): Kun je het met een beeld of kleur beschrijven?
+  - vervolg (13+): Wie begrijpt het zonder woorden?
+- **Wanneer ben je helemaal in een gekke bui?** `q-fe-silly-mood` · vanaf 4
+  - jong: Wanneer ben je heel erg gek en vrolijk?
+  - vervolg (4+): Wat doe je dan?
+  - vervolg (7+): Wie doet er dan mee?
+- **Heeft het weer invloed op hoe je je voelt?** `q-fe-weather-mood` · vanaf 7
+  - vervolg (7+): Welk weer maakt je loom?
+  - vervolg (10+): Welk weer geeft je juist energie?
+- **Bij wie word je rustig als diegene in de buurt is?** `q-fe-calm-person` · vanaf 6
+  - vervolg (6+): Wat doet diegene dan?
+  - vervolg (9+): Bij wie ben jij zo iemand?
 
 ## Dromen (`dreams`, 53)
 
