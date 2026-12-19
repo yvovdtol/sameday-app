@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Pour dicter une réponse. Ton téléphone la transforme en texte ; aucun son n’est conservé.",
+    "NSSpeechRecognitionUsageDescription": "Ton téléphone transforme les réponses dictées en texte, directement sur l’appareil."
+  }
+}

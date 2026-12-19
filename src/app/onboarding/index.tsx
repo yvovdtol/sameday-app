@@ -8,12 +8,14 @@ import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Screen, TextField } from '@/components/ui';
 import type { AvatarId, AvatarTone } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
+import { useGuide } from '@/state/guide';
 import { colors, spacing } from '@/theme/tokens';
 import { createId } from '@/utils/random';
 
 /** 2. Onboarding – a parent creates the family and themselves. */
 export default function FamilyStep() {
   const { data, t, actions } = useApp();
+  const stepsTotal = useGuide().on ? 4 : 3;
   const family = data.family;
   const me = family?.members.find((m) => m.role === 'parent');
 
@@ -43,7 +45,7 @@ export default function FamilyStep() {
     <Screen
       footer={<Button label={t('common.continue')} icon="arrowRight" disabled={!canContinue} onPress={onContinue} />}
     >
-      <StepHeader step={1} total={3} />
+      <StepHeader step={1} total={stepsTotal} />
 
       <FadeIn index={0} style={{ gap: spacing.xs }}>
         <AppText variant="title">{t('onboarding.familyTitle')}</AppText>

@@ -42,6 +42,7 @@ export function prepareForCloud(data: AppData, newId: () => string): { data: App
         id: map(e.id),
         speakingOrder: e.speakingOrder.map(map),
         ...(e.absent ? { absent: e.absent.map(map) } : null),
+        ...(e.guests ? { guests: e.guests.map((g) => ({ ...g, id: map(g.id) })) } : null),
         answers: e.answers.map((a) => ({ ...a, memberId: map(a.memberId) })),
       })),
       highlights: data.highlights.map((h) => ({ ...h, memberId: map(h.memberId) })),

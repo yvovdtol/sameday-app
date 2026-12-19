@@ -144,8 +144,11 @@ export function createSupabaseRepository(supabase: SupabaseClient): SameDayRepos
         feedback: entry.feedback ?? null,
       });
       if (e1) throw e1;
+      // Visitors (entry.guests) are not stored in the cloud yet: that needs a new
+      // column, and the cloud is off for family data. Their answers stay on the device.
+      const guestIds = new Set((entry.guests ?? []).map((g) => g.id));
       const { error: e2 } = await supabase.from('answers').upsert(
-        entry.answers.map((a) => ({
+        entry.answers.filter((a) => !guestIds.has(a.memberId)).map((a) => ({
           entry_id: entry.id,
           family_id: familyId,
           member_id: a.memberId,

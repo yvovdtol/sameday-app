@@ -50,6 +50,8 @@ Gepland:
 - **Nieuwjaar (1 januari):**
   - een korte, optionele vuurwerk-animatie bij de eerste keer openen;
   - goede voornemens per gezinslid, en eventueel gezamenlijke gezinsdoelen.
+- **Spraak naar tekst (tik om in te spreken):** gebouwd op 17-12-2026; wacht op een nieuwe build en tests op echte Android- en iOS-toestellen (microfoontoestemming, talen die niet op het toestel staan, offline). Zie `docs/SPRAAK-NAAR-TEKST.md`.
+- **Onboarding vernieuwen:** gebouwd op 17-12-2026 volgens `docs/mockups/onboarding-v2.png`; in de webversie getest. Nog te doen: testen op echte Android- en iOS-toestellen (overslaan, opnieuw bekijken, meldings- en microfoontoestemming), daarna pas een nieuwe build na akkoord van de eigenaar.
 - **Kwartaalterugblik:** elk kwartaal een optionele terugblik op de voornemens, met hoe het gaat en de voortgang. Bewaard als herinnering.
 - **Jaarafsluiting (31 december):** een optionele terugblik op bijzondere antwoorden, hoogtepunten en voornemens, voortbouwend op "Jullie jaar in woorden".
 

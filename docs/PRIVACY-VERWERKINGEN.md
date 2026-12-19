@@ -97,6 +97,12 @@ In versie 1.0 stond hier "gerechtvaardigd belang". Dat is in 1.1 **geschrapt**:
 - **Nieuw in 1.1:** kinderen mogen zelf contact opnemen en zelf hun rechten uitoefenen. De AVG kent rechten toe aan de betrokkene, ongeacht leeftijd; een ouder kan ook namens het kind optreden (wettelijke vertegenwoordiging, art. 1:245 BW). Art. 8 AVG en art. 5 UAVG (toestemming onder 16 jaar) gelden niet, omdat SameDay geen toestemming als grondslag gebruikt.
 - **Werkwijze bij een verzoek van een kind:** beantwoorden in eenvoudige taal; geen identiteitsbewijs vragen; bij twijfel om bevestiging vragen vanaf hetzelfde adres. Gegevens op het toestel kan SameDay niet inzien of wissen; verwijs dan vriendelijk naar de ouder en naar de wisfuncties in de app.
 
+### 2.9 Gasten aan tafel (nieuw, 14-12-2026, open punt)
+
+- Een gezin kan voor één avond een gast toevoegen, bijvoorbeeld iemand die op bezoek is. De app bewaart dan de naam die het gezin invult en het antwoord van de gast, bij die ene avond. De gast krijgt geen leeftijd of categorie.
+- Dit blijft lokaal, net als de andere gezinsgegevens (V1). Het gaat niet naar de cloud: ook als die later aan gaat, worden antwoorden van gasten niet opgeslagen.
+- **Open punt:** de gast is geen gezinslid. De privacyverklaring noemt nu "namen" en "antwoorden" van het gezin. Laat bij de juridische controle beoordelen of de gast apart genoemd moet worden. Denk ook aan een korte tip in de app om toestemming te vragen voordat je het antwoord van een gast bewaart.
+
 ## 3. Rol van SameDay bij uitsluitend lokale verwerking (V1)
 
 ### 3.1 Feiten (technisch gecontroleerd, zie `docs/TESTPLAN.md`)

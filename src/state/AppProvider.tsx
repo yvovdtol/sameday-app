@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 import { LEGAL } from '@/config/legal';
 import { loadTermsAcceptance, saveTermsAcceptance, type TermsAcceptance } from '@/services/terms';
 import { devWarn } from '@/utils/log';
@@ -11,11 +12,12 @@ import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import type { Answer, AppData, Entry, FamilyMember, Highlight, Locale, QuestionFeedback, Settings, SpecialDay } from '@/domain/types';
-import { hasMemories, withoutMember } from '@/domain/family';
+import { hasMemories, withoutMember, isGuest } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { loadProfile, PROFILE_STORAGE, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
 import { nextBackupReminder, syncReminders } from '@/services/reminders';
+import { reminderMoments, reminderTextNumber } from '@/utils/time';
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
@@ -366,11 +368,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!cur.family) return;
         const entry = cur.entries.find((e) => e.id === entryId);
         const member = cur.family.members.find((m) => m.id === memberId);
-        if (!entry || !member) return;
+        const guest = isGuest(entry, memberId);
+        if (!entry || (!member && !guest)) return;
         const existing = entry.answers.find((a) => a.memberId === memberId);
         // The age at the time of the evening never changes, even when edited later.
+        // Visitors get no age or category.
         const answer: Answer = {
-          ...(existing ?? { memberId, ...answerStamp(member, entry.date) }),
+          ...(existing ?? { memberId, ...(member ? answerStamp(member, entry.date) : null) }),
           answer: text.trim() || undefined,
         };
         const speakingOrder = entry.speakingOrder.includes(memberId) ? entry.speakingOrder : [...entry.speakingOrder, memberId];
@@ -446,29 +450,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const dateLocale = dateLocaleTag(locale, country);
   const dismissError = useCallback(() => setError(null), []);
   // Keep the local reminders in step with the settings (never asks for permission).
+  // Planned again when the app comes to the foreground (a new day) and as soon
+  // as tonight's question has been started, so tonight's reminder is dropped.
   const { notifications, reminderTime } = data.settings;
   const daysKey = data.settings.days.join(',');
   const onboarded = data.onboarded;
   const { lastBackupAt, backupReminderSince } = data.settings;
+  const [foreground, setForeground] = useState(todayISO());
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') setForeground(`${todayISO()} ${Date.now()}`);
+    });
+    return () => sub.remove();
+  }, []);
+  const startedToday = data.entries.some((e) => e.date === todayISO());
   useEffect(() => {
     if (!ready) return;
+    const now = new Date();
+    const moments =
+      notifications && onboarded ? reminderMoments(now, daysKey ? daysKey.split(',').map(Number) : [], reminderTime, startedToday) : [];
     void syncReminders({
       backup:
         onboarded && backupReminderSince
           ? {
-              at: nextBackupReminder(lastBackupAt, backupReminderSince, reminderTime, new Date()),
+              at: nextBackupReminder(lastBackupAt, backupReminderSince, reminderTime, now),
               title: t('backup.reminderTitle'),
               body: t('backup.reminderBody'),
             }
           : null,
-      enabled: notifications && onboarded,
-      days: daysKey ? daysKey.split(',').map(Number) : [],
-      time: reminderTime,
-      title: t('notifications.reminderTitle'),
-      body: t('notifications.reminderBody'),
+      reminders: moments.map((at) => ({
+        at,
+        title: t('notifications.reminderTitle'),
+        body: t.dynamic(`reminderTexts.r${reminderTextNumber(at)}`),
+      })),
       channelName: t('notifications.channel'),
     });
-  }, [ready, notifications, onboarded, reminderTime, daysKey, t, lastBackupAt, backupReminderSince]);
+  }, [ready, notifications, onboarded, reminderTime, daysKey, t, lastBackupAt, backupReminderSince, startedToday, foreground]);
   const access = useMemo(() => accessState(accessRecord, null, new Date()), [accessRecord]);
   const value = useMemo(
     () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, actions }),

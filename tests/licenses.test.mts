@@ -15,7 +15,7 @@ for (const e of licenses.packages) {
   assert.ok(e.copyright.length > 0, `${e.name}: copyright notice`);
   assert.ok(e.text !== null && licenses.texts[e.text], `${e.name}: licence text`);
 }
-for (const font of ['@expo-google-fonts/fraunces (lettertype)', '@expo-google-fonts/inter (lettertype)']) {
+for (const font of ['@expo-google-fonts/fraunces (lettertype)', '@expo-google-fonts/inter (lettertype)', '@expo-google-fonts/lora (lettertype)']) {
   const e = licenses.packages.find((p: { name: string }) => p.name === font);
   assert.ok(e && /SIL Open Font License/.test(licenses.texts[e.text]), font);
 }

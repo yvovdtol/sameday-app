@@ -23,6 +23,7 @@ import { LOGO_CLEAR_SPACE, LogoLockup, LogoMark } from '@/components/Logo';
 import { AVATAR_GROUPS } from '@/components/avatars/library';
 import { QUESTION_CATALOG, QUESTION_TEXTS } from '@/content/questions';
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
+import { MOMENTS } from '@/content/moments';
 import { de } from '@/i18n/dictionaries/de';
 import { en } from '@/i18n/dictionaries/en';
 import { es } from '@/i18n/dictionaries/es';
@@ -93,7 +94,7 @@ for (const [k, v] of Object.entries(colors)) css.push(`  --sd-color-${k}: ${v};`
 for (const [k, v] of Object.entries(SPOT_TONES)) css.push(`  --sd-spot-${k}: ${v};`);
 for (const [k, v] of Object.entries(spacing)) css.push(`  --sd-space-${k}: ${v}px;`);
 for (const [k, v] of Object.entries(radii)) css.push(`  --sd-radius-${k}: ${v}px;`);
-css.push(`  --sd-font-display: 'Fraunces', Georgia, serif;`, `  --sd-font-body: 'Inter', system-ui, sans-serif;`, '}');
+css.push(`  --sd-font-display: 'Lora', Georgia, serif;`, `  --sd-font-body: 'Inter', system-ui, sans-serif;`, '}');
 for (const f of Object.values(FONT_FILES)) {
   css.push(`@font-face { font-family: '${f.family}'; font-weight: ${f.weight}; font-style: ${f.style}; src: url('../${f.file}') format('truetype'); }`);
 }
@@ -239,7 +240,14 @@ const holidays = HOLIDAYS.map((x: any) => ({
   countries: x.countries ?? 'all',
   tradition: x.tradition ?? null,
 }));
-put('docs/content/questions.json', json({ $comment: HEADER, locales: LOCALES, categories, questions, holidays }));
+const moments = MOMENTS.map((x: any) => ({
+  id: x.id,
+  name: Object.fromEntries(LOCALES.map((l) => [l, DICTS[l].holidays[holidayNameKey(x)] ?? null])),
+  questionIds: x.questionIds ?? [x.questionId],
+  countries: x.countries ?? 'all',
+  date: x.dates.fixed ?? null,
+}));
+put('docs/content/questions.json', json({ $comment: HEADER, locales: LOCALES, categories, questions, holidays, moments }));
 
 const md = [`# Vragenbibliotheek`, '', `> ${HEADER}`, '', `${questions.length} vragen in ${categories.length} categorieën, elk in ${LOCALES.length} talen (${LOCALES.join(', ')}). Alle talen en vervolgvragen staan in \`docs/content/questions.json\`. Hieronder de Nederlandse tekst.`, ''];
 md.push('Legenda: *jong* = eenvoudiger formulering voor jonge kinderen; *vanaf* = minimumleeftijd van de jongste aan tafel; *dag* = vraag voor een feestdag of bijzondere dag.', '');

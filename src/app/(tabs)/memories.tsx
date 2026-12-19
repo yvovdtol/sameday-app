@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { memo, useDeferredValue, useMemo, useState } from 'react';
+import { type ComponentRef, memo, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { ScrollView, SectionList, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +8,9 @@ import { FadeIn } from '@/components/FadeIn';
 import { LogoMark } from '@/components/Logo';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS } from '@/components/icons/semantic';
-import { AppText, Card, Chip, Icon, NO_WEB_OUTLINE, PressableScale } from '@/components/ui';
+import { AppText, Card, Chip, Icon, NO_WEB_OUTLINE, PressableScale, ScreenScrollContext } from '@/components/ui';
+import { CoachMark } from '@/components/CoachMark';
+import { useGuide } from '@/state/guide';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import {
   buildMemoryDays,
@@ -20,10 +22,11 @@ import {
 } from '@/domain/memories';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, FamilyMember, Highlight, QuestionCategory } from '@/domain/types';
+import { peopleOf } from '@/domain/family';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
-import { fadeIn, fadeOut } from '@/theme/motion';
+import { fadeIn, fadeOut, useBump } from '@/theme/motion';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addYears, formatDate, todayISO } from '@/utils/date';
 import { ageLabel } from '@/domain/age';
@@ -109,7 +112,7 @@ export default function MemoriesScreen() {
             </AppText>
             <View style={{ flexDirection: 'row', gap: 4, marginTop: spacing.xs }}>
               {onThisDay.answers.map((a) => {
-                const m = members.find((x) => x.id === a.memberId);
+                const m = peopleOf(onThisDay, members).find((x) => x.id === a.memberId);
                 return m ? <Avatar key={m.id} member={m} size={26} /> : null;
               })}
             </View>
@@ -254,14 +257,36 @@ export default function MemoriesScreen() {
     </PressableScale>
   );
 
+  // Explanation on the first visit with a memory: the first card is lit up.
+  const firstRef = useRef<ComponentRef<typeof View>>(null);
+  const guide = useGuide();
+  const listRef = useRef<SectionList<MemoryDay>>(null);
+  const listOffset = useRef(0);
+  const scroller = useMemo(
+    () => ({
+      scrollBy: (dy: number) =>
+        listRef.current?.getScrollResponder()?.scrollTo({ y: Math.max(0, listOffset.current + dy), animated: true }),
+    }),
+    [],
+  );
+  const firstDate = sections[0]?.data[0]?.date;
+  const explainMemories = !!firstDate && !query && evenings > 0;
+  const explainFirst = explainMemories && guide.shows('memories');
+
   return (
-    <>
+    <ScreenScrollContext.Provider value={scroller}>
       <SectionList
+        ref={listRef}
+        onScroll={(e) => {
+          listOffset.current = e.nativeEvent.contentOffset.y;
+        }}
+        scrollEventThrottle={32}
         style={{ flex: 1, backgroundColor: colors.background }}
         contentContainerStyle={{
           paddingTop: insets.top + spacing.md,
           paddingHorizontal: spacing.xl,
-          paddingBottom: spacing.xxl,
+          // While the first card is being explained, leave room to scroll it up, so the bubble fits below it.
+          paddingBottom: spacing.xxl + (explainFirst ? 480 : 0),
         }}
         sections={sections}
         keyExtractor={(d) => d.date}
@@ -289,16 +314,25 @@ export default function MemoriesScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <MemoryCard
-            day={item}
-            members={members}
-            timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
-            onShare={setSharing}
-          />
+          <View ref={item.date === firstDate ? firstRef : undefined} collapsable={false}>
+            <MemoryCard
+              day={item}
+              members={members}
+              timesAsked={item.entry ? entriesForQuestion(item.entry.questionId, data.entries).length : 0}
+              onShare={setSharing}
+            />
+          </View>
         )}
       />
       <ShareSheet questionId={sharing} onClose={() => setSharing(null)} />
-    </>
+      <CoachMark
+        step="memories"
+        target={firstRef}
+        active={explainMemories}
+        title={t('guide.memoriesTitle')}
+        body={t('guide.memoriesBody')}
+      />
+    </ScreenScrollContext.Provider>
   );
 }
 
@@ -326,6 +360,7 @@ function FilterRow({ title, children }: { title?: string; children: React.ReactN
 /** A small heart: tap to keep an answer or highlight as a favourite. */
 function HeartButton({ on, onPress, name }: { on: boolean; onPress: () => void; name: string }) {
   const { t } = useApp();
+  const bump = useBump(on);
   return (
     <PressableScale
       onPress={onPress}
@@ -335,11 +370,13 @@ function HeartButton({ on, onPress, name }: { on: boolean; onPress: () => void; 
       accessibilityState={{ selected: on }}
       accessibilityLabel={on ? t('memories.unfavorite', { name }) : t('memories.favorite', { name })}
     >
-      {on ? (
-        <SameDayIcon name="heart" size={18} variant="duo" tone="rose" />
-      ) : (
-        <SameDayIcon name="heart" size={18} color={colors.inkFaint} />
-      )}
+      <Animated.View style={bump}>
+        {on ? (
+          <SameDayIcon name="heart" size={18} variant="duo" tone="rose" />
+        ) : (
+          <SameDayIcon name="heart" size={18} color={colors.inkFaint} />
+        )}
+      </Animated.View>
     </PressableScale>
   );
 }
@@ -395,7 +432,7 @@ const MemoryCard = memo(function MemoryCard({
       {highlights.length > 0 ? (
         <View style={[styles.highlights, hasAnswers && styles.highlightsAfter]}>
           <View style={styles.highlightsTitle}>
-            <SameDayIcon name="sparkle" size={14} variant="duo" />
+            <SameDayIcon name="candleTable" size={14} variant="duo" />
             <AppText variant="overline" color={colors.sage}>
               {t('memories.highlights')}
             </AppText>
@@ -456,7 +493,7 @@ function EveningAnswers({
 
       <View style={{ gap: spacing.md }}>
         {answers.map((a) => {
-          const m = members.find((x) => x.id === a.memberId);
+          const m = peopleOf(entry, members).find((x) => x.id === a.memberId);
           if (!m) return null;
           return (
             <View key={a.memberId} style={styles.answerRow}>

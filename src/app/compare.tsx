@@ -1,22 +1,26 @@
-import { useEffect, useState } from 'react';
+import { type ComponentRef, useEffect, useRef, useState } from 'react';
+import { CoachMark } from '@/components/CoachMark';
+import { REAL_LOOK_BACK_DAYS } from '@/domain/guide';
 import Animated from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { DrawOn } from '@/components/DrawOn';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
-import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, PressableScale, Screen } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { entriesForQuestion, questionText } from '@/domain/questionEngine';
 import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import { peopleOf } from '@/domain/family';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
 import { revealSubtitle } from '@/domain/reveal';
-import { fadeIn, useCrossfade, useReducedMotion } from '@/theme/motion';
+import { fadeIn, useFlip, useReducedMotion } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { formatDate } from '@/utils/date';
+import { daysBetween, formatDate } from '@/utils/date';
 import { childAge } from '@/domain/age';
 import { goBack } from '@/utils/navigation';
 
@@ -30,8 +34,10 @@ export default function CompareScreen() {
   const revealing = reveal === '1';
   const [sharing, setSharing] = useState<string | null>(null);
   const { data, t, locale, dateLocale } = useApp();
+  const guideState = data.settings.guide;
+  const lookBackRef = useRef<ComponentRef<typeof View>>(null);
   const today = useToday();
-  const members = data.family?.members ?? [];
+  const family = data.family?.members ?? [];
   const question = QUESTIONS_BY_ID[questionId ?? ''];
   const all = question ? entriesForQuestion(question.id, data.entries) : [];
 
@@ -42,6 +48,8 @@ export default function CompareScreen() {
   const earlier = all.filter((e) => !nowDate || e.date < nowDate);
   const then = earlier[0];
   const older = earlier.slice(1);
+  // The family plus the visitors of these two evenings.
+  const members = peopleOf(now, peopleOf(then, family));
 
   if (!question) {
     return (
@@ -54,16 +62,33 @@ export default function CompareScreen() {
   // Answers are shown exactly as written; say so when they were written in another language.
   const otherLanguage = [now, ...earlier].some((e) => e?.locale && e.locale !== locale);
   const answerFor = (e: Entry | undefined, id: string) => e?.answers.find((a) => a.memberId === id);
+  const spokeAt = (e: Entry, id: string) => {
+    const i = e.speakingOrder?.indexOf(id) ?? -1;
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  const editDay = (date: string, focus?: string) =>
+    router.push({ pathname: '/memory-edit', params: focus ? { date, focus } : { date } });
   const rowMembers = members.filter((m) => answerFor(now, m.id) || answerFor(then, m.id) || isTonight);
   // Tonight's family answers first: earlier answers stay hidden until everyone had their turn.
   const hidden = isTonight && !today.complete;
+
+  // The first real look-back (half a year or more between the two evenings):
+  // lit up once, addressed to someone who answered both times, a child first.
+  const answeredBoth = rowMembers.filter((m) => answerFor(now, m.id)?.answer && answerFor(then, m.id)?.answer);
+  const lookBackStar = answeredBoth.find((m) => m.role === 'child') ?? answeredBoth[0];
+  const realLookBack =
+    !hidden &&
+    !!now &&
+    !!then &&
+    !!lookBackStar &&
+    (daysBetween(then.date, now.date) >= REAL_LOOK_BACK_DAYS || guideState?.pending === 'lookBack');
 
   return (
     <Screen>
       <View style={styles.topBar}>
         <IconButton icon="chevronLeft" label={t('common.back')} onPress={() => goBack()} />
         <AppText variant="label" color={colors.inkMuted}>
-          {t('compare.title')}
+          {!then && now && isTonight ? t('compare.tonightTitle') : t('compare.title')}
         </AppText>
         <IconButton icon="share" label={t('share.button')} onPress={() => setSharing(question.id)} tone="clear" />
       </View>
@@ -116,6 +141,7 @@ export default function CompareScreen() {
 
           {rowMembers.map((m, i) => (
             <FadeIn key={m.id} index={2 + i}>
+              <View ref={m.id === lookBackStar?.id ? lookBackRef : undefined} collapsable={false}>
               <CompareRow
                 member={m}
                 then={answerFor(then, m.id)}
@@ -123,20 +149,103 @@ export default function CompareScreen() {
                 nowAge={now ? undefined : childAge(m)}
                 revealAfter={revealing ? REVEAL_START + i * REVEAL_STEP : undefined}
               />
+              </View>
             </FadeIn>
           ))}
+          {/* The first real look-back: a warm, personal moment, once. */}
+          {lookBackStar && now && then ? (
+            <CoachMark
+              step="lookBack"
+              target={lookBackRef}
+              active={realLookBack}
+              celebrate
+              delay={(revealing ? REVEAL_START + rowMembers.length * REVEAL_STEP : 0) + 1200}
+              title={t('guide.lookBackTitle')}
+              body={t(daysBetween(then.date, now.date) >= 300 ? 'guide.lookBackYear' : 'guide.lookBackHalfYear', {
+                name: lookBackStar.firstName,
+              })}
+            />
+          ) : null}
+
+          {now && !revealing ? (
+            <Pressable onPress={() => editDay(now.date)} hitSlop={8} accessibilityRole="button" style={styles.editLink}>
+              <Icon name="edit" size={15} color={colors.inkMuted} />
+              <AppText variant="caption" color={colors.inkMuted}>
+                {t('memories.edit')}
+              </AppText>
+            </Pressable>
+          ) : null}
 
           {revealing ? (
             <Animated.View
               entering={fadeIn(REVEAL_START + rowMembers.length * REVEAL_STEP)}
               style={styles.closing}
             >
-              <HeartTrail scale={0.6} />
+              <DrawOn width={Math.ceil(120 * 0.6)} delay={REVEAL_START + rowMembers.length * REVEAL_STEP + 200}>
+                <HeartTrail scale={0.6} />
+              </DrawOn>
               <AppText variant="quote" color={colors.terracotta} align="center">
                 Same table. Same question. A little older.
               </AppText>
             </Animated.View>
           ) : null}
+        </>
+      ) : now && now.answers.some((a) => a.answer) ? (
+        <>
+          <FadeIn index={1}>
+            <Card style={{ gap: spacing.lg }}>
+              <View style={styles.onceHeader}>
+                <AppText variant="caption" color={colors.inkMuted} style={{ flex: 1 }}>
+                  {formatDate(now.date, dateLocale)}
+                </AppText>
+                <PressableScale
+                  onPress={() => editDay(now.date)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('memories.edit')}
+                >
+                  <Icon name="edit" size={16} color={colors.inkFaint} />
+                </PressableScale>
+              </View>
+              {[...members]
+                .filter((m) => answerFor(now, m.id)?.answer || !m.archived)
+                .sort((a, b) => spokeAt(now, a.id) - spokeAt(now, b.id))
+                .map((m) => {
+                  const text = answerFor(now, m.id)?.answer;
+                  return (
+                    <View key={m.id} style={styles.onceRow}>
+                      <Avatar member={m} size={36} />
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <AppText variant="bodyStrong">{m.firstName}</AppText>
+                        {text ? (
+                          <AppText variant="quote">“{text}”</AppText>
+                        ) : (
+                          <Pressable
+                            onPress={() => editDay(now.date, m.id)}
+                            hitSlop={6}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${m.firstName}: ${t('compare.addNow')}`}
+                            style={styles.addNow}
+                          >
+                            <AppText variant="caption" color={colors.inkMuted}>
+                              {t('compare.notAnswered')} ·{' '}
+                            </AppText>
+                            <AppText variant="caption" color={colors.terracotta}>
+                              {t('compare.addNow')}
+                            </AppText>
+                          </Pressable>
+                        )}
+                      </View>
+                    </View>
+                  );
+                })}
+            </Card>
+          </FadeIn>
+          <FadeIn index={2}>
+            <AppText variant="caption" color={colors.inkMuted} align="center">
+              {t('compare.firstTime')}
+            </AppText>
+          </FadeIn>
         </>
       ) : (
         <FadeIn index={1}>
@@ -159,7 +268,7 @@ export default function CompareScreen() {
               {e.answers
                 .filter((a) => a.answer)
                 .map((a) => {
-                  const m = members.find((x) => x.id === a.memberId);
+                  const m = peopleOf(e, family).find((x) => x.id === a.memberId);
                   return m ? (
                     <AppText key={a.memberId} variant="body">
                       <AppText variant="bodyStrong">{m.firstName}: </AppText>
@@ -210,7 +319,7 @@ function CompareRow({
     const timer = setTimeout(() => setRevealed(true), reduce ? 0 : revealAfter);
     return () => clearTimeout(timer);
   }, [revealAfter, reduce]);
-  const thenFade = useCrossfade(revealed);
+  const thenFade = useFlip(revealed);
   const ageThen = then?.ageAtAnswer;
   const ageNow = now?.ageAtAnswer ?? nowAge;
   return (
@@ -251,6 +360,10 @@ function CompareRow({
 }
 
 const styles = StyleSheet.create({
+  onceHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  addNow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', paddingVertical: 2 },
+  editLink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: spacing.xs },
+  onceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   verbatim: { flexDirection: 'row', gap: spacing.xs, alignItems: 'flex-start' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   columnsHeader: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },

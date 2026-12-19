@@ -1,9 +1,11 @@
 import { Redirect } from 'expo-router';
 import { Tabs, type BottomTabBarProps } from 'expo-router/js-tabs';
 import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Icon, PressableScale, type IconName } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
+import { fadeIn, glide } from '@/theme/motion';
 import { colors, shadows, spacing } from '@/theme/tokens';
 
 const ICONS: Record<string, IconName> = { today: 'today', memories: 'book', family: 'family', settings: 'sliders' };
@@ -35,8 +37,8 @@ function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProp
           const focused = state.index === index;
           const label = descriptors[route.key].options.title ?? route.name;
           return (
+            <Animated.View key={route.key} layout={glide()} style={{ flex: focused ? 2.2 : 1 }}>
             <PressableScale
-              key={route.key}
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
               accessibilityLabel={label}
@@ -48,11 +50,14 @@ function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProp
             >
               <Icon name={ICONS[route.name] ?? 'today'} size={20} color={focused ? colors.onAccent : colors.inkMuted} />
               {focused ? (
-                <AppText variant="label" color={colors.onAccent} numberOfLines={1}>
-                  {label}
-                </AppText>
+                <Animated.View entering={fadeIn(120)}>
+                  <AppText variant="label" color={colors.onAccent} numberOfLines={1}>
+                    {label}
+                  </AppText>
+                </Animated.View>
               ) : null}
             </PressableScale>
+            </Animated.View>
           );
         })}
       </View>
@@ -71,7 +76,6 @@ const styles = StyleSheet.create({
     ...shadows.lifted,
   },
   item: {
-    flex: 1,
     height: 48,
     borderRadius: 999,
     flexDirection: 'row',
@@ -79,5 +83,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  itemActive: { backgroundColor: colors.ink, flex: 2.2, paddingHorizontal: 10 },
+  itemActive: { backgroundColor: colors.ink, paddingHorizontal: 10 },
 });
