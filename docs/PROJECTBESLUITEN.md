@@ -73,6 +73,7 @@
 | Onderwerp | Besluit | Gevolg |
 |---|---|---|
 | Abonnement bij de eerste App Store-versie | **Ja: de iPhone-app komt meteen met abonnement** (V1 vervalt voor iOS). Android blijft voorlopig de gratis bèta | `EXPO_PUBLIC_COMMERCE=1` in het EAS-profiel `production`, alleen actief op iOS (`src/config/commerce.ts`). Vraagt KvK, handelaarsstatus, betaalovereenkomst bij Apple: zie `docs/APP-STORE.md` |
+| Account en adres bij Apple | **Persoonlijk account (Individual), handelaar met het eigen woonadres** (besluit 19-12-2026). Geen correspondentieadres, geen gratis lancering eerst | Apple toont naam, woonadres, telefoon en e-mail in de EU-winkels. Bewust aanvaard. Bij een latere onderneming (rechtsvorm, eigen adres) de app overdragen of de gegevens bijwerken |
 | Proefperiode | **De gratis proef van Apple en Google** (introductory offer van 14 dagen), niet de eigen proef van 12-12-2026. Vervangt V2 en P1–P4 voor zolang dit geldt | Betaalgegevens vooraf in het betaalscherm van de winkel; na 14 dagen start het abonnement vanzelf, tenzij opgezegd. Zeker toegestaan (Apple 3.1.2), dus geen open vraag meer bij de beoordeling. De eigen-proeflogica blijft in de code (`trialDays: 0`) |
 
 ### Besluiten van de eigenaar (12 december 2026, avond)

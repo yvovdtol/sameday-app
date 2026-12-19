@@ -50,7 +50,7 @@ Stap 3 tot en met 6 kunnen al vóór de KvK rond is: TestFlight werkt zonder bet
 Omdat de app meteen een abonnement heeft, verkoop je in de EU aan consumenten. Dan ben je vrijwel zeker **handelaar** (`docs/GOOGLE-PLAY.md` §9). **[jurist]** indien je twijfelt.
 
 1. **KvK-inschrijving** als eenmanszaak (online met DigiD bij [kvk.nl](https://www.kvk.nl/inschrijven/), ongeveer € 85). Je krijgt een KvK-nummer en een btw-nummer van de Belastingdienst.
-2. **Zakelijk adres:** Apple toont bij een handelaar je adres, telefoonnummer en e-mail in de App Store. Wil je je woonadres niet openbaar, regel dan een correspondentieadres. Gebruik een apart telefoonnummer en `sameday.familyapp@gmail.com`.
+2. **Adres:** besluit 19-12-2026: het **eigen woonadres**. Apple toont bij een handelaar adres, telefoonnummer en e-mail in de App Store; dat is bewust aanvaard. Tip: gebruik `sameday.familyapp@gmail.com` als e-mail en zo mogelijk een apart telefoonnummer.
 3. In [App Store Connect](https://appstoreconnect.apple.com) → *Business*:
    - **Paid Apps Agreement** accepteren, met je **bankrekening** (op jouw naam) en de **belastingformulieren** (het Amerikaanse W-8BEN voor een Nederlandse eenmanszaak: "geen Amerikaanse belastingplicht").
    - **Handelaarsstatus (Digital Services Act): "I'm a trader"**, met de gegevens uit stap 1 en 2. Apple controleert die; dat kan een paar dagen duren.
