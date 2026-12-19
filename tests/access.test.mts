@@ -10,14 +10,22 @@ const day = (n: number) => new Date(Date.UTC(2027, 2, 1 + n, 10));
 
 // Payments are off in this build: everyone has full access and nothing is recorded.
 assert.equal(COMMERCE.enabled, false);
-assert.equal(COMMERCE.trialDays, 14);
+assert.equal(COMMERCE.trialDays, 0, 'the store\'s free trial is used, not one of our own');
+assert.equal(COMMERCE.storeTrialDays, 14);
 assert.deepEqual(accessState({}, null, day(0)), { kind: 'freeBeta' });
 assert.deepEqual(accessState({ trialStartedAt: day(-400).toISOString() }, null, day(0)), { kind: 'freeBeta' });
 assert.deepEqual(touchAccess({}, day(0)), {}, 'no trial start while payments are off');
 await saveAccess({});
 assert.equal(await AsyncStorage.getItem(ACCESS_KEY), null, 'nothing stored while off');
 
-// Trial (with payments switched on, as after the launch).
+// Store trial (owner's choice 19-12-2026): without a subscription from the store there is no access
+// to new moments; the store's free trial counts as an active subscription.
+const STORE = { enabled: true, trialDays: 0 };
+assert.deepEqual(accessState({}, null, day(0), STORE), { kind: 'expired' });
+assert.equal(canAddMoments(accessState({}, null, day(0), STORE)), false);
+assert.equal(accessState({}, { active: true }, day(0), STORE).kind, 'subscribed');
+
+// In-app trial (kept for a possible later switch).
 const started = touchAccess({}, day(0), true);
 assert.equal(started.trialStartedAt, day(0).toISOString());
 assert.deepEqual(accessState(started, null, day(0), ON), { kind: 'trial', daysLeft: 14, endsAt: day(14).toISOString() });

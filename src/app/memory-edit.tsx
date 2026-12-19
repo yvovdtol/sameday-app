@@ -14,6 +14,7 @@ import { addDays, formatDate, todayISO } from '@/utils/date';
 import { ageLabel, ageStamp, answerStamp } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
+import { useMomentsGate } from '@/state/useMomentsGate';
 
 /** How far back a forgotten evening can be added. */
 const FORGOTTEN_DAYS = 30;
@@ -26,7 +27,7 @@ const FORGOTTEN_DAYS = 30;
  *   here, a forgotten one can only be added on a day without an evening.
  * - Answers stay exactly as written, in their own language.
  */
-export default function MemoryEditScreen() {
+function MemoryEditScreenContent() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ date?: string; focus?: string }>();
   const { data, t, locale, dateLocale, actions } = useApp();
@@ -268,3 +269,9 @@ const styles = StyleSheet.create({
   highlightInput: { height: 64, backgroundColor: colors.surfaceMuted, borderStyle: 'dashed' },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, backgroundColor: colors.background },
 });
+
+/** Needs the free beta or a subscription; otherwise the subscription screen opens. */
+export default function MemoryEditScreen() {
+  const gate = useMomentsGate();
+  return gate ?? <MemoryEditScreenContent />;
+}

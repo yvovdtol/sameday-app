@@ -67,7 +67,7 @@ Nagelezen op 12 december 2026 (officiële pagina's). Wat niet bereikbaar was, st
 
 ## 6. Open vragen vóór de lancering
 
-1. Mag een eigen proef van 14 dagen vóór een abonnement bij Apple (3.1.1 / 3.1.2) en Google? **De eigenaar kiest de eigen proef** (12-12-2026); dit moet nog worden nagevraagd. Concepttekst voor Apple: `docs/APPLE-REVIEW-PROEF.md`. Mag het niet, dan beslist de eigenaar opnieuw.
+1. ~~Mag een eigen proef van 14 dagen vóór een abonnement?~~ **Niet meer nodig: de eigenaar kiest op 19-12-2026 de gratis proef van Apple en Google** (introductory offer). Oorspronkelijk: de eigen proef (12-12-2026). Concepttekst voor Apple: `docs/APPLE-REVIEW-PROEF.md`. Mag het niet, dan beslist de eigenaar opnieuw.
 2. ~~Delen met gezin aanzetten?~~ **Besloten: nee** (12-12-2026).
 3. Een kleine controlefunctie voor Google-aankopen, zonder opslag van gegevens, of het risico aanvaarden?
 4. Rol van Apple en Google als verkoper per land, en wat dat betekent voor het herroepingsrecht en terugbetalingen.

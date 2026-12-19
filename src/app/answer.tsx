@@ -24,6 +24,7 @@ import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { answerStamp, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
+import { useMomentsGate } from '@/state/useMomentsGate';
 
 type Stage = 'order' | 'turn' | 'done';
 
@@ -40,7 +41,7 @@ const isOpen = (m: FamilyMember, e: Entry | undefined) => !e?.answers.some((a) =
  * There is one answer field for the whole evening, so the keyboard stays open
  * while the turn passes to the next person. Nothing scrolls by itself.
  */
-export default function AnswerScreen() {
+function AnswerScreenContent() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, actions } = useApp();
   const today = useToday();
@@ -625,3 +626,9 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
   skip: { paddingHorizontal: spacing.md },
 });
+
+/** Needs the free beta or a subscription; otherwise the subscription screen opens. */
+export default function AnswerScreen() {
+  const gate = useMomentsGate();
+  return gate ?? <AnswerScreenContent />;
+}

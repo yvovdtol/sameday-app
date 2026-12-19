@@ -6,6 +6,14 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
+- **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
+  - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".
+  - Zonder abonnement opent "Begin het gesprek", hoogtepunten of een avond toevoegen het abonnementsscherm. Herinneringen blijven altijd te bekijken, exporteren, back-uppen en verwijderen. Op Vandaag een rustige kaart; in Instellingen een regel "Abonnement".
+  - Alleen in de productiebuild voor iPhone. Android, de web-preview en de bèta blijven gratis.
+  - Voorwaarden en privacyverklaring versie 1.5 (concept): kopje "Abonnement op iPhone" en wat er bij een abonnement met gegevens gebeurt. Alles in 8 talen.
+- **Gevolg voor social media:** nog niets over het abonnement of de prijs zeggen. Het is niet getest en nog niet goedgekeurd door Apple; `docs/APP-FUNCTIONALITEITEN.md` noemt het niet als beschikbaar.
+
 ## 2026-12-19 – Voorbereiding App Store en privacyverklaring 1.4
 - **Wat:** alles klaargezet voor de eerste aanvraag bij Apple (`docs/APP-STORE.md`): iOS-privacy-manifest in `app.json`, winkelteksten in 8 talen, privacylabel, leeftijdsclassificatie, exportvragen en een stappenplan voor de eigenaar. Nieuwe iPhone-schermafbeeldingen (1206×2622, nl en en) in `store/app-store/`, gemaakt met `scripts/store/app-store.cjs`. Privacyverklaring versie 1.4 (concept): nieuw kopje "App Store en TestFlight", Apple bij de ontvangers en bewaartermijnen, en een zin over iPhone-back-ups. Bestaande gebruikers zien de kaart om opnieuw akkoord te geven. Nog geen iOS-build en nog niet ingediend.
 - **Gevolg voor social media:** nog niets aankondigen. SameDay staat nog niet in de App Store en er is geen downloadlink.

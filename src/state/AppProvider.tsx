@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
+import { COMMERCE } from '@/config/commerce';
 import { LEGAL } from '@/config/legal';
 import { loadTermsAcceptance, saveTermsAcceptance, type TermsAcceptance } from '@/services/terms';
 import { devWarn } from '@/utils/log';
 import Constants from 'expo-constants';
-import { accessState, mergeAccess, touchAccess, type AccessRecord, type AccessState } from '@/domain/access';
+import { accessState, mergeAccess, touchAccess, type AccessRecord, type AccessState, type Entitlement } from '@/domain/access';
 import type { OpenedBackup } from '@/domain/backup';
 import { loadAccess, saveAccess } from '@/services/access';
+import { finishPendingTransactions, storeEntitlements } from '@/services/store/subscription';
 import { finishInterruptedRestore, replaceDataSafely, restoreCopyKey, setRecoveryCode, shareBackup } from '@/services/backup';
 import { feedbackDelta, queueFeedback } from '@/services/feedback';
 import { createDemoData, createEmptyData } from '@/data/demoFamily';
@@ -42,6 +44,8 @@ interface AppContextValue {
   terms: TermsAcceptance | null | undefined;
   /** Beta, trial, subscription or expired. Always 'freeBeta' while payments are off. */
   access: AccessState;
+  /** True until the store has answered once (only when payments are on). */
+  accessLoading: boolean;
   actions: {
     /** Encrypt everything into a backup file and open the share sheet. */
     createBackup(code: string, dialogTitle: string): Promise<void>;
@@ -76,6 +80,8 @@ interface AppContextValue {
     /** Delete a member with all their answers and highlights from this device. */
     deleteMemberForever(id: string): void;
     resetAll(): void;
+    /** Ask the store again for the subscription status; `restore` runs "Restore purchases" first. */
+    refreshSubscription(restore?: boolean): Promise<Entitlement | null>;
     /** Read the stored data again (after a cloud copy changed it). */
     reload(): Promise<void>;
     /** Switch between the family's own data and the fictional test profile. */
@@ -169,7 +175,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setData(next);
   }, []);
 
-  const actions = useMemo<AppContextValue['actions']>(
+  const actions = useMemo<Omit<AppContextValue['actions'], 'refreshSubscription'>>(
     () => ({
       async createBackup(code, dialogTitle) {
         const now = new Date();
@@ -463,6 +469,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     return () => sub.remove();
   }, []);
+  // Subscription status from the App Store or Google Play (never from a backup), checked at
+  // start and whenever the app comes back to the foreground. Nothing happens while payments are off.
+  const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
+  const [accessLoading, setAccessLoading] = useState(COMMERCE.enabled);
+  useEffect(() => {
+    if (!COMMERCE.enabled) return;
+    let alive = true;
+    void storeEntitlements.current().then((e) => {
+      if (!alive) return;
+      setEntitlement(e);
+      setAccessLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [foreground]);
+  useEffect(() => {
+    if (COMMERCE.enabled) void finishPendingTransactions();
+  }, []);
   const startedToday = data.entries.some((e) => e.date === todayISO());
   useEffect(() => {
     if (!ready) return;
@@ -486,10 +511,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       channelName: t('notifications.channel'),
     });
   }, [ready, notifications, onboarded, reminderTime, daysKey, t, lastBackupAt, backupReminderSince, startedToday, foreground]);
-  const access = useMemo(() => accessState(accessRecord, null, new Date()), [accessRecord]);
+  const refreshSubscription = useCallback(async (restore = false) => {
+    const e = restore ? await storeEntitlements.restore() : await storeEntitlements.current();
+    setEntitlement(e);
+    setAccessLoading(false);
+    return e;
+  }, []);
+  const allActions = useMemo(() => ({ ...actions, refreshSubscription }), [actions, refreshSubscription]);
+  const access = useMemo(() => accessState(accessRecord, entitlement, new Date()), [accessRecord, entitlement]);
   const value = useMemo(
-    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, actions }),
-    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, actions],
+    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, accessLoading, actions: allActions }),
+    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, accessLoading, allActions],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
