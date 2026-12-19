@@ -14,9 +14,9 @@
   - Android: de build, de store-teksten en het draaiboek zijn klaar (`docs/GOOGLE-PLAY.md`).
   - Wacht op het ontwikkelaarsaccount van de eigenaar en een online privacyverklaring.
   - Google eist voor nieuwe persoonlijke accounts 12 testers gedurende 14 dagen, voordat de app gepubliceerd mag worden.
-  - iOS wacht op het Apple Developer-account.
+  - iOS: iOS-configuratie, winkelteksten in 8 talen, schermafbeeldingen, privacylabel en draaiboek klaar (`docs/APP-STORE.md`, 19-12-2026). Wacht op het Apple Developer-account en de eerste build.
 - Testen op verschillende toestellen, schermformaten en talen.
-- **iOS-back-ups (vóór de iOS-bèta in TestFlight):** de sleutel staat al op "alleen dit toestel" (`AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`), dus een iCloud- of computerback-up bevat de gegevens alleen versleuteld en zonder sleutel. Nog te doen: beslissen of de opslag ook buiten de iOS-back-up moet blijven (uitsluiten van back-up), en dat op een iPhone testen. De privacyverklaring noemt nu alleen Android.
+- **iOS-back-ups (vóór de iOS-bèta in TestFlight):** de sleutel staat al op "alleen dit toestel" (`AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`), dus een iCloud- of computerback-up bevat de gegevens alleen versleuteld en zonder sleutel. Nog te doen: beslissen of de opslag ook buiten de iOS-back-up moet blijven (uitsluiten van back-up), en dat op een iPhone testen. De privacyverklaring 1.4 beschrijft de huidige werking (inhoud kan versleuteld in de back-up, de sleutel niet; nog te bevestigen).
 - **Juridisch vóór de openbare lancering** (overzicht in het opleverdocument van versie 1.1):
   - rol van SameDay bij de gegevens op het toestel en artikel 9 AVG laten beoordelen (`docs/PRIVACY-VERWERKINGEN.md` §3); zo nodig een DPIA. Of dat een betaalde jurist wordt, beslist de eigenaar (zie het besluit hierboven);
   - DPF-certificeringen van Google, Expo en GitHub controleren;
@@ -50,6 +50,8 @@ Gepland:
 - **Nieuwjaar (1 januari):**
   - een korte, optionele vuurwerk-animatie bij de eerste keer openen;
   - goede voornemens per gezinslid, en eventueel gezamenlijke gezinsdoelen.
+- **Spraak naar tekst (tik om in te spreken):** gebouwd op 17-12-2026; wacht op een nieuwe build en tests op echte Android- en iOS-toestellen (microfoontoestemming, talen die niet op het toestel staan, offline). Zie `docs/SPRAAK-NAAR-TEKST.md`.
+- **Onboarding vernieuwen:** gebouwd op 17-12-2026 volgens `docs/mockups/onboarding-v2.png`; in de webversie getest. Nog te doen: testen op echte Android- en iOS-toestellen (overslaan, opnieuw bekijken, meldings- en microfoontoestemming), daarna pas een nieuwe build na akkoord van de eigenaar.
 - **Kwartaalterugblik:** elk kwartaal een optionele terugblik op de voornemens, met hoe het gaat en de voortgang. Bewaard als herinnering.
 - **Jaarafsluiting (31 december):** een optionele terugblik op bijzondere antwoorden, hoogtepunten en voornemens, voortbouwend op "Jullie jaar in woorden".
 

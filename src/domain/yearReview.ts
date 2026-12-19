@@ -123,7 +123,7 @@ export function yearReview(data: AppData, year: string, today: string, members: 
       const counts = new Map<QuestionCategory, number>();
       for (const q of own) {
         const c = q.questionId ? QUESTIONS_BY_ID[q.questionId]?.category : undefined;
-        if (c && c !== 'holidays' && c !== 'special') counts.set(c, (counts.get(c) ?? 0) + 1);
+        if (c && c !== 'holidays' && c !== 'moments' && c !== 'special') counts.set(c, (counts.get(c) ?? 0) + 1);
       }
       const topCategory = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
       const quote = ownFavorites[0] ?? [...own].sort(byDateDesc)[0] ?? [...ownHighlights].sort(byDateDesc)[0];

@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useRef, type ComponentRef, type ReactNode } from 'react';
 import {
   Platform,
   ScrollView,
@@ -35,6 +35,13 @@ interface ScreenProps {
   background?: string;
 }
 
+/** Lets an explanation bubble scroll its element into view (see CoachMark). */
+export interface ScreenScroll {
+  scrollBy(dy: number): void;
+}
+export const ScreenScrollContext = createContext<ScreenScroll | null>(null);
+export const useScreenScroll = () => useContext(ScreenScrollContext);
+
 export function Screen({
   children,
   scroll = true,
@@ -44,6 +51,16 @@ export function Screen({
   background = colors.background,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const offset = useRef(0);
+  const scroller = useMemo<ScreenScroll>(
+    () => ({
+      scrollBy(dy) {
+        scrollRef.current?.scrollTo({ y: Math.max(0, offset.current + dy), animated: true });
+      },
+    }),
+    [],
+  );
   const content = [
     styles.content,
     { paddingTop: padTop ? insets.top + spacing.md : spacing.md },
@@ -53,7 +70,13 @@ export function Screen({
   return (
     <View style={[styles.flex, { backgroundColor: background }]}>
       {scroll ? (
+        <ScreenScrollContext.Provider value={scroller}>
         <ScrollView
+          ref={scrollRef}
+          onScroll={(e) => {
+            offset.current = e.nativeEvent.contentOffset.y;
+          }}
+          scrollEventThrottle={32}
           style={styles.flex}
           contentContainerStyle={content}
           keyboardShouldPersistTaps="handled"
@@ -63,6 +86,7 @@ export function Screen({
         >
           {children}
         </ScrollView>
+        </ScreenScrollContext.Provider>
       ) : (
         <View style={[styles.flex, ...content]}>{children}</View>
       )}

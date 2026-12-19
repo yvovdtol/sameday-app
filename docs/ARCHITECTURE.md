@@ -19,7 +19,7 @@ Repository-interface (src/services/repositories/types.ts)
 - **Repository:** de UI kent alleen de interface `SameDayRepository`. Overstappen naar Supabase verandert niets aan schermen of state.
 - **i18n:** getypeerde sleutels (`t('today.start')`): een ontbrekende of verkeerd gespelde sleutel geeft een TypeScript-fout. Sleutels die uit data komen (feestdag-id's, landcodes, avatarnamen) gaan via `t.dynamic(...)`. Ontbreekt een tekst, dan valt de app terug op Engels. `npm run check:i18n` controleert alle talen.
 - **Content** (`src/content`) is los van de code te beheren: een taalonafhankelijke vragencatalogus, vraagteksten per taal, feestdagen met landen en datumregels, en de landenlijst.
-- **Design tokens** (`src/theme/tokens.ts`) bevatten alle kleuren, radii, schaduwen en lettertypen (Fraunces voor titels, Inter voor tekst).
+- **Design tokens** (`src/theme/tokens.ts`) bevatten alle kleuren, radii, schaduwen en lettertypen (Lora voor titels, Inter voor tekst; het logo blijft Fraunces als paden).
 
 ## Datamodel
 

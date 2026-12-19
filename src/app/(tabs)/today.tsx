@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { type ComponentRef, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Avatar } from '@/components/avatars/Avatar';
@@ -8,6 +8,8 @@ import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
+import { CoachMark } from '@/components/CoachMark';
+import { useGuide } from '@/state/guide';
 import { LEGAL } from '@/config/legal';
 import { termsCurrent } from '@/services/terms';
 import { activeMembers, ageCheckDue, backupNudgeDue } from '@/domain/family';
@@ -26,7 +28,7 @@ import type { SpecialDay } from '@/domain/types';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
 import { useToday } from '@/state/useToday';
-import { useCrossfade } from '@/theme/motion';
+import { useFlip } from '@/theme/motion';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { daysBetween, formatDate, formatWeekday } from '@/utils/date';
 import { ageLabel, childAge, memberGroup } from '@/domain/age';
@@ -53,8 +55,17 @@ export default function TodayScreen() {
     ? questionText(question, locale, youngestAge(family), true)
     : null;
   // Only the question block fades when another question is chosen.
-  const questionFade = useCrossfade(question.id);
+  const questionFade = useFlip(question.id);
   const shownQuestion = QUESTIONS_BY_ID[questionFade.shown] ?? question;
+
+  // Step-by-step explanation: first the question, after the first conversation the highlights.
+  const guide = useGuide();
+  const questionRef = useRef<ComponentRef<typeof View>>(null);
+  const highlightRef = useRef<ComponentRef<typeof View>>(null);
+  // Small screens: when the whole card is too tall, only the question itself is lit up.
+  const questionTextRef = useRef<ComponentRef<typeof View>>(null);
+  const firstSpeaker = first?.firstName ?? '';
+  const talkedBefore = data.entries.some((e) => e.answers.some((a) => a.answer?.trim()));
 
   // Questions already shown today, so "another question" never repeats one.
   const [tried, setTried] = useState<string[]>([]);
@@ -153,8 +164,10 @@ export default function TodayScreen() {
 
       {/* Question of the day: the heart of SameDay */}
       <FadeIn index={2}>
+        <Animated.View style={questionFade.style}>
+        <View ref={questionRef} collapsable={false}>
         <Card style={styles.questionCard}>
-          <Animated.View style={[{ gap: spacing.lg }, questionFade.style]}>
+          <View ref={questionTextRef} collapsable={false} style={{ gap: spacing.lg }}>
             <View style={styles.questionTop}>
               <AppText variant="overline" color={colors.inkMuted}>
                 {t('today.questionLabel')}
@@ -182,7 +195,7 @@ export default function TodayScreen() {
 
             {youngWording && shownQuestion.id === question.id ? (
               <View style={styles.youngRow}>
-                <SameDayIcon name="sparkle" size={15} variant="duo" />
+                <SameDayIcon name="sprout" size={15} variant="duo" />
                 <AppText variant="caption" color={colors.inkSoft} style={{ flex: 1 }}>
                   {youngWording}
                 </AppText>
@@ -197,7 +210,7 @@ export default function TodayScreen() {
                 </AppText>
               </View>
             ) : null}
-          </Animated.View>
+          </View>
 
           {first && !today.complete ? (
             <View style={styles.firstRow}>
@@ -249,10 +262,13 @@ export default function TodayScreen() {
             </View>
           ) : null}
         </Card>
+        </View>
+        </Animated.View>
       </FadeIn>
 
       {/* Highlights of today: separate from the question, always optional. */}
       <FadeIn index={3}>
+        <View ref={highlightRef} collapsable={false}>
         <Card tone="sage" style={{ gap: spacing.sm, overflow: 'hidden' }} onPress={() => router.push('/highlights')}>
           <LeafSprig scale={0.9} style={styles.sprig} />
           <AppText variant="overline" color={colors.sage}>
@@ -283,7 +299,25 @@ export default function TodayScreen() {
             </AppText>
           </View>
         </Card>
+        </View>
       </FadeIn>
+
+      <CoachMark
+        step="today"
+        target={questionRef}
+        fallbackTarget={questionTextRef}
+        active
+        title={t('guide.todayTitle')}
+        body={firstSpeaker ? t('guide.todayBody', { name: firstSpeaker }) : t('guide.todayBodyPlain')}
+      />
+      <CoachMark
+        step="highlights"
+        target={highlightRef}
+        // After the first conversation, and never at the same time as the first part.
+        active={(talkedBefore || guide.state?.pending === 'highlights') && !guide.shows('today')}
+        title={t('guide.highlightsTitle')}
+        body={t('guide.highlightsBody')}
+      />
 
       {/* Updated terms: shown until the new version is explicitly accepted (stored on this device only). */}
       {terms !== undefined && !termsCurrent(terms, LEGAL.version) ? (
@@ -373,7 +407,7 @@ export default function TodayScreen() {
         ) : null}
         {freshMilestone ? (
           <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
-            <SameDayIcon name="sparkles" size={16} variant="duo" />
+            <SameDayIcon name="flag" size={16} variant="duo" />
             <AppText variant="label" color={colors.inkSoft}>
               {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
             </AppText>
@@ -396,7 +430,9 @@ function specialLine(day: SpecialDay, members: { id: string; firstName: string }
     const name = members.find((m) => m.id === day.memberId)?.firstName ?? day.title;
     return t('today.birthday', { name });
   }
-  return t('today.specialToday', { name: day.title || t.dynamic(`specialDays.${day.kind}`) });
+  const kindName = t.dynamic(`specialDays.${day.kind}`);
+  const school = day.kind === 'schoolStart' || day.kind === 'schoolEnd';
+  return t('today.specialToday', { name: school && day.title ? `${kindName} · ${day.title}` : day.title || kindName });
 }
 
 const styles = StyleSheet.create({

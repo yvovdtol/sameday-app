@@ -50,10 +50,10 @@ process.stdout.write(JSON.stringify(createDemoData({ ...DEFAULT_SETTINGS, locale
   for (const locale of ['nl', 'en']) {
     const p = await b.newPage({ viewport: { width: 1024, height: 500 } });
     await p.setContent(`<style>
-      @font-face{font-family:Fraunces;font-style:italic;src:url('${font('fraunces/400Regular_Italic/Fraunces_400Regular_Italic.ttf')}')}
+      @font-face{font-family:Lora;font-style:italic;src:url('${font('lora/400Regular_Italic/Lora_400Regular_Italic.ttf')}')}
       body{margin:0;width:1024px;height:500px;background:${c.background};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px}
       .logo svg{width:560px;height:auto;display:block}
-      p{margin:0;font-family:Fraunces;font-style:italic;font-size:40px;color:${c.inkSoft}}
+      p{margin:0;font-family:Lora;font-style:italic;font-size:40px;color:${c.inkSoft}}
     </style><div class="logo">${brand('logo/svg/sameday-horizontal-on-light.svg')}</div><p>${TAGLINE[locale]}</p>`);
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(out, `feature-graphic-${locale}.png`) });

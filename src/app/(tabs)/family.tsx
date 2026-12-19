@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
 import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import { DrawOn } from '@/components/DrawOn';
 import { LogoMark } from '@/components/Logo';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { AppText, Card, Icon, PressableScale, Screen } from '@/components/ui';
@@ -23,7 +24,7 @@ interface Tile {
 
 const TILES: Tile[] = [
   { key: 'answers', label: 'family.statAnswers', icon: 'chat', bg: colors.skySoft },
-  { key: 'highlights', label: 'family.statHighlights', icon: 'sparkles', bg: colors.sageSoft },
+  { key: 'highlights', label: 'family.statHighlights', icon: 'candleTable', bg: colors.sageSoft },
   { key: 'favorites', label: 'family.statFavorites', icon: 'heart', bg: colors.roseSoft },
   { key: 'returning', label: 'family.statReturning', icon: 'yearLoop', bg: colors.plumSoft },
 ];
@@ -88,14 +89,16 @@ export default function FamilyScreen() {
       {fresh ? (
         <FadeIn index={2}>
           <View style={styles.newMilestone} accessibilityRole="text">
-            <SameDayIcon name="sparkles" size={26} variant="duo" />
+            <SameDayIcon name="flag" size={26} variant="duo" />
             <View style={{ flex: 1 }}>
               <AppText variant="overline" color={colors.ochre}>
                 {t('family.newMilestone')}
               </AppText>
               <AppText variant="bodyStrong">{t.dynamic(`milestones.${fresh.id}`)}</AppText>
             </View>
-            <HeartTrail scale={0.45} />
+            <DrawOn width={Math.ceil(120 * 0.45)}>
+              <HeartTrail scale={0.45} />
+            </DrawOn>
           </View>
         </FadeIn>
       ) : null}

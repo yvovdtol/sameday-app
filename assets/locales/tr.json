@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Bir cevabı sesle söyleyebilmen için. Telefonun bunu yazıya çevirir; hiçbir ses saklanmaz.",
+    "NSSpeechRecognitionUsageDescription": "Telefonun sesle verilen cevapları cihazın kendisinde yazıya çevirir."
+  }
+}

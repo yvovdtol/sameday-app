@@ -1,7 +1,7 @@
 import { Redirect, router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
-import { SparkleCluster, Squiggle } from '@/components/icons/Doodles';
+import { Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
 import { LEGAL } from '@/config/legal';
@@ -45,18 +45,24 @@ export default function WelcomeScreen() {
                 label={t('welcome.start')}
                 icon="arrowRight"
                 onPress={() => {
-                  if (!hasDraft) actions.startOnboarding();
-                  router.push('/onboarding');
+                  // New families start with a short "why"; a family half-way picks up where it was.
+                  if (hasDraft) return router.push('/onboarding');
+                  actions.startOnboarding();
+                  router.push('/onboarding/welcome');
                 }}
               />
-              <Button
-                label={t('welcome.demo')}
-                variant="ghost"
-                onPress={() => {
-                  actions.loadDemo();
-                  router.replace('/today');
-                }}
-              />
+              {/* The fictional example family is for development and tests only:
+                  in the app it led to a family people could not easily leave. */}
+              {__DEV__ ? (
+                <Button
+                  label={t('welcome.demo')}
+                  variant="ghost"
+                  onPress={() => {
+                    actions.loadDemo();
+                    router.replace('/today');
+                  }}
+                />
+              ) : null}
               <Button small variant="ghost" label={t('welcome.restore')} onPress={() => router.push('/restore')} />
             </>
           ) : (
@@ -110,7 +116,6 @@ export default function WelcomeScreen() {
       <View style={styles.hero}>
         <FadeIn index={0}>
           <LogoMark size={120} />
-          <SparkleCluster scale={0.8} style={styles.sparkles} />
         </FadeIn>
         <FadeIn index={1} style={{ alignItems: 'center', gap: spacing.sm }}>
           <Wordmark size={48} />
@@ -133,6 +138,5 @@ const styles = StyleSheet.create({
   content: { justifyContent: 'center' },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl },
   tagline: { maxWidth: 320 },
-  sparkles: { position: 'absolute', right: -44, top: -18 },
   privacy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: spacing.xs },
 });

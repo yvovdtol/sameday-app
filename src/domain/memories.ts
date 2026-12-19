@@ -78,6 +78,7 @@ export function buildMemoryDays(
     const q = QUESTIONS_BY_ID[e.questionId];
     d.category = q?.category;
     d.questionKey = q ? normalise(questionText(q, locale)) : '';
+    for (const g of e.guests ?? []) names.set(g.id, normalise(g.name));
     for (const a of e.answers) {
       if (written(a)) d.answerKeys.set(a.memberId, `${names.get(a.memberId) ?? ''} ${normalise(a.answer!)}`);
     }

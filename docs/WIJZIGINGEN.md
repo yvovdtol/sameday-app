@@ -6,6 +6,122 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-19 – Voorbereiding App Store en privacyverklaring 1.4
+- **Wat:** alles klaargezet voor de eerste aanvraag bij Apple (`docs/APP-STORE.md`): iOS-privacy-manifest in `app.json`, winkelteksten in 8 talen, privacylabel, leeftijdsclassificatie, exportvragen en een stappenplan voor de eigenaar. Nieuwe iPhone-schermafbeeldingen (1206×2622, nl en en) in `store/app-store/`, gemaakt met `scripts/store/app-store.cjs`. Privacyverklaring versie 1.4 (concept): nieuw kopje "App Store en TestFlight", Apple bij de ontvangers en bewaartermijnen, en een zin over iPhone-back-ups. Bestaande gebruikers zien de kaart om opnieuw akkoord te geven. Nog geen iOS-build en nog niet ingediend.
+- **Gevolg voor social media:** nog niets aankondigen. SameDay staat nog niet in de App Store en er is geen downloadlink.
+
+## 2026-12-17 – Inspreken: taal downloaden in plaats van verdwijnen
+- **Wat:** bij de eerste test op een Android-telefoon verdween de microfoon na een tik, zonder tekst. Oorzaak: de taal stond niet offline op de telefoon. Nu blijft de microfoon staan, vraagt de app de telefoon om de taal te downloaden en meldt dat ("wordt op je telefoon gezet", "staat klaar", of hoe je hem er zelf op zet). Andere fouten tonen de foutcode klein achter de melding. Teksten in alle 8 talen. De herkenningstaal past zich aan wat de telefoon heeft: een Engelstalig gezin in Nederland luistert in en-GB, een Vlaams gezin in nl-BE; nooit in een andere taal. Op iPhone geeft een ontbrekende taal niet meer de melding "geen toestemming". In app-bundel versionCode 18 (16 is vervangen, 17 mislukt).
+- **Gevolg voor social media:** geen; inspreken is nog niet op echte toestellen bevestigd, dus nog niet aanprijzen.
+
+## 2026-12-17 – Microfoon optioneel voor Google Play
+- **Wat:** de app vraagt de microfoon voor inspreken, maar die is nu als optioneel gemarkeerd. Toestellen zonder microfoon kunnen SameDay daardoor gewoon installeren en updaten; het inspreek-knopje is daar niet te zien. In de app-bundel versionCode 15, nog niet geüpload.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-17 – Uitleg bij hoogtepunten korter
+- **Wat:** in de nieuwe app-bundel voor Google Play (versionCode 14, nog niet geüpload). Het uitlegballonnetje bij hoogtepunten zegt nu alleen "Los van de vraag kan iedereen hier het mooiste moment van de dag opschrijven." De namen en "Helemaal vrijblijvend" zijn weggelaten, in alle 8 talen.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-17 – Nieuwe onboarding, uitleg in kleine stukjes en antwoorden inspreken
+- **Wat:**
+  - **Welkom:** na het akkoord met de voorwaarden eerst een kort, warm welkom over waarom SameDay bestaat. Daarna vier stappen: gezin, herinnering, taal en feestdagen, en "Het mooiste komt later".
+  - **Herinnering in de eerste stappen:** staat daar al aan om 18:00, met tijd en vraagdagen. Pas na "Ja, herinner ons" vraagt de telefoon om toestemming. "Zonder herinnering verder" laat hem uit.
+  - **"Het mooiste komt later":** een duidelijk fictief voorbeeld van twee antwoorden op dezelfde vraag, een jaar uit elkaar. Alleen op het scherm, nooit bewaard, telt nergens mee.
+  - **Uitleg in kleine stukjes:** één onderdeel licht op met een ballonnetje (de vraag, inspreken, hoogtepunten, herinneringen, de eerste echte terugblik). Persoonlijk, met de namen van het gezin. "Sla dit over" of "Alle uitleg stoppen".
+  - **De eerste echte terugblik** (na een halfjaar of een jaar) krijgt eenmalig een warme ring, een hartje dat zich tekent en een persoonlijke boodschap.
+  - **Instellingen → Uitleg:** alles opnieuw bekijken of één onderdeel.
+  - **Antwoord inspreken:** microfoonknop bij het antwoord. Het toestel zet het om in tekst; geen geluid bewaard, geen online dienst. Alleen als het toestel dat op het toestel zelf kan.
+  - Bestaande gebruikers zien de uitleg niet vanzelf; hun instellingen blijven staan.
+  - Privacyverklaring en voorwaarden: versie 1.3 (concept), met een kopje over inspreken. Bestaande gebruikers zien een kaart om opnieuw akkoord te geven.
+  - Alles in 8 talen. Geen nieuwe kleuren, lettertypen, pictogrammen of doodles.
+  - Nog niet op echte toestellen getest en nog niet in een build.
+- **Gevolg voor social media:** nog niets aankondigen. Zodra dit in een build zit en op toestellen getest is, mag je zeggen dat SameDay je stap voor stap op weg helpt en dat je een antwoord kunt inspreken. Gebruik dan alleen het fictieve voorbeeld uit de app, geen gezinsgegevens. Doe geen claims over offline werken tot dat op toestellen bevestigd is.
+
+## 2026-12-17 – Slimmere dagelijkse herinnering
+- **Wat:** de herinnering op vraagdagen is slimmer geworden.
+  - Hooguit één melding per dag, op het gekozen tijdstip.
+  - Geen melding meer zodra jullie aan de vraag van vandaag zijn begonnen.
+  - 32 wisselende teksten per taal (8 talen), zonder schuldgevoel, reeksen of namen. Twee dagen achter elkaar nooit dezelfde tekst.
+  - Een tik op de melding opent de vraag van vandaag.
+  - De meldingen worden twee weken vooruit gepland en opnieuw gepland bij elke keer dat de app opent. Wie de app twee weken niet opent, krijgt daarna vanzelf geen meldingen meer.
+  - Nog steeds alleen lokale meldingen van het toestel zelf; er gaat niets naar een server.
+  - De uitleg in Instellingen is aangepast (8 talen).
+  - Standaard aan om 18:00 voor nieuwe gezinnen komt pas met de nieuwe onboarding (wacht op goedkeuring). Bestaande keuzes blijven staan.
+- **Gevolg voor social media:** je mag zeggen dat SameDay hooguit één rustige herinnering per dag stuurt en stopt zodra je begonnen bent. Zeg nog niet dat de herinnering standaard aan staat.
+
+## 2026-12-17 – Momenten van het jaar en schooldagen
+- **Wat:** een aparte bibliotheek met vragen voor bijzondere momenten. Die telt niet mee in de 1000 gewone vragen.
+  - **Nieuwe categorie "Momenten van het jaar"** (aan of uit te zetten in Instellingen):
+    - een vraag op de eerste dag van elk seizoen, volgens het halfrond van het gekozen land;
+    - een kwartaalterugblik op 31 maart, 30 juni en 30 september;
+    - in totaal 22 vragen die per jaar wisselen.
+  - **Begin en einde van het schooljaar** zijn nieuwe soorten bijzondere dagen. Het gezin voegt ze zelf toe, omdat de data per regio verschillen. Daarvoor zijn 10 vragen.
+  - Feestdagen en bijzondere dagen van het gezin gaan voor op momenten.
+  - Bestaande gezinnen krijgen de nieuwe categorie eenmalig aan. Andere keuzes blijven staan.
+  - Alle teksten in 8 talen. Geen nieuwe pictogrammen nodig.
+- **Gevolg voor social media:** de seizoens- en kwartaalvragen (`m-…` in `docs/content/questions.json`) en de schoolvragen (`q-school-…`) zijn bruikbaar, bijvoorbeeld rond het begin van de lente of het nieuwe schooljaar. Het totaal blijft "1000 vragen", plus vragen voor feestdagen en momenten.
+
+## 2026-12-17 – Terugblikken: vast ritme
+- **Wat:** hoe vaak een eerder beantwoorde vraag terugkomt, is aangepast (met akkoord van de eigenaar).
+  - Het eerste halfjaar van gebruik krijgt een gezin alleen nieuwe vragen.
+  - Daarna is ongeveer 1 op de 7 vraagdagen een terugblik, vanaf ongeveer een jaar gebruik 1 op de 4.
+  - Er komen nooit twee terugblikken achter elkaar.
+  - De vraag van precies een jaar geleden komt alleen nog op zo'n terugblikdag terug; eerder kwam die bij dagelijks gebruik elke dag.
+  - De instelling "Vragen komen terug" (halfjaar of jaar) blijft de minimale wachttijd.
+  - De bevestiging na het opslaan zegt nu "Over een jaar of later komt deze vraag nog eens terug" (8 talen).
+  - Ook de uitleg bij "Vragen komen terug" in Instellingen en de tekst bij "Toen en nu" (als een vraag pas één keer is gesteld) zijn hierop aangepast, in alle 8 talen.
+- **Gevolg voor social media:** zeg niet dat een vraag "precies na een jaar" terugkomt. Wel: "Na een halfjaar of jaar komt een vraag soms terug, zodat je ziet wat er veranderd is."
+
+## 2026-12-17 – Vragenbibliotheek: 1000 vragen
+- **Wat:** de vragenbibliotheek is in batches uitgebreid naar **1000 gewone vragen**, in alle 8 talen, met vervolgvragen en waar nodig een eenvoudiger versie voor jonge kinderen. Daarnaast zijn er 26 vragen voor feestdagen en bijzondere momenten; die tellen niet mee.
+  - Bestaande vragen en ID's blijven ongewijzigd.
+  - Per categorie: herinneringen 96, gevoelens 83, elkaar kennen 83, stellingen 81, dilemma's 80, waarden 78, fantasie 76, het gezin 73, dankbaarheid 69, dromen 65, de toekomst 58, humor 55, de wereld 52, favorieten 51.
+  - Elke batch is gecontroleerd op dubbele en te gelijkende vragen; zulke kandidaten zijn geschrapt.
+  - De bronnen die als inspiratie dienden staan in `docs/VRAGEN-INSPIRATIE.md`. Er is niets letterlijk overgenomen.
+  - `docs/content/questions.json` en `docs/VRAGENBIBLIOTHEEK.md` zijn opnieuw gegenereerd.
+- **Gevolg voor social media:** er zijn veel meer vragen om uit te kiezen, uit `docs/content/questions.json`. Je mag nu zeggen dat SameDay "1000 vragen" heeft (gewone vragen, zonder de feestdagen).
+
+## 2026-12-14 – Nieuw lettertype: Lora in plaats van Fraunces
+- **Wat:** titels, vragen en citaten staan nu in **Lora** (500 Medium voor titels en vragen, 600 SemiBold vet, 400 Italic voor citaten). Fraunces had een eigenzinnige f en j; Lora is warm maar rustiger. Inter voor gewone tekst blijft. Het logo verandert niet: het woordmerk blijft Fraunces, als vaste paden. Bijgewerkt: `brand/tokens.json` en `brand/tokens.css` (`--sd-font-display: 'Lora'`), de website (`site/fonts/lora-600.ttf`), de winkelafbeeldingen en de licenties. Keuze van de eigenaar.
+- **Gevolg voor social media:** **gebruik vanaf nu Lora** voor koppen, vragen en citaten (uit `brand/tokens.json` → `fonts`). Pas je sjablonen aan; de workflow haalt het pakket `@expo-google-fonts/lora` nu ook op. Bestaande posts hoeven niet opnieuw.
+
+## 2026-12-14 – Voorbeeldgezin uit de app
+- **Wat:** de knop "Bekijk het voorbeeldgezin" op het welkomstscherm en "Voorbeeldgezin opnieuw laden" in de instellingen zijn weg. Wie erop tikte, kwam er niet makkelijk weer uit. Het fictieve gezin blijft bestaan voor tests, winkelafbeeldingen en de ontwikkelversie. Bij gasten kun je nu meerdere namen achter elkaar invullen: het veld blijft open na "Toevoegen". Op verzoek van de eigenaar.
+- **Gevolg voor social media:** noem het voorbeeldgezin niet meer als functie.
+
+## 2026-12-14 – Gast aan tafel
+- **Wat:** onder de spreekvolgorde staat nu een klein, rustig linkje "Gast toevoegen". Je vult alleen een naam in. De gast doet die ene avond mee, als laatste in de beurt, en wordt niet aan het gezin toegevoegd. Een gast krijgt geen leeftijd en geen hoogtepunt. Het antwoord staat bij die avond in de herinneringen, het gesprek van vandaag en de export, en is later aan te passen. Weghalen kan vóór het gesprek door op de gast te tikken. Nieuwe teksten in 8 talen (`answer.guest`, `answer.addGuest`, `answer.removeGuest`, `answer.guestPlaceholder`, `answer.guestAdd`, `answer.guestHint`). Op verzoek van de eigenaar.
+- **Gevolg voor social media:** je mag noemen dat er ook een gast kan aanschuiven, bijvoorbeeld opa, oma of een vriendje. Gebruik geen echte namen.
+
+## 2026-12-13 – Gesprek van vandaag terugzien
+- **Wat:** na het beantwoorden opent "Bekijk het gesprek van vandaag" een scherm met de antwoorden van vandaag, in de volgorde waarin jullie aan de beurt waren. Voorheen zag je bij een vraag die voor het eerst werd gesteld alleen de melding dat de vraag nog maar één keer was gesteld. Is de vraag al eerder gesteld, dan zie je zoals altijd toen en nu naast elkaar. Wie nog niets invulde, staat erbij met "Nog niets ingevuld · Alsnog invullen". Dat opent het bewerkscherm met de cursor meteen in het vak van die persoon. Een klein potloodje opent hetzelfde scherm om antwoorden aan te passen. Bij toen-en-nu staat daarvoor een link "Antwoorden aanpassen of aanvullen". Nieuwe teksten in 8 talen (`compare.tonightTitle`, `compare.firstTime`, `compare.notAnswered`, `compare.addNow`). Op verzoek van de eigenaar.
+- **Gevolg voor social media:** je mag noemen dat je de antwoorden van de avond direct terugziet.
+
+## 2026-12-13 – Geen leeftijden meer bij de vraag van de dag
+- **Wat:** in de spreekvolgorde van de vraag van de dag staan alleen nog namen, zonder "5 jr" of "tiener". De leeftijd vul je nog steeds in bij het gezin. De app gebruikt die om vragen en vervolgvragen af te stemmen, en toont hem bij *Mijn gezin*, in herinneringen (de leeftijd van toen) en bij de jaarlijkse leeftijdscheck. Op verzoek van de eigenaar.
+- **Builds:** APK `fb7d08f0` en AAB `73ead66a` (versionCode 5) bevatten deze wijziging en de overgangen.
+- **Gevolg voor social media:** schermopnames van de vraag van de dag tonen geen leeftijden meer.
+
+## 2026-12-13 – Overgangen en kleine animaties; geen glinsters meer
+- **Wat:** de app beweegt op een paar vaste momenten, rustig en kort. Wie op het toestel "Beweging verminderen" aanzet, ziet geen van deze animaties.
+  - **Vraag van vandaag:** bij "Andere vraag" draait de kaart om als een speelkaart.
+  - **Aan tafel:** de gezinsleden zitten rond een ronde tafel met een hartje in het midden (zoals het logo). Wie aan de beurt is, wordt iets groter en krijgt een terracotta rand. Wie heeft geantwoord, krijgt een vinkje.
+  - **Klaar:** als iedereen heeft geantwoord, geeft de telefoon een kort tikje (niet op het web), verschijnt het vinkje met een zachte groei en tekent het hartjespad zich.
+  - **Een jaar geleden:** de oude antwoorden draaien één voor één om, en het hartjespad onderaan tekent zich.
+  - **Jaaroverzicht:** de getallen in de tegels tellen op vanaf 0.
+  - **Mijlpaal:** het hartjespad tekent zich van links naar rechts.
+  - **Favoriet:** een hartje veert even op als je het aanzet.
+  - **Tabbalk:** het donkere vlak glijdt naar het gekozen tabblad.
+  - **Schermen:** inhoud glijdt bij het openen een paar pixels omhoog terwijl die verschijnt (voorheen alleen een fade).
+  - **Glinsters vervangen:** de glinster-pictogrammen en -doodles zijn uit de schermen gehaald. Hoogtepunten tonen nu het tafel-met-kaarsjes-pictogram, mijlpalen een vlaggetje, de kindvriendelijke versie van een vraag een spruitje en de licenties een info-pictogram. De glinster-pictogrammen blijven wel in de Brand Kit staan.
+  - **Builds:** APK `4d8b2f02` om te testen en AAB `98e0c105` (versionCode 4) voor de gesloten test in Google Play, met dezelfde rechten als eerst.
+  - **Winkelafbeeldingen:** de Google Play-afbeeldingen in `store/google-play/` zijn opnieuw gemaakt.
+  - **Aanleiding:** de reactie dat de app "te veel op AI lijkt". De eigenaar koos deze ideeën na proeffilmpjes. De kleuren, de tegels en de vraagkaart blijven zoals ze waren.
+- **Gevolg voor social media:**
+  - Schermopnames van de app laten nu de tafel en de nieuwe pictogrammen zien.
+  - Gebruik liever geen glinsters meer als versiering bij de app. Ze staan nog in de Brand Kit, maar de app gebruikt ze niet meer in beeld.
+  - Kleuren, lettertypen en logo zijn niet veranderd.
+
 ## 2026-12-12 – Knop "Kopieer code" bij de herstelcode
 - **Wat:** op *Back-up maken* staat boven de mailknop "Kopieer code". De code gaat gemarkeerd als gevoelig naar het klembord (Android 13+: niet in de klembordvoorvertoning en een signaal aan toetsenborden om hem niet te tonen; iOS: alleen op dit toestel, na 10 minuten gewist). Nieuw onderdeel: `expo-clipboard` (MIT). Aanleiding: bij de telefoontest raakte een testback-up onbruikbaar omdat de code niet was bewaard.
 - **Gevolg voor social media:** geen.

@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSMicrophoneUsageDescription": "Zo kun je een antwoord inspreken. Je telefoon zet het om in tekst; er wordt geen geluid bewaard.",
+    "NSSpeechRecognitionUsageDescription": "Je telefoon zet ingesproken antwoorden op het toestel zelf om in tekst."
+  }
+}

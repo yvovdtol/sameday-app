@@ -8,7 +8,23 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.sameday.mobile"
+      "bundleIdentifier": "app.sameday.mobile",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -70,6 +86,18 @@
           "defaultChannel": "reminders"
         }
       ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Lets you speak an answer. Your phone turns it into text; no sound is kept.",
+          "speechRecognitionPermission": "Your phone turns spoken answers into text on the device itself.",
+          "androidSpeechServicePackages": [
+            "com.google.android.as",
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      "./plugins/withOptionalMicrophone",
       "expo-status-bar"
     ],
     "scheme": "sameday",
@@ -88,6 +116,16 @@
       "eas": {
         "projectId": "49adea5d-ef53-46d0-891d-e0cfc229fa3d"
       }
+    },
+    "locales": {
+      "en": "./assets/locales/en.json",
+      "nl": "./assets/locales/nl.json",
+      "de": "./assets/locales/de.json",
+      "fr": "./assets/locales/fr.json",
+      "es": "./assets/locales/es.json",
+      "it": "./assets/locales/it.json",
+      "pt": "./assets/locales/pt.json",
+      "tr": "./assets/locales/tr.json"
     }
   }
 }
