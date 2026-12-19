@@ -16,6 +16,7 @@ Bijbehorende documenten:
 - `docs/TESTAFSPRAAK.md`: schriftelijke testafspraak en bericht aan APK-testers;
 - `docs/LICENTIES.md`: licenties van software, lettertypen, illustraties en vragen;
 - `docs/GOOGLE-PLAY.md`: Google Play (doelgroep, Families, Data Safety, rechten, handelaarsstatus).
+- `docs/APP-STORE.md`: App Store en TestFlight (privacylabel, leeftijdsclassificatie, exportregels, handelaarsstatus). Verwerkingen bij Apple staan in de privacyverklaring 1.4 onder "App Store en TestFlight", naar het model van Google Play (e-mailadres van TestFlight-testers: art. 6 lid 1 sub b; gegevens die Apple ons toont: gerechtvaardigd belang).
 
 ## 1. Verwerkingsregister (art. 30 AVG, beknopt)
 
@@ -253,4 +254,4 @@ Verwijderd zijn: naam, e-mailadres, datum en tijd, herleidbaar toesteltype, sche
 | Geautomatiseerde besluitvorming (art. 13 lid 2 sub f, art. 22) | "Verplicht of vrijwillig", laatste zin |
 | Termijn, kosteloosheid, identiteit bij verzoeken (art. 12 lid 3, 5, 6) | "Jullie rechten" |
 | Informatie voor kinderen in eenvoudige taal (art. 12 lid 1) | "Voor kinderen, in het kort", nu met contactadres |
-| Ontvangers en doorgifte per dienst (art. 13 lid 1 sub e en f) | Gmail, Google Play, Expo, "Deze website" |
+| Ontvangers en doorgifte per dienst (art. 13 lid 1 sub e en f) | Gmail, Google Play, App Store en TestFlight (vanaf 1.4), Expo, "Deze website" |

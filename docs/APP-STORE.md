@@ -1,0 +1,395 @@
+# App Store: TestFlight en eerste inzending
+
+> Stand: 19 december 2026. Voorbereid voor de eerste aanvraag bij Apple. Er is nog **geen** Apple Developer-account en nog geen iOS-build.
+> Hoort bij `docs/GOOGLE-PLAY.md` (zelfde app, zelfde besluiten) en `docs/TESTPLAN.md` → "Bèta".
+> Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze definitief maakt (zie `docs/PRIVACY-EN-JURIDISCH.md`).
+
+## 0. Kort: wat jij morgen doet
+
+| # | Stap | Wie | Tijd |
+|---|------|-----|------|
+| 1 | Apple Developer Program: aanmelden en betalen (§2.1) | jij | 20 min, daarna wachten op Apple (uren tot 2 dagen) |
+| 2 | Overeenkomsten accepteren en handelaarsstatus invullen (§2.2) | jij | 10 min |
+| 3 | De app aanmaken in App Store Connect (§2.3) | jij | 10 min |
+| 4 | Eerste iOS-build maken en uploaden (§2.4): één keer met je Apple ID inloggen bij EAS | jij, ik help | 10 min, daarna ±30 min bouwen |
+| 5 | Exportvragen beantwoorden (§5) en de build in TestFlight op je eigen iPhone zetten | jij | 10 min |
+| 6 | Op je iPhone testen (§7) | jij | een avond aan tafel |
+| 7 | Winkelvermelding invullen (§3, §4, §6) en ter beoordeling indienen | jij, ik zet alles klaar | 45 min |
+
+Stap 1 tot en met 5 kunnen morgen. Stap 7 pas na stap 6: zo controleert Apple niet een versie die wij zelf nog nooit op een iPhone hebben gezien.
+
+## 1. Wat in de app al klaar is
+
+| Onderdeel | Stand |
+|-----------|-------|
+| Bundle-ID | `app.sameday.mobile` (gelijk aan Android). Kan na de eerste upload nooit meer veranderen |
+| Build | `eas build --profile production --platform ios`. Zelfde profiel als Google Play: geen cloud, geen testprofiel, geen update-controle bij Expo (`EXPO_PUBLIC_CLOUD_OFF=1`, `SAMEDAY_UPDATES=off`) |
+| Versienummers | Getoonde versie `1.0.0` uit `app.json`. Het buildnummer beheert EAS en verhoogt het bij elke build (`appVersionSource: remote`, `autoIncrement`) |
+| Alleen iPhone | `supportsTablet: false`. Dan vraagt Apple geen iPad-schermafbeeldingen. De app draait op een iPad wel in iPhone-formaat |
+| Toestemmingsteksten | Microfoon en spraakherkenning (voor inspreken), in alle 8 talen via `assets/locales/*.json`. Meldingen vraagt iOS zelf |
+| Privacy-manifest | `ios.privacyManifests` in `app.json`: geen tracking, geen verzamelde gegevens, UserDefaults met reden `CA92.1`. De bibliotheken (React Native, Expo-modules, AsyncStorage, view-shot) leveren hun eigen manifest mee; EAS voegt ze samen |
+| Sleutel van de opslag | In de iOS-sleutelhanger met `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`: gaat niet mee naar een ander toestel of een iCloud-back-up. Zie §7 en `docs/ROADMAP.md` |
+| Privacyverklaring | Versie 1.4 (concept, 19-12-2026): nieuw kopje "App Store en TestFlight" en een zin over iPhone-back-ups, in 8 talen. **Pas online na samenvoegen in `main`** (GitHub Pages). Bestaande gebruikers krijgen de kaart om opnieuw akkoord te geven |
+| Schermafbeeldingen | `store/app-store/`: 5 iPhone-schermen 1206×2622 (JPEG, geen transparantie), nl en en, met het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/app-store.cjs` (met de webpreview aan) |
+| App-pictogram | `assets/icon.png` (1024×1024). Apple maakt de rest zelf |
+
+## 2. Stappen voor jou
+
+### 2.1 Apple Developer Program
+
+1. Zorg voor een **Apple ID met twee-factor-authenticatie** (staat op elke recente iPhone standaard aan). Gebruik bij voorkeur het Apple ID waarmee je ook wilt testen.
+2. Download de app **Apple Developer** op je iPhone, log in en tik op *Account → Enroll Now*. Via de app gaat de identiteitscontrole het snelst (foto van je ID-kaart of paspoort).
+3. Kies **Individual / Sole Proprietor**. Een organisatie vraagt een D-U-N-S-nummer en een rechtsvorm; die heeft SameDay (nog) niet.
+4. Betaal **€ 99 per jaar** (automatisch verlengd; kun je uitzetten). Na goedkeuring krijg je een mail "Welcome to the Apple Developer Program".
+
+**Let op, naam in de winkel:** bij een persoonlijk account toont de App Store je **eigen naam** als verkoper ("Yvo van der Tol"), niet "SameDay". Dat is later alleen te veranderen door over te stappen naar een organisatieaccount (met KvK en D-U-N-S) en de app over te dragen. De privacyverklaring noemt je naam al als verantwoordelijke, dus dit is consistent.
+
+### 2.2 Overeenkomsten en handelaarsstatus
+
+In [App Store Connect](https://appstoreconnect.apple.com) → *Business* (vroeger *Agreements, Tax, and Banking*):
+
+- De **Free Apps Agreement** is automatisch actief. Belasting- en bankgegevens zijn **niet** nodig zolang de app gratis is en geen aankopen heeft.
+- **Handelaarsstatus (Digital Services Act):** Apple vraagt dit voor verspreiding in de EU. Zonder antwoord komt de app niet in de EU-winkels.
+  - Kies, net als bij Google (`docs/GOOGLE-PLAY.md` §9, besluit 12-12-2026): **niet-handelaar** tijdens de gratis fase.
+  - Bij "handelaar" toont Apple je adres, telefoon en e-mail in de winkel. Geen privéadres publiceren.
+  - Herzien vóór er betaald kan worden.
+
+### 2.3 De app aanmaken in App Store Connect
+
+*Apps → + → New App*:
+
+| Veld | Invullen |
+|------|----------|
+| Platform | iOS |
+| Name | `SameDay`. Is de naam al bezet, dan `SameDay: vragen aan tafel` (zie §3 voor andere talen). Laat het mij weten, dan pas ik de teksten aan |
+| Primary Language | Dutch. (Engels kan ook; dan valt elke taal zonder eigen tekst terug op Engels in plaats van Nederlands) |
+| Bundle ID | `app.sameday.mobile`. Staat hij er nog niet tussen, laat dan eerst stap 2.4 lopen: EAS registreert hem, of maak hem zelf aan bij [Identifiers](https://developer.apple.com/account/resources/identifiers/list) (Explicit, zonder extra mogelijkheden) |
+| SKU | `sameday-ios` (alleen voor jezelf) |
+| User Access | Full Access |
+
+Noteer daarna het **Apple ID van de app** (een getal, onder *App Information*). Dat zet ik in `eas.json`, zodat uploaden voortaan zonder vragen gaat.
+
+### 2.4 Eerste build en upload
+
+De eerste keer moet EAS met jouw Apple ID een distributiecertificaat en een provisioning profile maken. Dat kan alleen interactief, dus op je eigen computer (Windows of Mac, beide goed; er is geen Xcode nodig):
+
+```bash
+npx eas-cli@latest login          # je Expo-account (samedayapp)
+npx eas-cli@latest build --platform ios --profile production
+#   → "Do you want to log in to your Apple account?"  Yes
+#   → Apple ID + code op je iPhone; EAS maakt certificaat en profiel
+npx eas-cli@latest submit --platform ios --latest
+#   → laat EAS een App Store Connect API-sleutel maken en bewaren
+```
+
+- Het wachtwoord van je Apple ID gaat alleen naar Apple en Expo, nooit in de repository of in de chat.
+- De certificaten en de API-sleutel staan daarna bij Expo (*Credentials*). Vanaf dan kan ik nieuwe iOS-builds maken en uploaden vanuit de cloud, zonder dat jij inlogt.
+- Liever niets op je computer? Start dan een Remote Control-sessie in deze thread, of maak zelf een API-sleutel (*Users and Access → Integrations → App Store Connect API*, rol *App Manager*) en upload het `.p8`-bestand op expo.dev → *Credentials*.
+
+Na het uploaden verwerkt Apple de build (5 tot 30 minuten). Daarna staat hij onder *TestFlight*.
+
+### 2.5 TestFlight
+
+- **Interne test (meteen, zonder beoordeling):** *TestFlight → Internal Testing → +*, voeg jezelf toe. Installeer de app **TestFlight** op je iPhone en open de uitnodiging.
+- **Externe test (testgezinnen):** vraagt een korte *Beta App Review* (meestal binnen een dag). Vul dan de testinformatie in (§6) en kies uitnodigen per e-mail of een openbare link. Het e-mailadres van testers staat in de privacyverklaring 1.4, die moet dan dus online staan.
+- Een TestFlight-build verloopt na 90 dagen.
+
+## 3. Winkelteksten (concept)
+
+Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Niet genoemd: inspreken, versleuteling, back-up en "veilig" (nog niet op een iPhone getest), cloud en accounts. Limieten van Apple: naam 30, ondertitel 30, promotietekst 170, trefwoorden 100, beschrijving 4000 tekens.
+
+**Voor alle talen gelijk**
+
+| Veld | Waarde |
+|------|--------|
+| Naam | SameDay |
+| Privacy Policy URL | https://yvovdtol.github.io/sameday-app/privacy/ (met de taal van de bezoeker) |
+| Support URL | https://yvovdtol.github.io/sameday-app/terms/ (bevat het contactadres). Een aparte supportpagina kan later |
+| Marketing URL | leeg laten |
+| Copyright | 2026 Yvo van der Tol |
+| Categorie | Primair *Lifestyle*, secundair leeg |
+| Prijs | Gratis, geen aankopen in de app |
+
+### Nederlands (primaire taal)
+
+- **Ondertitel:** Eén vraag aan tafel, elke dag
+- **Promotietekst:** Elke vraagdag één vraag voor het hele gezin. Een jaar later komt dezelfde vraag terug, en zie je wat iedereen toen zei.
+- **Trefwoorden:** gezin,vragen,tafel,gesprek,kinderen,herinneringen,dagboek,familie,ouders,avondeten,praten
+- **Beschrijving:**
+
+```text
+SameDay brengt op elke vraagdag één vraag op tafel, voor het hele gezin. Iedereen geeft antwoord, om de beurt. Wat jullie zeggen, bewaart SameDay.
+
+Een jaar later komt dezelfde vraag terug. Eerst antwoordt iedereen opnieuw. Daarna zie je de antwoorden van toen naast die van nu. Same table. Same question. A little older.
+
+• 1000 vragen in 14 categorieën, met een eenvoudiger versie voor jonge kinderen
+• Vragen rond feestdagen, de seizoenen en jullie eigen bijzondere dagen
+• Elke vraagdag begint iemand anders
+• Vervolgvragen als je nog even wilt doorpraten
+• Hoogtepunten van de dag, los van de vraag
+• Herinneringen met zoeken, filters, favorieten en "Op deze dag"
+• Jullie jaar in woorden: een rustig jaaroverzicht
+• Zelf kiezen op welke dagen er een vraag is
+• In 8 talen
+
+Geen account nodig. Geen streaks, punten of advertenties.
+```
+
+### English
+
+- **Subtitle:** One question at the table
+- **Promotional text:** One question for the whole family on each question day. A year later the same question comes back, and you see what everyone said back then.
+- **Keywords:** family,questions,dinner,table,conversation,kids,memories,journal,parents,talk,keepsake
+- **Description:**
+
+```text
+SameDay brings one question to the table on each question day, for the whole family. Everyone answers, one at a time. SameDay keeps what you say.
+
+A year later the same question comes back. First everyone answers again. Then you see the answers from back then next to today's. Same table. Same question. A little older.
+
+• 1000 questions in 14 categories, with a simpler version for young children
+• Questions around holidays, the seasons and your own special days
+• A different person starts each question day
+• Follow-up questions when you want to keep talking
+• Highlights of the day, separate from the question
+• Memories with search, filters, favourites and "On this day"
+• Your year in words: a calm look back
+• Choose which days have a question
+• In 8 languages
+
+No account needed. No streaks, points or ads.
+```
+
+### Deutsch
+
+- **Untertitel:** Eine Frage am Tisch, jeden Tag
+- **Werbetext:** An jedem Fragetag eine Frage für die ganze Familie. Ein Jahr später kommt dieselbe Frage zurück, und ihr seht, was alle damals gesagt haben.
+- **Schlüsselwörter:** Familie,Fragen,Abendessen,Gespräch,Kinder,Erinnerungen,Tagebuch,Eltern,Esstisch,reden
+- **Beschreibung:**
+
+```text
+SameDay bringt an jedem Fragetag eine Frage auf den Tisch, für die ganze Familie. Alle antworten, einer nach dem anderen. Was ihr sagt, bewahrt SameDay auf.
+
+Ein Jahr später kommt dieselbe Frage zurück. Zuerst antworten alle noch einmal. Danach seht ihr die Antworten von damals neben denen von heute. Same table. Same question. A little older.
+
+• 1000 Fragen in 14 Kategorien, mit einer einfacheren Version für kleine Kinder
+• Fragen zu Feiertagen, Jahreszeiten und euren eigenen besonderen Tagen
+• An jedem Fragetag beginnt jemand anderes
+• Anschlussfragen, wenn ihr noch weiterreden wollt
+• Höhepunkte des Tages, unabhängig von der Frage
+• Erinnerungen mit Suche, Filtern, Favoriten und „An diesem Tag“
+• Euer Jahr in Worten: ein ruhiger Jahresrückblick
+• Selbst wählen, an welchen Tagen es eine Frage gibt
+• In 8 Sprachen
+
+Kein Konto nötig. Keine Streaks, Punkte oder Werbung.
+```
+
+### Français
+
+- **Sous-titre :** Une question à table par jour
+- **Texte promotionnel :** Une question pour toute la famille à chaque jour de question. Un an plus tard, la même question revient, et vous voyez ce que chacun avait dit.
+- **Mots-clés :** famille,questions,dîner,table,conversation,enfants,souvenirs,journal,parents,discuter
+- **Description :**
+
+```text
+SameDay apporte une question à table à chaque jour de question, pour toute la famille. Chacun répond, à tour de rôle. Ce que vous dites, SameDay le garde.
+
+Un an plus tard, la même question revient. D’abord, chacun répond à nouveau. Ensuite, vous voyez les réponses d’alors à côté de celles d’aujourd’hui. Same table. Same question. A little older.
+
+• 1000 questions dans 14 catégories, avec une version plus simple pour les jeunes enfants
+• Des questions autour des fêtes, des saisons et de vos propres jours spéciaux
+• À chaque jour de question, quelqu’un d’autre commence
+• Des questions de relance quand vous voulez continuer à parler
+• Les moments forts de la journée, à part de la question
+• Des souvenirs avec recherche, filtres, favoris et « Ce jour-là »
+• Votre année en mots : un bilan de l’année tout en douceur
+• Choisissez les jours où il y a une question
+• En 8 langues
+
+Aucun compte nécessaire. Pas de séries, de points ni de publicités.
+```
+
+### Español
+
+- **Subtítulo:** Una pregunta en la mesa al día
+- **Texto promocional:** Una pregunta para toda la familia en cada día de pregunta. Un año después vuelve la misma pregunta y veis lo que dijo cada uno entonces.
+- **Palabras clave:** familia,preguntas,cena,mesa,conversación,niños,recuerdos,diario,padres,hablar
+- **Descripción:**
+
+```text
+SameDay lleva una pregunta a la mesa en cada día de pregunta, para toda la familia. Todos responden, por turnos. Lo que decís, SameDay lo guarda.
+
+Un año después vuelve la misma pregunta. Primero todos responden de nuevo. Después veis las respuestas de entonces junto a las de ahora. Same table. Same question. A little older.
+
+• 1000 preguntas en 14 categorías, con una versión más sencilla para niños pequeños
+• Preguntas para las fiestas, las estaciones y vuestros propios días especiales
+• Cada día de pregunta empieza otra persona
+• Preguntas de seguimiento cuando queréis seguir hablando
+• Los mejores momentos del día, aparte de la pregunta
+• Recuerdos con búsqueda, filtros, favoritos y «Tal día como hoy»
+• Vuestro año en palabras: un resumen tranquilo del año
+• Elegid qué días hay pregunta
+• En 8 idiomas
+
+Sin cuenta. Sin rachas, puntos ni anuncios.
+```
+
+### Italiano
+
+- **Sottotitolo:** Una domanda a tavola al giorno
+- **Testo promozionale:** Una domanda per tutta la famiglia in ogni giorno di domanda. Un anno dopo torna la stessa domanda, e vedete cosa aveva detto ognuno allora.
+- **Parole chiave:** famiglia,domande,cena,tavola,conversazione,bambini,ricordi,diario,genitori,parlare
+- **Descrizione:**
+
+```text
+SameDay porta una domanda a tavola in ogni giorno di domanda, per tutta la famiglia. Tutti rispondono, a turno. Quello che dite, SameDay lo conserva.
+
+Un anno dopo torna la stessa domanda. Prima tutti rispondono di nuovo. Poi vedete le risposte di allora accanto a quelle di oggi. Same table. Same question. A little older.
+
+• 1000 domande in 14 categorie, con una versione più semplice per i bambini piccoli
+• Domande per le feste, le stagioni e i vostri giorni speciali
+• In ogni giorno di domanda inizia qualcun altro
+• Domande di approfondimento quando volete continuare a parlare
+• I momenti più belli della giornata, separati dalla domanda
+• Ricordi con ricerca, filtri, preferiti e «In questo giorno»
+• Il vostro anno in parole: un riepilogo tranquillo dell’anno
+• Scegliete in quali giorni c’è una domanda
+• In 8 lingue
+
+Nessun account necessario. Niente serie, punti o pubblicità.
+```
+
+### Português
+
+- **Subtítulo:** Uma pergunta à mesa por dia
+- **Texto promocional:** Uma pergunta para toda a família em cada dia de pergunta. Um ano depois, a mesma pergunta volta e veem o que cada um disse nessa altura.
+- **Palavras-chave:** família,perguntas,jantar,mesa,conversa,crianças,memórias,diário,pais,falar
+- **Descrição:**
+
+```text
+O SameDay traz uma pergunta para a mesa em cada dia de pergunta, para toda a família. Todos respondem, à vez. O que dizem, o SameDay guarda.
+
+Um ano depois, a mesma pergunta volta. Primeiro, todos respondem de novo. Depois veem as respostas dessa altura ao lado das de agora. Same table. Same question. A little older.
+
+• 1000 perguntas em 14 categorias, com uma versão mais simples para crianças pequenas
+• Perguntas para as festas, as estações e os vossos dias especiais
+• Em cada dia de pergunta, começa outra pessoa
+• Perguntas de seguimento quando querem continuar a conversa
+• Os melhores momentos do dia, à parte da pergunta
+• Memórias com pesquisa, filtros, favoritos e «Neste dia»
+• O vosso ano em palavras: um resumo tranquilo do ano
+• Escolham em que dias há pergunta
+• Em 8 línguas
+
+Sem conta. Sem sequências, pontos ou anúncios.
+```
+
+### Türkçe
+
+- **Alt başlık:** Her gün sofrada bir soru
+- **Tanıtım metni:** Her soru gününde tüm aile için bir soru. Bir yıl sonra aynı soru geri gelir ve herkesin o zaman ne söylediğini görürsünüz.
+- **Anahtar kelimeler:** aile,sorular,akşam yemeği,sofra,sohbet,çocuklar,anılar,günlük,ebeveyn,konuşma
+- **Açıklama:**
+
+```text
+SameDay her soru gününde tüm aile için sofraya bir soru getirir. Herkes sırayla cevap verir. Söylediklerinizi SameDay saklar.
+
+Bir yıl sonra aynı soru geri gelir. Önce herkes yeniden cevap verir. Ardından o zamanki cevapları bugünkülerin yanında görürsünüz. Same table. Same question. A little older.
+
+• 14 kategoride 1000 soru, küçük çocuklar için daha basit bir sürümle
+• Bayramlar, mevsimler ve size özel günler için sorular
+• Her soru gününde başka biri başlar
+• Biraz daha konuşmak istediğinizde takip soruları
+• Sorudan ayrı olarak günün en güzel anları
+• Arama, filtreler, favoriler ve "Bu günde" ile anılar
+• Kelimelerle yılınız: sakin bir yıl özeti
+• Hangi günlerde soru olacağını kendiniz seçin
+• 8 dilde
+
+Hesap gerekmez. Seri, puan veya reklam yok.
+```
+
+**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `nl`-set bij Nederlands, de `en`-set bij Engels. Voor de andere zes talen gebruikt Apple dan de schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+
+## 4. App Privacy (privacylabel)
+
+*App Store Connect → de app → App Privacy*. Concept, **laten controleren**:
+
+| Vraag | Antwoord | Waarom |
+|-------|----------|--------|
+| Privacy Policy URL | https://yvovdtol.github.io/sameday-app/privacy/ | Versie 1.4 moet dan online staan (na samenvoegen in `main`) |
+| Do you or your third-party partners collect data from this app? | **No, we do not collect data from this app** → label *Data Not Collected* | Apple telt als "verzamelen": gegevens die het toestel verlaten en langer dan nodig voor directe afhandeling bewaard worden. De productiebuild zet cloud, vraagfeedback en update-controle uit; gezinsgegevens blijven op het toestel |
+| Back-up | Niet verzameld | Het gezin maakt zelf een bestand en kiest zelf waar het heen gaat (deelmenu). SameDay ontvangt het niet |
+| Inspreken | Niet verzameld | Herkenning op het toestel (`requiresOnDeviceRecognition`), geen geluid bewaard. Nog op een iPhone te bevestigen in vliegtuigmodus (§7) |
+| Mail aan ons | Niet via de app | Het gezin opent zelf zijn mailapp. Mail valt onder de privacyverklaring, niet onder het label van de app |
+| Crashgegevens, TestFlight-feedback | Niet door de app | Die verzamelt Apple zelf, met toestemming op het toestel; Apple telt dat niet mee in het label van de ontwikkelaar |
+
+Opnieuw invullen zodra cloud, vraagfeedback, updates of een abonnement aangaan.
+
+## 5. Exportregels voor versleuteling
+
+Apple vraagt bij elke build of de app versleuteling gebruikt (*Missing Compliance* in TestFlight). SameDay versleutelt gezinsgegevens en het back-upbestand met standaardalgoritmen (scrypt, XChaCha20-Poly1305 uit `@noble`), **naast** de versleuteling van iOS zelf.
+
+| Vraag in App Store Connect | Antwoord |
+|----------------------------|----------|
+| Does your app use encryption? | Yes |
+| Which type? | *Standard encryption algorithms instead of, or in addition to, using or accessing the encryption within Apple's operating system* |
+| Will the app be available in France? | **No**, zolang er geen Franse verklaring is (zie hieronder) |
+
+- **Frankrijk:** Apple vraagt bij standaardalgoritmen buiten iOS een *French encryption declaration* (ANSSI), alleen als de app in Frankrijk te krijgen is ([bron](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/)). Advies: Frankrijk voorlopig uitzetten bij *Pricing and Availability*. Dat past bij het advies uit `docs/GOOGLE-PLAY.md` §6: eerst Nederland of de EU. Franstalige gezinnen in België blijven de app wel krijgen. Een ANSSI-verklaring kan later. **[eigenaar]**
+- **VS (EAR):** voor standaardalgoritmen vraagt Apple geen CCATS. Of SameDay onder een uitzondering valt (gegevensbescherming is niet de hoofdfunctie), blijft je eigen verantwoordelijkheid ([bron](https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance)). **[jurist]** indien nodig.
+- Na het eerste antwoord kan ik `ios.config.usesNonExemptEncryption` in `app.json` zetten, zodat Apple het niet bij elke build vraagt. Dat doe ik pas als het antwoord vaststaat.
+
+## 6. Overige vragen bij de inzending
+
+**Leeftijdsclassificatie** (*App Information → Age Rating*; de vragenlijst is in 2025 vernieuwd). Overal *None* of *No*:
+
+| Onderwerp | Antwoord |
+|-----------|----------|
+| Geweld, angst, seks, naaktheid, grof taalgebruik, drugs, alcohol, tabak, gokken, wedstrijden | None |
+| Medische of welzijnsonderwerpen | None. Vragen gaan over het dagelijks leven, niet over gezondheid |
+| Onbeperkte toegang tot het web | No |
+| Door gebruikers gemaakte inhoud die anderen zien, chat, sociale functies | No. Antwoorden blijven op het toestel; delen gaat alleen via het deelmenu en alleen de vraag |
+| Ouderlijk toezicht, leeftijdscontrole in de app | No |
+| Advertenties | No |
+| Verwachte uitkomst | 4+ |
+
+**Kids-categorie:** nee (zie `docs/ABONNEMENT-EN-WINKELS.md` §2: de app is voor ouders, samen met het gezin).
+
+**App Review Information:**
+
+- Sign-in required: **No**.
+- Contact: je naam, telefoonnummer en sameday.familyapp@gmail.com (je telefoonnummer ziet alleen Apple).
+- Notes (Engels, plakken):
+
+```text
+SameDay is a family conversation app for parents to use together with their family at the table. No account or sign-in is needed: accept the terms on the welcome screen, add one or more family members (a nickname is enough), and the question of the day appears.
+
+In this build, cloud features are switched off: family data stays in local storage on the device.
+
+- Notifications: local reminders only, requested during onboarding after the user taps "Yes, remind us". They can be skipped.
+- Microphone and speech recognition: optional, only requested when the user taps the microphone button under an answer. Recognition is requested on-device (requiresOnDeviceRecognition); no audio is stored. The button is hidden on devices that cannot recognise speech on-device.
+- Backup: the user can create a backup file and save it wherever they choose via the share sheet. We never receive it.
+
+The app is free, has no in-app purchases and no ads, and is not in the Kids category.
+```
+
+**TestFlight-testinformatie** (voor externe testers): *Beta App Description* = de promotietekst; *Feedback Email* = sameday.familyapp@gmail.com; *What to Test*: "Eerste stappen, de vraag van vandaag aan tafel, inspreken, herinneringen en een back-up maken en terugzetten."
+
+## 7. Testen op je iPhone vóór je indient
+
+Met de TestFlight-build, zoals de Android-test in `docs/TESTPLAN.md`:
+
+- [ ] Eerste stappen, herinnering aan en uit, melding komt op het gekozen tijdstip.
+- [ ] Inspreken: toestemming geven en weigeren; in **vliegtuigmodus** werkt het nog (anders klopt het privacylabel niet); taal die niet op de iPhone staat.
+- [ ] Back-up maken op de iPhone, wissen, terugzetten. Daarna een back-up van je Android-telefoon terugzetten op de iPhone en andersom.
+- [ ] Na een iCloud-back-up en herstel op een **ander** toestel opent de app zonder gegevens (de sleutel gaat niet mee). Dan klopt de zin in de privacyverklaring; zo niet, meld het mij. Dit mag ook later, maar vóór de openbare release.
+- [ ] Delen van een vraag als tekst en als kaart; export.
+- [ ] Kleine iPhone (SE) en grote tekst.
+
+## 8. Na goedkeuring
+
+- Kies bij *Version Release* **Manually release this version**, zodat jij bepaalt wanneer SameDay echt in de winkel staat.
+- Pas na de release komt de App Store-link in `src/config/links.ts` (zie `CLAUDE.md`). Niet eerder.
+- Werk `docs/APP-FUNCTIONALITEITEN.md` en `docs/WIJZIGINGEN.md` bij, zodat de Social Media Manager weet dat de app op iPhone beschikbaar is.

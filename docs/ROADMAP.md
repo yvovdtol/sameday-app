@@ -14,9 +14,9 @@
   - Android: de build, de store-teksten en het draaiboek zijn klaar (`docs/GOOGLE-PLAY.md`).
   - Wacht op het ontwikkelaarsaccount van de eigenaar en een online privacyverklaring.
   - Google eist voor nieuwe persoonlijke accounts 12 testers gedurende 14 dagen, voordat de app gepubliceerd mag worden.
-  - iOS wacht op het Apple Developer-account.
+  - iOS: iOS-configuratie, winkelteksten in 8 talen, schermafbeeldingen, privacylabel en draaiboek klaar (`docs/APP-STORE.md`, 19-12-2026). Wacht op het Apple Developer-account en de eerste build.
 - Testen op verschillende toestellen, schermformaten en talen.
-- **iOS-back-ups (vóór de iOS-bèta in TestFlight):** de sleutel staat al op "alleen dit toestel" (`AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`), dus een iCloud- of computerback-up bevat de gegevens alleen versleuteld en zonder sleutel. Nog te doen: beslissen of de opslag ook buiten de iOS-back-up moet blijven (uitsluiten van back-up), en dat op een iPhone testen. De privacyverklaring noemt nu alleen Android.
+- **iOS-back-ups (vóór de iOS-bèta in TestFlight):** de sleutel staat al op "alleen dit toestel" (`AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`), dus een iCloud- of computerback-up bevat de gegevens alleen versleuteld en zonder sleutel. Nog te doen: beslissen of de opslag ook buiten de iOS-back-up moet blijven (uitsluiten van back-up), en dat op een iPhone testen. De privacyverklaring 1.4 beschrijft de huidige werking (inhoud kan versleuteld in de back-up, de sleutel niet; nog te bevestigen).
 - **Juridisch vóór de openbare lancering** (overzicht in het opleverdocument van versie 1.1):
   - rol van SameDay bij de gegevens op het toestel en artikel 9 AVG laten beoordelen (`docs/PRIVACY-VERWERKINGEN.md` §3); zo nodig een DPIA. Of dat een betaalde jurist wordt, beslist de eigenaar (zie het besluit hierboven);
   - DPF-certificeringen van Google, Expo en GitHub controleren;

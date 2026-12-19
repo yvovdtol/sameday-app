@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-19 – Voorbereiding App Store en privacyverklaring 1.4
+- **Wat:** alles klaargezet voor de eerste aanvraag bij Apple (`docs/APP-STORE.md`): iOS-privacy-manifest in `app.json`, winkelteksten in 8 talen, privacylabel, leeftijdsclassificatie, exportvragen en een stappenplan voor de eigenaar. Nieuwe iPhone-schermafbeeldingen (1206×2622, nl en en) in `store/app-store/`, gemaakt met `scripts/store/app-store.cjs`. Privacyverklaring versie 1.4 (concept): nieuw kopje "App Store en TestFlight", Apple bij de ontvangers en bewaartermijnen, en een zin over iPhone-back-ups. Bestaande gebruikers zien de kaart om opnieuw akkoord te geven. Nog geen iOS-build en nog niet ingediend.
+- **Gevolg voor social media:** nog niets aankondigen. SameDay staat nog niet in de App Store en er is geen downloadlink.
+
 ## 2026-12-17 – Inspreken: taal downloaden in plaats van verdwijnen
 - **Wat:** bij de eerste test op een Android-telefoon verdween de microfoon na een tik, zonder tekst. Oorzaak: de taal stond niet offline op de telefoon. Nu blijft de microfoon staan, vraagt de app de telefoon om de taal te downloaden en meldt dat ("wordt op je telefoon gezet", "staat klaar", of hoe je hem er zelf op zet). Andere fouten tonen de foutcode klein achter de melding. Teksten in alle 8 talen. De herkenningstaal past zich aan wat de telefoon heeft: een Engelstalig gezin in Nederland luistert in en-GB, een Vlaams gezin in nl-BE; nooit in een andere taal. Op iPhone geeft een ontbrekende taal niet meer de melding "geen toestemming". In app-bundel versionCode 18 (16 is vervangen, 17 mislukt).
 - **Gevolg voor social media:** geen; inspreken is nog niet op echte toestellen bevestigd, dus nog niet aanprijzen.

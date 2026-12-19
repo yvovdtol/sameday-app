@@ -11,6 +11,19 @@
       "bundleIdentifier": "app.sameday.mobile",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
       }
     },
     "android": {
@@ -85,7 +98,7 @@
         }
       ],
       "./plugins/withOptionalMicrophone",
-    "expo-status-bar"
+      "expo-status-bar"
     ],
     "scheme": "sameday",
     "description": "Same table. Same question. A little older.",
