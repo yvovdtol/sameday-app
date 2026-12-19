@@ -505,7 +505,7 @@
       "approvedBy": "eigenaar (lokaal)"
     },
     "P12": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -517,6 +517,12 @@
           "at": "2026-12-12T14:26:27.889Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-19T14:06:28.140Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "P12",
@@ -525,7 +531,8 @@
       "kind": "story",
       "story": true,
       "slot": "story",
-      "approvedBy": "eigenaar"
+      "approvedBy": "eigenaar",
+      "manual": true
     },
     "A261220": {
       "status": "approved",
