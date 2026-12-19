@@ -67,10 +67,10 @@ Omdat de app meteen een abonnement heeft, verkoop je in de EU aan consumenten. D
 | Name | `SameDay`. Is de naam al bezet, dan `SameDay: vragen aan tafel` (zie §3 voor andere talen). Laat het mij weten, dan pas ik de teksten aan |
 | Primary Language | **English (U.K.)** (besluit 19-12-2026): gelijk aan de standaardtaal van de app; landen zonder eigen vertaling zien Engels. Nederlands en de andere 6 talen voeg je toe als extra lokalisatie |
 | Bundle ID | `app.sameday.mobile`. Staat hij er nog niet tussen, laat dan eerst stap 2.4 lopen: EAS registreert hem, of maak hem zelf aan bij [Identifiers](https://developer.apple.com/account/resources/identifiers/list) (Explicit, zonder extra mogelijkheden) |
-| SKU | `sameday-ios` (alleen voor jezelf) |
+| SKU | `sameday.ios` (alleen voor jezelf) |
 | User Access | Full Access |
 
-Noteer daarna het **Apple ID van de app** (een getal, onder *App Information*). Dat zet ik in `eas.json`, zodat uploaden voortaan zonder vragen gaat.
+✅ Aangemaakt op 19-12-2026. **Apple ID van de app: 6849658277** (staat in `eas.json` → `submit.production.ios.ascAppId`).
 
 ### 2.4 Eerste build en upload
 
