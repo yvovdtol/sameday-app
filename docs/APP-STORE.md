@@ -1,6 +1,6 @@
 # App Store: TestFlight en eerste inzending
 
-> Stand: 19 december 2026. Voorbereid voor de eerste aanvraag bij Apple. Er is nog **geen** Apple Developer-account en nog geen iOS-build.
+> Stand: 19 december 2026, avond. Apple Developer-account actief (persoonlijk). **De iPhone-app komt meteen met abonnement** (besluit eigenaar 19-12-2026): € 3,99 per maand met de gratis proef van Apple van 14 dagen. Nog geen iOS-build.
 > Hoort bij `docs/GOOGLE-PLAY.md` (zelfde app, zelfde besluiten) en `docs/TESTPLAN.md` → "Bèta".
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze definitief maakt (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
@@ -8,15 +8,16 @@
 
 | # | Stap | Wie | Tijd |
 |---|------|-----|------|
-| 1 | Apple Developer Program: aanmelden en betalen (§2.1) | jij | 20 min, daarna wachten op Apple (uren tot 2 dagen) |
-| 2 | Overeenkomsten accepteren en handelaarsstatus invullen (§2.2) | jij | 10 min |
+| 1 | ✅ Apple Developer Program: aanmelden en betalen (§2.1) | jij | klaar (19-12-2026) |
+| 2 | KvK-inschrijving, zakelijk adres, betaalovereenkomst en handelaarsstatus (§2.2) | jij | KvK: 1 tot een paar dagen |
 | 3 | De app aanmaken in App Store Connect (§2.3) | jij | 10 min |
 | 4 | Eerste iOS-build maken en uploaden (§2.4): één keer met je Apple ID inloggen bij EAS | jij, ik help | 10 min, daarna ±30 min bouwen |
 | 5 | Exportvragen beantwoorden (§5) en de build in TestFlight op je eigen iPhone zetten | jij | 10 min |
 | 6 | Op je iPhone testen (§7) | jij | een avond aan tafel |
-| 7 | Winkelvermelding invullen (§3, §4, §6) en ter beoordeling indienen | jij, ik zet alles klaar | 45 min |
+| 6b | Abonnement aanmaken in App Store Connect (§2.6) en in TestFlight kopen met een sandbox-account (§7) | jij | 20 min |
+| 7 | Winkelvermelding invullen (§3, §4, §6) en ter beoordeling indienen, samen met het abonnement | jij, ik zet alles klaar | 45 min |
 
-Stap 1 tot en met 5 kunnen morgen. Stap 7 pas na stap 6: zo controleert Apple niet een versie die wij zelf nog nooit op een iPhone hebben gezien.
+Stap 3 tot en met 6 kunnen al vóór de KvK rond is: TestFlight werkt zonder betaalovereenkomst. Stap 7 pas na stap 6: zo controleert Apple niet een versie die wij zelf nog nooit op een iPhone hebben gezien.
 
 ## 1. Wat in de app al klaar is
 
@@ -44,15 +45,17 @@ Stap 1 tot en met 5 kunnen morgen. Stap 7 pas na stap 6: zo controleert Apple ni
 
 **Let op, naam in de winkel:** bij een persoonlijk account toont de App Store je **eigen naam** als verkoper ("Yvo van der Tol"), niet "SameDay". Dat is later alleen te veranderen door over te stappen naar een organisatieaccount (met KvK en D-U-N-S) en de app over te dragen. De privacyverklaring noemt je naam al als verantwoordelijke, dus dit is consistent.
 
-### 2.2 Overeenkomsten en handelaarsstatus
+### 2.2 KvK, overeenkomsten en handelaarsstatus
 
-In [App Store Connect](https://appstoreconnect.apple.com) → *Business* (vroeger *Agreements, Tax, and Banking*):
+Omdat de app meteen een abonnement heeft, verkoop je in de EU aan consumenten. Dan ben je vrijwel zeker **handelaar** (`docs/GOOGLE-PLAY.md` §9). **[jurist]** indien je twijfelt.
 
-- De **Free Apps Agreement** is automatisch actief. Belasting- en bankgegevens zijn **niet** nodig zolang de app gratis is en geen aankopen heeft.
-- **Handelaarsstatus (Digital Services Act):** Apple vraagt dit voor verspreiding in de EU. Zonder antwoord komt de app niet in de EU-winkels.
-  - Kies, net als bij Google (`docs/GOOGLE-PLAY.md` §9, besluit 12-12-2026): **niet-handelaar** tijdens de gratis fase.
-  - Bij "handelaar" toont Apple je adres, telefoon en e-mail in de winkel. Geen privéadres publiceren.
-  - Herzien vóór er betaald kan worden.
+1. **KvK-inschrijving** als eenmanszaak (online met DigiD bij [kvk.nl](https://www.kvk.nl/inschrijven/), ongeveer € 85). Je krijgt een KvK-nummer en een btw-nummer van de Belastingdienst.
+2. **Zakelijk adres:** Apple toont bij een handelaar je adres, telefoonnummer en e-mail in de App Store. Wil je je woonadres niet openbaar, regel dan een correspondentieadres. Gebruik een apart telefoonnummer en `sameday.familyapp@gmail.com`.
+3. In [App Store Connect](https://appstoreconnect.apple.com) → *Business*:
+   - **Paid Apps Agreement** accepteren, met je **bankrekening** (op jouw naam) en de **belastingformulieren** (het Amerikaanse W-8BEN voor een Nederlandse eenmanszaak: "geen Amerikaanse belastingplicht").
+   - **Handelaarsstatus (Digital Services Act): "I'm a trader"**, met de gegevens uit stap 1 en 2. Apple controleert die; dat kan een paar dagen duren.
+   - Zonder deze twee kan Apple het abonnement niet goedkeuren. TestFlight met een sandbox-account werkt wel al.
+- Apple int de btw in de EU en betaalt je het bedrag zonder btw en zonder commissie uit (15% met het *Small Business Program*: aanmelden kan op [developer.apple.com/app-store/small-business-program](https://developer.apple.com/app-store/small-business-program/), anders 30%).
 
 ### 2.3 De app aanmaken in App Store Connect
 
@@ -90,13 +93,32 @@ Na het uploaden verwerkt Apple de build (5 tot 30 minuten). Daarna staat hij ond
 
 ### 2.5 TestFlight
 
+- In TestFlight kopen testers altijd in de sandbox: er wordt nooit echt afgeschreven.
+
 - **Interne test (meteen, zonder beoordeling):** *TestFlight → Internal Testing → +*, voeg jezelf toe. Installeer de app **TestFlight** op je iPhone en open de uitnodiging.
+### 2.6 Het abonnement aanmaken
+
+*App Store Connect → de app → Monetization → Subscriptions*:
+
+1. **Subscription Group:** naam `SameDay`.
+2. **Subscription:** Reference Name `SameDay maandelijks`, **Product ID `sameday_monthly`** (precies zo; de app zoekt deze naam).
+3. **Duration:** 1 month. **Family Sharing:** uit (besluit 12-12-2026).
+4. **Price:** € 3,99 in Nederland; laat Apple de andere landen afleiden.
+5. **Introductory Offer:** *Free*, **2 weeks**, voor alle landen, *New subscribers*.
+6. **Localization** (minstens Nederlands en Engels): Display Name `SameDay`, Description `Elke vraagdag een nieuwe vraag en al jullie antwoorden bewaard.` / `A new question every question day, with all your answers kept.`
+7. **Review Information:** een schermafbeelding van het abonnementsscherm (maak ik na de eerste build) en de notitie: `Unlocks new questions and saving answers. Memories stay viewable without a subscription.`
+8. Het eerste abonnement gaat mee met de eerste app-versie ter beoordeling: kies het bij *In-App Purchases and Subscriptions* op de versiepagina.
+
+**Sandbox-tester** (om te kopen zonder te betalen): *Users and Access → Sandbox → Test Accounts → +*, met een e-mailadres dat nog geen Apple ID is. Op je iPhone: *Instellingen → Developer → Sandbox Apple Account* (of je wordt erom gevraagd bij de eerste aankoop in TestFlight). In sandbox duurt een maand een paar minuten.
+
+### 2.7 TestFlight-details
+
 - **Externe test (testgezinnen):** vraagt een korte *Beta App Review* (meestal binnen een dag). Vul dan de testinformatie in (§6) en kies uitnodigen per e-mail of een openbare link. Het e-mailadres van testers staat in de privacyverklaring 1.4, die moet dan dus online staan.
 - Een TestFlight-build verloopt na 90 dagen.
 
 ## 3. Winkelteksten (concept)
 
-Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Niet genoemd: inspreken, versleuteling, back-up en "veilig" (nog niet op een iPhone getest), cloud en accounts. Limieten van Apple: naam 30, ondertitel 30, promotietekst 170, trefwoorden 100, beschrijving 4000 tekens.
+Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Het abonnement staat in elke beschrijving (Apple eist prijs, proef, verlenging en links naar de voorwaarden en de standaard-EULA). Zet de **EULA** in App Store Connect op *Standard Apple EULA*. Niet genoemd: inspreken, versleuteling, back-up en "veilig" (nog niet op een iPhone getest), cloud en accounts. Limieten van Apple: naam 30, ondertitel 30, promotietekst 170, trefwoorden 100, beschrijving 4000 tekens.
 
 **Voor alle talen gelijk**
 
@@ -108,7 +130,7 @@ Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Ni
 | Marketing URL | leeg laten |
 | Copyright | 2026 Yvo van der Tol |
 | Categorie | Primair *Lifestyle*, secundair leeg |
-| Prijs | Gratis, geen aankopen in de app |
+| Prijs van de app | Gratis te downloaden, met het abonnement `sameday_monthly` (§2.6) |
 
 ### Nederlands (primaire taal)
 
@@ -133,6 +155,12 @@ Een jaar later komt dezelfde vraag terug. Eerst antwoordt iedereen opnieuw. Daar
 • In 8 talen
 
 Geen account nodig. Geen streaks, punten of advertenties.
+
+Abonnement: voor nieuwe vragen en antwoorden is een abonnement nodig. Nieuwe abonnees krijgen de eerste 14 dagen gratis, daarna € 3,99 per maand. Het abonnement verlengt automatisch, tot je het uiterlijk 24 uur voor het einde van de periode opzegt in de instellingen van je Apple ID. Jullie herinneringen blijven ook zonder abonnement te bekijken en te exporteren.
+
+Voorwaarden: https://yvovdtol.github.io/sameday-app/terms/
+Privacy: https://yvovdtol.github.io/sameday-app/privacy/
+Licentieovereenkomst (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### English
@@ -158,6 +186,12 @@ A year later the same question comes back. First everyone answers again. Then yo
 • In 8 languages
 
 No account needed. No streaks, points or ads.
+
+Subscription: new questions and answers need a subscription. New subscribers get the first 14 days free, then €3.99 per month. The subscription renews automatically unless you cancel it in your Apple ID settings at least 24 hours before the end of the period. Your memories can still be viewed and exported without a subscription.
+
+Terms: https://yvovdtol.github.io/sameday-app/terms/
+Privacy: https://yvovdtol.github.io/sameday-app/privacy/
+Licence agreement (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Deutsch
@@ -183,6 +217,12 @@ Ein Jahr später kommt dieselbe Frage zurück. Zuerst antworten alle noch einmal
 • In 8 Sprachen
 
 Kein Konto nötig. Keine Streaks, Punkte oder Werbung.
+
+Abo: Für neue Fragen und Antworten braucht ihr ein Abo. Neue Abonnenten bekommen die ersten 14 Tage kostenlos, danach 3,99 € pro Monat. Das Abo verlängert sich automatisch, außer du kündigst es spätestens 24 Stunden vor Ende des Zeitraums in den Einstellungen deiner Apple-ID. Eure Erinnerungen bleiben auch ohne Abo sichtbar und exportierbar.
+
+Bedingungen: https://yvovdtol.github.io/sameday-app/terms/
+Datenschutz: https://yvovdtol.github.io/sameday-app/privacy/
+Lizenzvertrag (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Français
@@ -208,6 +248,12 @@ Un an plus tard, la même question revient. D’abord, chacun répond à nouveau
 • En 8 langues
 
 Aucun compte nécessaire. Pas de séries, de points ni de publicités.
+
+Abonnement : les nouvelles questions et réponses nécessitent un abonnement. Les nouveaux abonnés profitent des 14 premiers jours gratuits, puis 3,99 € par mois. L’abonnement se renouvelle automatiquement, sauf résiliation dans les réglages de votre identifiant Apple au plus tard 24 heures avant la fin de la période. Vos souvenirs restent consultables et exportables sans abonnement.
+
+Conditions : https://yvovdtol.github.io/sameday-app/terms/
+Confidentialité : https://yvovdtol.github.io/sameday-app/privacy/
+Contrat de licence (EULA) : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Español
@@ -233,6 +279,12 @@ Un año después vuelve la misma pregunta. Primero todos responden de nuevo. Des
 • En 8 idiomas
 
 Sin cuenta. Sin rachas, puntos ni anuncios.
+
+Suscripción: las preguntas y respuestas nuevas necesitan una suscripción. Los nuevos suscriptores tienen los primeros 14 días gratis y después 3,99 € al mes. La suscripción se renueva automáticamente, salvo que la canceles en los ajustes de tu ID de Apple al menos 24 horas antes del final del periodo. Vuestros recuerdos se pueden seguir viendo y exportando sin suscripción.
+
+Condiciones: https://yvovdtol.github.io/sameday-app/terms/
+Privacidad: https://yvovdtol.github.io/sameday-app/privacy/
+Contrato de licencia (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Italiano
@@ -258,6 +310,12 @@ Un anno dopo torna la stessa domanda. Prima tutti rispondono di nuovo. Poi vedet
 • In 8 lingue
 
 Nessun account necessario. Niente serie, punti o pubblicità.
+
+Abbonamento: per nuove domande e risposte serve un abbonamento. I nuovi abbonati hanno i primi 14 giorni gratis, poi 3,99 € al mese. L’abbonamento si rinnova automaticamente, a meno che tu non lo disdica nelle impostazioni del tuo ID Apple almeno 24 ore prima della fine del periodo. I vostri ricordi restano visibili ed esportabili anche senza abbonamento.
+
+Condizioni: https://yvovdtol.github.io/sameday-app/terms/
+Privacy: https://yvovdtol.github.io/sameday-app/privacy/
+Contratto di licenza (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Português
@@ -283,6 +341,12 @@ Um ano depois, a mesma pergunta volta. Primeiro, todos respondem de novo. Depois
 • Em 8 línguas
 
 Sem conta. Sem sequências, pontos ou anúncios.
+
+Subscrição: perguntas e respostas novas precisam de uma subscrição. Os novos subscritores têm os primeiros 14 dias grátis e depois 3,99 € por mês. A subscrição renova-se automaticamente, a menos que a canceles nas definições do teu ID Apple pelo menos 24 horas antes do fim do período. As vossas memórias continuam visíveis e exportáveis sem subscrição.
+
+Termos: https://yvovdtol.github.io/sameday-app/terms/
+Privacidade: https://yvovdtol.github.io/sameday-app/privacy/
+Contrato de licença (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### Türkçe
@@ -308,6 +372,12 @@ Bir yıl sonra aynı soru geri gelir. Önce herkes yeniden cevap verir. Ardında
 • 8 dilde
 
 Hesap gerekmez. Seri, puan veya reklam yok.
+
+Abonelik: yeni sorular ve cevaplar için abonelik gerekir. Yeni aboneler ilk 14 günü ücretsiz alır, ardından ayda 3,99 €. Abonelik, dönem bitmeden en az 24 saat önce Apple Kimliği ayarlarından iptal edilmezse otomatik olarak yenilenir. Anılarınız abonelik olmadan da görünür ve dışa aktarılabilir kalır.
+
+Koşullar: https://yvovdtol.github.io/sameday-app/terms/
+Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
+Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 **Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `nl`-set bij Nederlands, de `en`-set bij Engels. Voor de andere zes talen gebruikt Apple dan de schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
@@ -324,8 +394,9 @@ Hesap gerekmez. Seri, puan veya reklam yok.
 | Inspreken | Niet verzameld | Herkenning op het toestel (`requiresOnDeviceRecognition`), geen geluid bewaard. Nog op een iPhone te bevestigen in vliegtuigmodus (§7) |
 | Mail aan ons | Niet via de app | Het gezin opent zelf zijn mailapp. Mail valt onder de privacyverklaring, niet onder het label van de app |
 | Crashgegevens, TestFlight-feedback | Niet door de app | Die verzamelt Apple zelf, met toestemming op het toestel; Apple telt dat niet mee in het label van de ontwikkelaar |
+| Abonnement en aankopen | Niet verzameld | Apple handelt de betaling af. De app vraagt de status op het toestel aan StoreKit en stuurt niets naar ons of naar een andere dienst (geen RevenueCat, geen eigen server). De verkoopoverzichten in App Store Connect zijn van Apple, zonder namen |
 
-Opnieuw invullen zodra cloud, vraagfeedback, updates of een abonnement aangaan.
+Opnieuw invullen zodra cloud, vraagfeedback of updates aangaan.
 
 ## 5. Exportregels voor versleuteling
 
@@ -372,7 +443,9 @@ In this build, cloud features are switched off: family data stays in local stora
 - Microphone and speech recognition: optional, only requested when the user taps the microphone button under an answer. Recognition is requested on-device (requiresOnDeviceRecognition); no audio is stored. The button is hidden on devices that cannot recognise speech on-device.
 - Backup: the user can create a backup file and save it wherever they choose via the share sheet. We never receive it.
 
-The app is free, has no in-app purchases and no ads, and is not in the Kids category.
+Subscription: one auto-renewable subscription, "sameday_monthly" (€3.99/month, 2-week free trial as an App Store introductory offer). Without a subscription, tapping "Start the conversation" opens the subscription screen. It shows the price, trial, renewal and how to cancel, with links to the Terms and Privacy Policy, plus "Restore purchases". Memories always stay viewable, exportable and deletable without a subscription. The subscription can also be reached from Settings > Subscription. Purchase status is read on-device through StoreKit only; there is no account and no server.
+
+The app has no ads and is not in the Kids category.
 ```
 
 **TestFlight-testinformatie** (voor externe testers): *Beta App Description* = de promotietekst; *Feedback Email* = sameday.familyapp@gmail.com; *What to Test*: "Eerste stappen, de vraag van vandaag aan tafel, inspreken, herinneringen en een back-up maken en terugzetten."

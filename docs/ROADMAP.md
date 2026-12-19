@@ -29,6 +29,7 @@
   - Betalen en beheren alleen via Apple en Google. Herinneringen blijven na afloop altijd te bekijken, exporteren, back-uppen en verwijderen; voor nieuwe momenten is een abonnement nodig. Back-up en herstel blijven gratis.
   - **Voorbereid, uitgeschakeld:** `src/config/commerce.ts`, `src/domain/access.ts` (zie `docs/ARCHITECTURE.md`). Nog te bouwen: een betaalbibliotheek (StoreKit / Play Billing, eventueel RevenueCat alleen met akkoord), de abonnementsschermen, "Aankopen herstellen", de commerciële voorwaarden (concept: `docs/VOORWAARDEN-COMMERCIEEL-CONCEPT.md`) en een nieuwe privacyverklaring.
   - **Open vragen en beperkingen:** zie `docs/ABONNEMENT-EN-WINKELS.md` (o.a. of Apple een proefperiode buiten StoreKit toestaat, geen abonnement over iOS en Android heen zonder account).
+  - **iPhone (19-12-2026):** abonnement gebouwd voor de eerste App Store-versie, met de proef van Apple; zie `docs/APP-STORE.md`. Android volgt later.
   - **Eerst nodig (eigenaar):** waarschijnlijk een KvK-inschrijving; handelaarsstatus in Google Play; betaalprofielen en de overeenkomst voor betaalde apps bij Google en Apple; prijs en periodes; juridische toets van de commerciële voorwaarden.
 - Publicatie in de App Store en Google Play, alleen met toestemming van de eigenaar. Pas daarna komt er een echte downloadlink.
 

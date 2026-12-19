@@ -1,13 +1,24 @@
 /**
  * Revenue model switch (docs/PROJECTBESLUITEN.md, V1–V7).
  *
- * `enabled: false`: the beta. Everything is free, no trial is started, no
- * store is contacted and no purchase library is included. Switching this on
- * needs the owner's explicit consent, the commercial terms, store products
- * and a purchase library first.
+ * The subscription is switched on per build with EXPO_PUBLIC_COMMERCE=1
+ * (eas.json profile `production`), and only on the platforms listed below.
+ * Everywhere else (the web, Expo Go, beta builds, Android for now) the app
+ * stays the free beta: no store is contacted and nothing is recorded.
+ *
+ * Trial (owner's decision 19-12-2026): the free trial of the store itself, an
+ * introductory offer of 14 days on the subscription. The app therefore has no
+ * trial of its own (`trialDays: 0`); the old in-app trial logic stays in
+ * src/domain/access.ts for a possible later switch.
  */
+const platforms = ['ios'] as const;
+
 export const COMMERCE = {
-  enabled: false,
-  /** Free trial with the full app, counted from the first use after launch. */
-  trialDays: 14,
+  enabled: process.env.EXPO_PUBLIC_COMMERCE === '1' && (platforms as readonly string[]).includes(process.env.EXPO_OS ?? ''),
+  /** Days of the app's own trial before a subscription; 0: the store's free trial is used instead. */
+  trialDays: 0,
+  /** Length of the store's free trial, as set in App Store Connect; shown in texts only. */
+  storeTrialDays: 14,
+  /** Price as decided by the owner; the store's localised price is shown when available. */
+  priceFallback: '€ 3,99',
 } as const;

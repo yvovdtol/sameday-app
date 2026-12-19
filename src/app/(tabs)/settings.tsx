@@ -35,10 +35,11 @@ import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
 import { colors, spacing } from '@/theme/tokens';
 import { formatTime } from '@/utils/date';
+import { COMMERCE } from '@/config/commerce';
 
 /** 8. Settings – ages, question categories, language, frequency and culture. */
 export default function SettingsScreen() {
-  const { data, t, actions, dateLocale, profile } = useApp();
+  const { data, t, actions, dateLocale, profile, access } = useApp();
   const s = data.settings;
   const family = data.family!;
   const [familyName, setFamilyName] = useState(family.name);
@@ -333,6 +334,14 @@ export default function SettingsScreen() {
               </AppText>
             </View>
             <Divider />
+            {COMMERCE.enabled ? (
+              <ListRow
+                icon="star"
+                title={t('subscribe.settingsRow')}
+                value={access.kind === 'subscribed' ? t('subscribe.settingsActive') : t('subscribe.settingsNone')}
+                onPress={() => router.push('/subscribe')}
+              />
+            ) : null}
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
             <ListRow icon="info" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />

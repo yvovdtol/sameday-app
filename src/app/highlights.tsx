@@ -9,12 +9,13 @@ import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { todayISO } from '@/utils/date';
 import { goBack } from '@/utils/navigation';
+import { useMomentsGate } from '@/state/useMomentsGate';
 
 /**
  * Highlights of today: a separate, optional moment, independent of the daily
  * question. Every field may stay empty; saving never blocks anything else.
  */
-export default function HighlightsScreen() {
+function HighlightsScreenContent() {
   const insets = useSafeAreaInsets();
   const { data, t, actions } = useApp();
   const members = data.family?.members ?? [];
@@ -105,3 +106,9 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, backgroundColor: colors.background },
 });
+
+/** Needs the free beta or a subscription; otherwise the subscription screen opens. */
+export default function HighlightsScreen() {
+  const gate = useMomentsGate();
+  return gate ?? <HighlightsScreenContent />;
+}

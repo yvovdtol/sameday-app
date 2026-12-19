@@ -7,7 +7,7 @@
 export const LEGAL = {
   /** Controller: shown as "SameDay, a project by <name>". */
   controllerName: 'Yvo van der Tol',
-  version: '1.4',
+  version: '1.5',
   /** Date of the last change in substance, YYYY-MM-DD. */
   updated: '2026-12-19',
 } as const;
@@ -18,7 +18,7 @@ export const PRIVACY_SECTIONS = [
 ] as const;
 
 export const TERMS_SECTIONS = [
-  'tWhat', 'tBeta', 'tHelp', 'tContent', 'tBackup', 'tIp', 'tLiability', 'tChanges', 'tLaw', 'tContact',
+  'tWhat', 'tBeta', 'tHelp', 'tContent', 'tBackup', 'tSubscription', 'tIp', 'tLiability', 'tChanges', 'tLaw', 'tContact',
 ] as const;
 
 /** Values for the {placeholders} in the legal.* texts. */
