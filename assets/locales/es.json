@@ -1,6 +1,8 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Para dictar una respuesta. Tu móvil la convierte en texto; no se guarda ningún sonido.",
-    "NSSpeechRecognitionUsageDescription": "Tu móvil convierte las respuestas dictadas en texto en el propio dispositivo."
+    "NSSpeechRecognitionUsageDescription": "Tu móvil convierte las respuestas dictadas en texto en el propio dispositivo.",
+    "NSPhotoLibraryUsageDescription": "SameDay no lee tus fotos. Solo se usa si guardas como imagen una tarjeta que compartes.",
+    "NSPhotoLibraryAddUsageDescription": "Para guardar en tus fotos como imagen una tarjeta que compartes."
   }
 }

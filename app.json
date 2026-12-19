@@ -10,7 +10,9 @@
       "supportsTablet": false,
       "bundleIdentifier": "app.sameday.mobile",
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "NSPhotoLibraryUsageDescription": "SameDay doesn't read your photos. This is only used if you choose to save a shared card as an image.",
+        "NSPhotoLibraryAddUsageDescription": "Lets you save a card you share as an image in your photos."
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,

@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-19 – Eerste iPhone-build en fototoestemming
+- **Wat:** eerste iOS-build (1.0.0, build 1) gemaakt en naar App Store Connect gestuurd. Apple weigerde hem omdat een tekst voor de fotobibliotheek ontbrak (ITMS-90683; een onderdeel van expo-file-system verwijst ernaar). Toegevoegd in 8 talen: SameDay leest geen foto's; de toestemming wordt alleen gebruikt als je een gedeelde kaart als afbeelding bewaart. Nieuwe build volgt.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
   - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".
