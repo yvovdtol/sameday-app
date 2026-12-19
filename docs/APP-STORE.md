@@ -65,7 +65,7 @@ Omdat de app meteen een abonnement heeft, verkoop je in de EU aan consumenten. D
 |------|----------|
 | Platform | iOS |
 | Name | `SameDay`. Is de naam al bezet, dan `SameDay: vragen aan tafel` (zie §3 voor andere talen). Laat het mij weten, dan pas ik de teksten aan |
-| Primary Language | Dutch. (Engels kan ook; dan valt elke taal zonder eigen tekst terug op Engels in plaats van Nederlands) |
+| Primary Language | **English (U.K.)** (besluit 19-12-2026): gelijk aan de standaardtaal van de app; landen zonder eigen vertaling zien Engels. Nederlands en de andere 6 talen voeg je toe als extra lokalisatie |
 | Bundle ID | `app.sameday.mobile`. Staat hij er nog niet tussen, laat dan eerst stap 2.4 lopen: EAS registreert hem, of maak hem zelf aan bij [Identifiers](https://developer.apple.com/account/resources/identifiers/list) (Explicit, zonder extra mogelijkheden) |
 | SKU | `sameday-ios` (alleen voor jezelf) |
 | User Access | Full Access |
@@ -132,7 +132,7 @@ Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. He
 | Categorie | Primair *Lifestyle*, secundair leeg |
 | Prijs van de app | Gratis te downloaden, met het abonnement `sameday_monthly` (§2.6) |
 
-### Nederlands (primaire taal)
+### Nederlands
 
 - **Ondertitel:** Eén vraag aan tafel, elke dag
 - **Promotietekst:** Elke vraagdag één vraag voor het hele gezin. Een jaar later komt dezelfde vraag terug, en zie je wat iedereen toen zei.
@@ -163,7 +163,7 @@ Privacy: https://yvovdtol.github.io/sameday-app/privacy/
 Licentieovereenkomst (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### English
+### English (primaire taal, U.K.)
 
 - **Subtitle:** One question at the table
 - **Promotional text:** One question for the whole family on each question day. A year later the same question comes back, and you see what everyone said back then.
@@ -380,7 +380,7 @@ Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
 Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `nl`-set bij Nederlands, de `en`-set bij Engels. Voor de andere zes talen gebruikt Apple dan de schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
 
 ## 4. App Privacy (privacylabel)
 
