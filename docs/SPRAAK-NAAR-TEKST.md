@@ -5,7 +5,7 @@
 > Wat er gebouwd is:
 > - `expo-speech-recognition` met de config-plugin in `app.json` (Android: `RECORD_AUDIO`; iOS: uitleg voor microfoon en spraakherkenning, vertaald in `assets/locales/`).
 > - `src/services/speech.ts`: alleen herkenning op het toestel (`requiresOnDeviceRecognition: true`), `recordingOptions.persist: false`, geen terugval naar een online dienst. Op Android 13+ wordt gecontroleerd of de taal op het toestel staat.
-> - `src/components/SpeakButton.tsx`: microfoonknop onder het antwoordveld, alleen zichtbaar als het toestel dit kan. Toestemming pas bij de eerste tik. De tekst komt in het veld en blijft aan te passen.
+> - `src/components/SpeakButton.tsx`: klein microfoontje rechtsonder in het antwoordveld, alleen zichtbaar als het toestel dit kan. Toestemming pas bij de eerste tik. De tekst komt in het veld en blijft aan te passen.
 > - Privacyverklaring versie 1.3 met een eigen kopje "Antwoorden inspreken" (8 talen).
 >
 > Nog te testen op echte toestellen: toestemming geven en weigeren, een taal die niet op het toestel staat, vliegtuigmodus (werkt het echt zonder internet), het piepje op Android, en of iOS bij `requiresOnDeviceRecognition` netjes `not-allowed` geeft als het niet kan.

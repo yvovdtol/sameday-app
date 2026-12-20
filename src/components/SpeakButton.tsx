@@ -16,7 +16,8 @@ import { motion } from '@/theme/motion';
 import { colors, spacing } from '@/theme/tokens';
 
 /**
- * Tap to Speak: a microphone beside an answer field. The phone turns speech
+ * Tap to Speak: a small, quiet microphone at the bottom right inside an
+ * answer field (the field's box holds the text input and this row). The phone turns speech
  * into text on the device itself; the text lands in the field and can be
  * edited. No sound is kept. Hidden where on-device recognition is missing.
  *
@@ -43,19 +44,6 @@ export function SpeakButton({
   if (!speech.available) return null;
   return (
     <View style={styles.wrap}>
-      <View ref={ref} collapsable={false} style={styles.target}>
-        <PressableScale
-          onPress={() => void speech.toggle()}
-          accessibilityRole="button"
-          accessibilityState={{ selected: listening }}
-          accessibilityLabel={listening ? t('speak.stop') : t('speak.start', { name })}
-          hitSlop={6}
-          style={[styles.button, listening && styles.buttonOn]}
-        >
-          {listening ? <Listening /> : null}
-          <Icon name="mic" size={22} color={listening ? colors.onAccent : colors.terracotta} strokeWidth={2} />
-        </PressableScale>
-      </View>
       {speech.status !== 'idle' ? (
         <AppText
           variant="caption"
@@ -69,7 +57,22 @@ export function SpeakButton({
               ? `${t('speak.failed')}${speech.code ? ` (${speech.code})` : ''}`
               : t(`speak.${speech.status}`)}
         </AppText>
-      ) : null}
+      ) : (
+        <View style={styles.status} />
+      )}
+      <View ref={ref} collapsable={false} style={styles.target}>
+        <PressableScale
+          onPress={() => void speech.toggle()}
+          accessibilityRole="button"
+          accessibilityState={{ selected: listening }}
+          accessibilityLabel={listening ? t('speak.stop') : t('speak.start', { name })}
+          hitSlop={8}
+          style={[styles.button, listening && styles.buttonOn]}
+        >
+          {listening ? <Listening /> : null}
+          <Icon name="mic" size={18} color={listening ? colors.onAccent : colors.inkMuted} strokeWidth={2} />
+        </PressableScale>
+      </View>
       <CoachMark
         step="speak"
         target={ref}
@@ -93,18 +96,26 @@ function Listening() {
   return <Animated.View pointerEvents="none" style={[styles.halo, style]} />;
 }
 
+const MIC = 32;
+
 const styles = StyleSheet.create({
-  wrap: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  target: { borderRadius: 24 },
+  wrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingLeft: spacing.md,
+    paddingRight: 6,
+    paddingBottom: 6,
+  },
+  target: { borderRadius: MIC / 2 },
   button: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: MIC,
+    height: MIC,
+    borderRadius: MIC / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.terracottaSoft,
   },
   buttonOn: { backgroundColor: colors.terracotta },
-  halo: { position: 'absolute', width: 48, height: 48, borderRadius: 24, backgroundColor: colors.terracotta },
+  halo: { position: 'absolute', width: MIC, height: MIC, borderRadius: MIC / 2, backgroundColor: colors.terracotta },
   status: { flex: 1 },
 });

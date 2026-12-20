@@ -36,7 +36,8 @@
       "env": {
         "EXPO_PUBLIC_CLOUD_OFF": "1",
         "SAMEDAY_UPDATES": "off",
-        "EXPO_PUBLIC_COMMERCE": "1"
+        "EXPO_PUBLIC_COMMERCE": "1",
+        "EXPO_PUBLIC_APP_STORE_ID": "6849658277"
       },
       "android": {
         "buildType": "app-bundle"

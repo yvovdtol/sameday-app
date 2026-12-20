@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import { openStoreReview, storeReviewUrl } from '@/services/review';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, StyleSheet, Switch, View } from 'react-native';
@@ -341,6 +342,9 @@ export default function SettingsScreen() {
                 value={access.kind === 'subscribed' ? t('subscribe.settingsActive') : t('subscribe.settingsNone')}
                 onPress={() => router.push('/subscribe')}
               />
+            ) : null}
+            {storeReviewUrl() ? (
+              <ListRow icon="heart" title={t('settings.rateApp')} onPress={() => void openStoreReview()} />
             ) : null}
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
