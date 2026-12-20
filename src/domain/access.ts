@@ -117,3 +117,17 @@ export function accessState(
 
 /** New moments (answers, highlights) need the beta, a trial or a subscription. */
 export const canAddMoments = (state: AccessState) => state.kind !== 'expired';
+
+/**
+ * The first conversation is free (owner's decision 20-12-2026): a family first
+ * experiences one evening before the subscription screen appears. Free while
+ * nothing has been saved yet, or while everything saved belongs to one evening
+ * and that evening is today, so it can still be finished and given highlights.
+ */
+export function inFirstConversation(
+  data: { entries: readonly { date: string }[]; highlights: readonly { date: string }[] },
+  today: string,
+): boolean {
+  const dates = new Set([...data.entries, ...data.highlights].map((m) => m.date));
+  return dates.size === 0 || (dates.size === 1 && dates.has(today));
+}

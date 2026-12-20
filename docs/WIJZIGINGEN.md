@@ -6,8 +6,8 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
-## 2026-12-20 – Abonnement minder prominent
-- **Wat:** op verzoek van de eigenaar staat er geen abonnementskaart meer op Vandaag. Het abonnement is te vinden in Instellingen. Zonder abonnement opent "Begin het gesprek", hoogtepunten of een avond toevoegen nog steeds het abonnementsscherm (daar start je de gratis proef van Apple).
+## 2026-12-20 – Abonnement minder prominent, eerste gesprek gratis
+- **Wat:** op verzoek van de eigenaar staat er geen abonnementskaart meer op Vandaag; het abonnement is te vinden in Instellingen. Het eerste gesprek is gratis: een gezin doet eerst één avond helemaal (vraag, antwoorden, hoogtepunten van die dag). Pas daarna opent "Begin het gesprek", hoogtepunten of een avond toevoegen het abonnementsscherm, waar je de gratis proef van Apple start.
 - **Gevolg voor social media:** geen.
 
 ## 2026-12-19 – Eerste iPhone-build en fototoestemming
