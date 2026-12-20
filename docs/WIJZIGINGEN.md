@@ -15,6 +15,14 @@
   - Alles lokaal op het toestel, zonder namen of antwoorden op het vergrendelscherm. Teksten in 8 talen.
 - **Gevolg voor social media:** nog niet noemen; de meldingen zijn niet op een echt toestel getest.
 
+## 2026-12-20 – Abonnement minder prominent, eerste gesprek gratis
+- **Wat:** op verzoek van de eigenaar staat er geen abonnementskaart meer op Vandaag; het abonnement is te vinden in Instellingen. Het eerste gesprek is gratis: een gezin doet eerst één avond helemaal (vraag, antwoorden, hoogtepunten van die dag). Pas daarna opent "Begin het gesprek", hoogtepunten of een avond toevoegen het abonnementsscherm, waar je de gratis proef van Apple start.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-19 – Eerste iPhone-build en fototoestemming
+- **Wat:** eerste iOS-build (1.0.0, build 1) gemaakt en naar App Store Connect gestuurd. Apple weigerde hem omdat een tekst voor de fotobibliotheek ontbrak (ITMS-90683; een onderdeel van expo-file-system verwijst ernaar). Toegevoegd in 8 talen: SameDay leest geen foto's; de toestemming wordt alleen gebruikt als je een gedeelde kaart als afbeelding bewaart. Nieuwe build volgt.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
   - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".

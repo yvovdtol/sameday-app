@@ -571,9 +571,6 @@ export const es: Dictionary = {
     settingsRow: 'Suscripción',
     settingsActive: 'Activa',
     settingsNone: 'Sin suscripción',
-    todayTitle: 'Seguir con una suscripción',
-    todayBody: 'Las preguntas y respuestas nuevas necesitan una suscripción. Vuestros recuerdos se pueden seguir viendo.',
-    todayButton: 'Ver la suscripción',
   },
   deleteData: {
     title: 'Borrar todos los datos',

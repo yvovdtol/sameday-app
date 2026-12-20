@@ -496,7 +496,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Planned again shortly after anything changes, when the app comes to the
   // foreground (a new day) and once tonight's question has been started, so
   // tonight's reminder is dropped. See src/domain/notificationPlan.ts.
-  const accessUntil = access.kind === 'expired' ? 'none' : access.kind === 'trial' ? access.endsAt : '';
+  // Without a subscription only the free first conversation can be started: nothing is
+  // planned once a family has had it (no notes that lead to the subscription screen).
+  const firstFree = data.entries.length === 0 && data.highlights.length === 0;
+  const accessUntil = access.kind === 'expired' && !firstFree ? 'none' : access.kind === 'trial' ? access.endsAt : '';
   const { updateSettings } = actions;
   useEffect(() => {
     if (!ready) return;

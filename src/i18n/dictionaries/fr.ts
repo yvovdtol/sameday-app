@@ -571,9 +571,6 @@ export const fr: Dictionary = {
     settingsRow: 'Abonnement',
     settingsActive: 'Actif',
     settingsNone: 'Pas d’abonnement',
-    todayTitle: 'Continuer avec un abonnement',
-    todayBody: 'Les nouvelles questions et réponses nécessitent un abonnement. Vos souvenirs restent consultables.',
-    todayButton: 'Voir l’abonnement',
   },
   deleteData: {
     title: 'Supprimer toutes les données',

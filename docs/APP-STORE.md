@@ -65,12 +65,12 @@ Omdat de app meteen een abonnement heeft, verkoop je in de EU aan consumenten. D
 |------|----------|
 | Platform | iOS |
 | Name | `SameDay`. Is de naam al bezet, dan `SameDay: vragen aan tafel` (zie §3 voor andere talen). Laat het mij weten, dan pas ik de teksten aan |
-| Primary Language | Dutch. (Engels kan ook; dan valt elke taal zonder eigen tekst terug op Engels in plaats van Nederlands) |
+| Primary Language | **English (U.K.)** (besluit 19-12-2026): gelijk aan de standaardtaal van de app; landen zonder eigen vertaling zien Engels. Nederlands en de andere 6 talen voeg je toe als extra lokalisatie |
 | Bundle ID | `app.sameday.mobile`. Staat hij er nog niet tussen, laat dan eerst stap 2.4 lopen: EAS registreert hem, of maak hem zelf aan bij [Identifiers](https://developer.apple.com/account/resources/identifiers/list) (Explicit, zonder extra mogelijkheden) |
-| SKU | `sameday-ios` (alleen voor jezelf) |
+| SKU | `sameday.ios` (alleen voor jezelf) |
 | User Access | Full Access |
 
-Noteer daarna het **Apple ID van de app** (een getal, onder *App Information*). Dat zet ik in `eas.json`, zodat uploaden voortaan zonder vragen gaat.
+✅ Aangemaakt op 19-12-2026. **Apple ID van de app: 6849658277** (staat in `eas.json` → `submit.production.ios.ascAppId`).
 
 ### 2.4 Eerste build en upload
 
@@ -132,7 +132,7 @@ Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. He
 | Categorie | Primair *Lifestyle*, secundair leeg |
 | Prijs van de app | Gratis te downloaden, met het abonnement `sameday_monthly` (§2.6) |
 
-### Nederlands (primaire taal)
+### Nederlands
 
 - **Ondertitel:** Eén vraag aan tafel, elke dag
 - **Promotietekst:** Elke vraagdag één vraag voor het hele gezin. Een jaar later komt dezelfde vraag terug, en zie je wat iedereen toen zei.
@@ -163,7 +163,7 @@ Privacy: https://yvovdtol.github.io/sameday-app/privacy/
 Licentieovereenkomst (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-### English
+### English (primaire taal, U.K.)
 
 - **Subtitle:** One question at the table
 - **Promotional text:** One question for the whole family on each question day. A year later the same question comes back, and you see what everyone said back then.
@@ -380,7 +380,7 @@ Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
 Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `nl`-set bij Nederlands, de `en`-set bij Engels. Voor de andere zes talen gebruikt Apple dan de schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
 
 ## 4. App Privacy (privacylabel)
 
@@ -443,7 +443,7 @@ In this build, cloud features are switched off: family data stays in local stora
 - Microphone and speech recognition: optional, only requested when the user taps the microphone button under an answer. Recognition is requested on-device (requiresOnDeviceRecognition); no audio is stored. The button is hidden on devices that cannot recognise speech on-device.
 - Backup: the user can create a backup file and save it wherever they choose via the share sheet. We never receive it.
 
-Subscription: one auto-renewable subscription, "sameday_monthly" (€3.99/month, 2-week free trial as an App Store introductory offer). Without a subscription, tapping "Start the conversation" opens the subscription screen. It shows the price, trial, renewal and how to cancel, with links to the Terms and Privacy Policy, plus "Restore purchases". Memories always stay viewable, exportable and deletable without a subscription. The subscription can also be reached from Settings > Subscription. Purchase status is read on-device through StoreKit only; there is no account and no server.
+Subscription: one auto-renewable subscription, "sameday_monthly" (€3.99/month, 2-week free trial as an App Store introductory offer). The family's first conversation (one evening) is free. After that, without a subscription, tapping "Start the conversation" opens the subscription screen. It shows the price, trial, renewal and how to cancel, with links to the Terms and Privacy Policy, plus "Restore purchases". Memories always stay viewable, exportable and deletable without a subscription. The subscription can also be reached from Settings > Subscription. Purchase status is read on-device through StoreKit only; there is no account and no server.
 
 The app has no ads and is not in the Kids category.
 ```

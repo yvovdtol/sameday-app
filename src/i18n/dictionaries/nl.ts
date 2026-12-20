@@ -573,9 +573,6 @@ export const nl = {
     settingsRow: 'Abonnement',
     settingsActive: 'Actief',
     settingsNone: 'Geen abonnement',
-    todayTitle: 'Verder met een abonnement',
-    todayBody: 'Nieuwe vragen en antwoorden vragen een abonnement. Jullie herinneringen blijven gewoon te bekijken.',
-    todayButton: 'Bekijk het abonnement',
   },
   deleteData: {
     title: 'Alle gegevens verwijderen',
