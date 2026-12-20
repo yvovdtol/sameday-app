@@ -23,7 +23,7 @@ import {
   questionText,
   youngestAge,
 } from '@/domain/questionEngine';
-import { familyStats, milestones } from '@/domain/stats';
+import { familyStats, milestoneLabel, milestones } from '@/domain/stats';
 import type { SpecialDay } from '@/domain/types';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
@@ -420,7 +420,7 @@ export default function TodayScreen() {
           <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
             <SameDayIcon name="flag" size={16} variant="duo" />
             <AppText variant="label" color={colors.inkSoft}>
-              {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
+              {t('today.newMilestone', { name: milestoneLabel(t.dynamic, freshMilestone.id) })}
             </AppText>
           </Pressable>
         ) : null}

@@ -3,13 +3,15 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/avatars/Avatar';
 import { FadeIn } from '@/components/FadeIn';
-import { HeartTrail, Squiggle } from '@/components/icons/Doodles';
+import Animated from 'react-native-reanimated';
+import { HeartTrail, SparkleCluster, Squiggle } from '@/components/icons/Doodles';
 import { DrawOn } from '@/components/DrawOn';
 import { LogoMark } from '@/components/Logo';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { AppText, Card, Icon, PressableScale, Screen } from '@/components/ui';
 import { activeMembers } from '@/domain/family';
-import { familyStats, milestones, type FamilyStats } from '@/domain/stats';
+import { familyStats, isBigMilestone, milestoneLabel, milestones, type FamilyStats, type MilestoneId } from '@/domain/stats';
+import { usePop } from '@/theme/motion';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { daysBetween, formatDate, todayISO } from '@/utils/date';
@@ -85,21 +87,10 @@ export default function FamilyScreen() {
         </Card>
       </FadeIn>
 
-      {/* A quietly celebrated new milestone */}
+      {/* A quietly celebrated new milestone (a little extra sparkle for the big ones) */}
       {fresh ? (
         <FadeIn index={2}>
-          <View style={styles.newMilestone} accessibilityRole="text">
-            <SameDayIcon name="flag" size={26} variant="duo" />
-            <View style={{ flex: 1 }}>
-              <AppText variant="overline" color={colors.ochre}>
-                {t('family.newMilestone')}
-              </AppText>
-              <AppText variant="bodyStrong">{t.dynamic(`milestones.${fresh.id}`)}</AppText>
-            </View>
-            <DrawOn width={Math.ceil(120 * 0.45)}>
-              <HeartTrail scale={0.45} />
-            </DrawOn>
-          </View>
+          <FreshMilestone id={fresh.id} label={milestoneLabel(t.dynamic, fresh.id)} overline={t('family.newMilestone')} />
         </FadeIn>
       ) : null}
 
@@ -147,7 +138,7 @@ export default function FamilyScreen() {
                   <Icon name="check" size={14} color={colors.onAccent} strokeWidth={2.4} />
                 </View>
                 <AppText variant="body" style={{ flex: 1 }}>
-                  {t.dynamic(`milestones.${m.id}`)}
+                  {milestoneLabel(t.dynamic, m.id)}
                 </AppText>
                 <AppText variant="caption" color={colors.inkMuted}>
                   {formatDate(m.date!, dateLocale, { day: 'numeric', month: 'short', year: 'numeric' })}
@@ -157,7 +148,7 @@ export default function FamilyScreen() {
           )}
           {next ? (
             <AppText variant="caption" color={colors.inkMuted}>
-              {t('family.nextMilestone', { name: t.dynamic(`milestones.${next.id}`) })}
+              {t('family.nextMilestone', { name: milestoneLabel(t.dynamic, next.id) })}
             </AppText>
           ) : null}
         </Card>
@@ -189,6 +180,32 @@ export default function FamilyScreen() {
         </AppText>
       </FadeIn>
     </Screen>
+  );
+}
+
+function FreshMilestone({ id, label, overline }: { id: MilestoneId; label: string; overline: string }) {
+  const big = isBigMilestone(id);
+  const pop = usePop(big ? 450 : 0);
+  return (
+    <View style={styles.newMilestone} accessibilityRole="text">
+      <Animated.View style={big ? pop : undefined}>
+        <SameDayIcon name="flag" size={26} variant="duo" />
+      </Animated.View>
+      <View style={{ flex: 1 }}>
+        <AppText variant="overline" color={colors.ochre}>
+          {overline}
+        </AppText>
+        <AppText variant="bodyStrong">{label}</AppText>
+      </View>
+      {big ? (
+        <DrawOn width={Math.ceil(56 * 0.7)} delay={700} duration={700}>
+          <SparkleCluster scale={0.7} />
+        </DrawOn>
+      ) : null}
+      <DrawOn width={Math.ceil(120 * 0.45)}>
+        <HeartTrail scale={0.45} />
+      </DrawOn>
+    </View>
   );
 }
 

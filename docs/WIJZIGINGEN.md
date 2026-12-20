@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Warme meldingen af en toe (gebouwd, nog niet op een toestel getest)
+- **Wat:** het meldingensysteem is uitgebreid volgens "less is more":
+  - Terugblikmeldingen op dagen dat een vraag terugkomt; mijlpaalmeldingen bij 10, 25, 50, 100, 250, 365, 500, 750, 1000 en daarna elke 500 gedeelde momenten; jubileummeldingen na een halfjaar, een jaar en elk volgend jaar sinds het eerste gesprek; één berichtje na 30 en na 90 dagen zonder gesprek.
+  - Een bijzondere melding vervangt de gewone herinnering. Hooguit één gespreksmelding per dag, bijzondere meldingen hooguit twee per maand en minstens 7 dagen uit elkaar. Dagelijkse herinneringen bouwen af bij langdurig niet gebruiken en komen terug zodra het gezin weer praat.
+  - Instellingen → Meldingen: vier schakelaars (dagelijkse vraag, terugblikken, mijlpalen en jubilea, na een stille periode), standaard aan.
+  - Nieuwe mijlpalen (250, 365, 500, 750, 1000 momenten, elk jaar) ook onder Mijn gezin, met een klein sterretje bij de grotere. Jubilea tellen nu vanaf het eerste gedeelde moment.
+  - Alles lokaal op het toestel, zonder namen of antwoorden op het vergrendelscherm. Teksten in 8 talen.
+- **Gevolg voor social media:** nog niet noemen; de meldingen zijn niet op een echt toestel getest.
+
 ## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
   - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".

@@ -9,6 +9,7 @@ import { CATEGORY_ICONS } from '@/components/icons/semantic';
 import { AppText, Card, Chip, IconButton, Screen } from '@/components/ui';
 import { questionText } from '@/domain/questionEngine';
 import { reviewYears, yearReview, type MemoryQuote } from '@/domain/yearReview';
+import { milestoneLabel } from '@/domain/stats';
 import type { FamilyMember } from '@/domain/types';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
@@ -130,7 +131,7 @@ export default function YearScreen() {
                   <View key={m.id} style={styles.milestone}>
                     <SameDayIcon name="flag" size={18} variant="duo" />
                     <AppText variant="body" style={{ flex: 1 }}>
-                      {t(`milestones.${m.id}`)}
+                      {milestoneLabel(t.dynamic, m.id)}
                     </AppText>
                     <AppText variant="caption" color={colors.inkMuted}>
                       {formatDate(m.date!, dateLocale, { day: 'numeric', month: 'short' })}

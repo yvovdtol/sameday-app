@@ -66,6 +66,21 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
     catalogVersion: CATALOG_VERSION,
     guide: cleanGuide(rest.guide, !!raw.onboarded),
   };
+  // Notification kinds: only booleans; the note log: only well-formed days.
+  const kinds = rest.notifyKinds && typeof rest.notifyKinds === 'object' ? rest.notifyKinds : {};
+  const cleanKinds = Object.fromEntries(
+    (['daily', 'milestones', 'lookBack', 'comeBack'] as const)
+      .filter((k) => typeof kinds[k] === 'boolean')
+      .map((k) => [k, kinds[k]]),
+  );
+  if (Object.keys(cleanKinds).length) settings.notifyKinds = cleanKinds;
+  else delete settings.notifyKinds;
+  const log = rest.noteLog && typeof rest.noteLog === 'object' ? rest.noteLog : {};
+  const cleanLog = Object.fromEntries(
+    Object.entries(log).filter(([k, v]) => /^[a-zA-Z]+\d*$/.test(k) && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)),
+  );
+  if (Object.keys(cleanLog).length) settings.noteLog = cleanLog;
+  else delete settings.noteLog;
   // Backup bookkeeping: only well-formed text values are kept.
   for (const k of ['lastBackupAt', 'backupReminderSince', 'backupNudgeAfter'] as const) {
     if (settings[k] !== undefined && (typeof settings[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(settings[k]))) delete settings[k];

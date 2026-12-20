@@ -36,8 +36,9 @@ check(st.highlights === 2 && st.favorites === 1, `highlights ${st.highlights}, f
 check(st.returning === 1, `returning questions: ${st.returning}`);
 check(st.since === '2025-01-10', `since ${st.since}`);
 check(momentDays(data, { from: '2026-01-01' }).length === 1, 'range filter');
+// Anniversaries count from the first shared moment (1 Feb 2025), not from the day the family was set up.
 const ms = Object.fromEntries(milestones(data, '2026-12-09').map((m) => [m.id, m.date]));
-check(ms.firstMoment === '2025-02-01' && ms.firstReturn === '2026-02-01' && ms.year === '2026-01-10' && ms.moments10 === null, 'milestones: ' + JSON.stringify(ms));
+check(ms.firstMoment === '2025-02-01' && ms.firstReturn === '2026-02-01' && ms.year === '2026-02-01' && ms.moments10 === null, 'milestones: ' + JSON.stringify(ms));
 
 // Every question has follow-ups in every language
 let missing = 0;

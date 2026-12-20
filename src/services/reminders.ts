@@ -11,7 +11,8 @@ export { nextBackupReminder, parseTime } from '@/utils/time';
  * general "today's question is ready" line – never a name or an answer, so a
  * locked screen reveals nothing about the family.
  *
- * One notification per question day at the chosen time, planned two weeks
+ * What goes out when is decided in src/domain/notificationPlan.ts: at most
+ * one conversation note a day at the chosen time, planned up to three months
  * ahead and planned again whenever the app opens. Each is set for a local
  * date and time, so daylight-saving changes keep the reminder at e.g. 18:00.
  * Once tonight's question has been started, tonight's reminder is dropped.
@@ -77,8 +78,8 @@ export async function requestReminderPermission(channelName: string): Promise<Re
 
 export interface ReminderPlan {
   /**
-   * Daily reminders, at most one per day (see reminderMoments): each with its
-   * own general text. Empty when reminders are off.
+   * Conversation notes, at most one per day (see planNotes): each with its
+   * own general text. Empty when notifications are off.
    */
   reminders: { at: Date; title: string; body: string }[];
   channelName: string;
