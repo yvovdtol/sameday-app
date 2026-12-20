@@ -18,8 +18,8 @@ import { hasMemories, withoutMember, isGuest } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { loadProfile, PROFILE_STORAGE, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
-import { nextBackupReminder, syncReminders } from '@/services/reminders';
-import { freeDayFor, mergeNoteLog, planNotes, type NoteText } from '@/domain/notificationPlan';
+import { clearAppBadge, nextBackupReminder, syncReminders } from '@/services/reminders';
+import { freeDayFor, mergeNoteLog, notificationKinds, planNotes, type NoteText } from '@/domain/notificationPlan';
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
@@ -516,17 +516,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return t.dynamic(x.key, params);
       };
       const s = data.settings;
+      const badgeOn = notificationKinds(s.notifyKinds).badge;
       const backupAt =
         data.onboarded && s.backupReminderSince ? nextBackupReminder(s.lastBackupAt, s.backupReminderSince, s.reminderTime, now) : null;
       void syncReminders({
         backup: backupAt ? { at: freeDayFor(backupAt, notes), title: t('backup.reminderTitle'), body: t('backup.reminderBody') } : null,
-        reminders: notes.map((n) => ({ at: n.at, title: text(n.title), body: text(n.body) })),
+        // Every conversation note brings a "1" on the app icon (never more), unless switched off.
+        reminders: notes.map((n) => ({ at: n.at, title: text(n.title), body: text(n.body), badge: badgeOn ? 1 : undefined })),
         channelName: t('notifications.channel'),
       });
       if (JSON.stringify(log) !== JSON.stringify(s.noteLog ?? {})) updateSettings({ noteLog: log });
     }, 1200);
     return () => clearTimeout(timer);
   }, [ready, data, t, accessUntil, foreground, updateSettings]);
+  // The badge goes as soon as today's question has been started, or when badges or notifications are off.
+  const startedToday = data.entries.some((e) => e.date === todayISO());
+  const badgeWanted = data.settings.notifications && notificationKinds(data.settings.notifyKinds).badge;
+  useEffect(() => {
+    if (ready && (startedToday || !badgeWanted)) void clearAppBadge();
+  }, [ready, startedToday, badgeWanted, foreground]);
   const value = useMemo(
     () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, accessLoading, actions: allActions }),
     [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, accessLoading, allActions],

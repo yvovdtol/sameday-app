@@ -32,7 +32,8 @@ function ensureHandler() {
       shouldShowBanner: true,
       shouldShowList: true,
       shouldPlaySound: false,
-      shouldSetBadge: false,
+      // The app-icon badge comes with the notification itself (iOS: also while the app is open).
+      shouldSetBadge: true,
     }),
   });
 }
@@ -69,7 +70,7 @@ export async function requestReminderPermission(channelName: string): Promise<Re
     const current = await Notifications.getPermissionsAsync();
     if (toPermission(current) === 'granted') return 'granted';
     return toPermission(
-      await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: false, allowSound: true } }),
+      await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowBadge: true, allowSound: true } }),
     );
   } catch {
     return 'unsupported';
@@ -81,7 +82,7 @@ export interface ReminderPlan {
    * Conversation notes, at most one per day (see planNotes): each with its
    * own general text. Empty when notifications are off.
    */
-  reminders: { at: Date; title: string; body: string }[];
+  reminders: { at: Date; title: string; body: string; badge?: number }[];
   channelName: string;
   /**
    * Optional monthly backup reminder: one notification at this moment (only
@@ -122,13 +123,28 @@ export async function syncReminders(plan: ReminderPlan): Promise<'scheduled' | '
     }
     for (const r of reminders) {
       await Notifications.scheduleNotificationAsync({
-        content: { title: r.title, body: r.body, data: { url: REMINDER_URL } },
+        content: { title: r.title, body: r.body, data: { url: REMINDER_URL }, ...(r.badge ? { badge: r.badge } : {}) },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL_ID },
       });
     }
     return 'scheduled';
   } catch {
     return 'unsupported';
+  }
+}
+
+/**
+ * Clear the app-icon badge ("1" while today's question waits). Never more than
+ * 1, so there is nothing to count down: it is simply removed once today's
+ * question has been started (answered or turns skipped), or when the badge is
+ * switched off. Not every Android launcher shows badges; then this does nothing.
+ */
+export async function clearAppBadge(): Promise<void> {
+  if (!supported) return;
+  try {
+    if ((await Notifications.getBadgeCountAsync()) > 0) await Notifications.setBadgeCountAsync(0);
+  } catch {
+    // Not available on this device: nothing to clear.
   }
 }
 

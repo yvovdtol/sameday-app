@@ -236,6 +236,8 @@ export interface NotificationKinds {
   lookBack?: boolean;
   /** A note after 30 and 90 days without a conversation. */
   comeBack?: boolean;
+  /** A "1" on the app icon while today's question is still waiting (comes with the notification). */
+  badge?: boolean;
 }
 
 /** Parts of the step-by-step explanation, each shown once when it becomes relevant. */

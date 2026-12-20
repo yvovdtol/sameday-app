@@ -5,6 +5,7 @@
 import { createDemoData } from '@/data/demoFamily';
 import { migrateData } from '@/data/migrate';
 import {
+  notificationKinds,
   freeDayFor,
   mergeNoteLog,
   NOTE_VARIANTS,
@@ -62,6 +63,14 @@ const plan = (data: AppData, now: Date, extra: Partial<PlanOptions> = {}) => pla
   check(plan({ ...d, settings: { ...d.settings, notifications: false } }, at('2027-03-02')).notes.length === 0, 'notifications off → nothing planned');
   check(plan({ ...d, onboarded: false }, at('2027-03-02')).notes.length === 0, 'before onboarding → nothing planned');
   check(plan({ ...d, settings: { ...d.settings, days: [] } }, at('2027-03-02')).notes.length === 0, 'no question days → nothing planned');
+}
+
+// --- App-icon badge ---------------------------------------------------------
+{
+  check(notificationKinds(undefined).badge === true && notificationKinds({ badge: false }).badge === false, 'the badge is on by default and can be switched off');
+  const d = family(['2027-03-01']);
+  const kept = migrateData({ ...d, settings: { ...d.settings, notifyKinds: { badge: false } } }).data.settings.notifyKinds;
+  check(kept?.badge === false, 'switching the badge off survives a restart and a backup');
 }
 
 // --- Daily reminders and tapering off --------------------------------------

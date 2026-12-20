@@ -83,6 +83,7 @@ export function notificationKinds(kinds: NotificationKinds | undefined): Require
     milestones: kinds?.milestones !== false,
     lookBack: kinds?.lookBack !== false,
     comeBack: kinds?.comeBack !== false,
+    badge: kinds?.badge !== false,
   };
 }
 

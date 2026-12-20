@@ -295,6 +295,8 @@ export const tr: Dictionary = {
     kindMilestonesBody: 'Arada bir, ayda en fazla iki kez.',
     kindComeBack: 'Sakin bir dönemden sonra',
     kindComeBackBody: 'Sohbetsiz geçen 30 ve 90 günün ardından kısa bir not.',
+    kindBadge: 'Uygulama simgesinde rozet',
+    kindBadgeBody: 'Bugünün sorusu beklediği sürece simgede 1 görünür. Başladığınız anda kaybolur.',
     reminderTime: 'Saat',
     reminderHour: 'Saat',
     reminderMinute: 'Dakika',

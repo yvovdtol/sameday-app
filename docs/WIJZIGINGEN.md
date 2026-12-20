@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Bolletje op het app-icoon (gebouwd, nog niet op een toestel getest)
+- **Wat:** een rode 1 op het app-icoon die meekomt met de melding van die dag en verdwijnt zodra de vraag van vandaag begonnen is. Nooit meer dan 1, geen extra meldingen. Standaard aan, uit te zetten onder Instellingen → Meldingen. iPhone vraagt nu ook om badge-toestemming; op Android afhankelijk van de launcher.
+- **Gevolg voor social media:** geen; nog niet op een echt toestel getest.
+
 ## 2026-12-20 – Warme meldingen af en toe (gebouwd, nog niet op een toestel getest)
 - **Wat:** het meldingensysteem is uitgebreid volgens "less is more":
   - Terugblikmeldingen op dagen dat een vraag terugkomt; mijlpaalmeldingen bij 10, 25, 50, 100, 250, 365, 500, 750, 1000 en daarna elke 500 gedeelde momenten; jubileummeldingen na een halfjaar, een jaar en elk volgend jaar sinds het eerste gesprek; één berichtje na 30 en na 90 dagen zonder gesprek.

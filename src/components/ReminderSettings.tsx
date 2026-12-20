@@ -15,6 +15,7 @@ const KINDS = [
   { key: 'lookBack', title: 'settings.kindLookBack', body: 'settings.kindLookBackBody' },
   { key: 'milestones', title: 'settings.kindMilestones', body: 'settings.kindMilestonesBody' },
   { key: 'comeBack', title: 'settings.kindComeBack', body: 'settings.kindComeBackBody' },
+  { key: 'badge', title: 'settings.kindBadge', body: 'settings.kindBadgeBody' },
 ] as const satisfies { key: keyof NotificationKinds; title: string; body: string }[];
 
 /**

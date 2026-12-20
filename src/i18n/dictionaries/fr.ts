@@ -295,6 +295,8 @@ export const fr: Dictionary = {
     kindMilestonesBody: 'De temps en temps, deux fois par mois au plus.',
     kindComeBack: 'Après une période calme',
     kindComeBackBody: 'Un petit mot après 30 et après 90 jours sans conversation.',
+    kindBadge: 'Pastille sur l’icône',
+    kindBadgeBody: 'Un 1 sur l’icône tant que la question du jour attend. Elle disparaît dès que vous commencez.',
     reminderTime: 'Heure',
     reminderHour: 'Heure',
     reminderMinute: 'Minutes',

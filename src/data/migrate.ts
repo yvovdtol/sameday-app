@@ -69,7 +69,7 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   // Notification kinds: only booleans; the note log: only well-formed days.
   const kinds = rest.notifyKinds && typeof rest.notifyKinds === 'object' ? rest.notifyKinds : {};
   const cleanKinds = Object.fromEntries(
-    (['daily', 'milestones', 'lookBack', 'comeBack'] as const)
+    (['daily', 'milestones', 'lookBack', 'comeBack', 'badge'] as const)
       .filter((k) => typeof kinds[k] === 'boolean')
       .map((k) => [k, kinds[k]]),
   );

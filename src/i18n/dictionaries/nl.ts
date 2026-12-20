@@ -297,6 +297,8 @@ export const nl = {
     kindMilestonesBody: 'Af en toe, hooguit twee keer per maand.',
     kindComeBack: 'Na een stille periode',
     kindComeBackBody: 'Eén berichtje na 30 en na 90 dagen zonder gesprek.',
+    kindBadge: 'Bolletje op het app-icoon',
+    kindBadgeBody: 'Een 1 op het icoon zolang de vraag van vandaag nog wacht. Weg zodra jullie beginnen.',
     reminderTime: 'Tijdstip',
     reminderHour: 'Uur',
     reminderMinute: 'Minuten',

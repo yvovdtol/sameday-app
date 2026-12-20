@@ -295,6 +295,8 @@ export const es: Dictionary = {
     kindMilestonesBody: 'De vez en cuando, como mucho dos veces al mes.',
     kindComeBack: 'Tras una temporada tranquila',
     kindComeBackBody: 'Un breve mensaje tras 30 y tras 90 días sin conversación.',
+    kindBadge: 'Globo en el icono de la app',
+    kindBadgeBody: 'Un 1 en el icono mientras la pregunta de hoy espera. Desaparece en cuanto empezáis.',
     reminderTime: 'Hora',
     reminderHour: 'Hora',
     reminderMinute: 'Minutos',
