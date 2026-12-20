@@ -286,7 +286,7 @@ function AnswerScreenContent() {
 
               {/* One answer field for the whole evening. It never fades or moves,
                   so typing is never disturbed; only the speaker row above fades. */}
-              <View>
+              <View style={styles.field}>
                 <TextInput
                   importantForAutofill="no"
                   value={drafts[activeMember!.id] ?? ''}
@@ -300,15 +300,16 @@ function AnswerScreenContent() {
                   maxLength={1000}
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
+                {/* Tap to Speak, small at the bottom right inside the field:
+                    only where the phone can do it on the device itself. */}
+                <SpeakButton
+                  key={activeMember!.id}
+                  text={drafts[activeMember!.id] ?? ''}
+                  onText={(v) => setDraft(activeMember!.id, v)}
+                  name={activeMember!.firstName}
+                  explain
+                />
               </View>
-              {/* Tap to Speak: only where the phone can do it on the device itself. */}
-              <SpeakButton
-                key={activeMember!.id}
-                text={drafts[activeMember!.id] ?? ''}
-                onText={(v) => setDraft(activeMember!.id, v)}
-                name={activeMember!.firstName}
-                explain
-              />
 
               <Animated.View style={[personFade.style, { gap: spacing.sm }]}>
                 <TurnExtras
@@ -558,16 +559,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   speaker: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: 48 },
-  input: {
-    // Fixed height: long answers scroll inside, the page never grows or jumps.
-    height: 128,
+  // The field's box: the text input, and the small microphone row below it.
+  // Fixed height: long answers scroll inside, the page never grows or jumps.
+  field: {
+    height: 136,
     borderRadius: radii.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.line,
+  },
+  input: {
+    flex: 1,
     paddingHorizontal: spacing.md,
     paddingTop: 14,
-    paddingBottom: 14,
+    paddingBottom: 6,
     fontFamily: fonts.body,
     fontSize: 17,
     lineHeight: 24,

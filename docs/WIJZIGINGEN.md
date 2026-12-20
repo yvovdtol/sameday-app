@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Microfoon klein in het antwoordveld
+- **Wat:** de microfoon voor inspreken is geen grote ronde knop onder het antwoordveld meer, maar een klein, rustig pictogram rechtsonder in het veld zelf (grijs; terracotta zolang hij luistert). Meldingen zoals "Luistert…" staan links ernaast in het veld. Nog niet in een build; komt mee in de volgende.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
   - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".
