@@ -306,6 +306,7 @@ export const nl = {
     privacyStatement: 'Privacyverklaring',
     terms: 'Gebruiksvoorwaarden',
     licenses: 'Licenties',
+    rateApp: 'Beoordeel SameDay',
     deleteAll: 'Alle gegevens verwijderen',
     concept: 'Concept · nog niet juridisch gecontroleerd',
   },

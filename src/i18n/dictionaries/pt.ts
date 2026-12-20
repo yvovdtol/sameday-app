@@ -304,6 +304,7 @@ export const pt: Dictionary = {
     privacyStatement: 'Declaração de privacidade',
     terms: 'Termos de utilização',
     licenses: 'Licenças',
+    rateApp: 'Avaliar o SameDay',
     deleteAll: 'Apagar todos os dados',
     concept: 'Rascunho · ainda sem revisão jurídica',
   },

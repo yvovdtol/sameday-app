@@ -304,6 +304,7 @@ export const en: Dictionary = {
     privacyStatement: 'Privacy statement',
     terms: 'Terms of use',
     licenses: 'Licences',
+    rateApp: 'Rate SameDay',
     deleteAll: 'Delete all data',
     concept: 'Draft · not yet legally reviewed',
   },

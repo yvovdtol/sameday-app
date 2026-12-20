@@ -24,6 +24,8 @@ import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { answerStamp, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
+import { completedQuestions } from '@/domain/review';
+import { maybeRequestReview } from '@/services/review';
 import { useMomentsGate } from '@/state/useMomentsGate';
 
 type Stage = 'order' | 'turn' | 'done';
@@ -96,6 +98,13 @@ function AnswerScreenContent() {
   const isLast = answeredCount + 1 >= order.length;
 
   const close = () => goBack();
+  // After a finished, saved conversation and back on Today: the one quiet
+  // moment where the store may be asked for a rating (rules in domain/review).
+  const closeAfterDone = () => {
+    const completed = completedQuestions(data.entries);
+    goBack();
+    setTimeout(() => void maybeRequestReview(completed), 1200);
+  };
   // A question the family answered before: the old answers stay hidden until
   // everyone has answered (or was skipped) tonight, then they are revealed.
   const returning = useMemo(
@@ -382,7 +391,7 @@ function AnswerScreenContent() {
             <Button
               label={t('answer.backToToday')}
               variant={returning ? 'secondary' : 'primary'}
-              onPress={close}
+              onPress={closeAfterDone}
             />
           </View>
         ) : null}

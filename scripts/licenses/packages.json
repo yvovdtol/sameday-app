@@ -55,6 +55,7 @@
     "expo-speech-recognition",
     "expo-splash-screen",
     "expo-status-bar",
+    "expo-store-review",
     "expo-structured-headers",
     "expo-updates",
     "expo-updates-interface",

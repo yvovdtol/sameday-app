@@ -21,3 +21,18 @@ export const LINKS = {
 export function displayLink(url: string | null): string | null {
   return url ? url.replace(/^https:\/\//, '').replace(/\/$/, '') : null;
 }
+
+const appStoreIdFromEnv = process.env.EXPO_PUBLIC_APP_STORE_ID?.trim() ?? '';
+
+/**
+ * Store pages, for "Rate SameDay" in Settings.
+ *
+ * - appStoreId: the numeric Apple ID of the app (App Store Connect → App
+ *   Information). Empty until known; the row is then hidden on iPhone. Can
+ *   also be set per build with EXPO_PUBLIC_APP_STORE_ID.
+ * - androidPackage: the same as `android.package` in app.json.
+ */
+export const STORE = {
+  appStoreId: /^\d{6,12}$/.test(appStoreIdFromEnv) ? appStoreIdFromEnv : (null as string | null),
+  androidPackage: 'app.sameday.mobile',
+};

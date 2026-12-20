@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Vragen om een beoordeling in de winkel
+- **Wat:** na minstens vijf afgeronde dagvragen vraagt SameDay soms rustig om een beoordeling, met het eigen venster van de App Store of Google Play (expo-store-review). Alleen nadat het gezin na een opgeslagen gesprek terug is op Vandaag; hooguit drie keer per jaar, minstens 90 dagen ertussen. Nieuw in Instellingen: "Beoordeel SameDay" (8 talen), dat de winkelpagina opent. Op iPhone verschijnt die regel pas als het Apple ID van de app bekend is. Nog niet in een build.
+- **Gevolg voor social media:** geen. Niet om beoordelingen vragen in ruil voor iets.
+
 ## 2026-12-20 – Gezinslid toevoegen: rol alleen bij volwassenen
 - **Wat:** bij een gezinslid toevoegen of bewerken staat de keuze Kind of Ouder niet meer altijd onder de leeftijd. Kind (t/m 12) en Tiener tellen vanzelf als kind. Alleen bij Volwassene verschijnt eronder "Ouder" of "Volwassen kind" (nieuwe tekst in 8 talen); bij een nieuw gezinslid staat Ouder vooraf gekozen. Nog niet in een build.
 - **Gevolg voor social media:** geen.

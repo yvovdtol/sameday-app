@@ -304,6 +304,7 @@ export const fr: Dictionary = {
     privacyStatement: 'Déclaration de confidentialité',
     terms: 'Conditions d’utilisation',
     licenses: 'Licences',
+    rateApp: 'Évaluer SameDay',
     deleteAll: 'Supprimer toutes les données',
     concept: 'Brouillon · pas encore vérifié juridiquement',
   },

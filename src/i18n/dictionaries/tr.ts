@@ -304,6 +304,7 @@ export const tr: Dictionary = {
     privacyStatement: 'Gizlilik bildirimi',
     terms: 'Kullanım koşulları',
     licenses: 'Lisanslar',
+    rateApp: 'SameDay’i değerlendir',
     deleteAll: 'Tüm verileri sil',
     concept: 'Taslak · henüz hukuki olarak incelenmedi',
   },
