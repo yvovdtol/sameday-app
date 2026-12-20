@@ -555,9 +555,6 @@ export const it: Dictionary = {
     settingsRow: 'Abbonamento',
     settingsActive: 'Attivo',
     settingsNone: 'Nessun abbonamento',
-    todayTitle: 'Continuate con un abbonamento',
-    todayBody: 'Le nuove domande e risposte richiedono un abbonamento. I vostri ricordi restano visibili.',
-    todayButton: 'Vedi l’abbonamento',
   },
   deleteData: {
     title: 'Elimina tutti i dati',

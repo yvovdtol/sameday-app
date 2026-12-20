@@ -555,9 +555,6 @@ export const pt: Dictionary = {
     settingsRow: 'Subscrição',
     settingsActive: 'Ativa',
     settingsNone: 'Sem subscrição',
-    todayTitle: 'Continuar com uma subscrição',
-    todayBody: 'Perguntas e respostas novas precisam de uma subscrição. As vossas memórias continuam visíveis.',
-    todayButton: 'Ver a subscrição',
   },
   deleteData: {
     title: 'Apagar todos os dados',

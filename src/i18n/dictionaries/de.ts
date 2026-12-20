@@ -555,9 +555,6 @@ export const de: Dictionary = {
     settingsRow: 'Abo',
     settingsActive: 'Aktiv',
     settingsNone: 'Kein Abo',
-    todayTitle: 'Weiter mit einem Abo',
-    todayBody: 'Neue Fragen und Antworten brauchen ein Abo. Eure Erinnerungen bleiben sichtbar.',
-    todayButton: 'Abo ansehen',
   },
   deleteData: {
     title: 'Alle Daten löschen',

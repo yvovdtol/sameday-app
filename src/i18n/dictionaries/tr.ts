@@ -555,9 +555,6 @@ export const tr: Dictionary = {
     settingsRow: 'Abonelik',
     settingsActive: 'Etkin',
     settingsNone: 'Abonelik yok',
-    todayTitle: 'Abonelikle devam edin',
-    todayBody: 'Yeni sorular ve cevaplar abonelik gerektirir. Anılarınız görünmeye devam eder.',
-    todayButton: 'Aboneliğe bak',
   },
   deleteData: {
     title: 'Tüm verileri sil',

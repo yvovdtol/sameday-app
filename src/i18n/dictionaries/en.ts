@@ -555,9 +555,6 @@ export const en: Dictionary = {
     settingsRow: 'Subscription',
     settingsActive: 'Active',
     settingsNone: 'No subscription',
-    todayTitle: 'Continue with a subscription',
-    todayBody: 'New questions and answers need a subscription. Your memories can still be viewed.',
-    todayButton: 'See the subscription',
   },
   deleteData: {
     title: 'Delete all data',

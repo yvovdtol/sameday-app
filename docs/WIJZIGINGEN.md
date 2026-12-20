@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Abonnement minder prominent
+- **Wat:** op verzoek van de eigenaar staat er geen abonnementskaart meer op Vandaag. Het abonnement is te vinden in Instellingen. Zonder abonnement opent "Begin het gesprek", hoogtepunten of een avond toevoegen nog steeds het abonnementsscherm (daar start je de gratis proef van Apple).
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-19 – Eerste iPhone-build en fototoestemming
 - **Wat:** eerste iOS-build (1.0.0, build 1) gemaakt en naar App Store Connect gestuurd. Apple weigerde hem omdat een tekst voor de fotobibliotheek ontbrak (ITMS-90683; een onderdeel van expo-file-system verwijst ernaar). Toegevoegd in 8 talen: SameDay leest geen foto's; de toestemming wordt alleen gebruikt als je een gedeelde kaart als afbeelding bewaart. Nieuwe build volgt.
 - **Gevolg voor social media:** geen.
