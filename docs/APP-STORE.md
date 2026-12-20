@@ -1,6 +1,6 @@
 # App Store: TestFlight en eerste inzending
 
-> Stand: 19 december 2026, avond. Apple Developer-account actief (persoonlijk). **De iPhone-app komt meteen met abonnement** (besluit eigenaar 19-12-2026): € 3,99 per maand met de gratis proef van Apple van 14 dagen. Nog geen iOS-build.
+> Stand: 20 december 2026, avond. **Ingediend ter beoordeling:** iOS 1.0 (build 7) met het abonnement `sameday_monthly` (groep SameDay, € 3,99, 2 weken gratis), handmatige release. Engels (U.K.) en Nederlands ingevuld; de andere 6 talen volgen bij een update. Schermafbeeldingen 1206×2622 gebruikt. Wacht op App Review.
 > Hoort bij `docs/GOOGLE-PLAY.md` (zelfde app, zelfde besluiten) en `docs/TESTPLAN.md` → "Bèta".
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze definitief maakt (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 

@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – iPhone-app ingediend bij Apple
+- **Wat:** versie 1.0 (build 7) met abonnement is ter beoordeling ingediend. Na goedkeuring kiest de eigenaar zelf het moment van uitbrengen.
+- **Gevolg voor social media:** nog niets aankondigen en geen downloadlink gebruiken tot de app echt in de App Store staat (`src/config/links.ts`).
+
 ## 2026-12-20 – Bolletje op het app-icoon (gebouwd, nog niet op een toestel getest)
 - **Wat:** een rode 1 op het app-icoon die meekomt met de melding van die dag en verdwijnt zodra de vraag van vandaag begonnen is. Nooit meer dan 1, geen extra meldingen. Standaard aan, uit te zetten onder Instellingen → Meldingen. iPhone vraagt nu ook om badge-toestemming; op Android afhankelijk van de launcher.
 - **Gevolg voor social media:** geen; nog niet op een echt toestel getest.
