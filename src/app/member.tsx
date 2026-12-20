@@ -42,7 +42,8 @@ export default function MemberEditor() {
         : null),
       avatar,
       ...(tone ? { avatarTone: tone } : null),
-      role,
+      // Only an adult can be a parent; an adult can also be a grown-up child.
+      role: group === 'adult' ? role : 'child',
     });
     goBack();
   };
@@ -105,7 +106,15 @@ export default function MemberEditor() {
           <ChipGroup>
             <Chip label={t('member.groupChild')} selected={group === 'child'} onPress={() => setGroup('child')} />
             <Chip label={t('member.groupTeen')} selected={group === 'teen'} onPress={() => setGroup('teen')} />
-            <Chip label={t('member.groupAdult')} selected={group === 'adult'} onPress={() => setGroup('adult')} />
+            <Chip
+              label={t('member.groupAdult')}
+              selected={group === 'adult'}
+              onPress={() => {
+                // A new adult is most often a parent; an existing choice is kept.
+                if (group !== 'adult' && !existing) setRole('parent');
+                setGroup('adult');
+              }}
+            />
           </ChipGroup>
           {group === 'child' ? (
             <Stepper
@@ -117,18 +126,21 @@ export default function MemberEditor() {
               format={(v) => t('common.yearsShort', { age: v })}
             />
           ) : null}
+          {/* Only for adults: a parent, or a grown-up child. */}
+          {group === 'adult' ? (
+            <View style={{ gap: spacing.xs, marginTop: spacing.sm }}>
+              <AppText variant="overline" color={colors.inkMuted}>
+                {t('member.role')}
+              </AppText>
+              <ChipGroup>
+                <Chip label={t('member.parent')} selected={role === 'parent'} onPress={() => setRole('parent')} />
+                <Chip label={t('member.adultChild')} selected={role === 'child'} onPress={() => setRole('child')} />
+              </ChipGroup>
+            </View>
+          ) : null}
           <AppText variant="caption" color={colors.inkMuted}>
             {t('member.ageHint')}
           </AppText>
-        </View>
-        <View style={{ gap: spacing.xs }}>
-          <AppText variant="overline" color={colors.inkMuted}>
-            {t('member.role')}
-          </AppText>
-          <ChipGroup>
-            <Chip label={t('member.child')} selected={role === 'child'} onPress={() => setRole('child')} />
-            <Chip label={t('member.parent')} selected={role === 'parent'} onPress={() => setRole('parent')} />
-          </ChipGroup>
         </View>
         <View style={{ gap: spacing.sm }}>
           <AppText variant="overline" color={colors.inkMuted}>

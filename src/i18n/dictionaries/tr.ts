@@ -64,6 +64,7 @@ export const tr: Dictionary = {
     role: 'Rol',
     parent: 'Ebeveyn',
     child: 'Çocuk',
+    adultChild: 'Yetişkin çocuk',
     remove: 'Aileden çıkar',
     removeConfirm: '{name} artık sofrada sıra almayacak. {name} adlı kişinin paylaştığı her şey anılarınızda kalır. {name} kişisini daha sonra Ayarlar’dan geri ekleyebilirsiniz.',
   },

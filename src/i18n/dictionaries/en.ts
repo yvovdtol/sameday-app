@@ -64,6 +64,7 @@ export const en: Dictionary = {
     role: 'Role',
     parent: 'Parent',
     child: 'Child',
+    adultChild: 'Grown-up child',
     remove: 'Remove from family',
     removeConfirm: '{name} will no longer get a turn at the table. Everything {name} already shared stays in your memories. You can bring {name} back later in Settings.',
   },

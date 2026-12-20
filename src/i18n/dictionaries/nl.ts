@@ -66,6 +66,7 @@ export const nl = {
     role: 'Rol',
     parent: 'Ouder',
     child: 'Kind',
+    adultChild: 'Volwassen kind',
     remove: 'Verwijderen uit gezin',
     removeConfirm: '{name} krijgt geen beurt meer aan tafel. Alles wat {name} al deelde, blijft in jullie herinneringen. Je kunt {name} later terugzetten via Instellingen.',
   },

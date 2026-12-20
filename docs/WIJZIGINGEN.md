@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-20 – Gezinslid toevoegen: rol alleen bij volwassenen
+- **Wat:** bij een gezinslid toevoegen of bewerken staat de keuze Kind of Ouder niet meer altijd onder de leeftijd. Kind (t/m 12) en Tiener tellen vanzelf als kind. Alleen bij Volwassene verschijnt eronder "Ouder" of "Volwassen kind" (nieuwe tekst in 8 talen); bij een nieuw gezinslid staat Ouder vooraf gekozen. Nog niet in een build.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-20 – Microfoon klein in het antwoordveld
 - **Wat:** de microfoon voor inspreken is geen grote ronde knop onder het antwoordveld meer, maar een klein, rustig pictogram rechtsonder in het veld zelf (grijs; terracotta zolang hij luistert). Meldingen zoals "Luistert…" staan links ernaast in het veld. Nog niet in een build; komt mee in de volgende.
 - **Gevolg voor social media:** geen.

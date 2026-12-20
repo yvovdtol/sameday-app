@@ -64,6 +64,7 @@ export const pt: Dictionary = {
     role: 'Papel',
     parent: 'Mãe ou pai',
     child: 'Filho ou filha',
+    adultChild: 'Filho ou filha adulto',
     remove: 'Remover da família',
     removeConfirm: '{name} deixa de ter vez à mesa. Tudo o que {name} já partilhou fica nas vossas memórias. Podem voltar a acrescentar {name} mais tarde nas Definições.',
   },

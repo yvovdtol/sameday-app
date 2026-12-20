@@ -64,6 +64,7 @@ export const de: Dictionary = {
     role: 'Rolle',
     parent: 'Elternteil',
     child: 'Kind',
+    adultChild: 'Erwachsenes Kind',
     remove: 'Aus der Familie entfernen',
     removeConfirm: '{name} ist am Tisch nicht mehr an der Reihe. Alles, was {name} schon geteilt hat, bleibt in euren Erinnerungen. Ihr könnt {name} später in den Einstellungen zurückholen.',
   },
