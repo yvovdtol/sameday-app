@@ -598,7 +598,7 @@
       "approvedBy": "eigenaar"
     },
     "P11": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-09T11:34:48.927Z",
@@ -610,6 +610,17 @@
           "at": "2026-12-12T14:26:27.893Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-22T15:49:07.232Z",
+          "by": "publisher",
+          "action": "publishing"
+        },
+        {
+          "at": "2026-12-22T15:50:50.027Z",
+          "by": "publisher",
+          "action": "published",
+          "note": "https://www.instagram.com/p/DhQah-oDdXA/"
         }
       ],
       "id": "P11",
@@ -618,7 +629,13 @@
       "kind": "carousel",
       "story": true,
       "slot": "feed",
-      "approvedBy": "eigenaar"
+      "approvedBy": "eigenaar",
+      "publish": {
+        "containerId": "17876002077658734",
+        "mediaId": "17919216333560652",
+        "permalink": "https://www.instagram.com/p/DhQah-oDdXA/",
+        "publishedAt": "2026-12-22T15:50:43+0000"
+      }
     },
     "R7": {
       "status": "approved",
