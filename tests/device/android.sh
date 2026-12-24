@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installeert de gebouwde app op een Android-emulator en speelt het eerste gesprek een paar keer na.
 mkdir -p uit
+sudo apt-get install -qq -y imagemagick >/dev/null 2>&1
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 fout=0
 for i in ${RONDES:-1 2 3}; do

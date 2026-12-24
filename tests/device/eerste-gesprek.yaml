@@ -22,6 +22,7 @@ appId: app.sameday.mobile
     commands:
       - tapOn: 'Gezinslid toevoegen'
       - inputText: 'Bo'
+      - hideKeyboard: { optional: true }
       - tapOn: 'Bewaren'
 - takeScreenshot: 02-leden
 - tapOn: 'Verder'
@@ -59,5 +60,5 @@ appId: app.sameday.mobile
 - takeScreenshot: 11-hoogtepunt-uitleg
 - tapOn: { text: 'Volgende', index: -1 }
 - tapOn: 'Schrijf op|.*Wat was jouw mooiste moment vandaag.*'
-- extendedWaitUntil: { visible: 'Bewaren', timeout: 10000 }
+- extendedWaitUntil: { visible: '.*Anna.*', timeout: 10000 }
 - takeScreenshot: 12-hoogtepunten
