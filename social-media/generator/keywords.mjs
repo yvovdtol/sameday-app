@@ -28,7 +28,7 @@ const LINES = {
     'Family dinner games and questions to play together at the table.',
   ],
   app: [
-    'SameDay is a family app in development: one question a day for the dinner table.',
+    'SameDay is a family app: one question a day for the dinner table.',
   ],
 };
 

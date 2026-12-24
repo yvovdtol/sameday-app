@@ -35,9 +35,10 @@ export const CONFIG = {
     app: ['teaser'],
   },
   reelFormats: { conversation: ['keepTalking', 'round'], humor: ['momentReel', 'round'], emotional: ['quoteReel', 'yearReel'], interactive: ['challengeReel', 'dilemmaReel', 'round'], app: ['round'] },
-  // Weekritme (groeifase, besluit eigenaar 11 december 2026): 4 Reels en 3 carrousels per week, elke dag een Story.
+  // Weekritme vanaf 2 januari 2027: 3 Reels (zo, wo, vr) met de hand en 4 carrousels (ma, di, do, za) automatisch.
+  // Zo heeft de eigenaar één handeling per dag: op Reeldagen de Reel, op carrouseldagen de Story met sticker.
   // 0 = zondag. Losse afbeeldingen komen niet meer in de feed; ze worden carrousel of Story.
-  rhythm: { 0: 'reel', 1: 'reel', 2: 'carousel', 3: 'reel', 4: 'carousel', 5: 'reel', 6: 'carousel' },
+  rhythm: { 0: 'reel', 1: 'carousel', 2: 'carousel', 3: 'reel', 4: 'carousel', 5: 'reel', 6: 'carousel' },
   // Aanbevolen tijden (UTC; startwaarden, bijsturen met Insights en de groeibriefings):
   // carrousel 16:00 Amsterdam (voor het eten), Reel 20:00 Amsterdam (avond, 14:00 New York), Story 17:00 Amsterdam.
   times: { default: '15:00Z', carousel: '15:00Z', reel: '19:00Z', story: '16:00Z' },
@@ -136,14 +137,15 @@ export function plan({ days = 35, start } = {}) {
   const queue = loadQueue();
   const history = loadHistory();
   const specs = new Map([...curated, ...prevPlanned.posts, ...prevPlanned.reels].map((x) => [x.id, x]));
+  const fixed = new Set(schedule.filter((i) => i.date).map((i) => i.id)); // staat met datum in schedule.json: nooit automatisch laten vervallen
 
   // 1. Automatische voorstellen waarvan de datum verstreek zonder goedkeuring vervallen.
   for (const it of Object.values(queue.items)) {
-    if (it.status === 'pending' && it.date < start && !isCurated(it.id)) queue.set(it.id, 'expired', 'planner', 'datum verstreken zonder goedkeuring');
+    if (it.status === 'pending' && it.date < start && !isCurated(it.id) && !fixed.has(it.id)) queue.set(it.id, 'expired', 'planner', 'datum verstreken zonder goedkeuring');
   }
   // Nieuw weekritme: automatische voorstellen die niet (meer) bij hun dag passen, vervallen en komen terug in de voorraad.
   for (const it of Object.values(queue.items)) {
-    if (it.status === 'pending' && it.date >= start && !isCurated(it.id) && (it.kind === 'image' || (it.kind === 'reel') !== (kindFor(it.date) === 'reel'))) queue.set(it.id, 'expired', 'planner', 'past niet in het weekritme (4 Reels, 3 carrousels)');
+    if (it.status === 'pending' && it.date >= start && !isCurated(it.id) && !fixed.has(it.id) && (it.kind === 'image' || (it.kind === 'reel') !== (kindFor(it.date) === 'reel'))) queue.set(it.id, 'expired', 'planner', 'past niet in het weekritme (3 Reels, 4 carrousels)');
   }
   // 'regenerate' wordt hier verwerkt: het oude item vervalt, de datum komt vrij voor een nieuw concept.
   for (const it of Object.values(queue.items)) if (it.status === 'regenerate') queue.set(it.id, 'replaced', 'planner', 'vervangen door een nieuw concept');
@@ -184,7 +186,7 @@ export function plan({ days = 35, start } = {}) {
   const planned = new Map(schedule.filter((i) => i.date).map((i) => [i.id, i]));
   for (const c of curated) if (c.pinDate && !planned.has(c.id)) planned.set(c.id, { id: c.id, date: c.pinDate, slot: 'feed' });
   for (const [id, sch] of planned) {
-    const c = curated.find((x) => x.id === id);
+    const c = specs.get(id); // ook automatische concepten mogen in schedule.json een vaste datum krijgen
     const cur = queue.items[id];
     if (!c || DEAD.has(cur?.status) || ['published', 'publishing'].includes(cur?.status) || sch.date < start) continue;
     const e = entryFor(c, sch.date, sch.slot);
@@ -194,7 +196,7 @@ export function plan({ days = 35, start } = {}) {
   // Een automatisch voorstel dat nog wacht, maakt plaats voor uitgewerkte content op dezelfde datum.
   const fixedDates = new Set([...planned.values()].filter((p) => p.slot !== 'story').map((p) => p.date));
   for (const it of Object.values(queue.items)) {
-    if (it.status === 'pending' && !isCurated(it.id) && fixedDates.has(it.date) && it.date >= start) queue.set(it.id, 'expired', 'planner', 'plek nodig voor uitgewerkte content');
+    if (it.status === 'pending' && !isCurated(it.id) && !fixed.has(it.id) && fixedDates.has(it.date) && it.date >= start) queue.set(it.id, 'expired', 'planner', 'plek nodig voor uitgewerkte content');
   }
   const past = []; // al geplaatst vóór de startdatum (soms twee op één dag)
   for (const it of Object.values(queue.items)) {

@@ -26,6 +26,8 @@ export function designCss() {
 .dark, .dark .fr, .dark .fr6 { color:var(--sd-color-onAccent); }
 .dark .in { color:var(--sd-color-line); }
 .dark .ov { color:var(--sd-color-ochre); }
+.fr, .fr6, .it, .q { text-wrap:balance; }
+.it.in { font-family:var(--sd-font-display); } /* cursief is altijd het merklettertype */
 .pill { display:inline-flex; align-items:center; gap:8px; border-radius:${R.pill}px; padding:8px 16px; font-weight:600; font-size:14px; }
 .ring { border-radius:50%; display:flex; align-items:center; justify-content:center; }
 `;
@@ -38,8 +40,9 @@ const isDark = (v) => DARK_BGS.has(v.bg);
 const fill = (name) => `background:var(--sd-color-${name});`;
 
 /** Logo op een van vijf posities; altijd een officieel bestand, met vrije ruimte rondom. */
-function placeLogo(pos = 'tl', dark = false) {
-  const tone = dark ? 'on-dark' : 'on-light';
+function placeLogo(pos = 'tl', dark = false, solid = null) {
+  // Op een volle huiskleur valt het groene logo weg: daar de officiële eenkleurige versie.
+  const tone = solid ? (solid === 'plum' ? 'mono-light' : 'mono-dark') : dark ? 'on-dark' : 'on-light';
   switch (pos) {
     case 'tr': return `<div class="lg" style="top:36px; right:40px">${logo(`mark-${tone}`, { width: 46 })}</div>`;
     case 'bl': return `<div class="lg" style="bottom:36px; left:44px">${logo(`horizontal-${tone}`, { height: 32 })}</div>`;
@@ -53,12 +56,21 @@ function pager(ctx, pos = 'tr') {
   const p = { tr: 'top:46px; right:44px', tl: 'top:46px; left:44px', trl: 'top:46px; right:104px', br: 'bottom:44px; right:44px' }[pos] ?? pos;
   return `<div class="pg" style="${p}">${ctx.pager}</div>`;
 }
+/**
+ * Eerste dia: rechtsboven (carrousel-, Reel- en speldpictogram) en linksonder (weergaventeller) legt Instagram
+ * in het profielraster iets over de post. Het logo gaat daar dus nooit staan, maar linksboven.
+ */
+const safePos = (pos, ctx) => (ctx.first && ['tr', 'bl'].includes(pos) ? 'tl' : pos);
+/** Kleine regel onderaan: op de eerste dia rechts, weg van de weergaventeller. */
+const footSide = (ctx) => (ctx.first ? 'right:44px; text-align:right' : 'left:44px');
 /** Logo en paginanummer zonder botsing. */
 function chrome(v, ctx, def = 'tl') {
-  const pos = v.logo ?? def;
+  const pos = safePos(v.logo ?? def, ctx);
   // Paginanummer rechtsboven; staat het logo daar, dan links van het logo (nooit over de bovenregel heen).
-  return placeLogo(pos, isDark(v)) + pager(ctx, pos === 'tr' ? 'trl' : 'tr');
+  return placeLogo(pos, isDark(v), v.solid) + pager(ctx, pos === 'tr' ? 'trl' : 'tr');
 }
+/** Leesbare tekstkleur op een volle huiskleur: licht op pruim, inkt op de rest. */
+const solidInk = (a) => (a === 'plum' ? 'var(--sd-color-onAccent)' : 'var(--sd-color-ink)');
 const size = (text, sizes) => qSize(text, sizes);
 const qHtml = (text, sizes, extra = '') => {
   const s = size(text, sizes);
@@ -101,16 +113,15 @@ export const DESIGNS = {
       return {
         style: fill(v.bg ?? 'background'),
         html: `${chrome(v, ctx, 'tr')}
-        <div class="abs ov" style="top:52px; left:44px">${esc(s.label ?? 'A question for the table')}</div>
-        <div class="abs sf" style="top:110px; left:40px; right:40px; bottom:170px; border-radius:44px; padding:44px 40px; display:flex; align-items:center">
-          ${qHtml(q.text.en, [46, 40, 34, 29])}
+        <div class="abs sf" style="top:110px; left:40px; right:40px; bottom:170px; border-radius:44px; padding:44px 40px; display:flex; flex-direction:column; justify-content:center; gap:16px">
+          <div class="ov">${esc(s.label ?? 'A question for the table')}</div>
+          ${qHtml(q.text.en, [50, 44, 37, 31])}
         </div>
         <div class="abs sf" style="left:96px; bottom:146px; width:46px; height:46px; transform:rotate(45deg); border-radius:6px; box-shadow:none"></div>
         ${decoAt(v.deco ?? 'SparkleCluster', 'top:508px; right:120px', 0.9)}
-        <div class="abs" style="left:44px; bottom:62px; display:flex; align-items:center; gap:14px">
-          ${people(['terracotta', 'ochre', 'sage', 'sky'], 24)}<span class="in" style="font-size:14px; font-weight:500">Everyone gets a turn</span>
-        </div>
-        <div class="abs" style="right:44px; bottom:52px">${iconIn(st.icon, a, 56)}</div>`,
+        <div class="abs" style="right:44px; bottom:52px; display:flex; align-items:center; gap:14px">
+          <span class="in" style="font-size:14px; font-weight:500">Everyone gets a turn</span>${people(['terracotta', 'ochre', 'sage', 'sky'], 24)}${iconIn(st.icon, a, 56)}
+        </div>`,
       };
     },
   },
@@ -193,7 +204,7 @@ export const DESIGNS = {
         <div class="abs fr6" style="top:140px; left:42px; font-size:60px; line-height:64px; letter-spacing:-1.5px; opacity:.95">Tonight's<br>question</div>
         <div class="abs" style="top:236px; right:52px">${iconIn(st.icon, 'surface', 124).replace('surfaceSoft', 'surface')}</div>
         <div class="abs" style="top:388px; left:44px; right:60px">${qHtml(q.text.en, [38, 33, 29, 25])}</div>
-        ${decoAt('Squiggle', 'left:44px; bottom:52px', 0.9)}`,
+        ${decoAt('Squiggle', 'right:44px; bottom:52px', 0.9)}`,
       };
     },
   },
@@ -207,7 +218,7 @@ export const DESIGNS = {
       return {
         style: fill('ink'),
         html: `<div class="dz dark">
-          ${placeLogo(v.logo ?? 'tl', true)}${pager(ctx, (v.logo ?? 'tl') === 'br' ? 'tl' : 'br')}
+          ${placeLogo('tl', true)}${pager(ctx, 'tr')}
           <div class="abs ring" style="width:180px; height:180px; right:-50px; top:-50px; ${fill('terracotta')}"></div>
           <div class="abs ring" style="width:16px; height:16px; right:150px; top:150px; ${fill('ochre')}"></div>
           <div class="abs" style="left:44px; right:60px; top:170px; display:flex; flex-direction:column; gap:22px">
@@ -215,7 +226,7 @@ export const DESIGNS = {
             ${s.questionId ? qHtml(text, [46, 40, 34, 29]) : `<div class="it" style="font-size:38px; line-height:46px">${esc(text)}</div>`}
             ${doodle('Squiggle', 0.9)}
           </div>
-          <div class="abs" style="left:44px; bottom:48px">${iconIn(st.icon, 'surface', 64).replace('surfaceSoft', 'surface')}</div>
+          <div class="abs" style="right:44px; bottom:48px">${iconIn(st.icon, 'surface', 64).replace('surfaceSoft', 'surface')}</div>
         </div>`,
       };
     },
@@ -283,7 +294,7 @@ export const DESIGNS = {
           </div>
           <div style="display:flex; justify-content:space-between; margin-top:20px" class="in"><b style="font-weight:600">Totally agree</b><b style="font-weight:600">No way</b></div>
         </div>
-        <div class="abs in" style="left:44px; bottom:48px; font-size:14px">Where do you stand? Everyone explains why.</div>`,
+        <div class="abs in" style="${footSide(ctx)}; bottom:48px; font-size:14px">Where do you stand? Everyone explains why.</div>`,
       };
     },
   },
@@ -301,7 +312,7 @@ export const DESIGNS = {
           <div class="it" style="font-size:${s.text.length > 90 ? 34 : 42}px; line-height:${s.text.length > 90 ? 44 : 52}px; letter-spacing:-.4px">${esc(s.text)}</div>
           <div class="in" style="margin-top:22px; font-weight:500">${esc(s.by ?? 'From the SameDay table')}</div>
         </div>
-        ${decoAt(v.deco ?? 'HeartTrail', 'left:44px; bottom:46px', 0.9)}`,
+        ${decoAt(v.deco ?? 'HeartTrail', 'left:44px; bottom:112px', 0.9)}`,
       };
     },
   },
@@ -345,7 +356,7 @@ export const DESIGNS = {
           ${s.rules.map((r, i) => `<div class="sf" style="border-radius:${R.lg}px; padding:14px 18px; display:flex; gap:14px; align-items:center">
             <span class="ring fr6" style="flex:none; width:36px; height:36px; ${fill(a + 'Soft')} font-size:18px">${i + 1}</span><span class="in" style="color:var(--sd-color-ink); font-size:17px; line-height:1.35">${esc(r)}</span></div>`).join('')}
         </div>
-        <div class="abs in" style="left:44px; bottom:46px; font-size:14px; font-weight:500">${esc(s.footer ?? 'Who at your table would win?')}</div>`,
+        <div class="abs in" style="${footSide(ctx)}; bottom:46px; font-size:14px; font-weight:500">${esc(s.footer ?? 'Who at your table would win?')}</div>`,
       };
     },
   },
@@ -436,7 +447,7 @@ export const DESIGNS = {
           ${s.options.map((o, i) => `<div class="sf" style="border-radius:${R.xl}px; padding:22px 14px; display:flex; flex-direction:column; align-items:center; gap:12px">
             ${iconIn(o.icon, o.accent ?? tones[i], 76)}<span class="fr" style="font-size:20px; line-height:24px; text-align:center">${esc(o.label)}</span></div>`).join('')}
         </div>
-        <div class="abs in" style="left:44px; bottom:44px; font-size:14px; font-weight:500">${esc(s.footer ?? 'Ask everyone at the table to choose, and why.')}</div>`,
+        <div class="abs in" style="${footSide(ctx)}; bottom:44px; font-size:14px; font-weight:500">${esc(s.footer ?? 'Ask everyone at the table to choose, and why.')}</div>`,
       };
     },
   },
@@ -471,11 +482,11 @@ export const DESIGNS = {
       return {
         style: fill(v.bg ?? ctx.accent + 'Soft'),
         html: `${chrome(v, ctx, 'bl')}
-        <div class="abs" style="top:70px; left:44px; right:44px">
+        <div class="abs" style="top:112px; left:44px; right:44px">
           <div class="ov" style="margin-bottom:18px">${esc(s.overline)}</div>
           <div class="fr6" style="font-size:${s.title.length > 34 ? 58 : 68}px; line-height:${s.title.length > 34 ? 62 : 70}px; letter-spacing:-2px">${esc(s.title)}</div>
         </div>
-        ${decoAt(s.doodle ?? 'LeafSprig', 'left:44px; bottom:96px', 2.4)}
+        ${decoAt(s.doodle ?? 'LeafSprig', 'left:44px; bottom:118px', 2.4)}
         <div class="abs" style="right:44px; bottom:40px; display:flex; align-items:center; gap:10px"><span class="in" style="font-weight:600">Swipe</span><span class="ring" style="width:44px; height:44px; ${fill('ink')}">${icon('arrowRight', 24, 'line').replace(INK_RE, 'var(--sd-color-onAccent)')}</span></div>`,
       };
     },
@@ -495,7 +506,7 @@ export const DESIGNS = {
           <div class="fr" style="font-size:50px; line-height:56px; letter-spacing:-1px">${esc(s.title)}</div>
         </div>
         <div class="abs" style="left:0; right:0; bottom:120px; display:flex; justify-content:center; line-height:0">${s.doodle ? doodle(s.doodle, 2.2) : logo('mark-on-light', { width: 150 })}</div>
-        <div class="abs in" style="left:0; right:0; bottom:44px; text-align:center; font-weight:600">Swipe for the questions</div>`,
+        <div class="abs in" style="right:44px; bottom:44px; font-weight:600">Swipe for the questions</div>`,
       };
     },
   },
@@ -540,7 +551,107 @@ export const DESIGNS = {
       };
     },
   },
+  // ---- Toegevoegd 24 december 2026: meer contrast en beeld in het raster, minder 'tekst op pastel' ----
+
+  // 23. Volle huiskleur met reuzenletters en één groot pictogram dat uit beeld loopt
+  bold: {
+    kinds: ['question', 'cover'],
+    render(s, ctx, v) {
+      const q = s.questionId ? question(s.questionId) : null;
+      const a = v.accent ?? ctx.accent;
+      const text = q ? q.text.en : s.title;
+      return {
+        style: fill(a),
+        html: `${chrome({ ...v, logo: 'tl', solid: a }, ctx)}
+        <div class="abs ring" style="width:430px; height:430px; right:-110px; bottom:-130px; ${fill(a + 'Soft')}"></div>
+        <div class="abs" style="right:12px; bottom:4px; line-height:0; transform:rotate(-8deg)">${icon(s.icon ?? (q ? CATEGORY_STYLE[q.category].icon : 'chat'), 236)}</div>
+        <div class="abs" style="top:112px; left:44px; right:36px">
+          <div class="ov" style="margin-bottom:14px; color:${solidInk(a)}">${esc(s.overline ?? s.label ?? 'Ask this tonight')}</div>
+          <div class="fr6" style="font-size:${size(text, [62, 54, 45, 37])}px; line-height:${Math.round(size(text, [62, 54, 45, 37]) * 1.1)}px; letter-spacing:-1.4px; color:${solidInk(a)}">${esc(text)}</div>
+        </div>`,
+      };
+    },
+  },
+
+  // 24. Veld van grote pictogrammen onder een korte kop: beeld eerst, tekst tweede
+  pattern: {
+    kinds: ['question', 'cover'],
+    render(s, ctx, v) {
+      const q = s.questionId ? question(s.questionId) : null;
+      const a = v.accent ?? ctx.accent;
+      const text = q ? q.text.en : s.title;
+      const names = s.icons?.length ? s.icons : [q ? CATEGORY_STYLE[q.category].icon : 'chat', 'chat', 'heart'];
+      const cells = Array.from({ length: 12 }, (_, i) => {
+        const [row, col] = [Math.floor(i / 4), i % 4];
+        const x = -36 + col * 160 + (row % 2 ? -62 : 0);
+        return `<span class="abs ring" style="left:${x}px; top:${352 + row * 132}px; width:126px; height:126px; ${fill(i % 3 === 1 ? 'surface' : i % 3 === 2 ? a + 'Soft' : 'background')} transform:rotate(${[-7, 5, -3, 8][(i + row) % 4]}deg)">${icon(names[i % names.length], 88)}</span>`;
+      }).join('');
+      return {
+        style: fill(a),
+        html: `<div class="abs" style="left:0; right:0; top:0; height:330px; ${fill(v.bg ?? 'background')}"></div>
+        ${chrome({ ...v, logo: 'tl' }, ctx)}${cells}
+        <div class="abs" style="top:104px; left:44px; right:44px">
+          <div class="ov" style="margin-bottom:10px">${esc(s.overline ?? s.label ?? 'A question for the table')}</div>
+          <div class="fr6" style="font-size:${size(text, [50, 44, 38, 32])}px; line-height:${Math.round(size(text, [50, 44, 38, 32]) * 1.12)}px; letter-spacing:-1px">${esc(text)}</div>
+        </div>`,
+      };
+    },
+  },
+
+  // 25. Berichtenwisseling: herkenbaar gesprekje als blikvanger
+  chat: {
+    kinds: ['chat'],
+    render(s, ctx, v) {
+      const a = v.accent ?? ctx.accent;
+      const row = (m) => `<div style="align-self:${m.me ? 'flex-end' : 'flex-start'}; max-width:82%; padding:16px 24px; border-radius:${m.me ? '28px 28px 8px 28px' : '28px 28px 28px 8px'}; ${fill(m.me ? 'ink' : 'surface')} color:var(--sd-color-${m.me ? 'onAccent' : 'ink'}); font-family:var(--sd-font-display); font-weight:500; font-size:30px; line-height:37px">${esc(m.text)}</div>`;
+      return {
+        style: fill(a),
+        html: `${chrome({ ...v, logo: 'tl', solid: a }, ctx)}
+        <div class="abs" style="top:112px; left:44px; right:44px">
+          <div class="ov" style="color:${solidInk(a)}; margin-bottom:22px">${esc(s.overline ?? 'Every evening')}</div>
+          <div style="display:flex; flex-direction:column; gap:14px">${s.messages.map(row).join('')}</div>
+        </div>
+        ${s.title ? `<div class="abs fr6" style="right:44px; left:150px; bottom:48px; text-align:right; font-size:32px; line-height:37px; letter-spacing:-.6px; color:${solidInk(a)}">${esc(s.title)}</div>` : ''}`,
+      };
+    },
+  },
+
+  // 26. Toen en nu: twee fictieve antwoorden op dezelfde vraag (voorbeeld uit de app, nooit echte antwoorden)
+  thenNow: {
+    kinds: ['thenNow'],
+    render(s, ctx, v) {
+      const a = v.accent ?? ctx.accent;
+      const card = (c, tone, style) => `<div class="abs sf lift" style="${style}; width:392px; border-radius:${R.xl}px; padding:22px 26px">
+          <span class="pill" style="${fill(tone + 'Soft')} padding:5px 14px; font-size:14px">${esc(c.when)}</span>
+          <div class="it" style="font-size:29px; line-height:36px; margin-top:12px">${esc(c.text)}</div></div>`;
+      return {
+        style: fill(a),
+        html: `${chrome({ ...v, logo: 'tl', solid: a }, ctx)}
+        <div class="abs" style="top:104px; left:44px; right:44px">
+          <div class="ov" style="color:${solidInk(a)}; margin-bottom:10px">${esc(s.overline ?? 'Same question')}</div>
+          <div class="fr6" style="font-size:42px; line-height:47px; letter-spacing:-1px; color:${solidInk(a)}">${esc(s.questionText ?? question(s.questionId).text.en)}</div>
+        </div>
+        ${card(s.then, 'ochre', 'left:36px; top:282px; transform:rotate(-2deg)')}
+        ${card(s.now, 'sky', 'right:36px; top:452px; transform:rotate(1.5deg)')}
+        <div class="abs in" style="right:44px; bottom:26px; font-size:13px; color:${solidInk(a)}">${esc(s.note ?? 'A made-up example')}</div>`,
+      };
+    },
+  },
 };
+
+/** Omslag van een Reel (9:16): de haak groot in het midden, binnen de 3:4-uitsnede van het profielraster. */
+export function reelCover({ text, icon: name, accent }) {
+  const s = size(text, [48, 44, 38, 33]);
+  return {
+    style: fill(accent) + 'padding:0',
+    html: `<div class="abs ring" style="width:230px; height:230px; right:-46px; bottom:52px; ${fill(accent + 'Soft')}"></div>
+    <div class="abs" style="right:18px; bottom:88px; line-height:0; transform:rotate(-8deg)">${icon(name, 124)}</div>
+    <div class="abs" style="left:26px; right:22px; top:100px">
+      <div style="line-height:0; margin-bottom:20px">${logo(accent === 'plum' ? 'horizontal-mono-light' : 'horizontal-mono-dark', { height: 33 })}</div>
+      <div class="fr6" style="font-size:${s}px; line-height:${Math.round(s * 1.1)}px; letter-spacing:-1.2px; color:${solidInk(accent)}">${esc(text)}</div>
+    </div>`,
+  };
+}
 
 /** Templates die bij een slidetype passen (de bestaande templates in templates.mjs tellen mee als 'classic'). */
 export function designsFor(kind) {

@@ -506,7 +506,11 @@
         "#FamilyChristmas",
         "#DinnerTableTalk"
       ],
-      "formatName": "challengeReel"
+      "formatName": "challengeReel",
+      "coverLook": {
+        "accent": "terracotta",
+        "icon": "gift"
+      }
     },
     {
       "id": "R8",
@@ -568,7 +572,11 @@
         "#FamilyMemories",
         "#ChristmasTraditions"
       ],
-      "formatName": "yearReel"
+      "formatName": "yearReel",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "candle"
+      }
     },
     {
       "id": "R9",
@@ -620,7 +628,11 @@
         "#FamilyMemories",
         "#DinnerTableTalk"
       ],
-      "formatName": "keepTalking"
+      "formatName": "keepTalking",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "calendar"
+      }
     },
     {
       "id": "R10",
@@ -666,7 +678,11 @@
         "#FamilyMoments",
         "#EndOfYear"
       ],
-      "formatName": "quoteReel"
+      "formatName": "quoteReel",
+      "coverLook": {
+        "accent": "rose",
+        "icon": "sprout"
+      }
     },
     {
       "id": "R11",
@@ -728,7 +744,69 @@
         "#FamilyTraditions",
         "#FamilyMemories"
       ],
-      "formatName": "yearReel"
+      "formatName": "yearReel",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "fireworks"
+      }
+    },
+    {
+      "id": "R12",
+      "title": "Dark outside, lights on",
+      "pillar": "emotional",
+      "status": "concept",
+      "pinDate": "2027-01-06",
+      "cover": 1,
+      "hook": "Dark outside. Lights on at the table.",
+      "idea": "Vervangt R6 (langste nacht, 21 december gemist): dezelfde vraag, maar niet meer aan één datum gebonden.",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Geen zang, geen drop. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "moon",
+          "accent": "plum",
+          "text": "Dark outside. Lights on at the table.",
+          "background": "ink",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "h-hanukkah",
+          "layout": "center",
+          "overline": "A question for a dark evening",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "h-hanukkah",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "h-hanukkah",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Save this for a dark evening.",
+          "duration": 3
+        }
+      ],
+      "caption": "Dark outside. Lights on at the table.\n\nA question for a long winter evening: What brings light to you in a dark time?\n\nThen keep talking: \"Who could you be a light for?\"\n\nIs it summer where you live? It works on a light evening too.\n\nSave this for a quiet dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyTime",
+        "#ConversationStarters",
+        "#SlowLiving"
+      ],
+      "formatName": "keepTalking",
+      "coverLook": {
+        "accent": "plum",
+        "icon": "moon"
+      }
     }
   ]
 }

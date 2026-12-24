@@ -6,9 +6,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { brandFingerprint, question, SM_DIR } from './brand.mjs';
+import { brandFingerprint, missingFonts, SM_DIR } from './brand.mjs';
 import { feedSlide, FORMATS, page } from './templates.mjs';
-import { FPS, reelCss, reelPage, settledAt, storyFor } from './reelfx.mjs';
+import { reelCover } from './designs.mjs';
+import { coverOf, FPS, reelCss, reelPage, settledAt, storyFor } from './reelfx.mjs';
 import { validateAll } from './validate.mjs';
 import { captionText } from './keywords.mjs';
 
@@ -56,13 +57,18 @@ if (what === 'captions') {
 }
 
 const browser = await chromium.launch();
+/** Stopt de render als een huisstijl-lettertype niet geladen is: nooit meer stil een reservelettertype. */
+async function fontsReady(p) {
+  const missing = await p.evaluate(missingFonts);
+  if (missing.length) throw new Error(`Lettertype niet geladen: ${missing.join(', ')}`);
+}
 const pages = {};
 async function shot(format, content, file) {
   const f = FORMATS[format];
   pages[format] ??= await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale });
   const p = pages[format];
   await p.setContent(page({ format, ...content }), { waitUntil: 'load' });
-  await p.evaluate(() => document.fonts.ready);
+  await fontsReady(p);
   await p.locator('.card').screenshot({ path: file });
 }
 
@@ -76,8 +82,8 @@ if (what === 'posts' || what === 'all') {
     const total = post.slides.length;
     for (const [i, slide] of post.slides.entries()) {
       const firstQ = post.slides.find((s) => s.questionId)?.questionId;
-      const accent = post.accent ?? 'terracotta';
-      const ctx = { pager: total > 1 && i > 0 ? `${i + 1} / ${total}` : null, accent, firstQ };
+      const accent = post.accent ?? slide.v?.accent ?? post.slides[0].v?.accent ?? 'terracotta';
+      const ctx = { pager: total > 1 && i > 0 ? `${i + 1} / ${total}` : null, accent, firstQ, first: i === 0 };
       const file = join(dir, `${String(i + 1).padStart(2, '0')}-${slide.type}.png`);
       await shot('feed', feedSlide(slide, ctx), file);
       manifest.files.push(file.replace(SM_DIR + '/', ''));
@@ -98,7 +104,7 @@ if (what === 'reels' || what === 'all') {
     const f = FORMATS.story;
     const rpage = await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale });
     await rpage.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
-    await rpage.evaluate(() => document.fonts.ready);
+    await fontsReady(rpage);
     await rpage.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
     const seek = (t) => rpage.evaluate((ms) => document.getAnimations().forEach((a) => (a.currentTime = ms)), t * 1000);
     const card = rpage.locator('.card');
@@ -109,6 +115,8 @@ if (what === 'reels' || what === 'all') {
       await card.screenshot({ path: file });
       frames.push({ file, duration: scene.duration });
     }
+    // Eigen omslag voor het raster: groter en met meer kleur dan een beeld uit de video.
+    await shot('story', reelCover(coverOf(reel)), join(dir, 'cover.png'));
     const seq = join(dir, '.seq');
     if (!process.argv.includes('--no-video')) {
       mkdirSync(seq, { recursive: true });
@@ -127,7 +135,7 @@ if (what === 'reels' || what === 'all') {
       .join('');
     await sb.setContent(page({ format: 'sb', style: 'flex-direction:row; gap:24px; padding:24px; width:auto; height:auto',
       html: `<style>figure{display:flex;flex-direction:column;gap:8px}img{width:200px;height:356px;border-radius:14px;box-shadow:0 0 0 1px var(--sd-color-line)}figcaption{font-size:13px;color:var(--sd-color-inkMuted)}</style>${imgs}` }));
-    await sb.evaluate(() => document.fonts.ready);
+    await fontsReady(sb);
     await sb.locator('.card').screenshot({ path: board });
     await sb.close();
     // Stille previewvideo met rustige overgangen (ffmpeg xfade).
@@ -163,7 +171,7 @@ if (what === 'stories' || what === 'all') {
     const f = FORMATS.story;
     const sp = (pages.storyfx ??= await browser.newPage({ viewport: { width: f.width, height: f.height }, deviceScaleFactor: f.scale }));
     await sp.setContent(page({ format: 'story', style: rp.style, html: `<style>${reelCss()}</style>${rp.html}` }), { waitUntil: 'load' });
-    await sp.evaluate(() => document.fonts.ready);
+    await fontsReady(sp);
     await sp.evaluate((ms) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }), 3500);
     await sp.locator('.card').screenshot({ path: file });
     // Handmatige stap: interactieve stickers kunnen niet via de API (zie strategie/AUTOMATISERING.md).
@@ -179,7 +187,7 @@ if (what === 'profile' || what === 'all') {
   writeFileSync(join(SM_DIR, 'preview/profile.html'), html);
   const p = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 });
   await p.goto('file://' + join(SM_DIR, 'preview/profile.html'));
-  await p.evaluate(() => document.fonts.ready);
+  await fontsReady(p);
   await p.screenshot({ path: join(SM_DIR, 'preview/profile.png'), fullPage: true });
   console.log('profielpreview: preview/profile.html + preview/profile.png');
 }

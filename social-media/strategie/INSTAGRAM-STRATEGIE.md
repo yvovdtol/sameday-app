@@ -57,13 +57,13 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
 
 ## 5. Ritme (groeifase, sinds 11 december 2026)
 
-- **Elke dag één feedpost.** Per week 4 Reels en 3 carrousels:
+- **Elke dag één feedpost.** Vanaf 2 januari 2027 per week 3 Reels en 4 carrousels, zodat de eigenaar één handeling per dag heeft:
 
   | Dag | Format | Tijd (Amsterdam) |
   |-----|--------|------------------|
-  | zondag, maandag, woensdag, vrijdag | Reel | 20:00 (14:00 New York) |
-  | dinsdag, donderdag, zaterdag | carrousel | 16:00 (10:00 New York) |
-  | elke dag | minimaal één Story | 17:00, plus de post zelf in de Story zodra hij live staat |
+  | zondag, woensdag, vrijdag | Reel (met de hand) | 20:00 (14:00 New York) |
+  | maandag, dinsdag, donderdag, zaterdag | carrousel (automatisch) | 16:00 (10:00 New York) |
+  | carrouseldagen | Story met sticker (met de hand) | 17:00 |
 
   De tijden zijn startwaarden; bijstellen op basis van Insights en de groeibriefings (`groei/README.md`).
 - **Geen losse afbeeldingen meer in de feed.** Een vraag wordt een carrousel (vraag, kindversie, vervolgvragen, slot). Losse beelden die al zijn goedgekeurd, dienen als Story.
@@ -82,7 +82,7 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
   - `generator/variety.mjs` kiest per post het template, de achtergrond (crème, wit, `…Soft` of inkt), de accentkleur, de logopositie (vijf posities) en de doodle.
   - Die keuze houdt rekening met de geschiedenis: het template komt niet terug binnen 4 posts en de accentkleur niet binnen 2. Achtergrond en logopositie zijn nooit gelijk aan die van de vorige post.
   - **Niet** standaard "logo linksboven, tekst in het midden, doodle eronder".
-- **Vraag** in Fraunces (Medium of SemiBold, ook Italic voor citaten); **overline** in Inter SemiBold hoofdletters; Inter voor lopende tekst.
+- **Vraag** in Lora (Medium of SemiBold, ook Italic voor citaten); **overline** in Inter SemiBold hoofdletters; Inter voor lopende tekst.
 - **Vormen:** alleen eenvoudige vlakken in huiskleuren (cirkel, boog, blob, kaart, tape). Daarnaast de doodles, pictogrammen, hartjes, sterren en pijlen uit de Brand Kit. Geen foto's, geen AI-beelden, geen gradients.
 - **Reels:** geanimeerde typografie (woord voor woord, pop, vegen, tekenen), wisselende overgangen en achtergronden, een sterke openingszin, een eindscherm met oproep, en een veilige zone voor de interface.
 - **Formaat:** feed 4:5 (1080×1350). Belangrijke inhoud binnen de middelste 3:4 (1080×1440 bijgesneden tot 1012×1350), zodat het profielraster niets afknipt. Stories en Reels 9:16 (1080×1920), met 250 px vrij boven en onder voor de interface.

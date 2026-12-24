@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 export const SM_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const ROOT = resolve(SM_DIR, '..');
@@ -24,8 +24,13 @@ export function brandFingerprint() {
   return h.digest('hex').slice(0, 16);
 }
 
-/** CSS-variabelen uit tokens.css plus @font-face met absolute paden (zodat de render overal werkt). */
+/**
+ * CSS-variabelen uit tokens.css plus @font-face met de fontbestanden ingebed (data-URI).
+ * Niet via file://: Chromium weigert dat op een pagina uit setContent, en valt dan stil terug op Times.
+ */
+let cssCache = null;
 export function brandCss() {
+  if (cssCache) return cssCache;
   const css = readFileSync(join(BRAND, 'tokens.css'), 'utf8');
   const root = css.match(/:root\s*\{[\s\S]*?\}/)[0];
   const faces = Object.values(tokens.fonts)
@@ -34,11 +39,19 @@ export function brandCss() {
       if (!existsSync(file)) {
         throw new Error(`Lettertype ontbreekt: ${f.file}. Draai eenmalig 'npm ci' in de hoofdmap.`);
       }
-      return `@font-face { font-family: '${f.family}'; font-weight: ${f.weight}; font-style: ${f.style}; src: url('${pathToFileURL(file)}') format('truetype'); }`;
+      return `@font-face { font-family: '${f.family}'; font-weight: ${f.weight}; font-style: ${f.style}; src: url('data:font/ttf;base64,${readFileSync(file).toString('base64')}') format('truetype'); }`;
     })
     .join('\n');
-  return `${root}\n${faces}`;
+  return (cssCache = `${root}\n${faces}`);
 }
+
+/** Draait in de pagina: laadt elk lettertype van de Brand Kit en meldt wat ontbreekt (leeg = goed). */
+export const missingFonts = async () => {
+  const faces = [...document.fonts];
+  await Promise.all(faces.map((f) => f.load().catch(() => null)));
+  await document.fonts.ready;
+  return faces.length ? faces.filter((f) => f.status !== 'loaded').map((f) => `${f.family} ${f.weight} ${f.style}`) : ['geen @font-face gevonden'];
+};
 
 const svgCache = new Map();
 function loadSvg(path) {
@@ -113,7 +126,7 @@ export const CATEGORY_STYLE = {
   imagination: { accent: 'plum', icon: 'wand' },
   values: { accent: 'sage', icon: 'heart' },
   memories: { accent: 'terracotta', icon: 'journal' },
-  future: { accent: 'sky', icon: 'growth' },
+  future: { accent: 'sky', icon: 'sunrise' },
   humor: { accent: 'ochre', icon: 'laugh' },
   dilemmas: { accent: 'sky', icon: 'compare' },
   favorites: { accent: 'rose', icon: 'star' },

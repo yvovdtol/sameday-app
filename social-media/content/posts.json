@@ -334,12 +334,13 @@
           "label": "For the last dinner of the year",
           "doodle": "StarScatter",
           "background": "ochreSoft",
-          "design": "stamp",
+          "design": "bold",
           "v": {
-            "bg": "ochreSoft"
+            "accent": "ochre"
           },
           "stamp": "New Year",
-          "stampTop": "A question for"
+          "stampTop": "A question for",
+          "icon": "fireworks"
         },
         {
           "type": "followups",
@@ -360,7 +361,7 @@
         "#FamilyDinner",
         "#FamilyMemories"
       ],
-      "alt": "Three slides. A warm ochre card with small stars and the question: What are you most looking forward to in the new year? Then two follow-up questions, and a closing slide: Write the answers down.",
+      "alt": "Three slides. A warm ochre card with a large drawn firework and the question: What are you most looking forward to in the new year? Then two follow-up questions, and a closing slide: Write the answers down.",
       "pinDate": "2026-12-31"
     },
     {
@@ -540,12 +541,21 @@
           "label": "Christmas Eve",
           "doodle": "StarScatter",
           "background": "sageSoft",
-          "design": "stamp",
+          "design": "pattern",
           "v": {
-            "bg": "sageSoft"
+            "accent": "sage",
+            "bg": "background"
           },
           "stamp": "Christmas",
-          "stampTop": "A question for"
+          "stampTop": "A question for",
+          "icons": [
+            "gift",
+            "candle",
+            "star",
+            "cookie",
+            "christmasTree",
+            "bell"
+          ]
         },
         {
           "type": "young",
@@ -570,7 +580,7 @@
         "#ChristmasTraditions",
         "#FamilyChristmas"
       ],
-      "alt": "Four slides. A green card with a Christmas stamp and the question: Which Christmas tradition should never disappear? Then the version for young children: What do you like most about Christmas? Then two follow-up questions, and a closing slide: Everyone gets a turn."
+      "alt": "Four slides. A field of drawn gifts, candles, stars and cookies on green, under the question: Which Christmas tradition should never disappear? Then the version for young children: What do you like most about Christmas? Then two follow-up questions, and a closing slide: Everyone gets a turn."
     },
     {
       "id": "P15",
@@ -639,10 +649,11 @@
           "overline": "Before the year ends",
           "title": "Four questions to close the year",
           "doodle": "EveningCloud",
-          "design": "coverGiant",
+          "design": "bold",
           "v": {
             "accent": "plum"
-          }
+          },
+          "icon": "calendarHeart"
         },
         {
           "type": "listItem",
@@ -694,6 +705,332 @@
         "#ConversationStarters"
       ],
       "alt": "Six slides titled Four questions to close the year: What have you learned from someone at this table? Who should you actually thank sometime? What's your favourite memory of something we did together? What do you hope will happen next year? The last slide says: Same questions, next year."
+    },
+    {
+      "id": "P17",
+      "pillar": "humor",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sky",
+      "pinDate": "2027-01-04",
+      "slides": [
+        {
+          "type": "chat",
+          "design": "chat",
+          "overline": "After school, every day",
+          "messages": [
+            {
+              "text": "How was school?",
+              "me": true
+            },
+            {
+              "text": "Fine."
+            },
+            {
+              "text": "What did you do?",
+              "me": true
+            },
+            {
+              "text": "Nothing."
+            }
+          ],
+          "title": "Four questions that get a real answer",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-gr-helped-today",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-hu-funniest-today",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-gr-easier",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-fe-best-hardest",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "One is enough.",
+          "body": "Pick one for tonight. Ask it, then wait a little longer than feels normal."
+        }
+      ],
+      "caption": "“How was school?” “Fine.”\n\nMost of us know this one by heart. A smaller question often gets a bigger answer:\n\nWho helped you today, even if just a little?\nWhat was the funniest thing you saw or heard today?\nWhat went more easily today than you expected?\nWhat was the best moment of today, and what was the hardest?\n\nPick one for tonight. Save the rest for this week.\n\nWhich question works at your table? Tell us below.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#BackToSchool",
+        "#QuestionsForKids",
+        "#ParentingLife"
+      ],
+      "alt": "Six slides. The first shows a short chat: How was school? Fine. What did you do? Nothing. Then four questions: Who helped you today, even if just a little? What was the funniest thing you saw or heard today? What went more easily today than you expected? What was the best moment of today, and what was the hardest? The last slide says: One is enough."
+    },
+    {
+      "id": "P18",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "terracotta",
+      "pinDate": "2027-01-07",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "pattern",
+          "overline": "Save this for the week",
+          "title": "7 dinner table conversation starters",
+          "icons": [
+            "soup",
+            "chat",
+            "pizza",
+            "heart",
+            "pancakes",
+            "laugh"
+          ],
+          "v": {
+            "accent": "terracotta",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-fa-family-animal",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-gr-happy-food",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-fa-film",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-fa-remembers-forgets",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 5,
+          "questionId": "q-fa-superpower",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 6,
+          "questionId": "q-fa-motto",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 7,
+          "questionId": "q-hu-laughed-together",
+          "design": "itemNumber",
+          "v": {
+            "accent": "terracotta"
+          }
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "One for every evening.",
+          "body": "Seven dinners, seven questions. The youngest can start."
+        }
+      ],
+      "caption": "Seven dinners, seven questions. One for every evening this week:\n\nIf our family were an animal, which animal would it be?\nWhich food always makes you a little bit happy?\nIf someone made a film about our family, what would it be called?\nWho in our family remembers everything, and who forgets everything?\nWhat superpower does our family have?\nIf our family had a motto, what would it be?\nWhat made us all laugh together recently?\n\nSave this, and send it to the person you have dinner with.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#DinnerTableTalk"
+      ],
+      "alt": "Nine slides titled 7 dinner table conversation starters: If our family were an animal, which animal would it be? Which food always makes you a little bit happy? If someone made a film about our family, what would it be called? Who in our family remembers everything, and who forgets everything? What superpower does our family have? If our family had a motto, what would it be? What made us all laugh together recently? The last slide says: One for every evening."
+    },
+    {
+      "id": "P19",
+      "pillar": "emotional",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "pinDate": "2027-01-11",
+      "slides": [
+        {
+          "type": "thenNow",
+          "design": "thenNow",
+          "overline": "Same question, two years",
+          "questionText": "What do you want to be when you grow up?",
+          "then": {
+            "when": "Then",
+            "text": "A unicorn trainer! Then I'd get to fly all day."
+          },
+          "now": {
+            "when": "A year later",
+            "text": "A vet. Then I can make sick animals better."
+          },
+          "note": "A made-up example",
+          "v": {
+            "accent": "ochre"
+          }
+        },
+        {
+          "type": "question",
+          "questionId": "q-fu-first-thing-grown",
+          "design": "giant",
+          "label": "Ask this one tonight",
+          "v": {
+            "accent": "sky",
+            "logo": "tl",
+            "bg": "skySoft"
+          }
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "title": "Write it down.",
+          "body": "Ask the same question again next year. That is when it gets good.",
+          "v": {}
+        }
+      ],
+      "caption": "The question stays the same. The answer grows up.\n\nTry this one tonight: What's the first thing you'll do when you're a grown-up?\n\nWrite the answer down. Ask it again next year, and read both out loud.\n\nThe answers on the first slide are a made-up example. Yours will be better.\n\nSend this to someone whose kids are growing too fast.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#Childhood",
+        "#ParentingJourney"
+      ],
+      "alt": "Three slides. A made-up example of two answers to: What do you want to be when you grow up? Then: A unicorn trainer. A year later: A vet. The second slide asks: What's the first thing you'll do when you're a grown-up? The last slide says: Write it down."
+    },
+    {
+      "id": "P20",
+      "pillar": "emotional",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "pinDate": "2027-01-14",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "Five to keep",
+          "title": "Questions your future self will be glad you asked",
+          "icon": "hourglass",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-me-this-month",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-fa-laugh-later",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-fe-keep-moment",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-fu-us-in-ten",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 5,
+          "questionId": "q-fu-friends-later",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "Ask now. Read later.",
+          "body": "Write down who said what. You will not remember it as well as you think."
+        }
+      ],
+      "caption": "In ten years you will wish you had written these answers down:\n\nWhat will you still remember about this month ten years from now?\nWhich moment from now will we still laugh about together in twenty years?\nWhich moment from this week do you want to remember?\nWhat do you think we'll be doing as a family ten years from now?\nWho do you think you'll still be friends with when you're older?\n\nOne question, one evening. Note who said what.\n\nSave this for a quiet dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#QuestionsForKids",
+        "#Childhood"
+      ],
+      "alt": "Seven slides titled Questions your future self will be glad you asked: What will you still remember about this month ten years from now? Which moment from now will we still laugh about together in twenty years? Which moment from this week do you want to remember? What do you think we'll be doing as a family ten years from now? Who do you think you'll still be friends with when you're older? The last slide says: Ask now. Read later."
     }
   ]
 }

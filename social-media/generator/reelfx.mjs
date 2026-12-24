@@ -25,6 +25,7 @@ export function reelCss() {
 .sc.dark .in { color:var(--sd-color-line); }
 .sc.dark .it { color:var(--sd-color-onAccent); }
 .sc.dark .ov { color:var(--sd-color-ochre); }
+.sc.solid .ov { color:var(--sd-color-ink); }
 .w { display:inline-block; white-space:pre; }
 .bar { height:6px; border-radius:3px; background:var(--sd-color-line); overflow:hidden; }
 .bar > i { display:block; height:100%; background:var(--sd-color-terracotta); transform-origin:left center; }
@@ -146,6 +147,20 @@ const SCENES = {
       ${s.sub !== false ? `<div class="in" style="font-size:15px; ${anim('rise', 0.5, t + 1.5)}">${esc(s.sub ?? 'Save this one for dinner.')}</div>` : ''}</div>`,
 };
 
+/** Omslag en openingsbeeld van een Reel: tekst, pictogram en volle huiskleur. Vast te zetten met reel.coverLook. */
+const COVER_ACCENTS = ['ochre', 'sage', 'terracotta', 'sky', 'rose'];
+export function coverOf(reel) {
+  const q = reel.scenes.find((s) => s.questionId);
+  const withIcon = reel.scenes.find((s) => s.icon);
+  const n = [...reel.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return {
+    text: reel.hook ?? reel.title,
+    icon: withIcon?.icon ?? (q ? CATEGORY_STYLE[question(q.questionId).category].icon : 'chat'),
+    accent: COVER_ACCENTS[n % COVER_ACCENTS.length],
+    ...reel.coverLook,
+  };
+}
+
 function seeded(id) {
   let n = parseInt(createHash('sha1').update(id).digest('hex').slice(0, 8), 16);
   return () => ((n = (n * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
@@ -166,11 +181,14 @@ export function timeline(reel) {
       entrance = pool[Math.floor(rnd() * pool.length)];
     }
     let bgName = s.background ?? (continued ? lastBg : null);
+    // Openingsbeeld op een volle kleur: valt op in de feed, waar de rest van de dia's licht is.
+    const solid = i === 0 && !bgName && ['hook', 'title'].includes(s.type) && !reel.id.startsWith('story-');
+    if (solid) bgName = coverOf(reel).accent;
     if (!bgName) {
       const pool = AUTO_BGS.filter((b) => b !== lastBg);
       bgName = s.type === 'end' ? 'background' : pool[Math.floor(rnd() * pool.length)];
     }
-    const item = { i, type: s.type, start: t, dur: s.duration, entrance, bg: bgName, dark: bgName === 'ink', continued, corner: CORNERS[Math.floor(rnd() * CORNERS.length)] };
+    const item = { i, type: s.type, start: t, dur: s.duration, entrance, bg: bgName, dark: bgName === 'ink', solid, continued, corner: CORNERS[Math.floor(rnd() * CORNERS.length)] };
     if (entrance !== 'cut') lastIn = entrance;
     lastBg = bgName;
     t += s.duration - OVERLAP;
@@ -193,8 +211,8 @@ export function reelPage(reel) {
     const hide = next ? `, out-hide 0.01s linear ${(next.start + OVERLAP).toFixed(2)}s forwards` : '';
     const cornerPos = ['right:-10px; top:-10px', 'right:24px; bottom:40px', 'left:20px; bottom:36px'][i % 3];
     const showLogo = !['end', 'table'].includes(s.type) && !s.noLogo; // nooit twee logo's in één beeld
-    return `<div class="sc${sc.dark ? ' dark' : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
-      ${showLogo ? `<div class="lg">${logo(sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 32 })}</div>` : ''}
+    return `<div class="sc${sc.dark ? ' dark' : ''}${sc.solid ? ' solid' : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
+      ${showLogo ? `<div class="lg">${logo(sc.solid ? 'horizontal-mono-dark' : sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 33 })}</div>` : ''}
       ${s.type !== 'end' && s.type !== 'table' ? `<div class="rc" style="${cornerPos}; ${anim('draw', 0.9, t0 + 0.4, 'ease-out')}"><div style="${anim('spin', 2.5, t0, 'ease-in-out', 'infinite alternate')}">${doodle(sc.corner, 1.2)}</div></div>` : ''}
       <div class="body">${render(s, t0, sc)}</div></div>`;
   });

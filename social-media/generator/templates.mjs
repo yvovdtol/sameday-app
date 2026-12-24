@@ -1,5 +1,5 @@
 // HTML-sjablonen voor feedposts (4:5), Stories en Reel-frames (9:16).
-// Regels: kleuren alleen via var(--sd-color-*), lettertypen alleen Fraunces/Inter uit de Brand Kit,
+// Regels: kleuren alleen via var(--sd-color-*), lettertypen alleen Lora/Inter uit de Brand Kit,
 // beeld alleen via icon()/doodle()/logo(). Het logo komt altijd als bestand uit brand/logo/svg/; het woordmerk wordt nooit zelf gezet. 'validate' controleert dat hier geen kleurcodes staan.
 import { brandCss, category, CATEGORY_STYLE, doodle, icon, logo, question, tokens } from './brand.mjs';
 import { designCss, DESIGNS } from './designs.mjs';

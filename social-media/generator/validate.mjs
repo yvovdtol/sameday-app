@@ -67,7 +67,7 @@ function checkPostLike(item, problems, kind) {
     if (s.type === 'dilemma' && qById.get(s.questionId)?.category !== 'dilemmas') problems.push(`${where}: geen dilemma`);
     for (const key of ['title', 'body', 'overline', 'text', 'closing', 'italic', 'label', 'by', 'footer', 'screenLabel', 'screenText', 'stamp', 'stampTop', 'hook', 'cta'])
       if (typeof s[key] === 'string') checkText(`${where}.${key}`, s[key], problems);
-    for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.options ?? []).map((o) => o.label).filter(Boolean)]) checkText(`${where}.lines`, l, problems);
+    for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.messages ?? []).map((m) => m.text), s.then?.text, s.now?.text, s.questionText, ...(s.options ?? []).map((o) => o.label)].filter(Boolean)) checkText(`${where}.lines`, l, problems);
     for (const it of s.items ?? []) if (it.questionId && !qById.has(it.questionId)) problems.push(`${where}: onbekende vraag ${it.questionId}`);
     if (s.design && s.design !== 'classic') {
       if (!DESIGNS[s.design]) problems.push(`${where}: onbekend template ${s.design}`);

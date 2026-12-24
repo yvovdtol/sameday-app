@@ -315,6 +315,250 @@
       "alt": "A checklist card titled Asking a teenager about their day: “Fine.” “Nothing.” “Can I go now?” Ten minutes later: the whole story, unasked. Followed by a closing slide: Save it for dinner.",
       "id": "A270116",
       "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "set",
+      "hook": null,
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "cover",
+          "overline": "Question set · Gratitude",
+          "title": "Four questions about gratitude",
+          "doodle": "LeafSprig",
+          "design": "coverGiant",
+          "v": {
+            "accent": "sky",
+            "logo": "tl",
+            "bg": "skySoft"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-gr-animal-plant",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-gr-grown",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-gr-at-table",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-gr-small-luxury",
+          "design": "itemNumber",
+          "v": {
+            "accent": "sky"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Pick one. Just one.",
+          "body": "One question is enough for a whole evening. Save the others for later."
+        }
+      ],
+      "caption": "Four questions about gratitude for your table.\n\nPausing for the small and big things you are glad about.\n\nYou do not need all four. Pick one, ask it, and give everyone time to answer.\n\nSave this one for the weekend.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "alt": "Six slides with four questions about gratitude, such as: Which animal or plant makes your life nicer?",
+      "id": "A270121",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "weekend",
+      "hook": "Weekend table, weekend question.",
+      "title": "Which tradition or regular habit did you have when you were younger?",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-me-young-tradition",
+          "label": "For the weekend",
+          "design": "stack",
+          "v": {
+            "accent": "terracotta",
+            "logo": "tl",
+            "bg": "surface"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-me-young-tradition"
+        },
+        {
+          "type": "end",
+          "title": "Small question. Big evening.",
+          "body": "Give everyone time to answer. The youngest too.",
+          "design": "endSave"
+        }
+      ],
+      "caption": "Weekend table, weekend question.\n\nWhich tradition or regular habit did you have when you were younger?\n\nThen keep talking: \"When did you do it?\"\n\nSwipe for the follow-up questions.\n\nSave it for dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: Which tradition or regular habit did you have when you were younger? Followed by two follow-up questions, and a closing slide: Small question. Big evening.",
+      "id": "A270123",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "ages",
+      "hook": "A question that works at every age.",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "ages",
+          "design": "ages",
+          "overline": "Conversation starters",
+          "title": "One table, every age",
+          "items": [
+            {
+              "age": "3+",
+              "questionId": "q-im-mix-animals"
+            },
+            {
+              "age": "5+",
+              "questionId": "q-me-collection"
+            },
+            {
+              "age": "7+",
+              "questionId": "q-fv-music-kind"
+            }
+          ],
+          "v": {
+            "accent": "plum",
+            "logo": "tl",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do."
+        }
+      ],
+      "caption": "A question that works at every age.\n\nThree questions, three ages. Start with the one that fits the youngest at your table, or let everyone pick.\n\n3+ Which two animals would you combine into a new one?\n\n5+ What did you collect when you were younger, or what do you collect now?\n\n7+ What kind of music do you like listening to most?\n\nSwipe to the end, then save it for dinner.\n\nSave it for dinner.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "alt": "A card titled One table, every age, with three questions for ages 3+, 5+, 7+: Which two animals would you combine into a new one? What did you collect when you were younger, or what do you collect now? What kind of music do you like listening to most? Followed by a closing slide: Send it to your table.",
+      "id": "A270125",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "question",
+      "hook": "Tonight, try this one.",
+      "title": "Which birthday will you never forget?",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-me-birthday",
+          "label": "A question for the table",
+          "design": "sticky",
+          "v": {
+            "accent": "ochre",
+            "logo": "bc",
+            "bg": "ochreSoft",
+            "deco": "StarScatter"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-me-birthday"
+        },
+        {
+          "type": "end",
+          "title": "Small question. Big evening.",
+          "body": "Give everyone time to answer. The youngest too."
+        }
+      ],
+      "caption": "Tonight, try this one.\n\nWhich birthday will you never forget?\n\nThen keep talking: \"What made it so special?\"\n\nSwipe for the follow-up questions.\n\nSend this to the person you have dinner with.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: Which birthday will you never forget? Followed by two follow-up questions, and a closing slide: Small question. Big evening.",
+      "id": "A270126",
+      "status": "auto-concept"
+    },
+    {
+      "pillar": "humor",
+      "formatName": "moment",
+      "hook": "Recognise this?",
+      "format": "carousel",
+      "bankIds": [
+        "mo-11"
+      ],
+      "slides": [
+        {
+          "type": "moment",
+          "overline": "Family life",
+          "title": "The youngest at the table, every night:",
+          "lines": [
+            "Wants to answer first.",
+            "Forgets the question.",
+            "Answers anyway.",
+            "Gives the best answer of the evening."
+          ],
+          "punchline": true,
+          "design": "checklist",
+          "v": {
+            "accent": "rose",
+            "logo": "tl",
+            "bg": "surface",
+            "deco": "Squiggle"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do."
+        }
+      ],
+      "caption": "Recognise this?\n\nThe youngest at the table, every night: Wants to answer first. Forgets the question. Answers anyway. Gives the best answer of the evening.\n\nSwipe to the end, then save it for dinner.\n\nTell us below which one happens at your table.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingHumor",
+        "#FamilyLife",
+        "#DinnerTableTalk"
+      ],
+      "alt": "A checklist card titled The youngest at the table, every night: Wants to answer first. Forgets the question. Answers anyway. Gives the best answer of the evening. Followed by a closing slide: Send it to your table.",
+      "id": "A270128",
+      "status": "auto-concept"
     }
   ],
   "reels": [
@@ -373,7 +617,11 @@
       ],
       "id": "A261220",
       "status": "auto-concept",
-      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "sage",
+        "icon": "star"
+      }
     },
     {
       "pillar": "conversation",
@@ -427,64 +675,11 @@
       ],
       "id": "A261227b",
       "status": "auto-concept",
-      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
-    },
-    {
-      "pillar": "conversation",
-      "formatName": "round",
-      "hook": "Three questions, one evening.",
-      "title": "Three questions: Memories",
-      "cover": 1,
-      "scenes": [
-        {
-          "type": "hook",
-          "overline": "Memories",
-          "text": "Three questions, one evening.",
-          "doodle": "SparkleCluster",
-          "duration": 2.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-earliest",
-          "overline": "Question 1",
-          "layout": "plain",
-          "duration": 3.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-favorite-toy",
-          "overline": "Question 2",
-          "layout": "card",
-          "duration": 3.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-holiday-memory",
-          "overline": "Question 3",
-          "layout": "center",
-          "duration": 3.5
-        },
-        {
-          "type": "hook",
-          "text": "Which one will you ask?",
-          "doodle": "Squiggle",
-          "duration": 2.5
-        },
-        {
-          "type": "end",
-          "duration": 3
-        }
-      ],
-      "caption": "Three questions for your table, from the Memories set.\n\nWhat is your very first memory?\n\nWhat is (or was) your very favourite toy?\n\nWhich holiday or day out do you remember best?\n\nWhich one will you ask tonight?",
-      "hashtags": [
-        "#SameDayQuestion",
-        "#DinnerTableTalk",
-        "#FamilyConversations",
-        "#ParentingTips"
-      ],
-      "id": "A270103b",
-      "status": "auto-concept",
-      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "sunrise"
+      }
     },
     {
       "pillar": "interactive",
@@ -537,7 +732,11 @@
       ],
       "id": "A270104b",
       "status": "auto-concept",
-      "audio": "Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op \"upbeat happy instrumental\" of \"game show light\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op \"upbeat happy instrumental\" of \"game show light\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "rose",
+        "icon": "dice"
+      }
     },
     {
       "pillar": "conversation",
@@ -591,7 +790,11 @@
       ],
       "id": "A270106b",
       "status": "auto-concept",
-      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "terracotta",
+        "icon": "laugh"
+      }
     },
     {
       "pillar": "humor",
@@ -644,64 +847,11 @@
       ],
       "id": "A270108b",
       "status": "auto-concept",
-      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
-    },
-    {
-      "pillar": "conversation",
-      "formatName": "round",
-      "hook": "Three questions. Pick one tonight.",
-      "title": "Three questions: The world",
-      "cover": 1,
-      "scenes": [
-        {
-          "type": "hook",
-          "overline": "The world",
-          "text": "Three questions. Pick one tonight.",
-          "doodle": "SparkleCluster",
-          "duration": 2.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-visit-country",
-          "overline": "Question 1",
-          "layout": "plain",
-          "duration": 3.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-one-rule",
-          "overline": "Question 2",
-          "layout": "card",
-          "duration": 3.5
-        },
-        {
-          "type": "question",
-          "questionId": "q-nature-wonder",
-          "overline": "Question 3",
-          "layout": "center",
-          "duration": 3.5
-        },
-        {
-          "type": "hook",
-          "text": "Which one will you ask?",
-          "doodle": "Squiggle",
-          "duration": 2.5
-        },
-        {
-          "type": "end",
-          "duration": 3
-        }
-      ],
-      "caption": "Three questions for your table, from the world set.\n\nWhich country would you like to visit, and why?\n\nIf you could make one rule for the whole world, what would it be?\n\nWhat do you find most beautiful in nature?\n\nWhich one will you ask tonight?",
-      "hashtags": [
-        "#SameDayQuestion",
-        "#TalkToYourKids",
-        "#FamilyDinner",
-        "#ConversationStarters"
-      ],
-      "id": "A270110b",
-      "status": "auto-concept",
-      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "dinner"
+      }
     },
     {
       "pillar": "interactive",
@@ -757,60 +907,6 @@
       "audio": "Vrolijk en vlot, zonder zang: handclaps of lichte percussie. Zoek in Instagram op \"upbeat happy instrumental\" of \"game show light\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     },
     {
-      "pillar": "conversation",
-      "formatName": "keepTalking",
-      "hook": "One question is the start, not the end.",
-      "title": "Keep talking a little longer",
-      "cover": 1,
-      "scenes": [
-        {
-          "type": "hook",
-          "text": "One question is the start, not the end.",
-          "doodle": "Squiggle",
-          "duration": 3
-        },
-        {
-          "type": "question",
-          "questionId": "q-dream-trip",
-          "layout": "card",
-          "duration": 3.5
-        },
-        {
-          "type": "followup",
-          "questionId": "q-dream-trip",
-          "count": 1,
-          "duration": 2.5
-        },
-        {
-          "type": "followup",
-          "questionId": "q-dream-trip",
-          "count": 2,
-          "duration": 3.5
-        },
-        {
-          "type": "table",
-          "text": "Small conversations. Big memories.",
-          "size": 28,
-          "scale": 1.2,
-          "duration": 3
-        },
-        {
-          "type": "end",
-          "duration": 3
-        }
-      ],
-      "caption": "If you could travel anywhere tomorrow, where would you go?\n\nThat is where it starts. Then keep going:\n\n\"What would you pack first?\"\n\"What would you like to see or taste there?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
-      "hashtags": [
-        "#SameDayQuestion",
-        "#TalkToYourKids",
-        "#FamilyDinner",
-        "#ConversationStarters"
-      ],
-      "id": "A270113b",
-      "status": "auto-concept",
-      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
-    },
-    {
       "pillar": "humor",
       "formatName": "momentReel",
       "hook": "Every family has one:",
@@ -861,7 +957,11 @@
       ],
       "id": "A270115b",
       "status": "auto-concept",
-      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "family"
+      }
     },
     {
       "pillar": "conversation",
@@ -973,6 +1073,125 @@
         "#Connection"
       ],
       "id": "A270117",
+      "status": "auto-concept",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "sage",
+        "icon": "yearLoop"
+      }
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Your next three dinners, sorted.",
+      "title": "Three questions: Family",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Family",
+          "text": "Your next three dinners, sorted.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fa-pet-names",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fa-trip-roles",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fa-mornings",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Family set.\n\nWhich pet names do we use at home?\n\nWho does what in our family when we go on holiday or a day out?\n\nWhat always goes wrong in our mornings, or always goes right?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#TalkToYourKids",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "id": "A270124",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "family"
+      }
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "keepTalking",
+      "hook": "For when dinner goes quiet.",
+      "title": "Keep talking a little longer",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "For when dinner goes quiet.",
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-wo-in-common",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-wo-in-common",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-wo-in-common",
+          "count": 2,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "What do people all over the world have in common?\n\nThat is where it starts. Then keep going:\n\n\"What's different everywhere?\"\n\"What connects us most?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "id": "A270127",
       "status": "auto-concept",
       "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }

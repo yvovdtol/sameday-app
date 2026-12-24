@@ -116,7 +116,9 @@ function writePackage(it, q, S) {
     const all = existsSync(frames) ? readdirSync(frames).filter((f) => f.endsWith('.png')).sort() : [];
     const spec = S.get(it.id);
     const cover = all[Math.min((spec?.cover ?? 1) - 1, all.length - 1)] ?? all[0];
-    if (src.slides[0]) copyFileSync(src.slides[0], join(dir, 'cover.png'));
+    const ownCover = join(src.dir, 'cover.png');
+    if (existsSync(ownCover)) copyFileSync(ownCover, join(dir, 'cover.png'));
+    else if (src.slides[0]) copyFileSync(src.slides[0], join(dir, 'cover.png'));
     else if (cover) copyFileSync(join(frames, cover), join(dir, 'cover.png'));
   } else src.slides.forEach((s, i) => copyFileSync(s, join(dir, `${String(i + 1).padStart(2, '0')}.png`)));
   if (story.src?.story) copyFileSync(story.src.story, join(dir, 'story.png'));
