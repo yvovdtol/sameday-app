@@ -1,0 +1,59 @@
+# Speelt het eerste gesprek na op een iPhone- en een Android-simulator (tests/device/).
+# Gratis voor deze openbare repository; gebruikt geen geheimen en publiceert niets.
+name: Toestelproef iPhone
+
+on:
+  push:
+    branches: ['claude/project-thread-axc153']
+    paths: ['.github/workflows/toestelproef-iphone.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toestelproef-iphone-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_PUBLIC_CLOUD_OFF: '1'
+  SAMEDAY_UPDATES: 'off'
+  EXPO_PUBLIC_APP_STORE_ID: '6849658277'
+  MAESTRO_CLI_NO_ANALYTICS: '1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-26, arch: arm64 }
+          - { os: macos-26-intel, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_COMMERCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: cd ios && pod install
+      - name: App bouwen (Release)
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -workspace *.xcworkspace -scheme SameDay -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=${{ matrix.arch }} CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
+            > ../xcode.log 2>&1 || { grep -E 'error:|BUILD' ../xcode.log | tail -40; exit 1; }
+      - name: Maestro
+        run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Eerste gesprek
+        run: bash tests/device/iphone.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "iphone-${{ matrix.arch }}", path: uit, if-no-files-found: ignore }
