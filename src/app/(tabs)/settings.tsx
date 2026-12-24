@@ -349,9 +349,6 @@ export default function SettingsScreen() {
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
             <ListRow icon="info" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
-            <AppText variant="caption" color={colors.inkMuted}>
-              {t('settings.concept')}
-            </AppText>
             <Divider />
             <ListRow icon="trash" title={t('settings.deleteAll')} destructive onPress={() => router.push('/delete-data')} />
           </CollapsibleSection>

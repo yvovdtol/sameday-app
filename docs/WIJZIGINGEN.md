@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-24 – Versie 1.0.1: privacyverklaring en voorwaarden 1.6
+- **Wat:** door de eigenaar goedgekeurde teksten in 8 talen. Ze gelden nu voor iPhone en Android in plaats van de "gesloten Android-bèta", noemen het gratis eerste gesprek, het abonnement via beide winkels en het beoordelingsverzoek. Het label "Concept" is weg; de teksten zijn niet door een jurist gecontroleerd. Bestaande gebruikers geven opnieuw akkoord. Online pas na samenvoegen in `main`.
+- **Gevolg voor social media:** noem de teksten nergens "juridisch goedgekeurd".
+
 ## 2026-12-24 – Abonnement ook op Android (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: Android start meteen met abonnement, net als iPhone: 14 dagen gratis, daarna € 3,99 per maand, via Google Play. Wie de proef al had, ziet de gewone prijs. De gesloten test blijft gratis (EAS-profiel `playtest`).
 - **Gevolg voor social media:** nog niets over zeggen; Android is nog niet openbaar.

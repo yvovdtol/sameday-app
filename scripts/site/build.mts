@@ -77,7 +77,7 @@ function page(doc: keyof typeof DOCS, cfg: Config): string {
     return `
   <section id="${l}" lang="${l}">
     <h2>${esc(dict.settings[d.title])}</h2>
-    <div class="concept"><strong>${esc(dict.settings.concept)}</strong><br>${esc(dict.legal[d.intro])}</div>
+    <div class="concept"><strong>${esc(dict.settings.legalNote)}</strong><br>${esc(dict.legal[d.intro])}</div>
 ${d.sections.map((s) => `    <h3>${esc(dict.legal[`${s}Title`])}</h3>\n${body(dict.legal[`${s}Body`])}`).join('\n')}
     <dl>
       <dt>${lab.controller}</dt><dd>${value(cfg.controllerName ? lab.project.replace('{name}', cfg.controllerName) : '')}</dd>
