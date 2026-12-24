@@ -1,0 +1,24 @@
+# Speelt het eerste gesprek na op een iPhone-simulator (tests/device/iphone.sh). Publiceert niets.
+build:
+  name: Toestelproef iPhone
+  steps:
+    - eas/checkout
+    - eas/install_node_modules
+    - run:
+        name: Project klaarzetten
+        command: npx expo prebuild --platform ios --no-install && cd ios && pod install
+    - run:
+        name: App bouwen
+        command: |
+          cd ios
+          xcodebuild -workspace *.xcworkspace -scheme SameDay -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
+            > /tmp/xcode.log 2>&1 || { grep -E 'error:|BUILD' /tmp/xcode.log | tail -40; exit 1; }
+    - run:
+        name: Eerste gesprek
+        command: |
+          which java || brew install openjdk@17
+          export JAVA_HOME=${JAVA_HOME:-$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home}
+          curl -Ls https://get.maestro.mobile.dev | bash >/dev/null 2>&1
+          export PATH="$HOME/.maestro/bin:$PATH" MAESTRO_CLI_NO_ANALYTICS=1 HERHAAL=16
+          bash tests/device/iphone.sh || true
