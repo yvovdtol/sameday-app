@@ -55,6 +55,8 @@ assert.equal(touchAccess(seen, day(3), true).lastSeenAt, day(20).toISOString(), 
 assert.equal(accessState(seen, { active: true, expiresAt: day(40).toISOString() }, day(21), ON).kind, 'subscribed');
 assert.equal(accessState(seen, { active: true, expiresAt: day(10).toISOString() }, day(21), ON).kind, 'expired', 'cached expiry passed');
 assert.equal(accessState(seen, { active: false }, day(21), ON).kind, 'expired');
+// A clock that was once far ahead (or a backup from such a phone) never locks out a subscriber.
+assert.equal(accessState({ lastSeenAt: day(900).toISOString() }, { active: true, expiresAt: day(30).toISOString() }, day(5), STORE).kind, 'subscribed');
 
 // Restoring a backup never restarts or extends the trial.
 const fresh = touchAccess({}, day(30), true); // new phone, new install

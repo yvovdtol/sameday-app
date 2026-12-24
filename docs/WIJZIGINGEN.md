@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-24 – Betrouwbaarder abonnement en meldingen (nog niet in een build)
+- **Wat:** reparaties voor de eerstvolgende update; niets nieuws om te zien, op één punt na.
+  - Wie de gratis proef al heeft gebruikt, ziet op het abonnementsscherm "Abonneer" en de prijs, niet meer "Probeer 14 dagen gratis".
+  - Een abonnee wordt niet meer buitengesloten als de klok van de telefoon ooit te ver vooruit stond.
+  - Een oude, afgelopen periode die Apple opnieuw doorgeeft, telt niet meer als mislukte aankoop.
+  - Meldingen worden niet meer gewist zolang de App Store nog niet heeft geantwoord, en kunnen niet meer dubbel worden ingepland.
+  - Nieuw: `docs/RELEASE.md`, hoe een update veilig wordt uitgebracht.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-20 – iPhone-app ingediend bij Apple
 - **Wat:** versie 1.0 (build 7) met abonnement is ter beoordeling ingediend. Na goedkeuring kiest de eigenaar zelf het moment van uitbrengen.
 - **Gevolg voor social media:** nog niets aankondigen en geen downloadlink gebruiken tot de app echt in de App Store staat (`src/config/links.ts`).

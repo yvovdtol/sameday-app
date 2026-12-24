@@ -104,7 +104,17 @@ export const REMINDER_URL = '/today';
  * notification, so tonight's can be dropped as soon as the question has been
  * answered, and the next ones are planned again whenever the app opens.
  */
-export async function syncReminders(plan: ReminderPlan): Promise<'scheduled' | 'off' | 'noPermission' | 'unsupported'> {
+export function syncReminders(plan: ReminderPlan): Promise<SyncResult> {
+  // One at a time: two overlapping runs would both clear first and then both plan, giving double reminders.
+  const run = syncQueue.then(() => replaceReminders(plan));
+  syncQueue = run;
+  return run;
+}
+
+type SyncResult = 'scheduled' | 'off' | 'noPermission' | 'unsupported';
+let syncQueue: Promise<unknown> = Promise.resolve();
+
+async function replaceReminders(plan: ReminderPlan): Promise<SyncResult> {
   if (!supported) return 'unsupported';
   try {
     ensureHandler();

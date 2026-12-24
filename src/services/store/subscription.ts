@@ -81,12 +81,17 @@ async function fromStore(m: Iap): Promise<Entitlement> {
   return { active: true, expiresAt: typeof exp === 'number' && exp > 0 ? new Date(exp).toISOString() : undefined };
 }
 
+/** When the store last confirmed a purchase in this session (ms). */
+let purchasedAt = -Infinity;
+
 async function refresh(restore: boolean): Promise<Entitlement | null> {
   const m = await connect();
   if (!m) return storeAvailable() ? readCache() : null;
   try {
     if (restore) await m.restorePurchases();
     const e = await fromStore(m);
+    // Right after a confirmed purchase the store's list can lag behind: keep what it confirmed.
+    if (!e.active && Date.now() - purchasedAt < 60_000) return readCache();
     await writeCache(e);
     return e;
   } catch {
@@ -105,6 +110,14 @@ export interface SubscriptionOfferInfo {
   displayPrice: string;
   /** Google Play needs the offer token of the base plan (or trial offer) to buy. */
   offerTokenAndroid?: string;
+  /** False when this Apple ID already used the free trial: then the screen must not promise it. */
+  trialAvailable: boolean;
+}
+
+/** Whether the store still gives this Apple ID the free trial. Unknown counts as yes (the payment sheet decides). */
+async function trialAvailable(m: Iap, groupId: string | null | undefined): Promise<boolean> {
+  if (process.env.EXPO_OS !== 'ios' || !groupId) return true;
+  return m.isEligibleForIntroOfferIOS(groupId).catch(() => true);
 }
 
 /** Price and offer from the store, to show before the purchase (V5). Null when unavailable. */
@@ -117,7 +130,8 @@ export async function loadOffer(): Promise<SubscriptionOfferInfo | null> {
     if (!product) return null;
     const offers = 'subscriptionOffers' in product ? (product.subscriptionOffers ?? []) : [];
     const token = offers.find((o) => !!o.offerTokenAndroid)?.offerTokenAndroid ?? undefined;
-    return { displayPrice: product.displayPrice, offerTokenAndroid: token };
+    const groupId = 'subscriptionGroupIdIOS' in product ? product.subscriptionGroupIdIOS : undefined;
+    return { displayPrice: product.displayPrice, offerTokenAndroid: token, trialAvailable: await trialAvailable(m, groupId) };
   } catch {
     return null;
   }
@@ -149,9 +163,17 @@ export async function purchaseSubscription(offer: SubscriptionOfferInfo | null):
       } catch {
         // A failed finish replays on the next launch; the status below still counts.
       }
-      const e = await fromStore(m).catch(() => ({ active: true }) as Entitlement);
-      await writeCache(e);
-      finish(e.active ? 'subscribed' : 'failed');
+      const end = 'expirationDateIOS' in p ? p.expirationDateIOS : undefined;
+      // An old, ended period that the store replays: not the purchase the parent is making now.
+      if (typeof end === 'number' && end > 0 && end <= Date.now()) return;
+      const e = await fromStore(m).catch(() => null);
+      // The store just confirmed this purchase; its status list can lag behind for a moment.
+      const paid: Entitlement = e?.active
+        ? e
+        : { active: true, expiresAt: typeof end === 'number' && end > 0 ? new Date(end).toISOString() : undefined };
+      await writeCache(paid);
+      purchasedAt = Date.now();
+      finish('subscribed');
     });
     const err = m.purchaseErrorListener((e) => {
       finish(String(e.code) === m.ErrorCode.UserCancelled ? 'cancelled' : String(e.code) === m.ErrorCode.DeferredPayment ? 'pending' : 'failed');

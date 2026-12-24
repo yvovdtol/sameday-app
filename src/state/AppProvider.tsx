@@ -502,7 +502,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const accessUntil = access.kind === 'expired' && !firstFree ? 'none' : access.kind === 'trial' ? access.endsAt : '';
   const { updateSettings } = actions;
   useEffect(() => {
-    if (!ready) return;
+    // Wait for the store: until it answers a subscriber looks like "no subscription",
+    // and that would wipe the planned reminders.
+    if (!ready || accessLoading) return;
     const timer = setTimeout(() => {
       const now = new Date();
       const { notes, log } = planNotes(data, {
@@ -528,7 +530,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (JSON.stringify(log) !== JSON.stringify(s.noteLog ?? {})) updateSettings({ noteLog: log });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [ready, data, t, accessUntil, foreground, updateSettings]);
+  }, [ready, accessLoading, data, t, accessUntil, foreground, updateSettings]);
   // The badge goes as soon as today's question has been started, or when badges or notifications are off.
   const startedToday = data.entries.some((e) => e.date === todayISO());
   const badgeWanted = data.settings.notifications && notificationKinds(data.settings.notifyKinds).badge;

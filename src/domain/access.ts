@@ -104,8 +104,9 @@ export function accessState(
   const at = effectiveNow(record, now).getTime();
   if (entitlement?.active) {
     const until = time(entitlement.expiresAt);
-    // A cached expiry still counts offline until it has passed.
-    if (!Number.isFinite(until) || until > at) return { kind: 'subscribed', expiresAt: entitlement.expiresAt };
+    // A cached expiry still counts offline until it has passed. Compared with the device
+    // clock, like the store does: a clock that was once ahead must never lock out a subscriber.
+    if (!Number.isFinite(until) || until > now.getTime()) return { kind: 'subscribed', expiresAt: entitlement.expiresAt };
   }
   const start = time(record.trialStartedAt);
   // No start recorded yet: the trial begins at this first use.
