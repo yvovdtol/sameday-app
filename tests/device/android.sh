@@ -4,7 +4,7 @@ mkdir -p uit
 sudo apt-get install -qq -y imagemagick >/dev/null 2>&1
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 fout=0
-for i in ${RONDES:-1 2 3}; do
+for i in ${RONDES:-1}; do
   adb shell pm clear app.sameday.mobile
   adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
   adb logcat -c
@@ -18,4 +18,5 @@ for i in ${RONDES:-1 2 3}; do
     [ -s "$p" ] && echo "FOTO $i $(basename "$p") $(convert "$p" -resize 220x -quality 45 jpg:- | base64 -w0)"
   done
 done
+RONDES=${HERHAAL:-40} bash tests/device/herhaal-android.sh || fout=1
 exit $fout
