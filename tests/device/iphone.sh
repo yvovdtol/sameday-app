@@ -12,7 +12,7 @@ xcrun simctl list devices booted
 xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array nl
 xcrun simctl spawn "$UDID" defaults write -g AppleLocale nl_NL
 fout=0
-for i in ${RONDES:-1 2 3}; do
+for i in ${RONDES:-1}; do
   # Elke ronde begint als een nieuwe installatie.
   xcrun simctl uninstall "$UDID" app.sameday.mobile; xcrun simctl keychain "$UDID" reset
   xcrun simctl install "$UDID" "$APP"
@@ -27,5 +27,23 @@ for i in ${RONDES:-1 2 3}; do
     [ -s "$p" ] && sips -Z 480 -s format jpeg -s formatOptions 40 "$p" --out /tmp/f.jpg >/dev/null && echo "FOTO $i $(basename "$p") $(base64 -i /tmp/f.jpg | tr -d '\n')"
   done
 done
-cp ~/Library/Logs/DiagnosticReports/SameDay* uit/ 2>/dev/null && head -c 6000 uit/SameDay*
+# Daarna vaak herhalen, elke ronde met hetzelfde pas aangemaakte gezin.
+xcrun simctl terminate "$UDID" app.sameday.mobile; xcrun simctl uninstall "$UDID" app.sameday.mobile; xcrun simctl keychain "$UDID" reset
+xcrun simctl install "$UDID" "$APP"
+maestro --device "$UDID" test -e ALLEEN_START=ja tests/device/eerste-gesprek.yaml || fout=1
+xcrun simctl terminate "$UDID" app.sameday.mobile
+DATA=$(xcrun simctl get_app_container "$UDID" app.sameday.mobile data); rm -rf /tmp/begin; cp -a "$DATA" /tmp/begin
+for i in $(seq 1 "${HERHAAL:-15}"); do
+  xcrun simctl terminate "$UDID" app.sameday.mobile 2>/dev/null; sleep 1
+  for m in Documents Library; do rm -rf "$DATA/$m"; cp -a "/tmp/begin/$m" "$DATA/$m"; done
+  T=$(( (i % 3) * 400 + 50 ))
+  if maestro --device "$UDID" test -e TEMPO=$T tests/device/herhaal-iphone.yaml > /tmp/m.txt 2>&1; then echo "RONDE $i tempo $T goed"
+  else
+    fout=1; echo "MIS $i tempo $T"; tail -25 /tmp/m.txt
+    xcrun simctl spawn "$UDID" launchctl list | grep sameday || echo "app draait niet meer"
+    xcrun simctl io "$UDID" screenshot /tmp/m.png >/dev/null 2>&1; sips -Z 480 -s format jpeg -s formatOptions 40 /tmp/m.png --out /tmp/f.jpg >/dev/null
+    echo "FOTO $i mis.png $(base64 -i /tmp/f.jpg | tr -d '\n')"
+  fi
+done
+cp ~/Library/Logs/DiagnosticReports/SameDay* uit/ 2>/dev/null && for c in uit/SameDay*; do echo "== $c"; grep -oE '"(symbol|reason|type|signal)" ?: ?"[^"]*"' "$c" | head -60; done
 exit $fout

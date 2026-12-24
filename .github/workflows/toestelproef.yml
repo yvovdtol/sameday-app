@@ -5,14 +5,14 @@ name: Toestelproef
 on:
   push:
     branches: ['claude/project-thread-axc153']
-    paths: ['.github/workflows/toestelproef.yml', 'tests/device/**', 'package-lock.json']
+    paths: ['.github/workflows/toestelproef.yml', 'tests/device/**', '!tests/device/*iphone*', 'package-lock.json']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: toestelproef-${{ github.ref }}
+  group: toestelproef-${{ github.sha }}
   cancel-in-progress: true
 
 env:
