@@ -12,6 +12,10 @@ appId: app.sameday.mobile
       - tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
 - tapOn: { text: 'Typ wat .* zegt…|Antwoord', retryTapIfNoChange: false }
 - inputText: 'een'
+- runFlow:
+    when: { true: '${PRAAT == "ja"}' }
+    commands:
+      - tapOn: { text: 'Praat nog even verder', optional: true, retryTapIfNoChange: false, waitToSettleTimeoutMs: 200 }
 - tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
 - inputText: 'twee'
 - tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }

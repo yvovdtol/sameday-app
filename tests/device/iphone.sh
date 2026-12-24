@@ -37,7 +37,7 @@ for i in $(seq 1 "${HERHAAL:-15}"); do
   xcrun simctl terminate "$UDID" app.sameday.mobile 2>/dev/null; sleep 1
   for m in Documents Library; do rm -rf "$DATA/$m"; cp -a "/tmp/begin/$m" "$DATA/$m"; done
   T=$(( (i % 3) * 400 + 50 ))
-  if maestro --device "$UDID" test -e TEMPO=$T tests/device/herhaal-iphone.yaml > /tmp/m.txt 2>&1; then echo "RONDE $i tempo $T goed"
+  if maestro --device "$UDID" test -e TEMPO=$T -e PRAAT=$([ $((i % 2)) = 0 ] && echo ja || echo nee) tests/device/herhaal-iphone.yaml > /tmp/m.txt 2>&1; then echo "RONDE $i tempo $T goed"
   else
     fout=1; echo "MIS $i tempo $T"; tail -25 /tmp/m.txt
     xcrun simctl spawn "$UDID" launchctl list | grep sameday || echo "app draait niet meer"

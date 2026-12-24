@@ -20,6 +20,8 @@ for i in $(seq 1 "${RONDES:-40}"); do
   tik 530 1103; rust 0.9 1.3; tik 530 2200            # begin, volgorde
   sleep 1.6; tik 846 1452; rust 0.4 0.9               # uitleg microfoon
   [ $((i % 4)) = 2 ] && { tik 939 1758; rust 0.5 2; } # inspreken
+  # "Praat nog even verder" openen, en soms meteen weer dichtdoen vlak voor het antwoord.
+  [ $((i % 4)) = 3 ] && { tik 290 1900; rust 0.3 0.8; [ $((i % 8)) = 7 ] && tik 290 1900; }
   tik 400 1650; sleep 1
   for p in een twee drie; do adb shell input text "$p"; rust $a $b; tik 699 1392; rust $a $b; done
   tik 682 2200; rust $a $b                            # voor het geval het toetsenbord dicht is
