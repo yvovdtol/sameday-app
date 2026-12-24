@@ -777,7 +777,7 @@
       "bankIds": [],
       "hook": "Did your child just say “fine”? Try this.",
       "firstLine": "What's the funniest thing that ever happened to you?",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.720Z"
     },
     {
@@ -822,7 +822,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "“How was school?” “Fine.”",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
@@ -860,7 +860,7 @@
       "bankIds": [],
       "hook": "Put this one on the table tonight.",
       "firstLine": "Put this one on the table tonight.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.719Z"
     },
     {
@@ -896,7 +896,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Dark outside. Lights on at the table.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
@@ -944,7 +944,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Seven dinners, seven questions. One for every evening this week:",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
@@ -1018,7 +1018,7 @@
       "bankIds": [],
       "hook": "For a lazy weekend lunch.",
       "firstLine": "For a lazy weekend lunch.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
@@ -1113,7 +1113,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The question stays the same. The answer grows up.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
@@ -1151,7 +1151,7 @@
       ],
       "hook": "Some evenings are just like this.",
       "firstLine": "Some evenings are just like this.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
@@ -1166,7 +1166,7 @@
       ],
       "hook": "Signs it was a good dinner:",
       "firstLine": "Signs it was a good dinner:",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.720Z"
     },
     {
@@ -1248,7 +1248,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "In ten years you will wish you had written these answers down:",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
@@ -1263,7 +1263,7 @@
       ],
       "hook": "Try this at dinner tonight.",
       "firstLine": "Try this at dinner tonight.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.719Z"
     },
     {
@@ -1301,7 +1301,7 @@
       ],
       "hook": "Tell us we are not the only ones.",
       "firstLine": "Tell us we are not the only ones.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-12T09:00:56.146Z"
     },
     {
@@ -1316,7 +1316,7 @@
       "bankIds": [],
       "hook": "Ask it once. Ask it again next year.",
       "firstLine": "What will the world look like when you're as old as your grandparents?",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-13T07:20:55.429Z"
     },
     {
@@ -1337,7 +1337,7 @@
       ],
       "hook": "Everyone plays. Nobody loses.",
       "firstLine": "Everyone plays. Nobody loses.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.720Z"
     },
     {
@@ -1358,7 +1358,7 @@
       ],
       "hook": "A small thought for a busy week.",
       "firstLine": "The answers change every year. That is exactly why we ask again.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -1373,7 +1373,7 @@
       ],
       "hook": "A small game for tonight’s table.",
       "firstLine": "A small game for tonight’s table.",
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
