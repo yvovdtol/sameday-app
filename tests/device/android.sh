@@ -1,0 +1,15 @@
+#!/bin/bash
+# Installeert de gebouwde app op een Android-emulator en speelt het eerste gesprek een paar keer na.
+mkdir -p uit
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+fout=0
+for i in ${RONDES:-1 2 3}; do
+  adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
+  adb logcat -c
+  maestro test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml || { fout=1; adb exec-out screencap -p > "uit/eind$i.png"; }
+  sleep 2
+  adb logcat -d > "uit/log$i.txt"
+  adb shell pidof app.sameday.mobile
+  grep -E "ReactNativeJS|FATAL|AndroidRuntime|handleHostException|ANR in" "uit/log$i.txt" | cut -c1-400 | tail -30
+done
+exit $fout
