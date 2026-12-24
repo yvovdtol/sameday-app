@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: gebouwd
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: android/app/build/outputs/apk/release/app-release.apk
           key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
@@ -46,6 +46,12 @@ jobs:
       - name: App bouwen (release)
         if: steps.gebouwd.outputs.cache-hit != 'true'
         run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+      # Meteen bewaren, ook als de proef daarna mislukt.
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: android/app/build/outputs/apk/release/app-release.apk
+          key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
       - name: Maestro
         run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm

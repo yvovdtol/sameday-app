@@ -9,13 +9,13 @@ appId: app.sameday.mobile
 - tapOn: 'Ik ga akkoord en ga verder'
 - tapOn: 'Stel je gezin samen'
 - tapOn: 'Laten we beginnen'
-- tapOn: { text: '.*(Gezinsnaam|Familie Jansen).*', index: 0 }
-- tapOn: 'Bijv. Familie Jansen|Gezinsnaam'
+- tapOn: 'Bijv. Familie Jansen'
 - inputText: 'Proef'
-- tapOn: { text: 'Voornaam', index: 0 }
-- tapOn: { text: 'Voornaam', index: 0, optional: true }
+- hideKeyboard: { optional: true }
+- tapOn: { text: 'Voornaam', index: -1 }
 - inputText: 'Anna'
 - takeScreenshot: 01-gezin
+- hideKeyboard: { optional: true }
 - tapOn: 'Verder'
 - repeat:
     times: 2
