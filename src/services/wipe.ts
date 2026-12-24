@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import { clearAccess } from '@/services/access';
+import { clearEntitlementCache } from '@/services/store/subscription';
 import { clearRecoveryCode } from '@/services/backup/recoveryCode';
 import { clearFeedbackOutbox } from '@/services/feedback';
 import { clearTermsAcceptance } from '@/services/terms';
@@ -34,6 +35,7 @@ export async function wipeDeviceExtras(): Promise<void> {
   await clearTermsAcceptance().catch(() => undefined);
   await clearRecoveryCode().catch(() => undefined);
   await clearAccess().catch(() => undefined);
+  await clearEntitlementCache();
   await deleteExportFiles();
 }
 

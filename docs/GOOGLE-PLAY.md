@@ -1,6 +1,6 @@
 # Google Play: gesloten test
 
-> Stand: 12 december 2026, avond (privacyverklaring en voorwaarden versie 1.2, online). Ontwikkelaarsaccount aangemaakt en betaald door de eigenaar; identiteitscontrole van Google loopt. Eerste app-bundel (AAB) klaar: build `69e3ebfd` (versionCode 2), te downloaden op expo.dev onder de builds van het project. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
+> Stand: 14 december 2026, avond. **Gesloten test (Alpha) goedgekeurd door Google en beschikbaar voor testers**: release `6 (1.0.0)`, landen Nederland en België, testers via de Google Groep, feedback naar sameday.familyapp@gmail.com. Nog niets openbaar gepubliceerd. Privacyverklaring en voorwaarden versie 1.2 staan online. **18 december: versionCode 18 door Google goedgekeurd en beschikbaar in de gesloten test (Alpha)**, ter vervanging van 15. Nog te testen op een echt toestel: inspreken (ook offline en in het Engels) en de dagelijkse herinnering. Nieuwste app-bundel: **versionCode 18** (versionCode 17 mislukt door geheugentekort en bestaat niet) (17 december, lokaal gebouwd, zelfde sleutel en rechten als 15): inspreken laat de microfoon staan, laat de telefoon de taal downloaden als die ontbreekt en kiest voor alle 8 talen een herkenningstaal die de telefoon heeft. VersionCode 16 (zonder die taalkeuze) niet uploaden. Daarvoor: **17 december: release `15 (1.0.0)` door de eigenaar geüpload naar de gesloten test (Alpha) en ter beoordeling ingediend**, met release-opmerkingen in en-US en nl-NL; versionCode 14 niet opgenomen. Productie ongewijzigd. Nieuwste app-bundel (AAB): **versionCode 15** (17 december, lokaal gebouwd): gelijk aan versionCode 14, maar met de microfoon als optioneel (`uses-feature android.hardware.microphone required=false`, plugin `plugins/withOptionalMicrophone.js`). Bij versionCode 14 meldde Play Console dat 16 toestellen zonder microfoon afvielen; versionCode 14 daarom niet indienen. Daarvoor: **versionCode 14** (17 december, lokaal gebouwd met `eas build --local` omdat het gratis EAS-buildtegoed tot 1 januari op is; ondertekend met dezelfde uploadsleutel uit EAS, SHA-256 `F2:6D:C7:9D:…:33:FA:9E:43`, gelijk aan versionCode 9). Inhoud: nieuwe onboarding, uitleg in kleine stukjes, antwoorden inspreken, privacyverklaring 1.3 en de kortere uitleg bij hoogtepunten. Gecontroleerd met bundletool: pakket `app.sameday.mobile`, versie 1.0.0, rechten gelijk aan versionCode 9, dus ten opzichte van versionCode 8 alleen `RECORD_AUDIO` erbij. VersionCodes 10 t/m 13 zijn verbruikt door mislukte bouwpogingen en bestaan niet. Ook niet uploaden: build `d957ae25` (versionCode 9), vervangen door versionCode 14. Vorige AAB: `adced6d9` (versionCode 8, 14 december: lettertype Lora, gast aan tafel, geen voorbeeldgezin). De eerste release was `50bf8228` (versionCode 6). Build `d69d5159` (versionCode 7) is afgebroken en bestaat niet. Oudere builds (`69e3ebfd`, `98e0c105`, `73ead66a`) niet meer gebruiken. Statisch gecontroleerd: dezelfde rechten als de bèta-APK (`BIND_JOB_SERVICE` en `DUMP` staan er alleen als bescherming op diensten van Android-bibliotheken, niet als gevraagde rechten). Dit draaiboek hoort bij de bèta met testgezinnen (`docs/TESTPLAN.md` → "Bèta").
 > Teksten over privacy en de antwoorden op de vragenlijsten zijn **concepten**. Laat ze nakijken voordat je ze invult (zie `docs/PRIVACY-EN-JURIDISCH.md`).
 
 ## 1. Wat in de app al klaar is
@@ -25,11 +25,12 @@ We doen dit samen, één handeling per keer.
 
 1. **Ontwikkelaarsaccount.**
    - ✅ Persoonlijk account aangemaakt en betaald door de eigenaar (12-12-2026).
-   - ⏳ Identiteitscontrole door Google loopt: wachten op de e-mail van Google.
+   - ✅ Identiteit geverifieerd door Google (14-12-2026).
 2. **App aanmaken.**
    - Naam *SameDay*.
-   - Standaardtaal Nederlands, of Engels als je internationaal begint.
+   - Standaardtaal Engels (en-US), besluit eigenaar 14-12-2026: dat is de reservetaal voor iedereen zonder eigen vertaling. Nederlands (nl-NL) komt erbij als vertaling van de store-vermelding.
    - Soort: app. Gratis.
+   - ✅ Aangemaakt op 14-12-2026, pakketnaam `app.sameday.mobile`.
 3. **Privacyverklaring online.** ✅ Sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ (voorwaarden: …/terms/).
    - Google vraagt een openbare URL.
    - De pagina staat klaar in `site/privacy/` en wordt gemaakt uit de teksten in de app (`npm run site:build`).
@@ -47,24 +48,35 @@ We doen dit samen, één handeling per keer.
    - doelgroep;
    - gegevensveiligheid;
    - overheids-, financiële en gezondheidsapp: nee.
+   - ✅ Ingevuld op 14-12-2026. Uitkomsten: geen advertenties; toegang zonder inloggegevens; classificatie PEGI 3 / IARC 3+; doelgroep 18 jaar en ouder; gegevensveiligheid: geen gegevens verzameld of gedeeld; advertentie-ID: nee (geen `AD_ID`-recht in de AAB).
 5. **Store-vermelding.**
    - De teksten staan in §3.
    - De afbeeldingen staan in `store/google-play/`.
    - Contactadres: sameday.familyapp@gmail.com.
+   - ✅ Engelse vermelding (en-US) ingevuld op 14-12-2026: pictogram, banner en 5 telefoonschermen; categorie Ouderschap; AI-onderdelen niet gelabeld.
+   - **Nog te doen:** Nederlandse vertaling (nl-NL) van de vermelding toevoegen (*Winkelvermelding → Vertalingen beheren*). Overgeslagen op 14-12-2026 omdat de knop niet te vinden was.
 6. **Landen.** Beperk de gesloten test en de eerste release tot Nederland, of hooguit de EU-landen (*Testen → Gesloten testen → Landen/regio's*, later *Productie → Landen/regio's*). Andere rechtsgebieden (Turkije, Brazilië, VS) zijn juridisch nog niet beoordeeld. De app blijft wel 8 talen hebben.
+   - ✅ Gesloten test: Nederland en België (14-12-2026).
 7. **Testers.**
-   - Maak een Google Groep (bijvoorbeeld *SameDay-testers*) of een e-maillijst in de Play Console.
+   - ✅ Google Groep *SameDay-testers* (`sameday-testers@googlegroups.com`) aangemaakt door de eigenaar (13-12-2026). In de Play Console bij de gesloten test invullen onder *Testers → Google Groepen*. Instellingen: leden alleen zichtbaar voor beheerders, aanmelden op verzoek.
+   - ✅ Groep ingevuld bij de gesloten test, feedbackadres sameday.familyapp@gmail.com (14-12-2026).
    - Testers hebben een Google-account nodig.
 8. **Eerste build uploaden** (eenmalig met de hand; Google eist dat).
    - Ik maak de AAB via EAS.
    - Jij downloadt hem op expo.dev en uploadt hem bij *Testen → Gesloten testen → Release maken*.
+   - ✅ AAB `50bf8228` geüpload als release `6 (1.0.0)` in *Gesloten test – Alpha* (14-12-2026), Play App Signing aan.
 9. **Ter beoordeling indienen.**
    - Na goedkeuring (meestal enkele dagen) krijg je een aanmeldlink voor testers.
+   - ✅ 14 wijzigingen ingediend op 14-12-2026, rond 19:00.
+   - ✅ Goedgekeurd door Google: de gesloten test staat in de Play Store voor testers (melding eigenaar). Volgende stap: aanmeldlink delen en testers werven.
+   - ✅ Tweede release `8 (1.0.0)` (AAB `adced6d9`) geüpload en ingediend ter beoordeling op 14-12-2026, rond 21:40. Goedgekeurd en vrijgegeven voor testers op 14-12-2026 om 22:07.
 10. **Daarna automatisch.**
    - Voor `eas submit` is een sleutel van een Google-serviceaccount nodig.
    - Die upload je zelf op expo.dev (*Credentials*). Nooit in de repository en nooit in de chat.
 
 ### Regels van Google voor nieuwe persoonlijke accounts
+
+- **Besluit eigenaar (13-12-2026):** direct de gesloten test, geen interne test vooraf. Werf meer dan 12 testers (advies: 15 à 20), zodat uitvallers de 14 dagen niet in gevaar brengen. Vraag gezinnen nu al of ze meedoen, zodat ze zich op de dag van goedkeuring kunnen aanmelden.
 
 - Je mag pas officieel publiceren als een gesloten test **minstens 12 testers** heeft die **14 dagen achter elkaar** zijn aangemeld.
 - Daarna vraagt Google naar de test, bijvoorbeeld wat je met de feedback hebt gedaan. Houd dus bij wat testers melden en wat er veranderde.
@@ -130,6 +142,7 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 | Gegevensveiligheid: gegevens van het gezin | Niet verzameld: ze verlaten de telefoon niet | Geldt voor de build zonder cloud. Zodra de cloud aangaat, moet dit formulier opnieuw |
 | Gegevensveiligheid: app-updates | Niet van toepassing: de build voor Google Play vraagt niet bij Expo naar updates (`SAMEDAY_UPDATES=off`; in de bèta-APK gecontroleerd: `expo.modules.updates.ENABLED=false`) | Nog niet gemeten met netwerkverkeer op een echt toestel. Doe dat vóór je het formulier indient |
 | Gegevensveiligheid: samenvatting | Voorstel: *Er worden geen gebruikersgegevens verzameld of gedeeld*. **Laten controleren** | Google telt gegevens die alleen op het toestel blijven niet als verzameld. Wat Google Play zelf verzamelt (crashgegevens, installaties), valt onder Google. Opnieuw invullen zodra cloud, feedback of updates aangaan |
+| Gegevensveiligheid: audio (inspreken) | Voorstel: niet verzameld. De app bewaart geen geluid en verstuurt niets; de herkenning gebeurt op het toestel (`requiresOnDeviceRecognition`). **Laten controleren** en op een echt toestel meten (vliegtuigmodus) voordat je het formulier bijwerkt | Bij de eerste build met inspreken: rechtenoverzicht in Play Console bijwerken (`RECORD_AUDIO`) |
 | Gegevensveiligheid: back-up | Niet verzameld en niet gedeeld door SameDay: de gebruiker maakt zelf een versleuteld bestand en kiest zelf waar het heen gaat (deelmenu van het toestel) | Google telt door de gebruiker gestarte overdracht naar een dienst naar keuze niet als "gedeeld" (te controleren in de actuele Play-hulp; die pagina was in deze sessie niet bereikbaar) |
 | Abonnementen (later) | Nog niet van toepassing. Zie `docs/ABONNEMENT-EN-WINKELS.md` voor Google Play Billing en de App Store | |
 | Gegevensveiligheid: versleuteling onderweg | Niet van toepassing als er geen gegevens worden verzonden | |
@@ -145,6 +158,20 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 - Wie dat verzamelt, verwerkt persoonsgegevens. Het eenvoudigst is een Google Groep waar testers zichzelf aanmelden, plus de aanmeldlink van de test.
 - Zo hoeft niemand van SameDay een lijst met e-mailadressen bij te houden.
 - De Social Media Manager verzamelt zelf geen gegevens (zie het verzoek van 11 december 2026).
+
+### Uitnodiging voor testgezinnen (concept, om te versturen via WhatsApp of mail)
+
+Stuur dit pas als de gesloten test door Google is goedgekeurd en je de aanmeldlink van de test hebt. Stuur de testafspraak (`docs/TESTAFSPRAAK.md` §1) mee en vraag een korte bevestiging terug.
+
+> Hoi! Ik werk aan SameDay, een app voor gezinnen: elke dag één vraag aan tafel, en een jaar later zie je wat iedereen toen antwoordde. Wil je met je gezin 2 weken meetesten op Android? Het is gratis en je hebt alleen je Google-account nodig.
+>
+> 1. Meld je aan voor de testgroep: https://groups.google.com/g/sameday-testers (tik op "Vragen om lid te worden")
+> 2. Open daarna deze link en tik op "Tester worden": [aanmeldlink van de gesloten test]
+> 3. Installeer SameDay via de knop naar Google Play op diezelfde pagina.
+>
+> Belangrijk voor Google: laat de app minstens 14 dagen op je telefoon staan, ook als je hem een dag niet gebruikt. Wat je opvalt, hoor ik graag via sameday.familyapp@gmail.com, liefst zonder namen of antwoorden van kinderen.
+>
+> In de bijlage staat de testafspraak. Wil je even terugsturen: "Ik doe mee volgens de testafspraak"? Dank je wel!
 
 ## 6. Doelgroep en gezinsbeleid (*Families*): uitgangspunt gemengde doelgroep
 
@@ -179,6 +206,7 @@ De eigenaar beslist hoe gezinnen zich aanmelden.
 |---|---|---|
 | `INTERNET`, `ACCESS_NETWORK_STATE` | Door React Native en Expo standaard opgenomen. De app maakt in de bèta geen verbindingen (cloud en updates uit) | Laten staan; netwerk op toestel meten |
 | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK` | Herinneringen (lokale meldingen) en herplannen na een herstart | Nodig |
+| `RECORD_AUDIO` (nieuw, 17-12-2026, nog niet in een build) | Antwoord inspreken: de spraakherkenning van het toestel zelf zet het om in tekst. Gevraagd bij de eerste tik op de microfoon; er wordt geen geluid bewaard of verstuurd | Nodig. Controleer na de volgende build dat dit het enige nieuwe recht is |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Uit expo-secure-store; de app gebruikt geen biometrie | Geblokkeerd |
 | `READ_APP_BADGE` en badge-rechten van launchers (Samsung, Huawei, HTC, Sony, Oppo en andere) | Uit expo-notifications; de app zet geen badges (`shouldSetBadge: false`) | Geblokkeerd |
 | `com.google.android.c2dm.permission.RECEIVE` | Pushmeldingen via Firebase; de app gebruikt alleen lokale meldingen | Geblokkeerd |

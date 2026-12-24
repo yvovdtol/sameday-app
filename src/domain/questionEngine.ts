@@ -1,4 +1,5 @@
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
+import { MOMENTS, momentQuestionId } from '@/content/moments';
 import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/questions';
 import { addDays, addYears, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
@@ -120,6 +121,20 @@ export function activeHoliday(date: string, settings: Settings): Holiday | null 
   return null;
 }
 
+/** Moments of the year (season starts, quarterly look-back) follow the 'moments' category. */
+export const momentsEnabled = (settings: Settings) => settings.categories.includes('moments');
+
+/** The moment of the year on `date` for the family's country, if moments are on. Only on the day itself. */
+export function activeMoment(date: string, settings: Settings): Holiday | null {
+  if (!momentsEnabled(settings)) return null;
+  const year = fromISODate(date).getFullYear();
+  return (
+    MOMENTS.find(
+      (m) => (m.countries === 'all' || m.countries.includes(settings.country)) && holidayDatesAround(m, year).includes(date),
+    ) ?? null
+  );
+}
+
 export interface UpcomingHoliday {
   holiday: Holiday;
   date: string;
@@ -151,8 +166,19 @@ export const SPECIAL_QUESTIONS: Record<SpecialDayKind, string[]> = {
   birthday: ['q-birthday'],
   vacation: ['q-vacation-best', 'q-vacation-new'],
   anniversary: ['q-anniversary'],
+  // School years differ per region, so the family adds these days itself.
+  // Their questions take turns year by year.
+  schoolStart: ['q-school-start-1', 'q-school-start-2', 'q-school-start-3', 'q-school-start-4', 'q-school-start-5'],
+  schoolEnd: ['q-school-end-1', 'q-school-end-2', 'q-school-end-3', 'q-school-end-4', 'q-school-end-5'],
   custom: ['q-special-day'],
 };
+
+/** Which of a family day's questions is asked on `date`. */
+function specialQuestionIndex(day: SpecialDay, date: string, count: number): number {
+  if (day.kind === 'vacation') return daysBetween(day.date, date) % count;
+  if (day.kind === 'schoolStart' || day.kind === 'schoolEnd') return fromISODate(date).getFullYear() % count;
+  return 0;
+}
 
 /** The yearly date of a MM-DD day in a year (29 February falls on the 28th in other years). */
 function yearlyDate(mmdd: string, year: number): string {
@@ -190,15 +216,16 @@ export function nextSpecialDate(day: SpecialDay, date: string): string | null {
 // Question of the day
 // ---------------------------------------------------------------------------
 
-/** An answered question comes back after this many days (a year by default). */
+/** An answered question comes back no sooner than this many days (a year by default). */
 export const RESURFACE_DAYS: Record<ResurfaceAfter, number> = { halfYear: 182, year: 365 };
 
 /**
  * Why tonight's question was picked:
  * - chosen: the family picked another question for today
- * - special / holiday: a family day or holiday
+ * - special / holiday: a family day, a holiday or a moment of the year
  * - anniversary: asked exactly one (or more) years ago today
  * - returning: answered before, and the chosen period (6 or 12 months) has passed
+ *   (only on a look-back day: see lookBackDay)
  * - rotation: a question the family has not had yet
  */
 export type QuestionReason = 'chosen' | 'special' | 'holiday' | 'anniversary' | 'returning' | 'rotation';
@@ -244,6 +271,41 @@ function lastAskedMap(entries: Entry[], date: string): Map<string, string> {
   return map;
 }
 
+/** Look-backs start once the family has used SameDay for half a year. */
+export const LOOK_BACK_START_DAYS = 182;
+/** From about a year of use, look-backs come more often. */
+const LOOK_BACK_YEAR_DAYS = 330;
+/**
+ * Chance on a day that may have a look-back. Because a look-back day is never
+ * followed by another, this nets out at about 1 in 7 question days, and from
+ * a year of use about 1 in 4.
+ */
+const LOOK_BACK_CHANCE = { halfYear: 1 / 5, year: 1 / 3 };
+
+const isLookBackEntry = (entry: Entry, entries: Entry[]) => {
+  const q = QUESTIONS_BY_ID[entry.questionId];
+  return !!q && !isDayQuestion(q) && entries.some((e) => e.questionId === entry.questionId && e.date < entry.date);
+};
+
+/**
+ * Is `date` a day for a look-back (a question answered before)? Never in the
+ * first half year of use, never two in a row, otherwise about 1 in 7 days and
+ * from about a year of use 1 in 4. Deterministic per date, so every device of
+ * the family agrees. Which question comes back still depends on the period
+ * (6 or 12 months) the family chose.
+ */
+export function lookBackDay(date: string, entries: Entry[]): boolean {
+  const earlier = entries.filter((e) => e.date < date);
+  if (earlier.length === 0) return false;
+  const first = earlier.reduce((a, b) => (a.date < b.date ? a : b)).date;
+  const usage = daysBetween(first, date);
+  if (usage < LOOK_BACK_START_DAYS) return false;
+  const latest = earlier.reduce((a, b) => (a.date > b.date ? a : b));
+  if (isLookBackEntry(latest, earlier)) return false;
+  const chance = usage >= LOOK_BACK_YEAR_DAYS ? LOOK_BACK_CHANCE.year : LOOK_BACK_CHANCE.halfYear;
+  return seededRandom(dayNumber(date) * 4243 + 17)() < chance;
+}
+
 interface Pick {
   question: Question;
   reason: 'returning' | 'rotation';
@@ -262,6 +324,7 @@ function rotationPick(
   entries: Entry[],
   exclude: Set<string>,
   salt = 0,
+  lookBack = lookBackDay(date, entries),
 ): Pick | null {
   const pool = eligibleQuestions(family, settings, date);
   const base = pool.length > 0 ? pool : QUESTION_CATALOG.filter((q) => !isDayQuestion(q));
@@ -288,8 +351,7 @@ function rotationPick(
   const yesterday = [...entries].filter((e) => e.date < date).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
   const avoidCategory = yesterday ? QUESTIONS_BY_ID[yesterday.questionId]?.category : undefined;
 
-  const roll = rand();
-  if (due.length > 0 && (fresh.length === 0 || roll < 0.35)) {
+  if (due.length > 0 && (fresh.length === 0 || lookBack)) {
     // The longest-waiting questions come back first.
     return { question: pickFrom(due.slice(0, 3)), reason: 'returning' };
   }
@@ -322,7 +384,7 @@ export function questionForDay(
     const day = specialDaysOn(date, context.specialDays ?? [], family)[0];
     if (day) {
       const ids = SPECIAL_QUESTIONS[day.kind];
-      const q = QUESTIONS_BY_ID[ids[day.kind === 'vacation' ? daysBetween(day.date, date) % ids.length : 0]];
+      const q = QUESTIONS_BY_ID[ids[specialQuestionIndex(day, date, ids.length)]];
       if (q) return { question: q, reason: 'special', specialDay: day, previous: previousOf(q) };
     }
   }
@@ -334,12 +396,21 @@ export function questionForDay(
     if (q) return { question: q, reason: 'holiday', holiday, previous: previousOf(q) };
   }
 
+  // 2b. A moment of the year: the start of a season or a quarterly look-back.
+  const moment = activeMoment(date, settings);
+  if (moment) {
+    const q = QUESTIONS_BY_ID[momentQuestionId(moment, fromISODate(date).getFullYear())];
+    if (q) return { question: q, reason: 'holiday', holiday: moment, previous: previousOf(q) };
+  }
+
   // 3. The SameDay ritual: the question of exactly one (or more) years ago returns,
   //    as long as its category is still on. Ids are language independent, so
   //    this works even after a language switch, and age variants are the same question.
+  //    Only on a look-back day (see lookBackDay), so new questions stay the rule.
+  const lookBack = lookBackDay(date, entries);
   const last = lastAskedMap(entries, date);
   const period = RESURFACE_DAYS[settings.resurfaceAfter ?? 'year'];
-  for (let years = 1; years <= 10; years++) {
+  for (let years = 1; lookBack && years <= 10; years++) {
     const past = entries.find((e) => e.date === addYears(date, -years));
     const q = past && QUESTIONS_BY_ID[past.questionId];
     const lastAsked = q && last.get(q.id);
@@ -349,7 +420,7 @@ export function questionForDay(
   }
 
   // 4. Rotation with returning questions.
-  const pick = rotationPick(date, family, settings, entries, new Set())!;
+  const pick = rotationPick(date, family, settings, entries, new Set(), 0, lookBack)!;
   return { question: pick.question, reason: pick.reason, previous: previousOf(pick.question) };
 }
 
@@ -383,6 +454,13 @@ export function exampleQuestions(
   let list: Question[];
   if (category === 'holidays') {
     const ids = [...new Set(HOLIDAYS.filter((h) => isHolidayRelevant(h, settings)).map((h) => h.questionId))];
+    list = ids.map((id) => QUESTIONS_BY_ID[id]).filter(Boolean);
+  } else if (category === 'moments') {
+    // One question per kind of moment the family gets (seasons depend on the country).
+    const year = new Date().getFullYear();
+    const ids = [...new Set(
+      MOMENTS.filter((m) => m.countries === 'all' || m.countries.includes(settings.country)).map((m) => momentQuestionId(m, year)),
+    )];
     list = ids.map((id) => QUESTIONS_BY_ID[id]).filter(Boolean);
   } else {
     list = QUESTION_CATALOG.filter((q) => q.category === category && !q.holiday);

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { activeMembers } from '@/domain/family';
+import { activeMembers, peopleOf } from '@/domain/family';
 import {
   activeHoliday,
   isQuestionDay,
@@ -24,13 +24,14 @@ export function useToday() {
       specialDays: data.specialDays,
     });
     const entry = data.entries.find((e) => e.date === today);
-    const all = family?.members ?? [];
+    const all = peopleOf(entry, family?.members ?? []);
     const order = entry
       ? entry.speakingOrder
           .map((id) => all.find((m) => m.id === id))
           .filter((m): m is NonNullable<typeof m> => !!m)
       : speakingOrder(members, today, 0, data.entries);
-    const holiday = activeHoliday(today, data.settings);
+    // A moment of the year shows like a holiday, but only on the day itself.
+    const holiday = activeHoliday(today, data.settings) ?? (daily.reason === 'holiday' ? daily.holiday ?? null : null);
     const upcoming = upcomingHolidays(today, data.settings).filter((u) => u.holiday.id !== holiday?.id);
     // Skipped turns are stored as empty answers, so length counts completed turns.
     const answeredCount = entry?.answers.length ?? 0;

@@ -1,16 +1,17 @@
-import { Fraunces_400Regular_Italic } from '@expo-google-fonts/fraunces/400Regular_Italic';
-import { Fraunces_500Medium } from '@expo-google-fonts/fraunces/500Medium';
-import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
+import { Lora_400Regular_Italic } from '@expo-google-fonts/lora/400Regular_Italic';
+import { Lora_500Medium } from '@expo-google-fonts/lora/500Medium';
+import { Lora_600SemiBold } from '@expo-google-fonts/lora/600SemiBold';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorToast } from '@/components/ErrorToast';
+import { listenForReminderTaps } from '@/services/reminders';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { colors } from '@/theme/tokens';
 
@@ -18,9 +19,9 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Fraunces_400Regular_Italic,
-    Fraunces_500Medium,
-    Fraunces_600SemiBold,
+    Lora_400Regular_Italic,
+    Lora_500Medium,
+    Lora_600SemiBold,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
@@ -37,12 +38,19 @@ export default function RootLayout() {
 }
 
 function RootStack({ fontsReady }: { fontsReady: boolean }) {
-  const { ready } = useApp();
+  const { ready, data } = useApp();
   const appReady = ready && fontsReady;
+  const onboarded = data.onboarded;
 
   useEffect(() => {
     if (appReady) SplashScreen.hideAsync().catch(() => undefined);
   }, [appReady]);
+
+  // A tap on the daily reminder opens today's question.
+  useEffect(() => {
+    if (!appReady || !onboarded) return;
+    return listenForReminderTaps((url) => router.navigate(url as '/today'));
+  }, [appReady, onboarded]);
 
   if (!appReady) return null;
 
@@ -68,6 +76,7 @@ function RootStack({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
       <Stack.Screen name="licenses" options={{ presentation: 'modal' }} />
       <Stack.Screen name="delete-data" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="subscribe" options={{ presentation: 'modal' }} />
       <Stack.Screen name="backup" options={{ presentation: 'modal' }} />
       <Stack.Screen name="restore" options={{ presentation: 'modal' }} />
       <Stack.Screen name="account" options={{ presentation: 'modal' }} />

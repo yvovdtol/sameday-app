@@ -1,25 +1,30 @@
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatars/Avatar';
-import { HeartTrail, SparkleCluster } from '@/components/icons/Doodles';
+import { TableSeats } from '@/components/TableSeats';
+import { HeartTrail } from '@/components/icons/Doodles';
 import { AppText, Button, Card, Icon, IconButton, NO_WEB_OUTLINE, Progress } from '@/components/ui';
 import { QUESTIONS_BY_ID } from '@/content/questions';
 import { followUpsFor, latestEntryFor, questionText, speakingOrder } from '@/domain/questionEngine';
 import { revealSubtitle } from '@/domain/reveal';
-import type { Answer, Entry, FamilyMember } from '@/domain/types';
+import type { Answer, Entry, FamilyMember, Guest } from '@/domain/types';
 import { QuestionFeedbackRow } from '@/components/QuestionFeedbackRow';
 import { useApp } from '@/state/AppProvider';
 import { usePersistentDrafts } from '@/state/drafts';
+import { SpeakButton } from '@/components/SpeakButton';
 import { useToday } from '@/state/useToday';
-import { activeMembers } from '@/domain/family';
-import { fadeIn, fadeOut, useCrossfade } from '@/theme/motion';
+import { GUEST_NAME_MAX, MAX_GUESTS, activeMembers, guestAsMember, isGuest, peopleOf } from '@/domain/family';
+import { fadeIn, fadeOut, useCrossfade, usePop } from '@/theme/motion';
+import { DrawOn } from '@/components/DrawOn';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
-import { ageLabel, answerStamp, childAge, memberGroup, questionAge } from '@/domain/age';
+import { answerStamp, questionAge } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
+import { useMomentsGate } from '@/state/useMomentsGate';
 
 type Stage = 'order' | 'turn' | 'done';
 
@@ -36,16 +41,21 @@ const isOpen = (m: FamilyMember, e: Entry | undefined) => !e?.answers.some((a) =
  * There is one answer field for the whole evening, so the keyboard stays open
  * while the turn passes to the next person. Nothing scrolls by itself.
  */
-export default function AnswerScreen() {
+function AnswerScreenContent() {
   const insets = useSafeAreaInsets();
   const { data, t, locale, actions } = useApp();
   const today = useToday();
-  const everyone = useMemo(() => data.family?.members ?? [], [data.family]);
   const members = useMemo(() => activeMembers(data.family), [data.family]);
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
 
   const [round, setRound] = useState(0);
   const [entry, setEntry] = useState<Entry | undefined>(today.entry);
+  // Visitors at the table tonight only. They are added before the conversation starts.
+  const [guests, setGuests] = useState<Guest[]>(today.entry?.guests ?? []);
+  const everyone = useMemo(
+    () => peopleOf(entry ?? { guests }, data.family?.members ?? []),
+    [entry, guests, data.family],
+  );
 
   const order: FamilyMember[] = useMemo(() => {
     if (entry) {
@@ -53,8 +63,9 @@ export default function AnswerScreen() {
         .map((id) => everyone.find((m) => m.id === id))
         .filter((m): m is FamilyMember => !!m);
     }
-    return speakingOrder(members, today.today, round, data.entries);
-  }, [entry, everyone, members, today.today, round, data.entries]);
+    // Visitors take their turn after the family.
+    return [...speakingOrder(members, today.today, round, data.entries), ...guests.map(guestAsMember)];
+  }, [entry, everyone, members, guests, today.today, round, data.entries]);
 
   // Who is not at the table tonight (chosen before the conversation starts).
   const [absent, setAbsent] = useState<string[]>([]);
@@ -102,6 +113,7 @@ export default function AnswerScreen() {
       speakingOrder: present.map((m) => m.id),
       answers: [],
       ...(absent.length ? { absent } : null),
+      ...(guests.length ? { guests } : null),
     };
     setEntry(created);
     actions.saveEntry(created);
@@ -116,7 +128,8 @@ export default function AnswerScreen() {
     const text = (drafts[member.id] ?? '').trim();
     const a: Answer = {
       memberId: member.id,
-      ...answerStamp(member, today.today),
+      // Visitors get no age or category: they are not part of the family.
+      ...(isGuest(entry, member.id) ? null : answerStamp(member, today.today)),
       answer: skip ? undefined : text || undefined,
     };
     const next: Entry = { ...entry, answers: [...entry.answers.filter((x) => x.memberId !== member.id), a] };
@@ -130,6 +143,8 @@ export default function AnswerScreen() {
       setActiveId(following.id);
     } else {
       Keyboard.dismiss();
+      // A soft tap on the phone when everyone has had their turn.
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
       setStage('done');
     }
   };
@@ -196,18 +211,24 @@ export default function AnswerScreen() {
                   />
                 ) : null}
               </View>
+              <TableSeats members={present} activeId={present[0]?.id ?? null} />
               <Animated.View style={[orderFade.style, { gap: spacing.md }]}>
                 {orderFade.shown.map((m) => {
                   const away = absent.includes(m.id);
                   const place = present.findIndex((p) => p.id === m.id);
+                  const guest = guests.some((g) => g.id === m.id);
                   return (
                     <Pressable
                       key={m.id}
                       disabled={!!entry}
-                      onPress={() => setAbsent((a) => (a.includes(m.id) ? a.filter((x) => x !== m.id) : [...a, m.id]))}
-                      accessibilityRole="checkbox"
-                      accessibilityState={{ checked: !away }}
-                      accessibilityLabel={m.firstName}
+                      onPress={() =>
+                        guest
+                          ? setGuests((gs) => gs.filter((g) => g.id !== m.id))
+                          : setAbsent((a) => (a.includes(m.id) ? a.filter((x) => x !== m.id) : [...a, m.id]))
+                      }
+                      accessibilityRole={guest ? 'button' : 'checkbox'}
+                      accessibilityState={guest ? undefined : { checked: !away }}
+                      accessibilityLabel={guest ? t('answer.removeGuest', { name: m.firstName }) : m.firstName}
                       style={[styles.orderRow, away && { opacity: 0.45 }]}
                     >
                       <View style={[styles.orderNumber, place === 0 && { backgroundColor: colors.ink }]}>
@@ -219,9 +240,19 @@ export default function AnswerScreen() {
                       <AppText variant="bodyStrong" style={{ flex: 1 }}>
                         {m.firstName}
                       </AppText>
-                      <AppText variant="caption" color={colors.inkMuted}>
-                        {away ? t('answer.absent') : ageLabel(t, childAge(m), memberGroup(m) === 'teen' ? 'teen' : undefined)}
-                      </AppText>
+                      {away ? (
+                        <AppText variant="caption" color={colors.inkMuted}>
+                          {t('answer.absent')}
+                        </AppText>
+                      ) : null}
+                      {guest ? (
+                        <>
+                          <AppText variant="caption" color={colors.inkMuted}>
+                            {t('answer.guest')}
+                          </AppText>
+                          <Icon name="close" size={16} color={colors.inkMuted} />
+                        </>
+                      ) : null}
                     </Pressable>
                   );
                 })}
@@ -231,11 +262,20 @@ export default function AnswerScreen() {
                   {present.length === 0 ? t('answer.allAbsent') : t('answer.absentHint')}
                 </AppText>
               ) : null}
+              {!entry && guests.length < MAX_GUESTS ? (
+                <AddGuest onAdd={(name) => setGuests((gs) => [...gs, { id: `guest-${createId()}`, name }])} />
+              ) : null}
             </Card>
           ) : null}
 
           {shownStage === 'turn' && shownMember ? (
             <View style={{ gap: spacing.md }}>
+              <TableSeats
+                members={order.filter((m) => entry?.speakingOrder.includes(m.id))}
+                activeId={activeId}
+                doneIds={entry?.answers.map((a) => a.memberId) ?? []}
+                size={200}
+              />
               {/* Whose turn: a quiet row of fixed height. */}
               <Animated.View style={[styles.speaker, personFade.style]} accessibilityLiveRegion="polite">
                 <Avatar member={shownMember} size={44} />
@@ -261,6 +301,14 @@ export default function AnswerScreen() {
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
               </View>
+              {/* Tap to Speak: only where the phone can do it on the device itself. */}
+              <SpeakButton
+                key={activeMember!.id}
+                text={drafts[activeMember!.id] ?? ''}
+                onText={(v) => setDraft(activeMember!.id, v)}
+                name={activeMember!.firstName}
+                explain
+              />
 
               <Animated.View style={[personFade.style, { gap: spacing.sm }]}>
                 <TurnExtras
@@ -275,13 +323,7 @@ export default function AnswerScreen() {
 
           {shownStage === 'done' ? (
             <View style={styles.done}>
-              <View>
-                <View style={styles.doneBadge}>
-                  <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
-                </View>
-                <SparkleCluster scale={0.9} style={styles.doneSparkles} />
-                <HeartTrail scale={0.55} style={styles.doneTrail} />
-              </View>
+              <DoneMark />
               {returning ? (
                 <>
                   <AppText variant="title" align="center">
@@ -372,7 +414,7 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
     <>
       {forMember !== plain ? (
         <View style={styles.young}>
-          <Icon name="sparkle" size={16} color={colors.ochre} />
+          <Icon name="sprout" size={16} color={colors.sage} />
           <AppText variant="body" color={colors.inkSoft} style={{ flex: 1 }}>
             {t('answer.forYoung', { name: member.firstName, question: forMember })}
           </AppText>
@@ -412,6 +454,82 @@ function TurnExtras({ member, questionId, open, onToggle }: TurnExtrasProps) {
         </View>
       ) : null}
     </>
+  );
+}
+
+/**
+ * "Someone visiting?": a quiet link below the speaking order that opens one
+ * name field. The visitor takes part tonight only and is never added to the family.
+ */
+function AddGuest({ onAdd }: { onAdd: (name: string) => void }) {
+  const { t } = useApp();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const add = () => {
+    const clean = name.trim();
+    if (!clean) return;
+    onAdd(clean);
+    // The field stays open, so a second or third visitor can follow right away.
+    setName('');
+  };
+
+  if (!open) {
+    return (
+      <Pressable
+        onPress={() => setOpen(true)}
+        accessibilityRole="button"
+        hitSlop={8}
+        style={({ pressed }) => [styles.guestLink, pressed && { opacity: 0.6 }]}
+      >
+        <Icon name="plus" size={13} color={colors.inkMuted} />
+        <AppText variant="caption" color={colors.inkMuted}>
+          {t('answer.addGuest')}
+        </AppText>
+      </Pressable>
+    );
+  }
+  return (
+    <Animated.View entering={fadeIn()} style={{ gap: spacing.xs }}>
+      <View style={styles.guestRow}>
+        <TextInput
+          autoFocus
+          importantForAutofill="no"
+          autoComplete="off"
+          value={name}
+          onChangeText={setName}
+          onSubmitEditing={add}
+          submitBehavior="submit"
+          returnKeyType="done"
+          placeholder={t('answer.guestPlaceholder')}
+          placeholderTextColor={colors.inkFaint}
+          selectionColor={colors.terracotta}
+          accessibilityLabel={t('answer.guestPlaceholder')}
+          maxLength={GUEST_NAME_MAX}
+          style={[styles.guestInput, NO_WEB_OUTLINE]}
+        />
+        <Button small label={t('answer.guestAdd')} onPress={add} disabled={!name.trim()} />
+      </View>
+      <AppText variant="caption" color={colors.inkMuted}>
+        {t('answer.guestHint')}
+      </AppText>
+    </Animated.View>
+  );
+}
+
+/** The check mark that pops in when everyone has answered, with a heart trail drawing beside it. */
+function DoneMark() {
+  const pop = usePop(120);
+  return (
+    <View>
+      <Animated.View style={[styles.doneBadge, pop]}>
+        <Icon name="check" size={36} color={colors.onAccent} strokeWidth={2.4} />
+      </Animated.View>
+      <View style={styles.doneTrail}>
+        <DrawOn width={Math.ceil(120 * 0.55)} delay={450} duration={900}>
+          <HeartTrail scale={0.55} />
+        </DrawOn>
+      </View>
+    </View>
   );
 }
 
@@ -465,6 +583,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
+  guestLink: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 2 },
+  guestRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  guestInput: {
+    flex: 1,
+    minWidth: 0,
+    height: 44,
+    borderRadius: radii.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: spacing.md,
+    fontFamily: fonts.body,
+    fontSize: 16,
+    color: colors.ink,
+  },
   talkToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6 },
   talkList: {
     gap: spacing.sm,
@@ -476,7 +609,6 @@ const styles = StyleSheet.create({
   talkRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   talkDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.terracotta, marginTop: 9 },
   done: { alignItems: 'center', gap: spacing.md, paddingTop: spacing.xl },
-  doneSparkles: { position: 'absolute', right: -48, top: -26 },
   doneTrail: { position: 'absolute', left: -78, bottom: -6 },
   doneBadge: {
     width: 76,
@@ -494,3 +626,9 @@ const styles = StyleSheet.create({
   footerRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
   skip: { paddingHorizontal: spacing.md },
 });
+
+/** Needs the free beta or a subscription; otherwise the subscription screen opens. */
+export default function AnswerScreen() {
+  const gate = useMomentsGate();
+  return gate ?? <AnswerScreenContent />;
+}

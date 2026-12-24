@@ -6,6 +6,8 @@ import { LogoMark } from '@/components/Logo';
 import { fadeIn, motion } from '@/theme/motion';
 import { MemberRow } from '@/components/MemberRow';
 import { StepHeader } from '@/components/StepHeader';
+import { Tip } from '@/components/Tip';
+import { useGuide } from '@/state/guide';
 import { AppText, Button, Card, Divider, Screen } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
 import { colors, spacing } from '@/theme/tokens';
@@ -13,7 +15,9 @@ import { colors, spacing } from '@/theme/tokens';
 /** 3. Add family members (first name, age, avatar). */
 export default function MembersStep() {
   const { data, t } = useApp();
+  const guide = useGuide();
   const members = data.family?.members ?? [];
+  const me = members.find((m) => m.role === 'parent');
 
   return (
     <Screen
@@ -22,15 +26,20 @@ export default function MembersStep() {
           label={t('common.continue')}
           icon="arrowRight"
           disabled={members.length === 0}
-          onPress={() => router.push('/onboarding/preferences')}
+          onPress={() => router.push('/onboarding/reminder')}
         />
       }
     >
-      <StepHeader step={2} total={3} />
+      <StepHeader step={1} total={guide.on ? 4 : 3} />
       <FadeIn index={0} style={{ gap: spacing.xs }}>
         <AppText variant="title">{t('onboarding.membersTitle')}</AppText>
-        <AppText color={colors.inkSoft}>{t('onboarding.membersBody')}</AppText>
+        {guide.on ? null : <AppText color={colors.inkSoft}>{t('onboarding.membersBody')}</AppText>}
       </FadeIn>
+      {guide.on ? (
+        <FadeIn index={1}>
+          <Tip>{me ? t('guide.membersTip', { name: me.firstName }) : t('onboarding.membersBody')}</Tip>
+        </FadeIn>
+      ) : null}
 
       <FadeIn index={1}>
         <Card style={{ paddingVertical: spacing.sm }}>

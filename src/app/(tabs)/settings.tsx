@@ -7,6 +7,7 @@ import { CategorySettings } from '@/components/CategorySettings';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { ReminderSettings } from '@/components/ReminderSettings';
 import { BackupSettings } from '@/components/BackupSettings';
+import { GuideSettings } from '@/components/GuideSettings';
 import { Avatar } from '@/components/avatars/Avatar';
 import { LanguageCountry } from '@/components/LanguageCountry';
 import { LogoMark } from '@/components/Logo';
@@ -34,10 +35,11 @@ import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
 import { colors, spacing } from '@/theme/tokens';
 import { formatTime } from '@/utils/date';
+import { COMMERCE } from '@/config/commerce';
 
 /** 8. Settings – ages, question categories, language, frequency and culture. */
 export default function SettingsScreen() {
-  const { data, t, actions, dateLocale, profile } = useApp();
+  const { data, t, actions, dateLocale, profile, access } = useApp();
   const s = data.settings;
   const family = data.family!;
   const [familyName, setFamilyName] = useState(family.name);
@@ -242,6 +244,15 @@ export default function SettingsScreen() {
         </Card>
       </FadeIn>
 
+      {/* Step-by-step explanation: again, all or one part */}
+      <FadeIn index={6}>
+        <Card style={styles.sectionCard}>
+          <CollapsibleSection icon="idea" title={t('guide.section')} summary={t('guide.sectionSummary')}>
+            <GuideSettings />
+          </CollapsibleSection>
+        </Card>
+      </FadeIn>
+
       {/* Backup & restore */}
       <FadeIn index={6}>
         <Card style={styles.sectionCard}>
@@ -323,9 +334,17 @@ export default function SettingsScreen() {
               </AppText>
             </View>
             <Divider />
+            {COMMERCE.enabled ? (
+              <ListRow
+                icon="star"
+                title={t('subscribe.settingsRow')}
+                value={access.kind === 'subscribed' ? t('subscribe.settingsActive') : t('subscribe.settingsNone')}
+                onPress={() => router.push('/subscribe')}
+              />
+            ) : null}
             <ListRow icon="shield" title={t('settings.privacyStatement')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'privacy' } })} />
             <ListRow icon="book" title={t('settings.terms')} onPress={() => router.push({ pathname: '/legal', params: { doc: 'terms' } })} />
-            <ListRow icon="sparkle" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
+            <ListRow icon="info" title={t('settings.licenses')} onPress={() => router.push('/licenses')} />
             <AppText variant="caption" color={colors.inkMuted}>
               {t('settings.concept')}
             </AppText>
@@ -336,16 +355,6 @@ export default function SettingsScreen() {
       </FadeIn>
 
       <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
-        <Button
-          variant="secondary"
-          label={t('settings.resetDemo')}
-          onPress={() =>
-            confirm(t('settings.resetConfirm'), () => {
-              actions.loadDemo();
-              router.replace('/today');
-            })
-          }
-        />
         <DevPanel />
         <View style={styles.signOff} accessible accessibilityLabel={`SameDay. ${t('common.slogan')}`}>
           <LogoMark size={36} />

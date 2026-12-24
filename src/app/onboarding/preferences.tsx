@@ -4,22 +4,25 @@ import { StepHeader } from '@/components/StepHeader';
 import { AppText, Button, Card, Chip, ChipGroup, Screen } from '@/components/ui';
 import { LanguageCountry } from '@/components/LanguageCountry';
 import { toggle, TRADITIONS } from '@/domain/options';
-import { QuestionDays } from '@/components/QuestionDays';
 import { useApp } from '@/state/AppProvider';
+import { useGuide } from '@/state/guide';
 import { colors, spacing } from '@/theme/tokens';
 
-/** Onboarding step 3: culture, holidays, rhythm & language. */
+/** Onboarding step 3: language, country and holidays (suggested from the phone). */
 export default function PreferencesStep() {
   const { data, t, actions } = useApp();
   const s = data.settings;
+  const guide = useGuide();
 
   return (
     <Screen
       footer={
         <Button
-          label={t('onboarding.finish')}
+          label={guide.on ? t('common.continue') : t('onboarding.finish')}
           icon="arrowRight"
           onPress={() => {
+            // With the explanation on, "The best comes later" follows first.
+            if (guide.on) return router.push('/onboarding/later');
             actions.completeOnboarding();
             if (router.canDismiss()) router.dismissAll();
             router.replace('/today');
@@ -27,10 +30,10 @@ export default function PreferencesStep() {
         />
       }
     >
-      <StepHeader step={3} total={3} />
+      <StepHeader step={3} total={guide.on ? 4 : 3} />
       <FadeIn index={0} style={{ gap: spacing.xs }}>
         <AppText variant="title">{t('onboarding.preferencesTitle')}</AppText>
-        <AppText color={colors.inkSoft}>{t('onboarding.preferencesBody')}</AppText>
+        <AppText color={colors.inkSoft}>{guide.on ? t('guide.preferencesLead') : t('onboarding.preferencesBody')}</AppText>
       </FadeIn>
 
       <FadeIn index={1} style={{ gap: spacing.xs }}>
@@ -60,14 +63,6 @@ export default function PreferencesStep() {
         </Card>
       </FadeIn>
 
-      <FadeIn index={3}>
-        <Card style={{ gap: spacing.md }}>
-          <AppText variant="overline" color={colors.inkMuted}>
-            {t('onboarding.frequencyTitle')}
-          </AppText>
-          <QuestionDays />
-        </Card>
-      </FadeIn>
     </Screen>
   );
 }

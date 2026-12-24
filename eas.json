@@ -35,7 +35,8 @@
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_CLOUD_OFF": "1",
-        "SAMEDAY_UPDATES": "off"
+        "SAMEDAY_UPDATES": "off",
+        "EXPO_PUBLIC_COMMERCE": "1"
       },
       "android": {
         "buildType": "app-bundle"

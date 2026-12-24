@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { fadeIn, motion } from '@/theme/motion';
+import { motion, useRiseIn } from '@/theme/motion';
 
 /**
- * Calm entrance used across screens: opacity only (no sliding), with a short
- * stagger. Skipped automatically when "Reduce motion" is on.
+ * Calm entrance used across screens: a fade while rising a few pixels, with
+ * a short stagger. Skipped automatically when "Reduce motion" is on.
  */
 export function FadeIn({
   children,
@@ -16,8 +16,9 @@ export function FadeIn({
   index?: number;
   style?: StyleProp<ViewStyle>;
 }) {
+  const rise = useRiseIn(index * motion.stagger);
   return (
-    <Animated.View entering={fadeIn(index * motion.stagger)} style={style}>
+    <Animated.View style={[style, rise]}>
       {children}
     </Animated.View>
   );

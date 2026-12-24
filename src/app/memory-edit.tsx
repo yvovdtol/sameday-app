@@ -7,12 +7,14 @@ import { FadeIn } from '@/components/FadeIn';
 import { AppText, Button, Chip, Icon, IconButton, NO_WEB_OUTLINE, PressableScale } from '@/components/ui';
 import { alternativeQuestion, questionForDay, questionText } from '@/domain/questionEngine';
 import type { Entry, FamilyMember } from '@/domain/types';
+import { guestAsMember, isGuest } from '@/domain/family';
 import { useApp } from '@/state/AppProvider';
 import { colors, fonts, radii, spacing } from '@/theme/tokens';
 import { addDays, formatDate, todayISO } from '@/utils/date';
 import { ageLabel, ageStamp, answerStamp } from '@/domain/age';
 import { createId } from '@/utils/random';
 import { goBack } from '@/utils/navigation';
+import { useMomentsGate } from '@/state/useMomentsGate';
 
 /** How far back a forgotten evening can be added. */
 const FORGOTTEN_DAYS = 30;
@@ -25,9 +27,9 @@ const FORGOTTEN_DAYS = 30;
  *   here, a forgotten one can only be added on a day without an evening.
  * - Answers stay exactly as written, in their own language.
  */
-export default function MemoryEditScreen() {
+function MemoryEditScreenContent() {
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ date?: string }>();
+  const params = useLocalSearchParams<{ date?: string; focus?: string }>();
   const { data, t, locale, dateLocale, actions } = useApp();
   const family = data.family;
   const today = todayISO();
@@ -58,12 +60,14 @@ export default function MemoryEditScreen() {
   // Everyone who was at the table then, plus members who already answered (also archived ones).
   const members: FamilyMember[] = useMemo(() => {
     const all = family?.members ?? [];
-    return all.filter(
+    const inFamily = all.filter(
       (m) =>
         !m.archived ||
         entry?.answers.some((a) => a.memberId === m.id && a.answer) ||
         data.highlights.some((h) => h.date === date && h.memberId === m.id),
     );
+    // That evening's visitors come last; they can be edited but get no highlight.
+    return [...inFamily, ...(entry?.guests ?? []).map(guestAsMember)];
   }, [family, entry, data.highlights, date]);
 
   const initialAnswers = useMemo(
@@ -190,6 +194,7 @@ export default function MemoryEditScreen() {
                   </AppText>
                   <AppText variant="caption" color={colors.inkFaint}>
                     {(() => {
+                      if (isGuest(entry, m.id)) return t('answer.guest');
                       const a = entry?.answers.find((x) => x.memberId === m.id);
                       const s = a ? { age: a.ageAtAnswer, group: a.groupAtAnswer } : ageStamp(m, date);
                       return ageLabel(t, s.age, s.group);
@@ -199,6 +204,7 @@ export default function MemoryEditScreen() {
                 <TextInput
                   importantForAutofill="no"
                   value={answerOf(m.id)}
+                  autoFocus={params.focus === m.id}
                   onChangeText={(v) => setAnswers((x) => ({ ...x, [m.id]: v }))}
                   placeholder={t('answer.answerPlaceholder', { name: m.firstName })}
                   placeholderTextColor={colors.inkFaint}
@@ -209,19 +215,21 @@ export default function MemoryEditScreen() {
                   maxLength={1000}
                   style={[styles.input, NO_WEB_OUTLINE]}
                 />
-                <TextInput
-                  importantForAutofill="no"
-                  value={highlightOf(m.id)}
-                  onChangeText={(v) => setHighlights((x) => ({ ...x, [m.id]: v }))}
-                  placeholder={t('memoryEdit.highlightOf', { name: m.firstName })}
-                  placeholderTextColor={colors.inkFaint}
-                  selectionColor={colors.sage}
-                  accessibilityLabel={t('memoryEdit.highlightOf', { name: m.firstName })}
-                  multiline
-                  scrollEnabled
-                  maxLength={500}
-                  style={[styles.input, styles.highlightInput, NO_WEB_OUTLINE]}
-                />
+                {isGuest(entry, m.id) ? null : (
+                  <TextInput
+                    importantForAutofill="no"
+                    value={highlightOf(m.id)}
+                    onChangeText={(v) => setHighlights((x) => ({ ...x, [m.id]: v }))}
+                    placeholder={t('memoryEdit.highlightOf', { name: m.firstName })}
+                    placeholderTextColor={colors.inkFaint}
+                    selectionColor={colors.sage}
+                    accessibilityLabel={t('memoryEdit.highlightOf', { name: m.firstName })}
+                    multiline
+                    scrollEnabled
+                    maxLength={500}
+                    style={[styles.input, styles.highlightInput, NO_WEB_OUTLINE]}
+                  />
+                )}
               </FadeIn>
             ))}
             <AppText variant="caption" color={colors.inkMuted}>
@@ -261,3 +269,9 @@ const styles = StyleSheet.create({
   highlightInput: { height: 64, backgroundColor: colors.surfaceMuted, borderStyle: 'dashed' },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, backgroundColor: colors.background },
 });
+
+/** Needs the free beta or a subscription; otherwise the subscription screen opens. */
+export default function MemoryEditScreen() {
+  const gate = useMomentsGate();
+  return gate ?? <MemoryEditScreenContent />;
+}

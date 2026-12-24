@@ -2,6 +2,7 @@ import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION } from '@/domain/options';
 import type { AppData, CountryCode, Entry, Family, FamilyMember, Highlight, Locale, Settings } from '@/domain/types';
 import { addDays, addYears, ageOn, fromISODate, toISODate, todayISO } from '@/utils/date';
 import { answerStamp, highlightStamp } from '@/domain/age';
+import { EXISTING_GUIDE, NEW_GUIDE } from '@/domain/guide';
 
 /**
  * Fictional demo family used to review design & UX.
@@ -27,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   country: 'NL',
   ageAdaptive: true,
   reminderTime: '18:00',
+  guide: NEW_GUIDE,
 };
 
 /** Birth date such that the member is `age` today and has a birthday on mm-dd. */
@@ -272,7 +274,7 @@ export function createDemoData(settings: Pick<Settings, 'locale' | 'country' | '
   return {
     onboarded: true,
     family,
-    settings: { ...DEFAULT_SETTINGS, locale, country: settings.country, traditions: settings.traditions },
+    settings: { ...DEFAULT_SETTINGS, locale, country: settings.country, traditions: settings.traditions, guide: EXISTING_GUIDE },
     entries,
     highlights,
     specialDays: [],

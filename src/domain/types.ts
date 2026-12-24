@@ -86,6 +86,7 @@ export type QuestionCategory =
   | 'world'
   | 'statements'
   | 'holidays'
+  | 'moments'
   | 'special';
 
 /** Age bands used to pick and phrase questions. */
@@ -154,6 +155,10 @@ export interface Holiday {
   questionId: string;
   /** Name of a SameDay pictogram (see src/components/icons). */
   icon: string;
+  /** Questions that take turns year by year (moments of the year). */
+  questionIds?: string[];
+  /** A moment of the year (season, quarter): follows the 'moments' category, asked on the day only. */
+  moment?: boolean;
 }
 
 /** Quick choices for the question days; 'custom' when days were picked by hand. */
@@ -163,7 +168,7 @@ export type Frequency = 'daily' | 'weekdays' | 'threePerWeek' | 'weekends' | 'cu
 export type ResurfaceAfter = 'halfYear' | 'year';
 
 /** Personal family days with their own question. */
-export type SpecialDayKind = 'birthday' | 'vacation' | 'anniversary' | 'custom';
+export type SpecialDayKind = 'birthday' | 'vacation' | 'anniversary' | 'schoolStart' | 'schoolEnd' | 'custom';
 
 export interface SpecialDay {
   id: string;
@@ -211,6 +216,20 @@ export interface Settings {
   backupReminderSince?: string;
   /** The "no backup for a while" card on Today stays away until this day (yyyy-mm-dd). */
   backupNudgeAfter?: string;
+  /** Step-by-step explanation (coach marks); see src/domain/guide.ts. */
+  guide?: GuideState;
+}
+
+/** Parts of the step-by-step explanation, each shown once when it becomes relevant. */
+export type GuideStep = 'today' | 'speak' | 'highlights' | 'memories' | 'lookBack';
+
+export interface GuideState {
+  /** Parts already shown or skipped with "Skip this". */
+  seen: GuideStep[];
+  /** "Stop all explanations": nothing shows automatically any more. */
+  off?: boolean;
+  /** One part asked for again from Settings; shown even when `off`. */
+  pending?: GuideStep;
 }
 
 export interface Answer {
@@ -247,6 +266,15 @@ export interface Highlight {
   favorite?: boolean;
 }
 
+/**
+ * Someone who joined the table for one evening only, such as a visitor.
+ * Not a family member: they exist only inside that evening's entry.
+ */
+export interface Guest {
+  id: string;
+  name: string;
+}
+
 /** One evening at the table. */
 export interface Entry {
   id: string;
@@ -262,6 +290,8 @@ export interface Entry {
   answers: Answer[];
   /** Members who were not at the table that evening (they get no turn). */
   absent?: string[];
+  /** Visitors who took a turn that evening; their ids appear in speakingOrder and answers. */
+  guests?: Guest[];
   /** Optional thumbs up/down for the question. */
   feedback?: QuestionFeedback;
 }

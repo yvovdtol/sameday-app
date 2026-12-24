@@ -22,8 +22,9 @@ export function frequencyFor(days: number[]): Frequency {
 export const WEEK_DAYS = [1, 2, 3, 4, 5, 6, 0];
 
 /**
- * Question categories in display order. 'holidays' and 'special' hold the
- * questions for holidays and family days; the others are regular rotation.
+ * Question categories in display order. 'holidays', 'moments' and 'special'
+ * hold the questions for holidays, moments of the year and family days; the
+ * others are regular rotation.
  */
 export const CATEGORIES: QuestionCategory[] = [
   'gratitude',
@@ -41,18 +42,21 @@ export const CATEGORIES: QuestionCategory[] = [
   'memories',
   'future',
   'holidays',
+  'moments',
   'special',
 ];
 
-/** Categories added in catalog version 2: switched on once for existing families. */
-export const CATALOG_VERSION = 2;
+/** Catalog version: categories added in a later version are switched on once for existing families. */
+export const CATALOG_VERSION = 3;
 
 /** Version of the privacy defaults; 1 = optional sharing is opt-in. */
 export const PRIVACY_VERSION = 1;
 export const NEW_IN_V2: QuestionCategory[] = ['humor', 'dilemmas', 'favorites', 'knowing', 'world', 'statements', 'special'];
+/** Added in catalog version 3: moments of the year. */
+export const NEW_IN_V3: QuestionCategory[] = ['moments'];
 
 /** Categories that hold questions for specific days instead of the rotation. */
-export const DAY_CATEGORIES: QuestionCategory[] = ['holidays', 'special'];
+export const DAY_CATEGORIES: QuestionCategory[] = ['holidays', 'moments', 'special'];
 
 export function toggle<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];

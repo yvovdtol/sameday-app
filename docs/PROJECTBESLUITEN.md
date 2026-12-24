@@ -68,6 +68,14 @@
 | Aangepaste back-up | Het tijdstip zit versleuteld en geauthenticeerd in de back-up, met de herstelcode van het gezin. Wie de code heeft, kan in theorie een eigen back-up maken met een latere startdatum | Dat levert hooguit een nieuwe proef op, net als een schone installatie (P4). Geen extra maatregel |
 | Proef via de winkel | Niet gebruikt: de proef begint bij het eerste gebruik, zonder betaalgegevens. Een gratis proef van Apple of Google zou pas starten bij het afsluiten van een abonnement | **Open vraag:** Apple-richtlijn 3.1.1 noemt een gratis proefperiode in de app alleen voor apps *zonder* abonnement; 3.1.2 kent voor abonnementen de gratis proef via de App Store. Of een eigen proef van 14 dagen vóór een abonnement mag, moet vóór de lancering worden nagevraagd (zie `docs/ABONNEMENT-EN-WINKELS.md` §2). De Google-beleidspagina's waren niet bereikbaar |
 
+### Besluiten van de eigenaar (19 december 2026)
+
+| Onderwerp | Besluit | Gevolg |
+|---|---|---|
+| Abonnement bij de eerste App Store-versie | **Ja: de iPhone-app komt meteen met abonnement** (V1 vervalt voor iOS). Android blijft voorlopig de gratis bèta | `EXPO_PUBLIC_COMMERCE=1` in het EAS-profiel `production`, alleen actief op iOS (`src/config/commerce.ts`). Vraagt KvK, handelaarsstatus, betaalovereenkomst bij Apple: zie `docs/APP-STORE.md` |
+| Account en adres bij Apple | **Persoonlijk account (Individual), handelaar met het eigen woonadres** (besluit 19-12-2026). Geen correspondentieadres, geen gratis lancering eerst | Apple toont naam, woonadres, telefoon en e-mail in de EU-winkels. Bewust aanvaard. Bij een latere onderneming (rechtsvorm, eigen adres) de app overdragen of de gegevens bijwerken |
+| Proefperiode | **De gratis proef van Apple en Google** (introductory offer van 14 dagen), niet de eigen proef van 12-12-2026. Vervangt V2 en P1–P4 voor zolang dit geldt | Betaalgegevens vooraf in het betaalscherm van de winkel; na 14 dagen start het abonnement vanzelf, tenzij opgezegd. Zeker toegestaan (Apple 3.1.2), dus geen open vraag meer bij de beoordeling. De eigen-proeflogica blijft in de code (`trialDays: 0`) |
+
 ### Besluiten van de eigenaar (12 december 2026, avond)
 
 | Onderwerp | Besluit | Gevolg |
