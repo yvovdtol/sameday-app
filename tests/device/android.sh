@@ -3,6 +3,9 @@
 mkdir -p uit
 sudo apt-get install -qq -y imagemagick >/dev/null 2>&1
 adb install -r android/app/build/outputs/apk/release/app-release.apk
+# Meldingen van andere apps (de trage launcher) mogen de proef niet afdekken.
+adb shell settings put global hide_error_dialogs 1
+sleep 45
 fout=0
 for i in ${RONDES:-1}; do
   adb shell pm clear app.sameday.mobile
