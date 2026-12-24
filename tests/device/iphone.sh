@@ -22,6 +22,10 @@ for i in ${RONDES:-1 2 3}; do
   sleep 2; kill -INT $FILM; kill $LOG; wait $FILM 2>/dev/null
   xcrun simctl spawn "$UDID" launchctl list | grep -c sameday
   grep -iE "RCTFatal|Unhandled JS|\[javascript\]|NSException|fault" "uit/log$i.txt" | cut -c1-400 | tail -20
+  # Kleine foto's in het logboek, zodat ze zonder download te bekijken zijn.
+  for p in uit/eind$i.png $(find "uit/beeld$i" -name '*.png' | sort); do
+    [ -s "$p" ] && sips -Z 480 -s format jpeg -s formatOptions 40 "$p" --out /tmp/f.jpg >/dev/null && echo "FOTO $i $(basename "$p") $(base64 -i /tmp/f.jpg | tr -d '\n')"
+  done
 done
 cp ~/Library/Logs/DiagnosticReports/SameDay* uit/ 2>/dev/null && head -c 6000 uit/SameDay*
 exit $fout
