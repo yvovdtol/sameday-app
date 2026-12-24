@@ -19,6 +19,11 @@
 6. De eigenaar dient in. Kies op iPhone *Phased Release*, dan is een fout nog te stoppen (*Pause*).
 7. Merge naar `main` via een pull request en noteer de commit hierboven.
 
+## Android: welk profiel
+- **Gesloten test:** altijd `--profile playtest` (zonder betaling). Een `production`-build zet testers achter het abonnementsscherm.
+- **Aankoop testen:** `--profile production` naar de *interne* test, met een licentietester.
+- **Openbaar:** `--profile production`.
+
 ## Gegevens van bestaande gebruikers
 - Verander de opslagsleutels (`sameday:data:v1`, `sameday.datakey.v1`) nooit. Nieuwe velden gaan via `src/data/migrate.ts`, met een test die oude gegevens inleest.
 - Teruggaan naar een oudere versie kan niet in de winkels. Een fout herstel je met een nieuwe versie.

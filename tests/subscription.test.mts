@@ -25,7 +25,7 @@ const store = {
   requestPurchase: async () => { buy(); },
 };
 (globalThis as Record<string, unknown>).require = () => store;
-const { loadOffer, purchaseSubscription, storeEntitlements } = await import('@/services/store/subscription');
+const { loadOffer, pickPlayOffer, purchaseSubscription, storeEntitlements } = await import('@/services/store/subscription');
 const purchase = (end: number) => ({ productId: ID, purchaseState: 'purchased', expirationDateIOS: end });
 
 // The free trial is only promised to whoever still gets it.
@@ -61,4 +61,14 @@ assert.deepEqual(await storeEntitlements.current(), { active: false });
 Date.now = realNow;
 active = [{ productId: ID, isActive: true, expirationDateIOS: end }];
 assert.deepEqual(await storeEntitlements.restore(), paid);
+
+// Google Play: the trial offer wins from the plain plan, and the price shown is the one after the trial.
+const phase = (priceAmountMicros: string, formattedPrice: string) => ({ priceAmountMicros, formattedPrice });
+const playOffer = (token: string, ...list: object[]) => ({ offerTokenAndroid: token, displayPrice: 'x', pricingPhasesAndroid: { pricingPhaseList: list } });
+const plan = playOffer('plan', phase('3990000', '€ 3,99'));
+const withTrial = playOffer('trial', phase('0', 'Gratis'), phase('3990000', '€ 3,99'));
+const pick = (...o: object[]) => pickPlayOffer(o as Parameters<typeof pickPlayOffer>[0]);
+assert.deepEqual(pick(plan, withTrial), { displayPrice: '€ 3,99', offerTokenAndroid: 'trial', trialAvailable: true });
+assert.deepEqual(pick(plan), { displayPrice: '€ 3,99', offerTokenAndroid: 'plan', trialAvailable: false }, 'trial already used');
+assert.equal(pick(), null);
 console.log('subscription tests passed');

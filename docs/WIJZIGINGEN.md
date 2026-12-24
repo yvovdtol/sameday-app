@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-24 – Abonnement ook op Android (gebouwd, nog niet getest)
+- **Wat:** besluit eigenaar: Android start meteen met abonnement, net als iPhone: 14 dagen gratis, daarna € 3,99 per maand, via Google Play. Wie de proef al had, ziet de gewone prijs. De gesloten test blijft gratis (EAS-profiel `playtest`).
+- **Gevolg voor social media:** nog niets over zeggen; Android is nog niet openbaar.
+
 ## 2026-12-24 – Betrouwbaarder abonnement en meldingen (nog niet in een build)
 - **Wat:** reparaties voor de eerstvolgende update; niets nieuws om te zien, op één punt na.
   - Wie de gratis proef al heeft gebruikt, ziet op het abonnementsscherm "Abonneer" en de prijs, niet meer "Probeer 14 dagen gratis".

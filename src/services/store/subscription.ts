@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COMMERCE } from '@/config/commerce';
+import type { SubscriptionOffer } from 'expo-iap';
 import type { Entitlement } from '@/domain/access';
 import type { EntitlementProvider } from '@/services/access';
 import { getDataCipher } from '@/services/storage/dataCipher';
@@ -114,9 +115,26 @@ export interface SubscriptionOfferInfo {
   trialAvailable: boolean;
 }
 
+/**
+ * Google Play lists the plain plan and, only for whoever may still have it, the free-trial offer.
+ * Take the trial when it is there; the price to show is always the one after the trial.
+ */
+export function pickPlayOffer(offers: readonly SubscriptionOffer[]): SubscriptionOfferInfo | null {
+  const usable = offers.filter((o) => !!o.offerTokenAndroid);
+  const phases = (o: SubscriptionOffer) => o.pricingPhasesAndroid?.pricingPhaseList ?? [];
+  const isTrial = (o: SubscriptionOffer) => Number(phases(o)[0]?.priceAmountMicros ?? NaN) === 0;
+  const offer = usable.find(isTrial) ?? usable[0];
+  if (!offer) return null;
+  return {
+    displayPrice: phases(offer).at(-1)?.formattedPrice ?? offer.displayPrice,
+    offerTokenAndroid: offer.offerTokenAndroid ?? undefined,
+    trialAvailable: isTrial(offer),
+  };
+}
+
 /** Whether the store still gives this Apple ID the free trial. Unknown counts as yes (the payment sheet decides). */
 async function trialAvailable(m: Iap, groupId: string | null | undefined): Promise<boolean> {
-  if (process.env.EXPO_OS !== 'ios' || !groupId) return true;
+  if (!groupId) return true;
   return m.isEligibleForIntroOfferIOS(groupId).catch(() => true);
 }
 
@@ -128,10 +146,11 @@ export async function loadOffer(): Promise<SubscriptionOfferInfo | null> {
     const products = (await m.fetchProducts({ skus: [SUBSCRIPTION_ID], type: 'subs' })) ?? [];
     const product = products.find((p) => p.id === SUBSCRIPTION_ID);
     if (!product) return null;
-    const offers = 'subscriptionOffers' in product ? (product.subscriptionOffers ?? []) : [];
-    const token = offers.find((o) => !!o.offerTokenAndroid)?.offerTokenAndroid ?? undefined;
+    if (process.env.EXPO_OS === 'android') {
+      return pickPlayOffer('subscriptionOffers' in product ? (product.subscriptionOffers ?? []) : []);
+    }
     const groupId = 'subscriptionGroupIdIOS' in product ? product.subscriptionGroupIdIOS : undefined;
-    return { displayPrice: product.displayPrice, offerTokenAndroid: token, trialAvailable: await trialAvailable(m, groupId) };
+    return { displayPrice: product.displayPrice, trialAvailable: await trialAvailable(m, groupId) };
   } catch {
     return null;
   }

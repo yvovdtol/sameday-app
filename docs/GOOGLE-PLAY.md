@@ -227,3 +227,16 @@ Stuur dit pas als de gesloten test door Google is goedgekeurd en je de aanmeldli
 - **Besluit eigenaar (12-12-2026):** tijdens de gratis bèta **niet-handelaar**; vóór er betaald kan worden, regelt de eigenaar een zakelijk adres en wordt de status herzien. Geen privéadres publiceren.
 - **Gevolg van "handelaar":** Google toont naam, adres, telefoon en e-mail in de winkel. **Geen privéadres publiceren zonder toestemming van de eigenaar.** Opties: een zakelijk adres, bijvoorbeeld een correspondentieadres bij inschrijving in het Handelsregister, of de status pas wijzigen zodra er een zakelijk adres is. Dat kan kosten met zich meebrengen: alleen met toestemming van de eigenaar.
 - **Gevolg van "niet-handelaar":** Google meldt aan gebruikers in de EU dat consumentenrecht niet van toepassing is op de overeenkomst met de ontwikkelaar. De voorwaarden van SameDay beloven wel dat dwingende consumentenbescherming blijft gelden; dat is ruimer en niet in strijd.
+
+## 10. Abonnement op Android (besluit 24-12-2026)
+
+1. **Betaalprofiel** in Play Console: naam, adres, bankrekening, belastinggegevens. Google controleert dit.
+2. **Build uploaden** met de betaalbibliotheek (`playtest` volstaat). Zonder die build laat Play Console geen abonnement aanmaken.
+3. **Abonnement aanmaken** (*Geld verdienen → Abonnementen*):
+   - product-ID `sameday_monthly`, naam `SameDay`;
+   - basisabonnement-ID `monthly`, automatisch verlengend, 1 maand, € 3,99 in Nederland;
+   - aanbieding `trial-14`: nieuwe klanten, één fase: gratis, 14 dagen;
+   - basisabonnement én aanbieding activeren.
+4. **Licentietester** toevoegen (*Instellingen → Licentietests*) en een `production`-build in de interne test zetten.
+5. **Testen op een telefoon:** prijs en proef zichtbaar, kopen, annuleren, herstellen na herinstallatie, verlopen, vliegtuigmodus.
+6. **Vóór de aanvraag voor productie:** in-app aankopen melden bij de inhoudsclassificatie, de storetekst aanvullen met prijs en proef (en "Dit is een testversie" en "101 vragen" weghalen), en de juridische teksten 1.6 publiceren.
