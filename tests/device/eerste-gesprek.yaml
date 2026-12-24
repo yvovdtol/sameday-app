@@ -3,8 +3,6 @@
 appId: app.sameday.mobile
 ---
 - launchApp:
-    clearState: true
-    clearKeychain: true
     permissions: { all: allow }
     arguments: { AppleLanguages: '(nl)', AppleLocale: nl_NL }
 - extendedWaitUntil: { visible: 'Ik ga akkoord en ga verder', timeout: 60000 }

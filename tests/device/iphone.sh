@@ -11,9 +11,11 @@ xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl list devices booted
 xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array nl
 xcrun simctl spawn "$UDID" defaults write -g AppleLocale nl_NL
-xcrun simctl install "$UDID" "$APP"
 fout=0
 for i in ${RONDES:-1 2 3}; do
+  # Elke ronde begint als een nieuwe installatie.
+  xcrun simctl uninstall "$UDID" app.sameday.mobile; xcrun simctl keychain "$UDID" reset
+  xcrun simctl install "$UDID" "$APP"
   xcrun simctl spawn "$UDID" log stream --level debug --predicate 'process == "SameDay"' > "uit/log$i.txt" 2>&1 & LOG=$!
   xcrun simctl io "$UDID" recordVideo --codec h264 -f "uit/film$i.mp4" & FILM=$!
   maestro --device "$UDID" test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml || { fout=1; xcrun simctl io "$UDID" screenshot "uit/eind$i.png"; }

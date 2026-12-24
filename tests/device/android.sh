@@ -4,6 +4,7 @@ mkdir -p uit
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 fout=0
 for i in ${RONDES:-1 2 3}; do
+  adb shell pm clear app.sameday.mobile
   adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
   adb logcat -c
   maestro test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml || { fout=1; adb exec-out screencap -p > "uit/eind$i.png"; }

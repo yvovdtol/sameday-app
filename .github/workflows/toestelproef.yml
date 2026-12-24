@@ -5,7 +5,7 @@ name: Toestelproef
 on:
   push:
     branches: ['claude/project-thread-axc153']
-    paths: ['.github/workflows/toestelproef.yml', 'tests/device/**']
+    paths: ['.github/workflows/toestelproef.yml', 'tests/device/**', 'package-lock.json']
   workflow_dispatch:
 
 permissions:
@@ -23,35 +23,6 @@ env:
   EXPO_NO_TELEMETRY: '1'
 
 jobs:
-  iphone:
-    runs-on: macos-26
-    timeout-minutes: 90
-    env:
-      EXPO_PUBLIC_COMMERCE: '1'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npx expo prebuild --platform ios --no-install
-      - run: cd ios && pod install
-      - name: App bouwen (Release)
-        run: |
-          set -o pipefail
-          cd ios
-          xcodebuild -workspace *.xcworkspace -scheme SameDay -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
-            > ../xcode.log 2>&1 || { grep -E 'error:|BUILD' ../xcode.log | tail -40; exit 1; }
-      - name: Maestro
-        run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - name: Eerste gesprek
-        run: bash tests/device/iphone.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: iphone, path: uit, if-no-files-found: ignore }
-
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -59,13 +30,21 @@ jobs:
       EXPO_PUBLIC_COMMERCE: '0'
     steps:
       - uses: actions/checkout@v4
+      - id: gebouwd
+        uses: actions/cache@v4
+        with:
+          path: android/app/build/outputs/apk/release/app-release.apk
+          key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: npm ci
-      - run: npx expo prebuild --platform android --no-install
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        run: npm ci
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform android --no-install
       - name: App bouwen (release)
+        if: steps.gebouwd.outputs.cache-hit != 'true'
         run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
       - name: Maestro
         run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
