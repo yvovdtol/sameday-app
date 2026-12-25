@@ -5,6 +5,7 @@ sudo apt-get install -qq -y imagemagick >/dev/null 2>&1
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 # Meldingen van andere apps (de trage launcher) mogen de proef niet afdekken.
 adb shell settings put global hide_error_dialogs 1
+adb root >/dev/null; sleep 4; adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher
 sleep 45
 # De emulator start met animaties uit. Dan slaat de app haar eigen animaties over en blijven
 # fouten daarin verborgen (zoals het witte scherm van 24-12-2026), dus zet ze hier weer aan.
