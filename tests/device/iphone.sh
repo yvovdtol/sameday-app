@@ -46,7 +46,5 @@ for i in $(seq 1 "${HERHAAL:-15}"); do
     xcrun simctl io "$UDID" screenshot /tmp/m.png >/dev/null 2>&1; foto "$i" /tmp/m.png
   fi
 done
-for c in $(find ~/Library/Logs/DiagnosticReports -name 'SameDay*' -newer tests/device/iphone.sh 2>/dev/null | head -4); do
-  echo "== $c"; grep -oE '"(symbol|reason|type|signal|indicator)" ?: ?"[^"]*"' "$c" | head -70
-done
+python3 tests/device/iphone-rapport.py 2
 exit $fout
