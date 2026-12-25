@@ -17,8 +17,21 @@ build:
     - run:
         name: Eerste gesprek
         command: |
-          which java || brew install openjdk@17
-          export JAVA_HOME=${JAVA_HOME:-$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home}
+          brew list openjdk@17 >/dev/null 2>&1 || brew install -q openjdk@17 >/dev/null 2>&1
+          export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+          "$JAVA_HOME/bin/java" -version
           curl -Ls https://get.maestro.mobile.dev | bash >/dev/null 2>&1
-          export PATH="$HOME/.maestro/bin:$PATH" MAESTRO_CLI_NO_ANALYTICS=1 HERHAAL=16
-          bash tests/device/iphone.sh || true
+          export PATH="$HOME/.maestro/bin:$JAVA_HOME/bin:$PATH" MAESTRO_CLI_NO_ANALYTICS=1
+          # Voert tests/device/iphone-opdracht.sh van de werkbranch uit, en opnieuw als dat bestand
+          # wijzigt. Zo is een fout te onderzoeken zonder telkens opnieuw te bouwen. Stopt na 30 minuten.
+          R=https://github.com/yvovdtol/sameday-app; B=claude/project-thread-axc153; OUD=""
+          EINDE=$(( $(date +%s) + 1800 ))
+          while [ $(date +%s) -lt $EINDE ]; do
+            NU=$(git ls-remote $R refs/heads/$B | cut -f1)
+            if [ -n "$NU" ] && [ "$NU" != "$OUD" ]; then
+              rm -rf /tmp/r; git clone -q --depth 1 -b $B $R /tmp/r && cp -R /tmp/r/tests/device/. tests/device/
+              echo "OPDRACHT $NU"; bash tests/device/iphone-opdracht.sh; echo "KLAAR $NU $?"; OUD=$NU
+            fi
+            [ -f /tmp/stop ] && break
+            sleep 10
+          done
