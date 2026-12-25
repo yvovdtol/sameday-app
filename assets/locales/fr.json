@@ -1,6 +1,8 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Pour dicter une réponse. Ton téléphone la transforme en texte ; aucun son n’est conservé.",
-    "NSSpeechRecognitionUsageDescription": "Ton téléphone transforme les réponses dictées en texte, directement sur l’appareil."
+    "NSSpeechRecognitionUsageDescription": "Ton téléphone transforme les réponses dictées en texte, directement sur l’appareil.",
+    "NSPhotoLibraryUsageDescription": "SameDay ne lit pas tes photos. Cette autorisation sert uniquement si tu enregistres une carte partagée en image.",
+    "NSPhotoLibraryAddUsageDescription": "Pour enregistrer dans tes photos une carte que tu partages en image."
   }
 }

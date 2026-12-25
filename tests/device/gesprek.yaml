@@ -1,0 +1,38 @@
+# Het gesprek zelf, vanaf de eerste uitleg op Vandaag.
+appId: app.sameday.mobile
+---
+- tapOn: 'Volgende'
+- tapOn: 'Begin het gesprek|Toch een vraag'
+- extendedWaitUntil: { visible: 'Spreekvolgorde van vanavond', timeout: 10000 }
+- takeScreenshot: 04-volgorde
+- tapOn: { text: 'Begin het gesprek', index: -1 }
+- runFlow:
+    when: { visible: 'Liever praten dan typen?' }
+    commands:
+      - takeScreenshot: 05-microfoon
+      - tapOn: { text: 'Volgende', index: -1 }
+- runFlow:
+    when: { platform: iOS }
+    commands: [{ tapOn: { point: '30%,71%' } }]
+- runFlow:
+    when: { platform: Android }
+    commands: [{ tapOn: 'Typ wat .* zegt…|Antwoord' }]
+- inputText: 'We hebben samen gelachen'
+- takeScreenshot: 06-antwoord1
+- tapOn: { text: 'Volgende', index: -1 }
+- takeScreenshot: 07-beurt2
+- inputText: 'Ik ook'
+- tapOn: { text: 'Volgende', index: -1 }
+- inputText: 'En ik'
+- takeScreenshot: 08-beurt3
+- tapOn: 'Afronden'
+- takeScreenshot: 09-klaar
+- extendedWaitUntil: { visible: 'Bewaard voor later', timeout: 10000 }
+- tapOn: 'Terug naar vandaag'
+- takeScreenshot: 10-terug
+- extendedWaitUntil: { visible: 'Iets moois meegemaakt?', timeout: 15000 }
+- takeScreenshot: 11-hoogtepunt-uitleg
+- tapOn: { text: 'Volgende', index: -1 }
+- tapOn: 'Schrijf op|.*Wat was jouw mooiste moment vandaag.*'
+- extendedWaitUntil: { visible: '.*Anna.*', timeout: 10000 }
+- takeScreenshot: 12-hoogtepunten

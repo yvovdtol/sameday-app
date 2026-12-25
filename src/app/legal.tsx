@@ -31,7 +31,7 @@ export default function LegalScreen() {
       <FadeIn index={0}>
         <Card tone="accent" style={{ gap: spacing.xs }}>
           <AppText variant="overline" color={colors.inkSoft}>
-            {t('settings.concept')}
+            {t('settings.legalNote')}
           </AppText>
           <AppText variant="caption" color={colors.inkSoft}>
             {t(terms ? 'legal.termsIntro' : 'legal.privacyIntro')}

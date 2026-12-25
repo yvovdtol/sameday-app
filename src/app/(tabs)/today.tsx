@@ -23,7 +23,7 @@ import {
   questionText,
   youngestAge,
 } from '@/domain/questionEngine';
-import { familyStats, milestones } from '@/domain/stats';
+import { familyStats, milestoneLabel, milestones } from '@/domain/stats';
 import type { SpecialDay } from '@/domain/types';
 import { ShareSheet } from '@/components/share/ShareSheet';
 import { useApp } from '@/state/AppProvider';
@@ -45,7 +45,7 @@ function greetingKey(): GreetingKey {
 
 /** 4. Today – tonight's question first; highlights of the day as a separate, optional card. */
 export default function TodayScreen() {
-  const { data, t, locale, dateLocale, actions, profile, terms, access, accessLoading } = useApp();
+  const { data, t, locale, dateLocale, actions, profile, terms } = useApp();
   const today = useToday();
   const family = data.family!;
   const question = QUESTIONS_BY_ID[today.questionId] ?? today.daily.question;
@@ -266,17 +266,6 @@ export default function TodayScreen() {
         </Animated.View>
       </FadeIn>
 
-      {/* Without a subscription (only when payments are on): a calm card, never a block on memories. */}
-      {access.kind === 'expired' && !accessLoading ? (
-        <FadeIn index={3}>
-          <Card style={{ gap: spacing.sm }} onPress={() => router.push('/subscribe')}>
-            <AppText variant="title">{t('subscribe.todayTitle')}</AppText>
-            <AppText color={colors.inkSoft}>{t('subscribe.todayBody')}</AppText>
-            <Button small label={t('subscribe.todayButton')} onPress={() => router.push('/subscribe')} />
-          </Card>
-        </FadeIn>
-      ) : null}
-
       {/* Highlights of today: separate from the question, always optional. */}
       <FadeIn index={3}>
         <View ref={highlightRef} collapsable={false}>
@@ -420,7 +409,7 @@ export default function TodayScreen() {
           <Pressable onPress={() => router.push('/family')} style={styles.saved} accessibilityRole="button">
             <SameDayIcon name="flag" size={16} variant="duo" />
             <AppText variant="label" color={colors.inkSoft}>
-              {t('today.newMilestone', { name: t.dynamic(`milestones.${freshMilestone.id}`) })}
+              {t('today.newMilestone', { name: milestoneLabel(t.dynamic, freshMilestone.id) })}
             </AppText>
           </Pressable>
         ) : null}

@@ -6,6 +6,63 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
+- **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.
+- **Ook nieuw:** `tests/device/`, een proef die het eerste gesprek herhaaldelijk naspeelt op een Android-emulator (GitHub Actions) en een iPhone-simulator (EAS-profiel `toestelproef`). Geen van beide publiceert iets.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-24 – Versie 1.0.1: privacyverklaring en voorwaarden 1.6
+- **Wat:** door de eigenaar goedgekeurde teksten in 8 talen. Ze gelden nu voor iPhone en Android in plaats van de "gesloten Android-bèta", noemen het gratis eerste gesprek, het abonnement via beide winkels en het beoordelingsverzoek. Het label "Concept" is weg; de teksten zijn niet door een jurist gecontroleerd. Bestaande gebruikers geven opnieuw akkoord. Online pas na samenvoegen in `main`.
+- **Gevolg voor social media:** noem de teksten nergens "juridisch goedgekeurd".
+
+## 2026-12-24 – Abonnement ook op Android (gebouwd, nog niet getest)
+- **Wat:** besluit eigenaar: Android start meteen met abonnement, net als iPhone: 14 dagen gratis, daarna € 3,99 per maand, via Google Play. Wie de proef al had, ziet de gewone prijs. De gesloten test blijft gratis (EAS-profiel `playtest`).
+- **Gevolg voor social media:** nog niets over zeggen; Android is nog niet openbaar.
+
+## 2026-12-24 – Betrouwbaarder abonnement en meldingen (nog niet in een build)
+- **Wat:** reparaties voor de eerstvolgende update; niets nieuws om te zien, op één punt na.
+  - Wie de gratis proef al heeft gebruikt, ziet op het abonnementsscherm "Abonneer" en de prijs, niet meer "Probeer 14 dagen gratis".
+  - Een abonnee wordt niet meer buitengesloten als de klok van de telefoon ooit te ver vooruit stond.
+  - Een oude, afgelopen periode die Apple opnieuw doorgeeft, telt niet meer als mislukte aankoop.
+  - Meldingen worden niet meer gewist zolang de App Store nog niet heeft geantwoord, en kunnen niet meer dubbel worden ingepland.
+  - Nieuw: `docs/RELEASE.md`, hoe een update veilig wordt uitgebracht.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-20 – iPhone-app ingediend bij Apple
+- **Wat:** versie 1.0 (build 7) met abonnement is ter beoordeling ingediend. Na goedkeuring kiest de eigenaar zelf het moment van uitbrengen.
+- **Gevolg voor social media:** nog niets aankondigen en geen downloadlink gebruiken tot de app echt in de App Store staat (`src/config/links.ts`).
+
+## 2026-12-20 – Bolletje op het app-icoon (gebouwd, nog niet op een toestel getest)
+- **Wat:** een rode 1 op het app-icoon die meekomt met de melding van die dag en verdwijnt zodra de vraag van vandaag begonnen is. Nooit meer dan 1, geen extra meldingen. Standaard aan, uit te zetten onder Instellingen → Meldingen. iPhone vraagt nu ook om badge-toestemming; op Android afhankelijk van de launcher.
+- **Gevolg voor social media:** geen; nog niet op een echt toestel getest.
+
+## 2026-12-20 – Warme meldingen af en toe (gebouwd, nog niet op een toestel getest)
+- **Wat:** het meldingensysteem is uitgebreid volgens "less is more":
+  - Terugblikmeldingen op dagen dat een vraag terugkomt; mijlpaalmeldingen bij 10, 25, 50, 100, 250, 365, 500, 750, 1000 en daarna elke 500 gedeelde momenten; jubileummeldingen na een halfjaar, een jaar en elk volgend jaar sinds het eerste gesprek; één berichtje na 30 en na 90 dagen zonder gesprek.
+  - Een bijzondere melding vervangt de gewone herinnering. Hooguit één gespreksmelding per dag, bijzondere meldingen hooguit twee per maand en minstens 7 dagen uit elkaar. Dagelijkse herinneringen bouwen af bij langdurig niet gebruiken en komen terug zodra het gezin weer praat.
+  - Instellingen → Meldingen: vier schakelaars (dagelijkse vraag, terugblikken, mijlpalen en jubilea, na een stille periode), standaard aan.
+  - Nieuwe mijlpalen (250, 365, 500, 750, 1000 momenten, elk jaar) ook onder Mijn gezin, met een klein sterretje bij de grotere. Jubilea tellen nu vanaf het eerste gedeelde moment.
+  - Alles lokaal op het toestel, zonder namen of antwoorden op het vergrendelscherm. Teksten in 8 talen.
+- **Gevolg voor social media:** nog niet noemen; de meldingen zijn niet op een echt toestel getest.
+
+## 2026-12-20 – Abonnement minder prominent, eerste gesprek gratis
+- **Wat:** op verzoek van de eigenaar staat er geen abonnementskaart meer op Vandaag; het abonnement is te vinden in Instellingen. Het eerste gesprek is gratis: een gezin doet eerst één avond helemaal (vraag, antwoorden, hoogtepunten van die dag). Pas daarna opent "Begin het gesprek", hoogtepunten of een avond toevoegen het abonnementsscherm, waar je de gratis proef van Apple start.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-19 – Eerste iPhone-build en fototoestemming
+- **Wat:** eerste iOS-build (1.0.0, build 1) gemaakt en naar App Store Connect gestuurd. Apple weigerde hem omdat een tekst voor de fotobibliotheek ontbrak (ITMS-90683; een onderdeel van expo-file-system verwijst ernaar). Toegevoegd in 8 talen: SameDay leest geen foto's; de toestemming wordt alleen gebruikt als je een gedeelde kaart als afbeelding bewaart. Nieuwe build volgt.
+## 2026-12-20 – Vragen om een beoordeling in de winkel
+- **Wat:** na minstens vijf afgeronde dagvragen vraagt SameDay soms rustig om een beoordeling, met het eigen venster van de App Store of Google Play (expo-store-review). Alleen nadat het gezin na een opgeslagen gesprek terug is op Vandaag; hooguit drie keer per jaar, minstens 90 dagen ertussen. Nieuw in Instellingen: "Beoordeel SameDay" (8 talen), dat de winkelpagina opent. Op iPhone verschijnt die regel pas als het Apple ID van de app bekend is. Nog niet in een build.
+- **Gevolg voor social media:** geen. Niet om beoordelingen vragen in ruil voor iets.
+
+## 2026-12-20 – Gezinslid toevoegen: rol alleen bij volwassenen
+- **Wat:** bij een gezinslid toevoegen of bewerken staat de keuze Kind of Ouder niet meer altijd onder de leeftijd. Kind (t/m 12) en Tiener tellen vanzelf als kind. Alleen bij Volwassene verschijnt eronder "Ouder" of "Volwassen kind" (nieuwe tekst in 8 talen); bij een nieuw gezinslid staat Ouder vooraf gekozen. Nog niet in een build.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-20 – Microfoon klein in het antwoordveld
+- **Wat:** de microfoon voor inspreken is geen grote ronde knop onder het antwoordveld meer, maar een klein, rustig pictogram rechtsonder in het veld zelf (grijs; terracotta zolang hij luistert). Meldingen zoals "Luistert…" staan links ernaast in het veld. Nog niet in een build; komt mee in de volgende.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-19 – Abonnement op iPhone (gebouwd, nog niet getest)
 - **Wat:** besluit eigenaar: de iPhone-app komt meteen met abonnement, € 3,99 per maand, met de gratis proef van Apple van 14 dagen (niet meer de eigen proef). Gebouwd met expo-iap (StoreKit, op het toestel, geen server):
   - Abonnementsscherm met wat erin zit, prijs, proef, automatische verlenging, hoe je opzegt, links naar voorwaarden en privacyverklaring, "Aankopen herstellen" en "Abonnement beheren".

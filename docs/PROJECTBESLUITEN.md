@@ -68,6 +68,18 @@
 | Aangepaste back-up | Het tijdstip zit versleuteld en geauthenticeerd in de back-up, met de herstelcode van het gezin. Wie de code heeft, kan in theorie een eigen back-up maken met een latere startdatum | Dat levert hooguit een nieuwe proef op, net als een schone installatie (P4). Geen extra maatregel |
 | Proef via de winkel | Niet gebruikt: de proef begint bij het eerste gebruik, zonder betaalgegevens. Een gratis proef van Apple of Google zou pas starten bij het afsluiten van een abonnement | **Open vraag:** Apple-richtlijn 3.1.1 noemt een gratis proefperiode in de app alleen voor apps *zonder* abonnement; 3.1.2 kent voor abonnementen de gratis proef via de App Store. Of een eigen proef van 14 dagen vóór een abonnement mag, moet vóór de lancering worden nagevraagd (zie `docs/ABONNEMENT-EN-WINKELS.md` §2). De Google-beleidspagina's waren niet bereikbaar |
 
+### Besluiten van de eigenaar (24 december 2026)
+
+| Onderwerp | Besluit | Gevolg |
+|---|---|---|
+| Android bij de openbare lancering | **Meteen met abonnement**, zelfde proef en prijs als iPhone. Vervangt "Android blijft voorlopig de gratis bèta" | `src/config/commerce.ts` bevat nu ook `android`. De gesloten test blijft gratis via het profiel `playtest` |
+
+### Besluiten van de eigenaar (20 december 2026)
+
+| Onderwerp | Besluit | Gevolg |
+|---|---|---|
+| Wanneer het abonnementsscherm verschijnt | **Het eerste gesprek is gratis.** Een gezin doet eerst één avond helemaal (vraag, antwoorden, hoogtepunten van die dag); pas bij het volgende moment verschijnt het scherm met de gratis proef van Apple. Geen abonnementskaart op Vandaag; het abonnement staat in Instellingen | `inFirstConversation` in `src/domain/access.ts`, gebruikt door `useMomentsGate`. Herinneringen blijven altijd zichtbaar (V6) |
+
 ### Besluiten van de eigenaar (19 december 2026)
 
 | Onderwerp | Besluit | Gevolg |

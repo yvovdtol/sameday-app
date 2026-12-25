@@ -32,6 +32,7 @@ export default function SubscribeScreen() {
 
   const price = offer?.displayPrice ?? COMMERCE.priceFallback;
   const days = COMMERCE.storeTrialDays;
+  const trial = offer?.trialAvailable ?? true;
 
   const buy = async () => {
     setBusy(true);
@@ -65,7 +66,7 @@ export default function SubscribeScreen() {
             <Button label={t('subscribe.manage')} onPress={() => void openManageSubscription()} />
           ) : (
             <Button
-              label={busy ? t('subscribe.busy') : t('subscribe.start', { days })}
+              label={busy ? t('subscribe.busy') : trial ? t('subscribe.start', { days }) : t('subscribe.subscribe')}
               disabled={busy || !COMMERCE.enabled}
               onPress={() => void buy()}
             />
@@ -102,7 +103,7 @@ export default function SubscribeScreen() {
             </Card>
           </FadeIn>
           <FadeIn index={2} style={{ gap: spacing.sm }}>
-            <AppText variant="bodyStrong">{t('subscribe.trialPrice', { days, price })}</AppText>
+            <AppText variant="bodyStrong">{trial ? t('subscribe.trialPrice', { days, price }) : t('subscribe.price', { price })}</AppText>
             <AppText variant="caption" color={colors.inkSoft}>
               {t('subscribe.renew', { store })}
             </AppText>

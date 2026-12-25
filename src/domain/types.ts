@@ -193,8 +193,15 @@ export interface Settings {
   days: number[];
   /** Answered questions return after this period (default: a year). */
   resurfaceAfter: ResurfaceAfter;
-  /** Daily reminder on question days; off by default until a parent switches it on. */
+  /**
+   * Notifications on this device (needs the system permission); off by default
+   * until a parent switches it on. The kinds below can each be switched off.
+   */
   notifications: boolean;
+  /** Which kinds of notifications; a missing value means on. */
+  notifyKinds?: NotificationKinds;
+  /** Milestone and anniversary notes, each sent only once: id → planned day (yyyy-mm-dd). */
+  noteLog?: Record<string, string>;
   /** Send anonymous thumbs up/down totals per question (no personal data). */
   shareFeedback?: boolean;
   /** Privacy defaults the settings were last migrated to (see src/data/migrate.ts). */
@@ -218,6 +225,19 @@ export interface Settings {
   backupNudgeAfter?: string;
   /** Step-by-step explanation (coach marks); see src/domain/guide.ts. */
   guide?: GuideState;
+}
+
+export interface NotificationKinds {
+  /** The daily reminder on question days (also holidays and family days). */
+  daily?: boolean;
+  /** Milestones and anniversaries. */
+  milestones?: boolean;
+  /** A question that comes back (a look-back). */
+  lookBack?: boolean;
+  /** A note after 30 and 90 days without a conversation. */
+  comeBack?: boolean;
+  /** A "1" on the app icon while today's question is still waiting (comes with the notification). */
+  badge?: boolean;
 }
 
 /** Parts of the step-by-step explanation, each shown once when it becomes relevant. */

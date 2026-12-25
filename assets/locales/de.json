@@ -1,6 +1,8 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Damit kannst du eine Antwort einsprechen. Dein Handy macht daraus Text; es wird kein Ton gespeichert.",
-    "NSSpeechRecognitionUsageDescription": "Dein Handy wandelt eingesprochene Antworten direkt auf dem Gerät in Text um."
+    "NSSpeechRecognitionUsageDescription": "Dein Handy wandelt eingesprochene Antworten direkt auf dem Gerät in Text um.",
+    "NSPhotoLibraryUsageDescription": "SameDay liest deine Fotos nicht. Dies wird nur genutzt, wenn du eine geteilte Karte als Bild sicherst.",
+    "NSPhotoLibraryAddUsageDescription": "So kannst du eine Karte, die du teilst, als Bild in deinen Fotos sichern."
   }
 }

@@ -79,16 +79,17 @@ export function familyStats(data: AppData, range: DateRange = {}): FamilyStats {
 // Milestones: quiet, positive markers. No streaks, no points, nothing to lose.
 // ---------------------------------------------------------------------------
 
+/** Moment counts that are celebrated; after 1000 every 500 more (see momentMilestoneCounts). */
+export const MOMENT_MILESTONES = [10, 25, 50, 100, 250, 365, 500, 750, 1000] as const;
+
 export type MilestoneId =
   | 'firstMoment'
-  | 'moments10'
-  | 'moments25'
-  | 'moments50'
-  | 'moments100'
+  | `moments${number}`
   | 'highlights50'
   | 'answers100'
   | 'halfYear'
   | 'year'
+  | `years${number}`
   | 'firstReturn';
 
 export interface Milestone {
@@ -108,7 +109,38 @@ export const MILESTONE_ORDER: MilestoneId[] = [
   'answers100',
   'year',
   'moments100',
+  'moments250',
+  'moments365',
+  'moments500',
+  'years2',
+  'moments750',
+  'moments1000',
 ];
+
+/** Celebrated moment counts up to (and one past) `total`: 10 … 1000, then 1500, 2000, … */
+export function momentMilestoneCounts(total: number): number[] {
+  const out: number[] = [...MOMENT_MILESTONES];
+  for (let n = 1500; n <= Math.max(1500, total + 500); n += 500) out.push(n);
+  return out;
+}
+
+/** The number in a `moments250` or `years3` id. */
+export const milestoneNumber = (id: string) => Number(/\d+$/.exec(id)?.[0] ?? NaN);
+
+/** The bigger milestones get a little extra celebration: 100+ moments and every anniversary from a year. */
+export function isBigMilestone(id: MilestoneId): boolean {
+  if (id === 'year' || id.startsWith('years')) return true;
+  return id.startsWith('moments') && milestoneNumber(id) >= 100;
+}
+
+/** Display name of a milestone (`milestones.*` keys, with a counted form for the open-ended ones). */
+export function milestoneLabel(t: (key: string, params?: Record<string, string | number>) => string, id: MilestoneId): string {
+  const fixed = t(`milestones.${id}`);
+  if (fixed !== `milestones.${id}`) return fixed;
+  const n = milestoneNumber(id);
+  if (id.startsWith('years')) return t('milestones.yearsN', { count: n });
+  return t('milestones.momentsN', { count: n });
+}
 
 /** Date on which a running count first reaches `n`, given (date, increment) events. */
 function reachedOn(events: { date: string; n: number }[], target: number): string | null {
@@ -125,20 +157,33 @@ export function milestones(data: AppData, today: string = todayISO()): Milestone
   const dayEvents = days.map((date) => ({ date, n: 1 }));
   const answerEvents = data.entries.map((e) => ({ date: e.date, n: e.answers.filter((a) => a.answer?.trim()).length }));
   const highlightEvents = data.highlights.filter((h) => h.text.trim()).map((h) => ({ date: h.date, n: 1 }));
-  const { since } = familyStats(data);
-  const after = (d: string) => (since && days.length > 0 && d <= today ? d : null);
+  // Anniversaries count from the first shared moment (the first evening at the table).
+  const first = days[0] ?? null;
+  const after = (d: string) => (first && d <= today ? d : null);
 
-  const dates: Record<MilestoneId, string | null> = {
-    firstMoment: days[0] ?? null,
-    moments10: reachedOn(dayEvents, 10),
-    moments25: reachedOn(dayEvents, 25),
-    moments50: reachedOn(dayEvents, 50),
-    moments100: reachedOn(dayEvents, 100),
+  const dates: Partial<Record<MilestoneId, string | null>> = {
+    firstMoment: first,
     highlights50: reachedOn(highlightEvents, 50),
     answers100: reachedOn(answerEvents, 100),
-    halfYear: since ? after(addDays(since, 182)) : null,
-    year: since ? after(addYears(since, 1)) : null,
+    halfYear: first ? after(addDays(first, 182)) : null,
+    year: first ? after(addYears(first, 1)) : null,
     firstReturn: returningEntries(data)[0]?.date ?? null,
   };
-  return MILESTONE_ORDER.map((id) => ({ id, date: dates[id] }));
+  const counts = momentMilestoneCounts(days.length);
+  for (const n of counts) dates[`moments${n}`] = reachedOn(dayEvents, n);
+  const order: MilestoneId[] = [...MILESTONE_ORDER];
+  for (const n of counts) if (!order.includes(`moments${n}`)) order.push(`moments${n}`);
+  // Every further year: 2, 3, … (one still ahead is listed as the next one).
+  const years = first ? Math.max(2, fullYears(first, today) + 1) : 2;
+  for (let y = 2; y <= years; y++) {
+    dates[`years${y}`] = first ? after(addYears(first, y)) : null;
+    if (!order.includes(`years${y}`)) order.push(`years${y}`);
+  }
+  return order.map((id) => ({ id, date: dates[id] ?? null }));
+}
+
+function fullYears(from: string, to: string): number {
+  let y = 0;
+  while (addYears(from, y + 1) <= to) y++;
+  return y;
 }

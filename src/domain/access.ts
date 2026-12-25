@@ -104,8 +104,9 @@ export function accessState(
   const at = effectiveNow(record, now).getTime();
   if (entitlement?.active) {
     const until = time(entitlement.expiresAt);
-    // A cached expiry still counts offline until it has passed.
-    if (!Number.isFinite(until) || until > at) return { kind: 'subscribed', expiresAt: entitlement.expiresAt };
+    // A cached expiry still counts offline until it has passed. Compared with the device
+    // clock, like the store does: a clock that was once ahead must never lock out a subscriber.
+    if (!Number.isFinite(until) || until > now.getTime()) return { kind: 'subscribed', expiresAt: entitlement.expiresAt };
   }
   const start = time(record.trialStartedAt);
   // No start recorded yet: the trial begins at this first use.
@@ -117,3 +118,17 @@ export function accessState(
 
 /** New moments (answers, highlights) need the beta, a trial or a subscription. */
 export const canAddMoments = (state: AccessState) => state.kind !== 'expired';
+
+/**
+ * The first conversation is free (owner's decision 20-12-2026): a family first
+ * experiences one evening before the subscription screen appears. Free while
+ * nothing has been saved yet, or while everything saved belongs to one evening
+ * and that evening is today, so it can still be finished and given highlights.
+ */
+export function inFirstConversation(
+  data: { entries: readonly { date: string }[]; highlights: readonly { date: string }[] },
+  today: string,
+): boolean {
+  const dates = new Set([...data.entries, ...data.highlights].map((m) => m.date));
+  return dates.size === 0 || (dates.size === 1 && dates.has(today));
+}

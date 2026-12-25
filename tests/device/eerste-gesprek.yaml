@@ -1,0 +1,37 @@
+# Het eerste gesprek op een echte simulator: gezin aanmaken, antwoorden, terug naar Vandaag.
+# Vaste, verzonnen namen; draait via .github/workflows/toestelproef.yml.
+appId: app.sameday.mobile
+---
+- launchApp:
+    permissions: { all: allow }
+    arguments: { AppleLanguages: '(nl)', AppleLocale: nl_NL }
+- extendedWaitUntil: { visible: 'Ik ga akkoord en ga verder', timeout: 60000 }
+- tapOn: 'Ik ga akkoord en ga verder'
+- tapOn: 'Stel je gezin samen'
+- tapOn: 'Laten we beginnen'
+- tapOn: 'Bijv. Familie Jansen'
+- inputText: 'Proef'
+- hideKeyboard: { optional: true }
+- tapOn: { text: 'Voornaam', index: -1 }
+- inputText: 'Anna'
+- takeScreenshot: 01-gezin
+- hideKeyboard: { optional: true }
+- tapOn: 'Verder'
+- repeat:
+    times: 2
+    commands:
+      - tapOn: 'Gezinslid toevoegen'
+      - inputText: 'Bo'
+      - hideKeyboard: { optional: true }
+      - tapOn: 'Bewaren'
+- takeScreenshot: 02-leden
+- tapOn: 'Verder'
+- tapOn: 'Ja, herinner ons om.*'
+- tapOn: { text: 'Allow|Sta toe|Toestaan', optional: true }
+- tapOn: 'Verder'
+- tapOn: 'Aan tafel'
+- extendedWaitUntil: { visible: 'Jullie eerste vraag', timeout: 20000 }
+- takeScreenshot: 03-vandaag
+- runFlow:
+    when: { true: '${typeof ALLEEN_START === "undefined"}' }
+    file: gesprek.yaml

@@ -18,8 +18,8 @@ import { hasMemories, withoutMember, isGuest } from '@/domain/family';
 import { createTranslator, deviceCountry, deviceLocale, type Translate } from '@/i18n';
 import { loadProfile, PROFILE_STORAGE, saveProfile, type Profile } from '@/services/profile';
 import { createRepository } from '@/services/repositories';
-import { nextBackupReminder, syncReminders } from '@/services/reminders';
-import { reminderMoments, reminderTextNumber } from '@/utils/time';
+import { clearAppBadge, nextBackupReminder, syncReminders } from '@/services/reminders';
+import { freeDayFor, mergeNoteLog, notificationKinds, planNotes, type NoteText } from '@/domain/notificationPlan';
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
@@ -200,6 +200,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       async restoreBackup(backup, code) {
         const settings = { ...backup.data.settings, lastBackupAt: backup.createdAt || backup.data.settings.lastBackupAt };
         if (!settings.lastBackupAt) delete settings.lastBackupAt;
+        // Notes already sent on this phone are never sent again after a restore.
+        const noteLog = mergeNoteLog(dataRef.current.settings.noteLog, settings.noteLog);
+        if (noteLog) settings.noteLog = noteLog;
         const next: AppData = { ...backup.data, settings };
         await replaceDataSafely(repo, next, restoreCopyKey(PROFILE_STORAGE[profile ?? 'main'].data));
         commit(next);
@@ -455,13 +458,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [locale]);
   const dateLocale = dateLocaleTag(locale, country);
   const dismissError = useCallback(() => setError(null), []);
-  // Keep the local reminders in step with the settings (never asks for permission).
-  // Planned again when the app comes to the foreground (a new day) and as soon
-  // as tonight's question has been started, so tonight's reminder is dropped.
-  const { notifications, reminderTime } = data.settings;
-  const daysKey = data.settings.days.join(',');
-  const onboarded = data.onboarded;
-  const { lastBackupAt, backupReminderSince } = data.settings;
   const [foreground, setForeground] = useState(todayISO());
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -488,29 +484,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (COMMERCE.enabled) void finishPendingTransactions();
   }, []);
-  const startedToday = data.entries.some((e) => e.date === todayISO());
-  useEffect(() => {
-    if (!ready) return;
-    const now = new Date();
-    const moments =
-      notifications && onboarded ? reminderMoments(now, daysKey ? daysKey.split(',').map(Number) : [], reminderTime, startedToday) : [];
-    void syncReminders({
-      backup:
-        onboarded && backupReminderSince
-          ? {
-              at: nextBackupReminder(lastBackupAt, backupReminderSince, reminderTime, now),
-              title: t('backup.reminderTitle'),
-              body: t('backup.reminderBody'),
-            }
-          : null,
-      reminders: moments.map((at) => ({
-        at,
-        title: t('notifications.reminderTitle'),
-        body: t.dynamic(`reminderTexts.r${reminderTextNumber(at)}`),
-      })),
-      channelName: t('notifications.channel'),
-    });
-  }, [ready, notifications, onboarded, reminderTime, daysKey, t, lastBackupAt, backupReminderSince, startedToday, foreground]);
   const refreshSubscription = useCallback(async (restore = false) => {
     const e = restore ? await storeEntitlements.restore() : await storeEntitlements.current();
     setEntitlement(e);
@@ -519,6 +492,51 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
   const allActions = useMemo(() => ({ ...actions, refreshSubscription }), [actions, refreshSubscription]);
   const access = useMemo(() => accessState(accessRecord, entitlement, new Date()), [accessRecord, entitlement]);
+  // Keep the local notifications in step with the family (never asks for permission).
+  // Planned again shortly after anything changes, when the app comes to the
+  // foreground (a new day) and once tonight's question has been started, so
+  // tonight's reminder is dropped. See src/domain/notificationPlan.ts.
+  // Without a subscription only the free first conversation can be started: nothing is
+  // planned once a family has had it (no notes that lead to the subscription screen).
+  const firstFree = data.entries.length === 0 && data.highlights.length === 0;
+  const accessUntil = access.kind === 'expired' && !firstFree ? 'none' : access.kind === 'trial' ? access.endsAt : '';
+  const { updateSettings } = actions;
+  useEffect(() => {
+    // Wait for the store: until it answers a subscriber looks like "no subscription",
+    // and that would wipe the planned reminders.
+    if (!ready || accessLoading) return;
+    const timer = setTimeout(() => {
+      const now = new Date();
+      const { notes, log } = planNotes(data, {
+        now,
+        startedToday: data.entries.some((e) => e.date === todayISO()),
+        until: accessUntil === 'none' ? 'none' : accessUntil ? new Date(accessUntil) : null,
+      });
+      const text = (x: NoteText) => {
+        const params = { ...x.params };
+        for (const [k, key] of Object.entries(x.keyParams ?? {})) params[k] = t.dynamic(key);
+        return t.dynamic(x.key, params);
+      };
+      const s = data.settings;
+      const badgeOn = notificationKinds(s.notifyKinds).badge;
+      const backupAt =
+        data.onboarded && s.backupReminderSince ? nextBackupReminder(s.lastBackupAt, s.backupReminderSince, s.reminderTime, now) : null;
+      void syncReminders({
+        backup: backupAt ? { at: freeDayFor(backupAt, notes), title: t('backup.reminderTitle'), body: t('backup.reminderBody') } : null,
+        // Every conversation note brings a "1" on the app icon (never more), unless switched off.
+        reminders: notes.map((n) => ({ at: n.at, title: text(n.title), body: text(n.body), badge: badgeOn ? 1 : undefined })),
+        channelName: t('notifications.channel'),
+      });
+      if (JSON.stringify(log) !== JSON.stringify(s.noteLog ?? {})) updateSettings({ noteLog: log });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [ready, accessLoading, data, t, accessUntil, foreground, updateSettings]);
+  // The badge goes as soon as today's question has been started, or when badges or notifications are off.
+  const startedToday = data.entries.some((e) => e.date === todayISO());
+  const badgeWanted = data.settings.notifications && notificationKinds(data.settings.notifyKinds).badge;
+  useEffect(() => {
+    if (ready && (startedToday || !badgeWanted)) void clearAppBadge();
+  }, [ready, startedToday, badgeWanted, foreground]);
   const value = useMemo(
     () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, accessLoading, actions: allActions }),
     [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, accessLoading, allActions],

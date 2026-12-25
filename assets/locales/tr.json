@@ -1,6 +1,8 @@
 {
   "ios": {
     "NSMicrophoneUsageDescription": "Bir cevabı sesle söyleyebilmen için. Telefonun bunu yazıya çevirir; hiçbir ses saklanmaz.",
-    "NSSpeechRecognitionUsageDescription": "Telefonun sesle verilen cevapları cihazın kendisinde yazıya çevirir."
+    "NSSpeechRecognitionUsageDescription": "Telefonun sesle verilen cevapları cihazın kendisinde yazıya çevirir.",
+    "NSPhotoLibraryUsageDescription": "SameDay fotoğraflarını okumaz. Bu yalnızca paylaştığın bir kartı görsel olarak kaydedersen kullanılır.",
+    "NSPhotoLibraryAddUsageDescription": "Paylaştığın bir kartı görsel olarak fotoğraflarına kaydetmeni sağlar."
   }
 }

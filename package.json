@@ -29,6 +29,7 @@
     "expo-speech-recognition": "^58.2.0",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
+    "expo-store-review": "~58.0.3",
     "expo-updates": "~58.0.23",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -67,14 +68,5 @@
     "licenses:check": "node --no-warnings scripts/licenses/build.mts --check",
     "site:check": "node --no-warnings --import ./tests/register.mjs scripts/site/build.mts --check"
   },
-  "private": true,
-  "expo": {
-    "autolinking": {
-      "android": {
-        "exclude": [
-          "expo-iap"
-        ]
-      }
-    }
-  }
+  "private": true
 }

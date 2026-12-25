@@ -1,0 +1,27 @@
+# Het eerste gesprek op vaste plekken en in wisselend tempo, zonder te wachten tot alles stilstaat.
+appId: app.sameday.mobile
+---
+- launchApp: { stopApp: true, arguments: { AppleLanguages: '(nl)', AppleLocale: nl_NL } }
+- extendedWaitUntil: { visible: 'Jullie eerste vraag', timeout: 20000 }
+- tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- tapOn: { text: 'Begin het gesprek|Toch een vraag', retryTapIfNoChange: false, waitToSettleTimeoutMs: 900 }
+- tapOn: { text: 'Begin het gesprek', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: 1500 }
+- runFlow:
+    when: { visible: 'Liever praten dan typen?' }
+    commands:
+      - tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- tapOn: { point: '30%,71%', retryTapIfNoChange: false }
+- inputText: 'een'
+- runFlow:
+    when: { true: '${PRAAT == "ja"}' }
+    commands:
+      - tapOn: { text: 'Praat nog even verder', optional: true, retryTapIfNoChange: false, waitToSettleTimeoutMs: 200 }
+- tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- inputText: 'twee'
+- tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- inputText: 'drie'
+- tapOn: { text: 'Afronden', retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- tapOn: { text: 'Terug naar vandaag', retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
+- tapOn: { text: 'Schrijf op|.*Wat was jouw mooiste moment vandaag.*', retryTapIfNoChange: false }
+- extendedWaitUntil: { visible: '.*Anna.*', timeout: 10000 }

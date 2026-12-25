@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COMMERCE } from '@/config/commerce';
-import { accessState, canAddMoments, effectiveNow, mergeAccess, sanitizeAccess, touchAccess } from '@/domain/access';
+import { accessState, canAddMoments, effectiveNow, inFirstConversation, mergeAccess, sanitizeAccess, touchAccess } from '@/domain/access';
 import { ACCESS_KEY, clearAccess, loadAccess, saveAccess } from '@/services/access';
 import { ENCRYPTED_PREFIX } from '@/services/storage/dataCipher';
 
@@ -25,6 +25,14 @@ assert.deepEqual(accessState({}, null, day(0), STORE), { kind: 'expired' });
 assert.equal(canAddMoments(accessState({}, null, day(0), STORE)), false);
 assert.equal(accessState({}, { active: true }, day(0), STORE).kind, 'subscribed');
 
+// The first conversation is free (owner's choice 20-12-2026), then the subscription screen.
+const none = { entries: [], highlights: [] };
+assert.equal(inFirstConversation(none, '2027-03-01'), true, 'nothing saved yet');
+assert.equal(inFirstConversation({ entries: [{ date: '2027-03-01' }], highlights: [{ date: '2027-03-01' }] }, '2027-03-01'), true, 'same evening');
+assert.equal(inFirstConversation({ entries: [{ date: '2027-03-01' }], highlights: [] }, '2027-03-02'), false, 'next day');
+assert.equal(inFirstConversation({ entries: [{ date: '2027-03-01' }], highlights: [{ date: '2027-03-02' }] }, '2027-03-02'), false, 'two days');
+assert.equal(inFirstConversation({ entries: [], highlights: [{ date: '2027-02-20' }] }, '2027-03-01'), false, 'an earlier day');
+
 // In-app trial (kept for a possible later switch).
 const started = touchAccess({}, day(0), true);
 assert.equal(started.trialStartedAt, day(0).toISOString());
@@ -47,6 +55,8 @@ assert.equal(touchAccess(seen, day(3), true).lastSeenAt, day(20).toISOString(), 
 assert.equal(accessState(seen, { active: true, expiresAt: day(40).toISOString() }, day(21), ON).kind, 'subscribed');
 assert.equal(accessState(seen, { active: true, expiresAt: day(10).toISOString() }, day(21), ON).kind, 'expired', 'cached expiry passed');
 assert.equal(accessState(seen, { active: false }, day(21), ON).kind, 'expired');
+// A clock that was once far ahead (or a backup from such a phone) never locks out a subscriber.
+assert.equal(accessState({ lastSeenAt: day(900).toISOString() }, { active: true, expiresAt: day(30).toISOString() }, day(5), STORE).kind, 'subscribed');
 
 // Restoring a backup never restarts or extends the trial.
 const fresh = touchAccess({}, day(30), true); // new phone, new install

@@ -1,0 +1,67 @@
+# Speelt het eerste gesprek na op een iPhone- en een Android-simulator (tests/device/).
+# Gratis voor deze openbare repository; gebruikt geen geheimen en publiceert niets.
+name: Toestelproef
+
+on:
+  push:
+    branches: ['claude/project-thread-axc153']
+    paths: ['.github/workflows/toestelproef.yml', 'tests/device/**', '!tests/device/*iphone*', 'package-lock.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toestelproef-${{ github.sha }}
+  cancel-in-progress: true
+
+env:
+  EXPO_PUBLIC_CLOUD_OFF: '1'
+  SAMEDAY_UPDATES: 'off'
+  EXPO_PUBLIC_APP_STORE_ID: '6849658277'
+  MAESTRO_CLI_NO_ANALYTICS: '1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_COMMERCE: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - id: gebouwd
+        uses: actions/cache/restore@v4
+        with:
+          path: android/app/build/outputs/apk/release/app-release.apk
+          key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        run: npm ci
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform android --no-install
+      - name: App bouwen (release)
+        if: steps.gebouwd.outputs.cache-hit != 'true'
+        run: cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+      # Meteen bewaren, ook als de proef daarna mislukt.
+      - if: steps.gebouwd.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: android/app/build/outputs/apk/release/app-release.apk
+          key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
+      - name: Maestro
+        run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash tests/device/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: uit, if-no-files-found: ignore }
