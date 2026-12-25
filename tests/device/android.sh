@@ -6,6 +6,9 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 # Meldingen van andere apps (de trage launcher) mogen de proef niet afdekken.
 adb shell settings put global hide_error_dialogs 1
 sleep 45
+# De emulator start met animaties uit. Dan slaat de app haar eigen animaties over en blijven
+# fouten daarin verborgen (zoals het witte scherm van 24-12-2026), dus zet ze hier weer aan.
+for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 1; done
 fout=0
 for i in ${RONDES:-1}; do
   adb shell pm clear app.sameday.mobile
