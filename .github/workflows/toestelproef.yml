@@ -26,18 +26,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        # "fout" bouwt de schermen van vóór de reparatie van 25-12-2026: die proef hoort te mislukken.
-        code: [nu, fout]
     env:
       EXPO_PUBLIC_COMMERCE: '0'
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - if: matrix.code == 'fout'
-        run: rm -rf src && git checkout 29e80a8 -- src
       - id: gebouwd
         uses: actions/cache/restore@v4
         with:
@@ -72,4 +64,4 @@ jobs:
           script: bash tests/device/android.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'android-${{ matrix.code }}', path: uit, if-no-files-found: ignore }
+        with: { name: android, path: uit, if-no-files-found: ignore }

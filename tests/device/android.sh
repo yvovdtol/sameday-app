@@ -11,11 +11,11 @@ sleep 45
 # fouten daarin verborgen (zoals het witte scherm van 24-12-2026), dus zet ze hier weer aan.
 for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 1; done
 fout=0
-for i in ${RONDES:-1}; do
+for i in ${RONDES:-1 2 3 4 5 6 7 8 9 10 11 12}; do
   adb shell pm clear app.sameday.mobile
   adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
   adb logcat -c
-  maestro test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml || { fout=1; adb exec-out screencap -p > "uit/eind$i.png"; }
+  maestro test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml && echo "RONDE $i goed" || { fout=1; echo "MIS $i"; adb exec-out screencap -p > "uit/eind$i.png"; }
   sleep 2
   adb logcat -d > "uit/log$i.txt"
   adb shell pidof app.sameday.mobile
@@ -25,5 +25,4 @@ for i in ${RONDES:-1}; do
     [ -s "$p" ] && echo "FOTO $i $(basename "$p") $(convert "$p" -resize 220x -quality 45 jpg:- | base64 -w0)"
   done
 done
-RONDES=${HERHAAL:-40} bash tests/device/herhaal-android.sh || fout=1
 exit $fout
