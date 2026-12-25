@@ -5,6 +5,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { Avatar } from '@/components/avatars/Avatar';
 import { SameDayIcon } from '@/components/icons/SameDayIcon';
 import type { FamilyMember } from '@/domain/types';
+import { rgba } from '@/theme/animatedValue';
 import { motion } from '@/theme/motion';
 import { colors } from '@/theme/tokens';
 
@@ -83,7 +84,7 @@ function Seat({
   const style = useAnimatedStyle(() => ({
     transform: [{ scale: 1 + on.get() * 0.1 }],
     opacity: dim ? 0.7 + on.get() * 0.3 : 1,
-    borderColor: `rgba(196, 122, 90, ${on.get()})`,
+    borderColor: rgba(196, 122, 90, on.get()),
   }));
   return (
     <Animated.View style={[styles.seat, { left: x - 4, top: y - 4, width: size + 8, height: size + 8 }, style]}>

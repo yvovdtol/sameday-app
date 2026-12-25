@@ -12,6 +12,7 @@ import {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
+import { plainNumber } from '@/theme/animatedValue';
 
 /**
  * SameDay motion: calm and quiet, with a few small moments of play. Mostly
@@ -145,7 +146,7 @@ export function useFlip<T>(value: T, isSame: (a: T, b: T) => boolean = Object.is
   );
 
   const style = useAnimatedStyle(() => ({
-    transform: [{ perspective: 900 }, { rotateY: `${turn.get()}deg` }],
+    transform: [{ perspective: 900 }, { rotateY: `${plainNumber(turn.get())}deg` }],
   }));
   return { shown: reduce ? value : shown, style };
 }

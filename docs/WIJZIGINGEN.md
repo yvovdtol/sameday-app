@@ -6,6 +6,11 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
+- **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.
+- **Ook nieuw:** `tests/device/`, een proef die het eerste gesprek herhaaldelijk naspeelt op een Android-emulator (GitHub Actions) en een iPhone-simulator (EAS-profiel `toestelproef`). Geen van beide publiceert iets.
+- **Gevolg voor social media:** geen.
+
 ## 2026-12-24 – Versie 1.0.1: privacyverklaring en voorwaarden 1.6
 - **Wat:** door de eigenaar goedgekeurde teksten in 8 talen. Ze gelden nu voor iPhone en Android in plaats van de "gesloten Android-bèta", noemen het gratis eerste gesprek, het abonnement via beide winkels en het beoordelingsverzoek. Het label "Concept" is weg; de teksten zijn niet door een jurist gecontroleerd. Bestaande gebruikers geven opnieuw akkoord. Online pas na samenvoegen in `main`.
 - **Gevolg voor social media:** noem de teksten nergens "juridisch goedgekeurd".

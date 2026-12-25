@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { plainNumber } from '@/theme/animatedValue';
 import { useSmoothValue } from '@/theme/motion';
 import { colors, fonts, radii, shadows, spacing } from '@/theme/tokens';
 import { AppText } from './AppText';
@@ -340,7 +341,7 @@ export function IconButton({
 export function Progress({ value }: { value: number }) {
   const clamped = Math.min(1, Math.max(0, value));
   const smooth = useSmoothValue(clamped);
-  const fill = useAnimatedStyle(() => ({ width: `${smooth.get() * 100}%` }));
+  const fill = useAnimatedStyle(() => ({ width: `${plainNumber(smooth.get() * 100)}%` }));
   return (
     <View style={styles.progressTrack} accessibilityRole="progressbar" accessibilityValue={{ now: Math.round(clamped * 100), min: 0, max: 100 }}>
       <Animated.View style={[styles.progressFill, fill]} />
