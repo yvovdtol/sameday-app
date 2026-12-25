@@ -11,7 +11,12 @@ appId: app.sameday.mobile
     commands:
       - takeScreenshot: 05-microfoon
       - tapOn: { text: 'Volgende', index: -1 }
-- tapOn: 'Typ wat .* zegt…|Antwoord'
+- runFlow:
+    when: { platform: iOS }
+    commands: [{ tapOn: { point: '30%,71%' } }]
+- runFlow:
+    when: { platform: Android }
+    commands: [{ tapOn: 'Typ wat .* zegt…|Antwoord' }]
 - inputText: 'We hebben samen gelachen'
 - takeScreenshot: 06-antwoord1
 - tapOn: { text: 'Volgende', index: -1 }

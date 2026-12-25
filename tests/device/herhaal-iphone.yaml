@@ -10,7 +10,7 @@ appId: app.sameday.mobile
     when: { visible: 'Liever praten dan typen?' }
     commands:
       - tapOn: { text: 'Volgende', index: -1, retryTapIfNoChange: false, waitToSettleTimeoutMs: '${TEMPO}' }
-- tapOn: { text: 'Typ wat .* zegt…|Antwoord', retryTapIfNoChange: false }
+- tapOn: { point: '30%,71%', retryTapIfNoChange: false }
 - inputText: 'een'
 - runFlow:
     when: { true: '${PRAAT == "ja"}' }
