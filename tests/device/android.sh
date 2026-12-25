@@ -11,14 +11,25 @@ sleep 45
 # fouten daarin verborgen (zoals het witte scherm van 24-12-2026), dus zet ze hier weer aan.
 for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 1; done
 fout=0
-for i in ${RONDES:-1 2 3 4 5 6 7 8 9 10 11 12}; do
+# Waarom een app-proces stopte: ook crashes in de systeemlaag en beëindiging door Android zelf.
+waarom() { adb logcat -d -b all | grep -E "Fatal signal|FATAL|DEBUG +:|am_crash|am_kill|am_proc_died|Killing|Force stopping|handleHostException|lowmemorykiller" | grep -iE "sameday|signal|DEBUG" | cut -c1-260 | tail -40; }
+# Vaak vers opstarten, met een pas gewist toestel.
+for i in $(seq 1 "${STARTS:-40}"); do
+  adb shell pm clear app.sameday.mobile >/dev/null
+  adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
+  adb logcat -b all -c
+  adb shell am start -n app.sameday.mobile/.MainActivity >/dev/null; sleep 9
+  if [ -n "$(adb shell pidof app.sameday.mobile)" ] && adb shell dumpsys window | grep mCurrentFocus | grep -q sameday; then echo "START $i goed"
+  else fout=1; echo "START MIS $i"; waarom; fi
+done
+for i in ${RONDES:-1 2 3 4 5 6 7 8}; do
   adb shell pm clear app.sameday.mobile
   adb shell cmd locale set-app-locales app.sameday.mobile --user 0 --locales nl-NL
-  adb logcat -c
+  adb logcat -b all -c
   maestro test --debug-output "uit/debug$i" --test-output-dir "uit/beeld$i" tests/device/eerste-gesprek.yaml && echo "RONDE $i goed" || { fout=1; echo "MIS $i"; adb exec-out screencap -p > "uit/eind$i.png"; }
   sleep 2
   adb logcat -d > "uit/log$i.txt"
-  adb shell pidof app.sameday.mobile
+  adb shell pidof app.sameday.mobile || waarom
   grep -E "ReactNativeJS|FATAL|AndroidRuntime|handleHostException|ANR in" "uit/log$i.txt" | cut -c1-400 | tail -30
   # Kleine foto's in het logboek, zodat ze zonder download te bekijken zijn.
   for p in uit/eind$i.png $(find "uit/beeld$i" -name '*.png' | sort); do
