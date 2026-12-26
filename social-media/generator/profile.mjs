@@ -26,10 +26,12 @@ export function profileHtml(posts) {
     if (post) {
       return { src: `../output/posts/${post.id}/01-${post.slides[0].type}.png`, multi: post.slides.length > 1, reel: false, id: post.id, date: item.date };
     }
+    // schedule.json kan ook automatische concepten vastzetten; die staan niet in reels.json en vallen hier weg.
     const reel = reels.find((r) => r.id === item.id);
+    if (!reel) return null;
     const i = reel.cover ?? 0;
     return { src: `../output/reels/${reel.id}/frames/${String(i + 1).padStart(2, '0')}-${reel.scenes[i].type}.png`, multi: false, reel: true, id: reel.id, date: item.date };
-  });
+  }).filter(Boolean);
 
   const tileHtml = tiles
     .map(
