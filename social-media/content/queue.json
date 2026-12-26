@@ -705,7 +705,7 @@
       "story": false
     },
     "R8": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-11T19:02:33.716Z",
@@ -717,6 +717,12 @@
           "at": "2026-12-12T14:26:27.893Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2026-12-26T09:31:45.726Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "handmatig geplaatst"
         }
       ],
       "id": "R8",
@@ -725,7 +731,8 @@
       "kind": "reel",
       "slot": "feed",
       "story": true,
-      "approvedBy": "eigenaar"
+      "approvedBy": "eigenaar",
+      "manual": true
     },
     "A261226": {
       "status": "expired",
