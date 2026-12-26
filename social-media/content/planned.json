@@ -559,6 +559,45 @@
       "alt": "A checklist card titled The youngest at the table, every night: Wants to answer first. Forgets the question. Answers anyway. Gives the best answer of the evening. Followed by a closing slide: Send it to your table.",
       "id": "A270128",
       "status": "auto-concept"
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "weekend",
+      "hook": "A question for a slow weekend breakfast.",
+      "title": "What does a lovely day off look like at our home?",
+      "format": "carousel",
+      "slides": [
+        {
+          "type": "question",
+          "questionId": "q-fa-day-off",
+          "label": "For the weekend",
+          "design": "giant",
+          "v": {
+            "accent": "terracotta",
+            "logo": "tl",
+            "bg": "surface"
+          }
+        },
+        {
+          "type": "followups",
+          "questionId": "q-fa-day-off"
+        },
+        {
+          "type": "end",
+          "title": "Small question. Big evening.",
+          "body": "Give everyone time to answer. The youngest too."
+        }
+      ],
+      "caption": "A question for a slow weekend breakfast.\n\nWhat does a lovely day off look like at our home?\n\nThen keep talking: \"What should never be missing?\"\n\nSwipe for the follow-up questions.\n\nTell us below what your table said.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "alt": "An illustrated card in warm colours with the SameDay logo and the question: What does a lovely day off look like at our home? Followed by two follow-up questions, and a closing slide: Small question. Big evening.",
+      "id": "A270130",
+      "status": "auto-concept"
     }
   ],
   "reels": [
@@ -1194,6 +1233,59 @@
       "id": "A270127",
       "status": "auto-concept",
       "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "humor",
+      "formatName": "momentReel",
+      "hook": "Dinner with kids, a summary:",
+      "title": "Dinner with kids, a summary",
+      "cover": 1,
+      "bankIds": [
+        "mo-01"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "family",
+          "accent": "ochre",
+          "text": "Dinner with kids, a summary:",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "overline": "Family life",
+          "title": "Dinner with kids, a summary:",
+          "lines": [
+            "Someone needs a different fork.",
+            "Someone is not hungry.",
+            "Someone is suddenly very hungry."
+          ],
+          "punch": "And somehow, the best talk of the day.",
+          "duration": 6.5
+        },
+        {
+          "type": "hook",
+          "text": "Tell us we are not the only ones.",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to someone at your table.",
+          "duration": 3
+        }
+      ],
+      "caption": "Dinner with kids, a summary:\n\nSomeone needs a different fork.\nSomeone is not hungry.\nSomeone is suddenly very hungry.\nAnd somehow, the best talk of the day.\n\nTell us below which one happens at your table.\n\nSend this to someone who gets it.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingLife",
+        "#FamilyFun",
+        "#FamilyDinner"
+      ],
+      "id": "A270129",
+      "status": "auto-concept",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

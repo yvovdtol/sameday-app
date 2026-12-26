@@ -1976,6 +1976,40 @@
       "kind": "carousel",
       "slot": "feed",
       "story": true
+    },
+    "A270129": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-26T09:32:27.303Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-29"
+        }
+      ],
+      "id": "A270129",
+      "date": "2027-01-29",
+      "time": "19:00Z",
+      "kind": "reel",
+      "slot": "feed",
+      "story": true
+    },
+    "A270130": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-26T09:32:27.318Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-30"
+        }
+      ],
+      "id": "A270130",
+      "date": "2027-01-30",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "slot": "feed",
+      "story": true
     }
   }
 }

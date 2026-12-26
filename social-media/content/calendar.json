@@ -195,7 +195,7 @@
       "storyTime": "16:00Z",
       "audio": null,
       "source": "fixed",
-      "status": "approved"
+      "status": "published"
     },
     {
       "date": "2026-12-25",
@@ -210,7 +210,7 @@
       "storyTime": "16:00Z",
       "audio": "Warm en feestelijk, maar rustig: zachte piano of akoestische gitaar, eventueel met subtiele bellen. Zoek in de muziekbibliotheek van Instagram op \"cozy christmas instrumental\" of \"soft christmas piano\". Geen bekende kerstliedjes met zang; volume laag zodat de tekst de hoofdrol houdt. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
       "source": "fixed",
-      "status": "approved"
+      "status": "published"
     },
     {
       "date": "2026-12-26",
@@ -717,6 +717,36 @@
       "title": "Recognise this?",
       "story": true,
       "storyId": "A270128",
+      "storyTime": "16:00Z",
+      "audio": null,
+      "source": "auto",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "19:00Z",
+      "id": "A270129",
+      "kind": "reel",
+      "pillar": "humor",
+      "format": "momentReel",
+      "title": "Dinner with kids, a summary",
+      "story": true,
+      "storyId": "A270129",
+      "storyTime": "16:00Z",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "source": "auto",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-30",
+      "time": "15:00Z",
+      "id": "A270130",
+      "kind": "carousel",
+      "pillar": "conversation",
+      "format": "weekend",
+      "title": "What does a lovely day off look like at our home?",
+      "story": true,
+      "storyId": "A270130",
       "storyTime": "16:00Z",
       "audio": null,
       "source": "auto",

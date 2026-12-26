@@ -404,7 +404,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Christmas Eve.",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -436,7 +436,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "This Christmas, ask one question:",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -1532,6 +1532,42 @@
       "firstLine": "Recognise this?",
       "status": "pending",
       "createdAt": "2026-12-24T09:51:38.820Z"
+    },
+    {
+      "id": "A270129",
+      "date": "2027-01-29",
+      "pillar": "humor",
+      "format": "momentReel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [
+        "mo-01"
+      ],
+      "hook": "Dinner with kids, a summary:",
+      "firstLine": "Dinner with kids, a summary:",
+      "status": "pending",
+      "createdAt": "2026-12-26T09:32:27.303Z"
+    },
+    {
+      "id": "A270130",
+      "date": "2027-01-30",
+      "pillar": "conversation",
+      "format": "weekend",
+      "look": {
+        "design": "giant",
+        "accent": "terracotta",
+        "bg": "surface",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [
+        "q-fa-day-off"
+      ],
+      "bankIds": [],
+      "hook": "A question for a slow weekend breakfast.",
+      "firstLine": "A question for a slow weekend breakfast.",
+      "status": "pending",
+      "createdAt": "2026-12-26T09:32:27.318Z"
     }
   ]
 }
