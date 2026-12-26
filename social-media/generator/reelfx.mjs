@@ -53,11 +53,11 @@ export function reelCss() {
 const anim = (name, dur, delay, ease = 'cubic-bezier(.2,.8,.2,1)', extra = 'both') => `animation:${name} ${dur}s ${ease} ${delay.toFixed(2)}s ${extra};`;
 const fill = (n) => `background:var(--sd-color-${n});`;
 
-/** Tekst die woord voor woord binnenkomt. */
+/** Tekst die woord voor woord binnenkomt. Een \n in de tekst dwingt een nieuwe regel af. */
 function words(text, t0, { step = 0.07, kind = 'rise' } = {}) {
   return esc(text)
     .split(/(\s+)/)
-    .map((w, i) => (/^\s+$/.test(w) ? w : `<span class="w" style="${anim(kind, 0.5, t0 + (i / 2) * step)}">${w}</span>`))
+    .map((w, i) => (/^\s+$/.test(w) ? (w.includes('\n') ? '<br>' : w) : `<span class="w" style="${anim(kind, 0.5, t0 + (i / 2) * step)}">${w}</span>`))
     .join('');
 }
 const big = (text, t0, sizes = [44, 38, 32, 28], opt) => {

@@ -807,6 +807,75 @@
         "accent": "plum",
         "icon": "moon"
       }
+    },
+    {
+      "id": "R13",
+      "title": "SameDay in 15 seconds",
+      "pillar": "app",
+      "status": "concept",
+      "manual": true,
+      "hook": "“Good day?” “Fine.”",
+      "idea": "Vervangt R5, die nog zegt dat de app in ontwikkeling is. Herkenbare opening, één vraag, iedereen aan de beurt, en de vraag komt terug. Eindscherm noemt de iPhone-app, zonder prijs of downloadlink.",
+      "audio": "Geen muziek toevoegen als deze Reel gepromoot wordt. Anders: rustig akoestisch of piano, gekozen in de Instagram-app.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "“Good day?”\n“Fine.”",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-same-as",
+          "layout": "center",
+          "overline": "Try this one instead",
+          "duration": 3.5
+        },
+        {
+          "type": "lines",
+          "title": "Everyone gets a turn.",
+          "icons": [
+            "order",
+            "chat"
+          ],
+          "lines": [
+            "Someone else starts each time.",
+            "A few follow-up questions, if you like."
+          ],
+          "duration": 3
+        },
+        {
+          "type": "hook",
+          "icon": "yearLoop",
+          "accent": "plum",
+          "overline": "A year later",
+          "text": "The same question comes back.",
+          "duration": 2.5
+        },
+        {
+          "type": "table",
+          "italic": "Same table. Same question. A little older.",
+          "scale": 1.3,
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "SameDay for iPhone.",
+          "sub": "One question a day for your family.",
+          "duration": 3
+        }
+      ],
+      "caption": "“Good day?” “Fine.”\n\nTry this one tonight instead: In what way are you like someone else at the table?\n\nThat is SameDay. One question a day, a turn for everyone, and a year later the same question comes back.\n\nNow on iPhone in the US, UK, Canada, Australia and more countries.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyDinner",
+        "#ConversationStarters",
+        "#FamilyTime"
+      ],
+      "formatName": "concept",
+      "coverLook": {
+        "accent": "terracotta",
+        "icon": "sameTable"
+      }
     }
   ]
 }
