@@ -1286,6 +1286,63 @@
       "id": "A270129",
       "status": "auto-concept",
       "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions. Pick one tonight.",
+      "title": "Three questions: Future",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Future",
+          "text": "Three questions. Pick one tonight.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fu-good-tomorrow",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fu-season-ahead",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fu-next-month",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Future set.\n\nWhat can you do yourself to make tomorrow a good day?\n\nWhat are you looking forward to as the next season comes?\n\nWhat's happening next month that you're looking forward to?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "id": "A270131",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

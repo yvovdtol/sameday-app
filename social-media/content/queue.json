@@ -2027,6 +2027,23 @@
       "kind": "carousel",
       "slot": "feed",
       "story": true
+    },
+    "A270131": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-27T05:58:48.039Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-01-31"
+        }
+      ],
+      "id": "A270131",
+      "date": "2027-01-31",
+      "time": "19:00Z",
+      "kind": "reel",
+      "slot": "feed",
+      "story": true
     }
   }
 }

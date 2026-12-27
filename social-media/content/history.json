@@ -478,7 +478,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Between Christmas and New Year. Nobody knows what day it is, and that is fine.",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -1568,6 +1568,23 @@
       "firstLine": "A question for a slow weekend breakfast.",
       "status": "pending",
       "createdAt": "2026-12-26T09:32:27.318Z"
+    },
+    {
+      "id": "A270131",
+      "date": "2027-01-31",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-fu-good-tomorrow",
+        "q-fu-season-ahead",
+        "q-fu-next-month"
+      ],
+      "bankIds": [],
+      "hook": "Three questions. Pick one tonight.",
+      "firstLine": "Three questions for your table, from the Future set.",
+      "status": "pending",
+      "createdAt": "2026-12-27T05:58:48.039Z"
     }
   ]
 }
