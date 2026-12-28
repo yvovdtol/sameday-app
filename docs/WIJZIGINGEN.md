@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-28 – Wat we over de lancering mogen zeggen
+- **Wat:** `docs/APP-FUNCTIONALITEITEN.md` bijgewerkt: iPhone 1.0.1 is live buiten de EU, Nederland en de rest van de EU nog niet, Android alleen in een gesloten test. Bovenaan staat nu een tabel met wat we wel en niet mogen zeggen over prijs, proef en beschikbaarheid.
+- **Gevolg voor social media:** volg die tabel. De App Store-link mag, zolang duidelijk is dat SameDay nog niet in de EU en op Android te krijgen is.
+
 ## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
 - **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.
 - **Ook nieuw:** `tests/device/`, een proef die het eerste gesprek herhaaldelijk naspeelt op een Android-emulator (GitHub Actions) en een iPhone-simulator (EAS-profiel `toestelproef`). Geen van beide publiceert iets.

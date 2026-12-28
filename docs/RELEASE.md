@@ -1,9 +1,9 @@
 # Een update veilig uitbrengen
 
-> Stand: 24 december 2026. Voor de app-sessie. De eigenaar geeft akkoord vóór elke build en vóór elke inzending.
+> Stand: 28 december 2026. Voor de app-sessie. De eigenaar geeft akkoord vóór elke build en vóór elke inzending.
 
 ## Welke code staat waar
-- **App Store 1.0 (build 7):** commit `96bb1bf`. Android gesloten test: versionCode 18 (17-12-2026), zonder de wijzigingen van 19 en 20 december.
+- **App Store 1.0.1 (build 9)**, live sinds 26-12-2026: appcode van commit `b276a73`, in `main` via PR 10. Android gesloten test: versionCode 24, zelfde code (door de eigenaar geplaatst op 25-12-2026). Daarvoor: 1.0 (build 7), commit `96bb1bf`.
 - Begin een update altijd vanaf code die `96bb1bf` bevat: `git merge-base --is-ancestor 96bb1bf HEAD`. Zonder die commit verdwijnen het gratis eerste gesprek, de meldingen en het beoordelingsverzoek.
 - Een nieuwe versie gaat alleen via de winkels; updates via Expo staan uit in de productiebuild.
 

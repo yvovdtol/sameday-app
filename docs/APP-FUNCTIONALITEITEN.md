@@ -1,15 +1,27 @@
 # Actuele appfunctionaliteiten
 
-> Gedeeld document. De app-sessie werkt dit bij zodra een functie verandert (zie `CLAUDE.md`). Stand: 17 december 2026.
+> Gedeeld document. De app-sessie werkt dit bij zodra een functie verandert (zie `CLAUDE.md`). Stand: 28 december 2026.
 >
 > **Status:**
-> - ✅ = beschikbaar in de preview-app (Expo Go)
+> - ✅ = beschikbaar in de app
 > - 🟡 = deels / alleen voorbereid
 > - ⛔ = nog niet gebouwd
 >
 > **Controle:** "Niet gecontroleerd" betekent: nog niet technisch of juridisch gecontroleerd voor publicatie.
 >
-> De app is **nog niet gepubliceerd** in de App Store of Google Play. Er is alleen een interne preview via Expo Go.
+> **Gepubliceerd:** iPhone 1.0.1 staat in de App Store in landen buiten de EU (28-12-2026 gecontroleerd in 17 landen, waaronder VS, VK, Canada en Australië). In geen enkel gecontroleerd EU-land, dus ook niet in Nederland en België: Apple controleert de handelaarsstatus nog. Android staat **niet** openbaar in Google Play, alleen in een gesloten test.
+
+## Wat we over de lancering mogen zeggen
+
+| Onderwerp | Wel | Niet |
+|--------|--------|-------------|
+| iPhone | "Now on the App Store", met https://apps.apple.com/app/id6849658277 zodra de eigenaar de post goedkeurt, voor publiek buiten de EU of met "in selected countries" | Dat SameDay in Nederland, België of de rest van de EU te downloaden is |
+| Android | "Coming to Android", zonder datum | Een Google Play-link, een datum of "available on Android" |
+| Prijs | Gratis te downloaden; abonnement € 3,99 per maand (prijs voor Nederland) | Een bedrag in dollars of ponden, tot het in de winkel is afgelezen; "gratis app" zonder het abonnement te noemen |
+| Proef | "14 days free for new subscribers, then a monthly subscription that renews automatically unless cancelled". Start via de App Store, met betaalgegevens | "Geen betaalgegevens nodig" of "geen verplichting" |
+| Eerste gesprek | De eerste avond is gratis, zonder abonnement | |
+| Zonder abonnement | Bestaande herinneringen blijven te bekijken en te exporteren | |
+| Uit de winkeltekst | 1000 vragen in 14 categorieën, 8 talen, geen account, geen advertenties, streaks of punten | Beoordelingen of aantallen gebruikers: die zijn er nog niet. Claims over veiligheid of versleuteling |
 
 ## Basis
 
@@ -50,7 +62,7 @@
 | Momenten van het jaar | ✅ | Eigen categorie, aan of uit te zetten. Een vraag op de eerste dag van elk seizoen (noordelijk of zuidelijk halfrond volgens het land; geen seizoenen voor landen rond de evenaar en "internationaal") en een kwartaalterugblik op 31 maart, 30 juni en 30 september. 22 vragen die per jaar wisselen. Feestdagen en bijzondere dagen van het gezin gaan voor. Bestaande gezinnen krijgen de categorie eenmalig aan |
 | Jaarlijkse leeftijdscheck | ✅ | Eén keer per jaar een rustige vraag of de leeftijden nog kloppen, met "Klopt" of "Aanpassen" |
 | Vraagdagen | ✅ | Kies de weekdagen; snelkeuzes elke dag / doordeweeks / 3× per week / weekend |
-| Herinneringsmeldingen | 🟡 | Nieuwe gezinnen kiezen in de eerste stappen: de herinnering staat daar al aan om 18:00, en pas na "Ja, herinner ons" vraagt de telefoon om toestemming. Zonder toestemming of met "Zonder herinnering verder" blijft hij uit. Bestaande keuzes blijven altijd staan. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Hooguit één gespreksmelding per dag, tot drie maanden vooruit gepland en opnieuw bij elke keer openen; geen melding meer zodra de vraag van vandaag is begonnen. 32 wisselende teksten per taal, zonder schuldgevoel of reeksen. Een tik op de melding opent de vraag van vandaag. Zonder gesprek bouwen ze af: twee weken elke vraagdag, daarna één keer per week, na 44 dagen één keer per twee weken en na 90 dagen niets meer; na een gesprek weer normaal. Werkt alleen in de iOS- en Android-app. Nog niet op een echt toestel getest |
+| Herinneringsmeldingen | 🟡 | Nieuwe gezinnen kiezen in de eerste stappen: de herinnering staat daar al aan om 18:00, en pas na "Ja, herinner ons" vraagt de telefoon om toestemming. Zonder toestemming of met "Zonder herinnering verder" blijft hij uit. Bestaande keuzes blijven altijd staan. Een melding van het toestel zelf op vraagdagen, op een gekozen tijd, zonder namen of antwoorden; volledig uit te zetten. Hooguit één gespreksmelding per dag, tot drie maanden vooruit gepland en opnieuw bij elke keer openen; geen melding meer zodra de vraag van vandaag is begonnen. 32 wisselende teksten per taal, zonder schuldgevoel of reeksen. Een tik op de melding opent de vraag van vandaag. Zonder gesprek bouwen ze af: twee weken elke vraagdag, daarna één keer per week, na 44 dagen één keer per twee weken en na 90 dagen niets meer; na een gesprek weer normaal. Werkt alleen in de iOS- en Android-app. De dagelijkse melding werkt op de iPhone van de eigenaar (24-12-2026) |
 | Warme meldingen af en toe | 🟡 | Vervangen die dag de gewone herinnering, nooit erbovenop. **Terugblik**: eigen tekst op een dag waarop een vraag terugkomt. **Mijlpalen**: 10, 25, 50, 100, 250, 365, 500, 750 en 1000 gedeelde momenten, daarna elke 500; elk maar één keer, op een volgende vraagdag. **Jubilea**: een halfjaar, een jaar en elk volgend jaar na het eerste gesprek, met het echte aantal momenten. **Na een stille periode**: één berichtje na 30 en na 90 dagen zonder gesprek, daarna niets tot het gezin weer praat. Mijlpalen, jubilea en terugkeerberichtjes hooguit twee per kalendermaand en minstens 7 dagen uit elkaar; nooit op een feestdag, familiedag of terugblikdag. Volgorde op één dag: terugkeer, feestdag of familiedag, terugblik, jubileum, mijlpaal, gewone herinnering. Op familiedagen nooit een naam. Zonder abonnement (na een proef) alleen meldingen zolang het gratis eerste gesprek nog niet gevoerd is, daarna geen gespreksmeldingen. Elke soort apart uit te zetten onder Instellingen → Meldingen. Meerdere tekstvarianten in 8 talen. Nog niet op een echt toestel getest |
 | Bolletje op het app-icoon | 🟡 | Een rode 1 op het app-icoon die meekomt met de melding van die dag, op de herinneringstijd. Blijft 1, hoeveel dagen er ook voorbijgaan, en verdwijnt zodra de vraag van vandaag begonnen is (beantwoord of beurten overgeslagen). Komt alleen als er die dag een melding is, dus nooit los. Standaard aan, uit te zetten onder Instellingen → Meldingen. Op iPhone alleen als badges zijn toegestaan; wie meldingen al eerder toestond, zet badges aan in de iOS-instellingen. Op Android hangt het af van de launcher (vaak een stipje, soms een cijfer). Nog niet op een echt toestel getest |
 
@@ -88,7 +100,7 @@
 |--------|--------|-------------|
 | Vraag delen als tekst | ✅ | Via het deelmenu van iOS/Android. Alleen de vraag en een uitnodiging, nooit antwoorden of namen |
 | Vraag delen als kaart (9:16) | ✅ | Kaart in de huisstijl voor Stories/status. Nog niet op een echt toestel getest |
-| Downloadlink in gedeelde berichten | ⛔ | Leeg tot de app gepubliceerd is (`src/config/links.ts`) |
+| Downloadlink in gedeelde berichten | ⛔ | Leeg zolang de app niet in Nederland en op Android te downloaden is (`src/config/links.ts`) |
 
 ## Account, privacy en publicatie
 
@@ -101,9 +113,9 @@
 | Exporteren | ✅ | Alles als bestand (JSON) of de herinneringen als leesbare tekst, via het deelmenu. Nog niet op een echt toestel getest |
 | Alle gegevens verwijderen | ✅ | Apart bevestigingsscherm met een export-aanbod en een expliciete "ik begrijp het". Wist de gezinsgegevens, conceptantwoorden, niet-verstuurde feedback, de geaccepteerde versie van de voorwaarden, de herstelcode, en export-, back-up- en deelbestanden in de tijdelijke map van de app. De versleutelingssleutel blijft in de beveiligde opslag van het toestel staan, maar zonder gegevens. Nog niet op een echt toestel gecontroleerd |
 | Account verwijderen | ⛔ | Volgt samen met het account |
-| Privacyverklaring en voorwaarden | 🟡 | Versie 1.4 (concept, 19-12-2026: kopje "App Store en TestFlight" en een zin over iPhone-back-ups; 1.3 had "Antwoorden inspreken"; 1.2 had back-up en leeftijdscategorieën). Online staat 1.4 pas na samenvoegen in `main`. Verder in 8 talen, in de app en als webpagina (`site/`, online sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ en https://yvovdtol.github.io/sameday-app/terms/). Vertalingen niet onafhankelijk gecontroleerd. ⛔ niet formeel juridisch goedgekeurd; open punten staan als ‘nog te bevestigen’ in de tekst |
+| Privacyverklaring en voorwaarden | 🟡 | Versie 1.6, online sinds 25-12-2026. In 8 talen, in de app en als webpagina (`site/`, online sinds 12-12-2026: https://yvovdtol.github.io/sameday-app/privacy/ en https://yvovdtol.github.io/sameday-app/terms/). Vertalingen niet onafhankelijk gecontroleerd. ⛔ niet formeel juridisch goedgekeurd; open punten staan als ‘nog te bevestigen’ in de tekst |
 | Akkoord met de voorwaarden | ✅ | Welkomstscherm: tekst met links naar beide documenten en de knop "Ik ga akkoord en ga verder". De app bewaart alleen versie en datum, en alleen op het toestel; dit is geen AVG-toestemming. Bij een nieuwe versie vraagt een kaart op Vandaag opnieuw om akkoord. Getest in de webversie; op een toestel nog te controleren |
 | SameDay beoordelen | 🟡 | Na minstens vijf afgeronde dagvragen vraagt de app soms om een beoordeling: pas als het gezin na een opgeslagen gesprek terug is op Vandaag, met het eigen venster van Apple of Google. Hooguit drie keer per jaar en minstens 90 dagen ertussen; bijgehouden op het toestel, ook na een update (en niet gewist bij "alle gegevens verwijderen"). Nooit tijdens een gesprek, terugblik, de start of het abonnementsscherm, zonder beloning en voor iedereen gelijk. De winkel bepaalt zelf of het venster echt verschijnt; de app weet niet of iemand een beoordeling gaf. In TestFlight verschijnt niets. Instellingen → "Beoordeel SameDay" opent de pagina in de winkel (Android meteen; iPhone zodra het Apple ID van de app is ingevuld). Gebouwd en met unittests gecontroleerd; **nog niet op echte toestellen getest** |
 | Licenties | ✅ | Instellingen → Licenties: alle open-sourceonderdelen in de app en de lettertypen, met licentie, copyright en volledige tekst. De native Android-bibliotheken staan er alleen in het algemeen (nog niet volledig) |
-| Proefperiode en abonnement | 🟡 | **iPhone (live) en Android (gebouwd, niet getest), alleen in de productiebuild** (`EXPO_PUBLIC_COMMERCE=1`). Eén abonnement van € 3,99 per maand via de App Store (StoreKit, expo-iap), met de gratis proef van Apple van 14 dagen. Abonnementsscherm met prijs, proef, automatische verlenging, opzeggen en links naar voorwaarden en privacyverklaring; "Aankopen herstellen" en "Abonnement beheren". Het abonnement staat in Instellingen (geen kaart op Vandaag). Het eerste gesprek (één avond) is gratis; daarna zonder abonnement geen nieuwe antwoorden, hoogtepunten of toegevoegde avonden; herinneringen blijven te bekijken, exporteren, back-uppen en verwijderen. Status alleen van Apple, versleuteld op het toestel bewaard, nooit in de back-up. Android blijft gratis. ⛔ Nog niet getest (geen iOS-build, geen product in App Store Connect): niet noemen als beschikbaar |
-| Publicatie in App Store / Google Play | ⛔ | Fase 4. Google Play: gesloten test. App Store: voorbereid, nog niet ingediend (`docs/APP-STORE.md`) |
+| Proefperiode en abonnement | 🟡 | **iPhone (live) en Android (gebouwd, niet getest), alleen in de productiebuild** (`EXPO_PUBLIC_COMMERCE=1`). Eén abonnement van € 3,99 per maand via de App Store (StoreKit, expo-iap), met de gratis proef van Apple van 14 dagen. Abonnementsscherm met prijs, proef, automatische verlenging, opzeggen en links naar voorwaarden en privacyverklaring; "Aankopen herstellen" en "Abonnement beheren". Het abonnement staat in Instellingen (geen kaart op Vandaag). Het eerste gesprek (één avond) is gratis; daarna zonder abonnement geen nieuwe antwoorden, hoogtepunten of toegevoegde avonden; herinneringen blijven te bekijken, exporteren, back-uppen en verwijderen. Status alleen van de winkel, versleuteld op het toestel bewaard, nooit in de back-up. Een echte aankoop is nog niet door de eigenaar bevestigd |
+| Publicatie in App Store / Google Play | 🟡 | App Store: live buiten de EU, versie 1.0.1. EU: wacht op Apple. Google Play: gesloten test (`docs/GOOGLE-PLAY.md`) |
