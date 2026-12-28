@@ -63,8 +63,8 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
 
   | Dag | Format | Tijd (Amsterdam) |
   |-----|--------|------------------|
-  | zondag, woensdag, vrijdag | Reel (met de hand) | 20:00 (14:00 New York) |
-  | maandag, dinsdag, donderdag, zaterdag | carrousel (automatisch) | 16:00 (10:00 New York) |
+  | zondag, maandag, woensdag, vrijdag | Reel (met de hand) | 20:00 (14:00 New York) |
+  | dinsdag, donderdag, zaterdag | carrousel (automatisch) | 16:00 (10:00 New York) |
   | carrouseldagen | Story met sticker (met de hand) | 17:00 |
 
   De tijden zijn startwaarden; bijstellen op basis van Insights en de groeibriefings (`groei/README.md`).

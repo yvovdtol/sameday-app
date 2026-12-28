@@ -728,6 +728,59 @@
       "id": "A270129",
       "status": "auto-concept",
       "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "humor",
+      "formatName": "momentReel",
+      "hook": "Every evening at six:",
+      "title": "Every evening at six",
+      "cover": 1,
+      "bankIds": [
+        "mo-09"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "family",
+          "accent": "ochre",
+          "text": "Every evening at six:",
+          "duration": 2.5
+        },
+        {
+          "type": "lines",
+          "overline": "Family life",
+          "title": "Every evening at six:",
+          "lines": [
+            "“What’s for dinner?”",
+            "“I’m not hungry.”",
+            "“Can I have some of yours?”"
+          ],
+          "punch": "And then, finally, everyone sits down.",
+          "duration": 6.5
+        },
+        {
+          "type": "hook",
+          "text": "Tell us we are not the only ones.",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "cta": "Follow for a question a day.",
+          "sub": "Send this to someone at your table.",
+          "duration": 3
+        }
+      ],
+      "caption": "Every evening at six:\n\n“What’s for dinner?”\n“I’m not hungry.”\n“Can I have some of yours?”\nAnd then, finally, everyone sits down.\n\nTell us below which one happens at your table.\n\nSend this to someone who gets it.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ParentingLife",
+        "#FamilyFun",
+        "#FamilyDinner"
+      ],
+      "id": "A270201b",
+      "status": "auto-concept",
+      "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

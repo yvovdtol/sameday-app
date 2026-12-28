@@ -266,7 +266,8 @@ export async function run({ live = false, now = new Date(), only = null, env = p
   // Te laat (meer dan een dag na de geplande datum)? Dan niet alsnog automatisch: misschien is hij al met de hand geplaatst.
   const lateLimit = new Date(now.getTime() - 36 * 3600 * 1000).toISOString().slice(0, 10);
   for (const i of dueItems(queue, now)) if (i.status === 'approved' && i.date < lateLimit) log(`${i.id}: gepland op ${i.date}, te laat voor automatisch plaatsen; overgeslagen (meld /posted of plan opnieuw)`);
-  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && (isAutoStory(i) || (i.slot !== 'story' && kinds.has(i.kind))) && (i.status === 'publishing' || i.date >= lateLimit))
+  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && (isAutoStory(i) || (i.slot !== 'story' && kinds.has(i.kind))) && (i.status === 'publishing' || i.date >= lateLimit)
+      && (!isAutoStory(i) || i.date === now.toISOString().slice(0, 10))) // de vraag van gisteren niet alsnog vandaag
     .sort((a, b) => isAutoStory(a) - isAutoStory(b)); // eerst de feedposts, dan pas de Story
   log(`Te publiceren: ${due.map((i) => i.id).join(', ') || 'niets'} (live=${live}, PUBLISHING_ENABLED=${enabled}, noodstop=${!!control.stopped})`);
   if (!due.length) return { published: [] };

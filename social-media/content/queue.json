@@ -870,13 +870,18 @@
       "story": false
     },
     "R14": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-28"
+        },
+        {
+          "at": "2026-12-28T07:49:22.326Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R14",
@@ -884,7 +889,8 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "R9": {
       "status": "rejected",
@@ -967,13 +973,18 @@
       "approvedBy": "eigenaar"
     },
     "P21": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-29"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P21",
@@ -981,7 +992,8 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "A261230": {
       "status": "expired",
@@ -1006,13 +1018,18 @@
       "story": false
     },
     "R15": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-30"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R15",
@@ -1020,7 +1037,8 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "P09": {
       "status": "rejected",
@@ -1052,13 +1070,18 @@
       "approvedBy": "eigenaar"
     },
     "P22": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2026-12-31"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P22",
@@ -1066,7 +1089,8 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "A270101": {
       "status": "expired",
@@ -1120,13 +1144,18 @@
       "approvedBy": "eigenaar"
     },
     "R16": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-01"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R16",
@@ -1134,23 +1163,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270101": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-01"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270101",
       "date": "2027-01-01",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270102": {
       "status": "expired",
@@ -1175,13 +1211,18 @@
       "story": false
     },
     "R17": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-02"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R17",
@@ -1189,23 +1230,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270102": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-02"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270102",
       "date": "2027-01-02",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270103": {
       "status": "expired",
@@ -1282,13 +1330,18 @@
       "approvedBy": "eigenaar"
     },
     "P23": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-03"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P23",
@@ -1296,23 +1349,30 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270103": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-03"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270103",
       "date": "2027-01-03",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270104": {
       "status": "expired",
@@ -1337,13 +1397,18 @@
       "story": true
     },
     "A270115b": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-11T19:02:33.722Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-15"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "A270115b",
@@ -1351,23 +1416,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270104": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-04"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270104",
       "date": "2027-01-04",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270105": {
       "status": "expired",
@@ -1415,20 +1487,26 @@
       "approvedBy": "eigenaar"
     },
     "S270105": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-05"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270105",
       "date": "2027-01-05",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270106": {
       "status": "expired",
@@ -1453,13 +1531,18 @@
       "story": true
     },
     "R18": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-06"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R18",
@@ -1467,23 +1550,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270106": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-06"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270106",
       "date": "2027-01-06",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270107": {
       "status": "expired",
@@ -1531,20 +1621,26 @@
       "approvedBy": "eigenaar"
     },
     "S270107": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-07"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270107",
       "date": "2027-01-07",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270108": {
       "status": "expired",
@@ -1569,13 +1665,18 @@
       "story": false
     },
     "R19": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-08"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R19",
@@ -1583,23 +1684,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270108": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-08"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270108",
       "date": "2027-01-08",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270109": {
       "status": "expired",
@@ -1624,13 +1732,18 @@
       "story": false
     },
     "P25": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-09"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P25",
@@ -1638,23 +1751,30 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270109": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-09"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270109",
       "date": "2027-01-09",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A261227b": {
       "status": "rejected",
@@ -1754,20 +1874,26 @@
       "approvedBy": "eigenaar"
     },
     "S270110": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-10"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270110",
       "date": "2027-01-10",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270108b": {
       "status": "approved",
@@ -1815,20 +1941,26 @@
       "story": false
     },
     "S270111": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-11"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270111",
       "date": "2027-01-11",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270112": {
       "status": "expired",
@@ -1876,20 +2008,26 @@
       "approvedBy": "eigenaar"
     },
     "S270112": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-12"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270112",
       "date": "2027-01-12",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270104b": {
       "status": "approved",
@@ -1960,20 +2098,26 @@
       "story": true
     },
     "S270113": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-13"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270113",
       "date": "2027-01-13",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270114": {
       "status": "expired",
@@ -2021,20 +2165,26 @@
       "approvedBy": "eigenaar"
     },
     "S270114": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-14"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270114",
       "date": "2027-01-14",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270115": {
       "status": "expired",
@@ -2059,13 +2209,18 @@
       "story": false
     },
     "R20": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-15"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R20",
@@ -2073,23 +2228,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270115": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-15"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270115",
       "date": "2027-01-15",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270116": {
       "status": "approved",
@@ -2115,20 +2277,26 @@
       "approvedBy": "eigenaar"
     },
     "S270116": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-16"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270116",
       "date": "2027-01-16",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270117": {
       "status": "approved",
@@ -2154,20 +2322,26 @@
       "approvedBy": "eigenaar"
     },
     "S270117": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-17"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270117",
       "date": "2027-01-17",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A261220": {
       "status": "approved",
@@ -2193,20 +2367,26 @@
       "approvedBy": "eigenaar"
     },
     "S270118": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-18"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270118",
       "date": "2027-01-18",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270114b": {
       "status": "rejected",
@@ -2238,13 +2418,18 @@
       "approvedBy": "eigenaar"
     },
     "P24": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-19"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P24",
@@ -2252,23 +2437,30 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270119": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-19"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270119",
       "date": "2027-01-19",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270111b": {
       "status": "rejected",
@@ -2300,13 +2492,18 @@
       "approvedBy": "eigenaar"
     },
     "R21": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-20"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R21",
@@ -2314,23 +2511,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270120": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-20"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270120",
       "date": "2027-01-20",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270121": {
       "status": "expired",
@@ -2356,13 +2560,18 @@
       "story": true
     },
     "P26": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-21"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P26",
@@ -2370,32 +2579,44 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270121": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-21"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270121",
       "date": "2027-01-21",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270129": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-26T09:32:27.303Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-29"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "A270129",
@@ -2403,23 +2624,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270122": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-22"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270122",
       "date": "2027-01-22",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270109b": {
       "status": "approved",
@@ -2468,20 +2696,26 @@
       "story": true
     },
     "S270123": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-23"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270123",
       "date": "2027-01-23",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270124": {
       "status": "expired",
@@ -2507,13 +2741,18 @@
       "story": true
     },
     "R22": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-24"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R22",
@@ -2521,23 +2760,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270124": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-24"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270124",
       "date": "2027-01-24",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270125": {
       "status": "expired",
@@ -2586,20 +2832,26 @@
       "approvedBy": "eigenaar"
     },
     "S270125": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-25"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270125",
       "date": "2027-01-25",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270126": {
       "status": "expired",
@@ -2648,20 +2900,26 @@
       "approvedBy": "eigenaar"
     },
     "S270126": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-26"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270126",
       "date": "2027-01-26",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270127": {
       "status": "expired",
@@ -2687,13 +2945,18 @@
       "story": true
     },
     "R25": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-27"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R25",
@@ -2701,32 +2964,44 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270127": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-27"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270127",
       "date": "2027-01-27",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270128": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-24T09:51:38.820Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-28"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "A270128",
@@ -2734,32 +3009,44 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270128": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-28"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270128",
       "date": "2027-01-28",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "R26": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-29"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R26",
@@ -2767,23 +3054,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270129": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-29"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270129",
       "date": "2027-01-29",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270130": {
       "status": "expired",
@@ -2809,13 +3103,18 @@
       "story": true
     },
     "P28": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-30"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "P28",
@@ -2823,23 +3122,30 @@
       "time": "15:00Z",
       "kind": "carousel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270130": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-30"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270130",
       "date": "2027-01-30",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270131": {
       "status": "expired",
@@ -2865,13 +3171,18 @@
       "story": true
     },
     "R23": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-31"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "R23",
@@ -2879,23 +3190,30 @@
       "time": "19:00Z",
       "kind": "reel",
       "slot": "feed",
-      "story": true
+      "story": true,
+      "approvedBy": "eigenaar"
     },
     "S270131": {
-      "status": "pending",
+      "status": "approved",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
           "by": "planner",
           "action": "planned",
           "note": "2027-01-31"
+        },
+        {
+          "at": "2026-12-28T07:49:22.328Z",
+          "by": "eigenaar",
+          "action": "approved"
         }
       ],
       "id": "S270131",
       "date": "2027-01-31",
       "time": "15:00Z",
       "kind": "story",
-      "slot": "story"
+      "slot": "story",
+      "approvedBy": "eigenaar"
     },
     "A270201": {
       "status": "expired",
@@ -2917,6 +3235,23 @@
       "date": "2027-02-01",
       "time": "15:00Z",
       "kind": "carousel",
+      "slot": "feed",
+      "story": true
+    },
+    "A270201b": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-28T07:49:22.419Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-02-01"
+        }
+      ],
+      "id": "A270201b",
+      "date": "2027-02-01",
+      "time": "19:00Z",
+      "kind": "reel",
       "slot": "feed",
       "story": true
     },

@@ -1,9 +1,8 @@
 {
-  "$comment": "Januaricampagne 31 Days of Connection (opdracht eigenaar 28 december 2026). Per dag één Story. Render: node social-media/generator/campaign.mjs. 'approved' bepaalt of de publisher de Story automatisch mag plaatsen.",
+  "$comment": "Januaricampagne 31 Days of Connection (opdracht eigenaar 28 december 2026). Per dag één Story. Render: node social-media/generator/campaign.mjs. De status per dag (S270101 enz.) staat in queue.json; alleen goedgekeurde Stories gaan automatisch.",
   "name": "31 Days of Connection",
   "tagline": "One question. Every day. A little closer.",
   "month": "2027-01",
-  "approved": false,
   "days": [
     {"d": 1, "q": "What are you most excited about this year?", "icon": "fireworks"},
     {"d": 2, "q": "If our family had a theme song, what would it be?", "icon": "music"},
