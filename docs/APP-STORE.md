@@ -382,7 +382,7 @@ Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
 Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+**Schermafbeeldingen:** upload de vijf bestanden uit `store/app-store/` bij *iPhone 6.9"*: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Verwijder daarna de oude afbeeldingen (1206×2622) bij *iPhone 6.3"*, anders blijven die zichtbaar op die toestellen. Voor de andere zes talen hoeft niets: Apple gebruikt dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
 
 ## 4. App Privacy (privacylabel)
 

@@ -44,7 +44,8 @@ function staged(data) {
   data.family.members.reverse();
   data.questionOverrides = { [EVENING.slice(0, 10)]: 'q-favorite-together' };
   for (const e of data.entries.slice(-3)) e.answers[0].favorite = true;
-  return data;
+  // No word broken over two lines in the first picture, and no club name in the store.
+  return JSON.parse(JSON.stringify(data).replace('Prinses. En brandweervrouw.', 'Prinses. En brandweer.').replace('Profvoetballer bij Ajax.', 'Voetballer bij de profs.'));
 }
 
 /** The question the demo family answered twice, about a year apart. */
@@ -72,6 +73,8 @@ async function captionedScreens(browser, { size, phone, file, type, only = [] })
       const route = screen.name === 'then-now' ? `compare?questionId=${askedTwice(data)}` : screen.name;
       await p.goto(`${base}/${route}`, { waitUntil: 'networkidle', timeout: 240000 });
       await p.waitForTimeout(2500);
+      // Only there because staged() picked the question; a normal evening does not show it.
+      await p.getByText(/^(Terug naar de eerste vraag|Back to the first question)$/).evaluateAll((els) => els.forEach((el) => (el.parentElement.style.display = 'none')));
       const shot = (await p.screenshot()).toString('base64');
       await canvas.setContent(`<style>
         @font-face{font-family:Lora;font-weight:500;src:url('data:font/ttf;base64,${lora}')}
