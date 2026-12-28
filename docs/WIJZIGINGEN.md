@@ -6,6 +6,10 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-28 – Winkelpagina voor de volgende versie
+- **Wat:** nieuwe ondertitel (Engels en Nederlands), zoekwoorden, teksten en schermafbeeldingen met een korte zin erboven, met akkoord van de eigenaar. De naam blijft SameDay. Pas in te vullen met de eerstvolgende versie na 1.0.1. Teksten: `docs/APP-STORE.md` §3 en `docs/GOOGLE-PLAY.md` §3; afbeeldingen: `store/`.
+- **Gevolg voor social media:** geen, tot die versie in de winkel staat.
+
 ## 2026-12-28 – Vragen beter gespreid en contactknop (nog niet in een build)
 - **Wat:** controle van de vragenbibliotheek, terugblikken en eerste stappen. Alle 1000 vragen zijn uniek; er is geen vraag of tekst van een vraag gewijzigd. Wel verandert wanneer een vraag komt:
   - **Jonge kinderen:** met een kind van 3 kwamen vragen al na 68 dagen terug (voor een driejarige zijn er 83 vragen), met een kind van 4 na ongeveer 8 maanden. Nu doen dan nieuwe vragen voor net iets oudere kinderen mee (hooguit 3 jaar ouder).
