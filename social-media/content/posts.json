@@ -1031,6 +1031,689 @@
         "#Childhood"
       ],
       "alt": "Seven slides titled Questions your future self will be glad you asked: What will you still remember about this month ten years from now? Which moment from now will we still laugh about together in twenty years? Which moment from this week do you want to remember? What do you think we'll be doing as a family ten years from now? Who do you think you'll still be friends with when you're older? The last slide says: Ask now. Read later."
+    },
+    {
+      "id": "P21",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "Save this for this week",
+          "title": "5 questions to ask before 2026 ends",
+          "icon": "fireworks",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 1,
+          "questionId": "q-best-year",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 2,
+          "questionId": "q-favorite-together",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 3,
+          "questionId": "q-learn-from",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 4,
+          "questionId": "q-thank-someone",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "listItem",
+          "n": 5,
+          "questionId": "q-next-year",
+          "design": "itemNumber",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "Three dinners left.",
+          "body": "Pick one question for each. The other two will still work in January."
+        }
+      ],
+      "caption": "5 questions to ask before 2026 ends:\n\nWhat was the best moment of the past year?\nWhat's your favourite memory of something we did together?\nWhat have you learned from someone at this table?\nWho should you actually thank sometime?\nWhat do you hope will happen next year?\n\nOne per dinner is plenty. Let the youngest go first.\n\nSave this for tonight, and send it to the person you will be at the table with on New Year’s Eve.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#NewYearsEve",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "alt": "Seven slides. The cover says: 5 questions to ask before 2026 ends. Then five questions, one per slide, and a closing slide that says: Three dinners left."
+    },
+    {
+      "id": "P22",
+      "pillar": "emotional",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "pattern",
+          "overline": "Takes ten minutes",
+          "title": "A New Year’s Eve tradition worth starting",
+          "icons": [
+            "fireworks",
+            "letter",
+            "candle",
+            "clock",
+            "heart",
+            "edit"
+          ],
+          "v": {
+            "accent": "ochre",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "chat",
+          "title": "Ask one question",
+          "body": "What are you most looking forward to in the new year? Everyone gets a turn, from the youngest to the oldest.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "edit",
+          "title": "Write down every answer",
+          "body": "The exact words. Also the funny ones. Especially the funny ones.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "letter",
+          "title": "Put them away",
+          "body": "In an envelope, a notebook, or the drawer with the candles. Write 2027 on it.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "yearLoop",
+          "title": "Open them next New Year’s Eve",
+          "body": "Read them out loud first. Then ask the same question again.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "That is the whole tradition.",
+          "body": "One question tonight. The best part comes next year."
+        }
+      ],
+      "caption": "A New Year’s Eve tradition worth starting. It takes ten minutes.\n\n1. Ask one question: What are you most looking forward to in the new year?\n2. Write down every answer, word for word.\n3. Put them away.\n4. Next New Year’s Eve, read them out loud and ask it again.\n\nNo resolutions needed.\n\nSend this to whoever is at your table tonight. Happy New Year from ours.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#NewYearsEve",
+        "#FamilyTraditions",
+        "#FamilyMemories"
+      ],
+      "alt": "Six slides. The cover says: A New Year’s Eve tradition worth starting. Four steps follow: ask one question, write down every answer, put them away, open them next New Year’s Eve. The last slide says: That is the whole tradition."
+    },
+    {
+      "id": "P23",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "pattern",
+          "overline": "",
+          "title": "5 screen-free minutes that could become your favourite part of the day",
+          "icons": [
+            "phoneAway",
+            "bed",
+            "dinner",
+            "car",
+            "pancakes",
+            "tree"
+          ],
+          "v": {
+            "accent": "sage",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "bed",
+          "title": "The last question",
+          "body": "Just before the light goes out: what was the nicest minute of today?",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "dinner",
+          "title": "The empty plate round",
+          "body": "Nobody leaves the table before everyone has answered one question.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "tree",
+          "title": "Once around the block",
+          "body": "No destination. Whoever spots the first cat picks the topic.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "car",
+          "title": "The radio-off drive",
+          "body": "Two minutes without music. Someone will start talking.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "pancakes",
+          "title": "The slow breakfast",
+          "body": "One morning a week, one question with the toast.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "Five minutes is enough.",
+          "body": "Pick one and try it for a week. Skipping a day is fine."
+        }
+      ],
+      "caption": "5 screen-free minutes that could become your favourite part of the day.\n\n1. The last question before the light goes out.\n2. One more round when the plates are empty.\n3. Once around the block.\n4. The radio-off drive.\n5. One slow breakfast a week.\n\nWe are not against screens. We just like what happens in the gaps.\n\nWhich one would work at your house? Save this and try one tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ScreenFreeTime",
+        "#FamilyTime",
+        "#FamilyRoutines"
+      ],
+      "alt": "Seven slides. The cover says: 5 screen-free minutes that could become your favourite part of the day. Five small ideas follow: a bedtime question, one round at the table, a short walk, a drive without the radio, a slow breakfast."
+    },
+    {
+      "id": "P25",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "rose",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "pattern",
+          "overline": "31 Days of Connection",
+          "title": "7 questions from the first week of January",
+          "v": {
+            "accent": "rose",
+            "bg": "background"
+          },
+          "icons": [
+            "music",
+            "suitcase",
+            "laugh",
+            "home",
+            "bread",
+            "key"
+          ]
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "fireworks",
+          "title": "What are you most excited about this year?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 1"
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "music",
+          "title": "If our family had a theme song, what would it be?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 2"
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "laugh",
+          "title": "What is one thing that always makes you laugh?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 3"
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "suitcase",
+          "title": "If we could go anywhere together tomorrow, where would we go?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 4"
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "bread",
+          "title": "Which smell makes you think of home?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 5"
+        },
+        {
+          "type": "step",
+          "n": 6,
+          "icon": "key",
+          "title": "If you could swap rooms with someone for a week, who would it be?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 6"
+        },
+        {
+          "type": "step",
+          "n": 7,
+          "icon": "home",
+          "title": "If the walls of our home could talk, what would they say about us?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 8"
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "No catching up needed.",
+          "body": "Start with whichever one you like. Day 1 works on any day."
+        }
+      ],
+      "caption": "The first week of 31 Days of Connection, in one place:\n\nWhat are you most excited about this year?\nIf our family had a theme song, what would it be?\nWhat is one thing that always makes you laugh?\nIf we could go anywhere together tomorrow, where would we go?\nWhich smell makes you think of home?\nIf you could swap rooms with someone for a week, who would it be?\nIf the walls of our home could talk, what would they say about us?\n\nDid you miss a few? So did we. Pick the one that would make your table laugh.\n\nSave this for next week’s dinners.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DaysOfConnection",
+        "#ConversationStarters",
+        "#FamilyDinner"
+      ],
+      "alt": "9 slides. The cover says: 7 questions from the first week of January. Then 7 questions, one per slide: What are you most excited about this year? If our family had a theme song, what would it be? What is one thing that always makes you laugh? If we could go anywhere together tomorrow, where would we go? Which smell makes you think of home? If you could swap rooms with someone for a week, who would it be? If the walls of our home could talk, what would they say about us? The last slide says: No catching up needed."
+    },
+    {
+      "id": "P26",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sky",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "31 Days of Connection",
+          "title": "Halfway through January. These 5 are for the grown-ups too.",
+          "v": {
+            "accent": "sky"
+          },
+          "icon": "cup"
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "moon",
+          "title": "What did you believe when you were little that turned out not to be true?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 16"
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "rain",
+          "title": "What sound do you love hearing?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 18"
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "book",
+          "title": "Which family story should we tell more often?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 19"
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "clock",
+          "title": "What could you talk about for a whole hour?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 20"
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "yoyo",
+          "title": "What do you think the grown-ups here were like as children?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 24"
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "Your turn first.",
+          "body": "Kids love hearing what you were like before you were the grown-up."
+        }
+      ],
+      "caption": "Halfway through 31 Days of Connection. Kids are not the only ones with good answers:\n\nWhat did you believe when you were little that turned out not to be true?\nWhat sound do you love hearing?\nWhich family story should we tell more often?\nWhat could you talk about for a whole hour?\nWhat do you think the grown-ups here were like as children?\n\nGrown-ups go first this time.\n\nSend this to the grandparent with the best stories.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DaysOfConnection",
+        "#ConversationStarters",
+        "#FamilyDinner"
+      ],
+      "alt": "7 slides. The cover says: Halfway through January. These 5 are for the grown-ups too.. Then 5 questions, one per slide: What did you believe when you were little that turned out not to be true? What sound do you love hearing? Which family story should we tell more often? What could you talk about for a whole hour? What do you think the grown-ups here were like as children? The last slide says: Your turn first."
+    },
+    {
+      "id": "P24",
+      "pillar": "app",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "ochre",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "Inside the app",
+          "title": "What one evening with SameDay looks like",
+          "icon": "sameTable",
+          "v": {
+            "accent": "ochre"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "src": "today",
+          "title": "One question",
+          "body": "You open the app before dinner. There it is.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "src": "order",
+          "title": "Someone starts",
+          "body": "A different person goes first each time.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "src": "turn2",
+          "title": "Everyone answers",
+          "body": "Little ones get an easier version of the same question.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "src": "memories2",
+          "title": "It stays",
+          "body": "Every answer is kept with the date, funny ones included.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "src": "then2",
+          "title": "It comes back",
+          "body": "A year later you can put both answers side by side.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "That is all of it.",
+          "body": "One question a day. Skip a day whenever life gets busy."
+        }
+      ],
+      "caption": "What one evening with SameDay looks like.\n\n1. One question.\n2. Someone else starts each time.\n3. Everyone answers, little ones too.\n4. The answers stay.\n5. A year later the question can come back.\n\nThe family in these pictures is made up. The app is real.\n\nQuestions about how it works? Ask below, we answer all of them.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyApp",
+        "#FamilyDinner",
+        "#FamilyMemories"
+      ],
+      "alt": "Seven slides with pictures of the SameDay app and a made-up family. One question, someone starts, everyone answers, it stays, it comes back a year later."
+    },
+    {
+      "id": "P28",
+      "pillar": "conversation",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "31 Days of Connection",
+          "title": "5 January questions worth asking twice",
+          "v": {
+            "accent": "plum"
+          },
+          "icon": "snowflake"
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "icon": "wand",
+          "title": "If you could teach everyone here one thing, what would it be?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 26"
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "icon": "hourglass",
+          "title": "What would you do with one extra hour tomorrow?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 27"
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "smile",
+          "title": "Who made you smile today, and how?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 28"
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "silly",
+          "title": "What silly rule should our table have for one evening?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 29"
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "snowflake",
+          "title": "What would you like to remember about this January?",
+          "body": "",
+          "design": "stepBig",
+          "v": {},
+          "label": "Day 30"
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "See you next January.",
+          "body": "Write one answer down tonight. Future you says thanks."
+        }
+      ],
+      "caption": "The last days of January. These five from 31 Days of Connection work any time of year:\n\nIf you could teach everyone here one thing, what would it be?\nWhat would you do with one extra hour tomorrow?\nWho made you smile today, and how?\nWhat silly rule should our table have for one evening?\nWhat would you like to remember about this January?\n\nAsk one now. Ask it again next January. See what changed.\n\nWhich one would you ask twice?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DaysOfConnection",
+        "#ConversationStarters",
+        "#FamilyDinner"
+      ],
+      "alt": "7 slides. The cover says: 5 January questions worth asking twice. Then 5 questions, one per slide: If you could teach everyone here one thing, what would it be? What would you do with one extra hour tomorrow? Who made you smile today, and how? What silly rule should our table have for one evening? What would you like to remember about this January? The last slide says: See you next January."
+    },
+    {
+      "id": "P29",
+      "pillar": "app",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "sage",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "Hello, we are SameDay",
+          "title": "One question a day. For your whole family.",
+          "icon": "sameTable",
+          "v": {
+            "accent": "sage"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "src": "today",
+          "title": "Tonight’s question",
+          "body": "1000 questions in 14 categories, from silly to deep.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "src": "turn2",
+          "title": "Everyone joins in",
+          "body": "With easier versions for young children.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "src": "memories",
+          "title": "Look back",
+          "body": "Search your family’s answers whenever you like.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "src": "then2",
+          "title": "Then and now",
+          "body": "The same question can return a year later.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "calendarHeart",
+          "title": "Try it first",
+          "body": "Your first evening is free. New subscribers then get 14 days to try everything. After that it renews monthly unless you cancel at least 24 hours before.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "SameDay is on the App Store.",
+          "body": "On iPhone. Link in bio."
+        }
+      ],
+      "caption": "One question a day. For your whole family.\n\n1000 questions, 14 categories, 8 languages. No streaks, no ads, no account to make.\n\nYour first evening is free. New subscribers can then try SameDay free for 14 days. It renews every month unless you cancel at least 24 hours before the trial ends.\n\nOn iPhone. Link in bio.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyApp",
+        "#FamilyDinner",
+        "#ConversationStarters"
+      ],
+      "alt": "Seven slides introducing SameDay with pictures of the app and a made-up family, how the free trial works, and where to find it.",
+      "launch": true
     }
   ]
 }

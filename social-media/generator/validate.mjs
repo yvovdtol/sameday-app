@@ -34,8 +34,9 @@ function checkText(where, text, problems) {
   if (EMOJI.test(text)) problems.push(`${where}: bevat emoji`);
   if ((text.match(/!/g) ?? []).length > 1) problems.push(`${where}: meer dan één uitroepteken`);
   if (/\b[A-Z]{4,}\b/.test(text.replace(/\bSAMEDAY\b/g, ''))) problems.push(`${where}: woord in hoofdletters (schreeuwen)`);
+  // 'No account' is een bestaande eigenschap van de app en mag; andere uitspraken over accounts niet.
   // Letterlijke vragen uit de bibliotheek (tussen aanhalingstekens) vallen buiten de woordregels.
-  const own = text.replace(/"([^"]+)"/g, (m, inner) => (allTexts.has(inner) ? '""' : m));
+  const own = text.replace(/\bno account\b/gi, '').replace(/"([^"]+)"/g, (m, inner) => (allTexts.has(inner) ? '""' : m));
   for (const [re, why] of FORBIDDEN) {
     if (!re.test(own)) continue;
     if (why === null) {
@@ -49,7 +50,12 @@ function checkText(where, text, problems) {
   }
 }
 
-function checkPostLike(item, problems, kind) {
+// Lanceringscontent (launch: true) mag naar de App Store en de bio-link verwijzen; hij staat nooit automatisch in de
+// planning en wordt pas gebruikt na uitdrukkelijk akkoord van de eigenaar. Feiten: docs/APP-FUNCTIONALITEITEN.md.
+const LAUNCH_OK = /downloadoproep|link in bio|beschikbaarheidsclaim/;
+
+function checkPostLike(item, all, kind) {
+  const problems = item.launch ? { push: (p) => LAUNCH_OK.test(p) || all.push(p) } : all;
   const id = `${kind} ${item.id}`;
   if (!item.caption) problems.push(`${id}: caption ontbreekt`);
   if (item.caption.length > 2200) problems.push(`${id}: caption langer dan 2200 tekens`);
@@ -65,9 +71,9 @@ function checkPostLike(item, problems, kind) {
     if (s.type === 'young' && !qById.get(s.questionId)?.young?.en) problems.push(`${where}: vraag heeft geen kindversie`);
     if (s.type === 'statement' && qById.get(s.questionId)?.category !== 'statements') problems.push(`${where}: geen stelling`);
     if (s.type === 'dilemma' && qById.get(s.questionId)?.category !== 'dilemmas') problems.push(`${where}: geen dilemma`);
-    for (const key of ['title', 'body', 'overline', 'text', 'closing', 'italic', 'label', 'by', 'footer', 'screenLabel', 'screenText', 'stamp', 'stampTop', 'hook', 'cta'])
+    for (const key of ['title', 'body', 'overline', 'text', 'question', 'sub', 'note', 'closing', 'italic', 'label', 'by', 'footer', 'screenLabel', 'screenText', 'stamp', 'stampTop', 'hook', 'cta'])
       if (typeof s[key] === 'string') checkText(`${where}.${key}`, s[key], problems);
-    for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.messages ?? []).map((m) => m.text), s.then?.text, s.now?.text, s.questionText, ...(s.options ?? []).map((o) => o.label)].filter(Boolean)) checkText(`${where}.lines`, l, problems);
+    for (const l of [...(s.lines ?? []), ...(s.rules ?? []), ...(s.messages ?? []).map((m) => m.text), ...(s.cards ?? []).map((c) => c.text), s.then?.text, s.now?.text, s.questionText, ...(s.options ?? []).map((o) => o.label)].filter(Boolean)) checkText(`${where}.lines`, l, problems);
     for (const it of s.items ?? []) if (it.questionId && !qById.has(it.questionId)) problems.push(`${where}: onbekende vraag ${it.questionId}`);
     if (s.design && s.design !== 'classic') {
       if (!DESIGNS[s.design]) problems.push(`${where}: onbekend template ${s.design}`);
@@ -77,6 +83,7 @@ function checkPostLike(item, problems, kind) {
     for (const n of icons) if (!existsSync(join(ROOT, 'brand/icons/duo', `${n}.svg`))) problems.push(`${where}: pictogram '${n}' staat niet in de Brand Kit`);
     if (s.doodle && !existsSync(join(ROOT, 'brand/doodles', `${s.doodle}.svg`))) problems.push(`${where}: doodle '${s.doodle}' staat niet in de Brand Kit`);
   }
+  if (units.some((s) => (s.type === 'screen' || s.src) && !existsSync(join(SM_DIR, 'content/screens', `${s.src}.png`)))) problems.push(`${id}: schermopname ontbreekt in content/screens/`);
   // De hoofdvraag van een vraagpost staat letterlijk in de caption.
   const main = units.find((s) => ['question', 'dilemma', 'statement'].includes(s.type));
   if (main && kind === 'post' && !item.caption.includes(qById.get(main.questionId)?.text.en)) problems.push(`${id}: caption bevat de vraag niet letterlijk`);

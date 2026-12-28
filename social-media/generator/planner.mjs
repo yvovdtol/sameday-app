@@ -35,10 +35,11 @@ export const CONFIG = {
     app: ['teaser'],
   },
   reelFormats: { conversation: ['keepTalking', 'round'], humor: ['momentReel', 'round'], emotional: ['quoteReel', 'yearReel'], interactive: ['challengeReel', 'dilemmaReel', 'round'], app: ['round'] },
-  // Weekritme vanaf 2 januari 2027: 3 Reels (zo, wo, vr) met de hand en 4 carrousels (ma, di, do, za) automatisch.
-  // Zo heeft de eigenaar één handeling per dag: op Reeldagen de Reel, op carrouseldagen de Story met sticker.
+  // Weekritme vanaf 2 januari 2027: 4 Reels (zo, ma, wo, vr) met de hand en 3 carrousels (di, do, za) automatisch
+  // (28 december: ongeveer 90% van de Reel-weergaven kwam van niet-volgers, tegen een derde bij berichten).
+  // Zo heeft de eigenaar één handeling per dag: op Reeldagen de Reel, op carrouseldagen hooguit een Story met sticker.
   // 0 = zondag. Losse afbeeldingen komen niet meer in de feed; ze worden carrousel of Story.
-  rhythm: { 0: 'reel', 1: 'carousel', 2: 'carousel', 3: 'reel', 4: 'carousel', 5: 'reel', 6: 'carousel' },
+  rhythm: { 0: 'reel', 1: 'reel', 2: 'carousel', 3: 'reel', 4: 'carousel', 5: 'reel', 6: 'carousel' },
   // Aanbevolen tijden (UTC; startwaarden, bijsturen met Insights en de groeibriefings):
   // carrousel 16:00 Amsterdam (voor het eten), Reel 20:00 Amsterdam (avond, 14:00 New York), Story 17:00 Amsterdam.
   times: { default: '15:00Z', carousel: '15:00Z', reel: '19:00Z', story: '16:00Z' },
@@ -138,6 +139,14 @@ export function plan({ days = 35, start } = {}) {
   const history = loadHistory();
   const specs = new Map([...curated, ...prevPlanned.posts, ...prevPlanned.reels].map((x) => [x.id, x]));
   const fixed = new Set(schedule.filter((i) => i.date).map((i) => i.id)); // staat met datum in schedule.json: nooit automatisch laten vervallen
+  // Stories van de maandcampagne: één per dag, los van de feed. Ze staan op een eigen plek en vervallen niet vanzelf.
+  const campaign = readOpt('campaign.json', { month: '', days: [] });
+  for (const d of campaign.days) {
+    const date = `${campaign.month}-${String(d.d).padStart(2, '0')}`;
+    const id = `S${date.slice(2).replace(/-/g, '')}`;
+    fixed.add(id);
+    if (date >= start && !queue.items[id]) queue.add({ id, date, time: '15:00Z', kind: 'story', slot: 'story' });
+  }
 
   // 1. Automatische voorstellen waarvan de datum verstreek zonder goedkeuring vervallen.
   for (const it of Object.values(queue.items)) {
@@ -145,7 +154,7 @@ export function plan({ days = 35, start } = {}) {
   }
   // Nieuw weekritme: automatische voorstellen die niet (meer) bij hun dag passen, vervallen en komen terug in de voorraad.
   for (const it of Object.values(queue.items)) {
-    if (it.status === 'pending' && it.date >= start && !isCurated(it.id) && !fixed.has(it.id) && (it.kind === 'image' || (it.kind === 'reel') !== (kindFor(it.date) === 'reel'))) queue.set(it.id, 'expired', 'planner', 'past niet in het weekritme (3 Reels, 4 carrousels)');
+    if (it.status === 'pending' && it.date >= start && !isCurated(it.id) && !fixed.has(it.id) && (it.kind === 'image' || (it.kind === 'reel') !== (kindFor(it.date) === 'reel'))) queue.set(it.id, 'expired', 'planner', 'past niet in het weekritme (4 Reels, 3 carrousels)');
   }
   // 'regenerate' wordt hier verwerkt: het oude item vervalt, de datum komt vrij voor een nieuw concept.
   for (const it of Object.values(queue.items)) if (it.status === 'regenerate') queue.set(it.id, 'replaced', 'planner', 'vervangen door een nieuw concept');

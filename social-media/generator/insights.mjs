@@ -23,7 +23,7 @@ export async function collect({ client = makeClient({ token: process.env.IG_ACCE
   const account = await client.call('GET', '/me', { fields: 'username,followers_count,follows_count,media_count' });
   const media = {};
   const skipped = new Set();
-  for (const it of Object.values(queue.items).filter((i) => i.status === 'published' && i.publish?.mediaId)) {
+  for (const it of Object.values(queue.items).filter((i) => i.status === 'published' && i.publish?.mediaId && i.kind !== 'story')) { // Story-cijfers zijn maar 24 uur op te vragen
     const metrics = it.kind === 'reel' ? [...POST_METRICS, ...REEL_EXTRA] : POST_METRICS;
     const values = {};
     for (const m of metrics) {
@@ -43,6 +43,24 @@ export async function collect({ client = makeClient({ token: process.env.IG_ACCE
   const today = data.updated.slice(0, 10);
   hist.days = hist.days.filter((d) => d.date !== today);
   hist.days.push({ date: today, followers: account.followers_count, posts: account.media_count });
+  // Accountcijfers per dag (gisteren, een volledige dag), onder account_days. Elk cijfer los: wat Instagram niet geeft, ontbreekt.
+  const end = Date.parse(`${today}T00:00:00Z`) / 1000;
+  const measured = new Date((end - 86400) * 1000).toISOString().slice(0, 10);
+  const day = {};
+  const accountMetric = async (metric, params, put) => {
+    try {
+      const r = await client.call('GET', '/me/insights', { metric, period: 'day', metric_type: 'total_value', since: String(end - 86400), until: String(end), ...params });
+      put(r.data?.[0]?.total_value);
+    } catch (e) {
+      log(`Accountcijfer ${metric} niet beschikbaar: ${e.message}`);
+    }
+  };
+  for (const m of ['reach', 'views', 'profile_views', 'profile_links_taps']) await accountMetric(m, {}, (v) => { if (v?.value != null) day[m] = v.value; });
+  await accountMetric('reach', { breakdown: 'follow_type' }, (v) => {
+    const hit = v?.breakdowns?.[0]?.results?.find((x) => x.dimension_values?.[0] === 'NON_FOLLOWER');
+    if (hit) day.reach_non_followers = hit.value;
+  });
+  if (Object.keys(day).length) hist.account_days = { ...hist.account_days, [measured]: day };
   writeFileSync(SNAP, JSON.stringify(hist, null, 2) + '\n');
   log(`Statistieken bijgewerkt: ${account.followers_count} volgers, ${Object.keys(media).length} posts gemeten`);
   return data;

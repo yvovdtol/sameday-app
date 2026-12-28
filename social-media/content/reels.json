@@ -876,6 +876,881 @@
         "accent": "terracotta",
         "icon": "sameTable"
       }
+    },
+    {
+      "id": "R14",
+      "title": "When you ask your kids how their day was",
+      "pillar": "humor",
+      "status": "concept",
+      "hook": "When you ask your kids how their day was…",
+      "audio": "Speels en licht. Zoek op \"playful pizzicato\" of \"quirky comedy\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "chat",
+          "title": "When you ask your kids how their day was…",
+          "messages": [
+            {
+              "text": "How was your day?",
+              "me": true
+            },
+            {
+              "text": "Good."
+            },
+            {
+              "text": "What did you do?",
+              "me": true
+            },
+            {
+              "text": "Nothing."
+            }
+          ],
+          "duration": 4.4
+        },
+        {
+          "type": "chat",
+          "background": "background",
+          "messages": [
+            {
+              "text": "Six hours of nothing?",
+              "me": true
+            },
+            {
+              "text": "Yes."
+            }
+          ],
+          "duration": 2.4
+        },
+        {
+          "type": "ask",
+          "overline": "Ask this instead",
+          "text": "Who did something silly today?",
+          "icon": "laugh",
+          "accent": "rose",
+          "background": "roseSoft",
+          "duration": 2.6
+        },
+        {
+          "type": "chat",
+          "background": "skySoft",
+          "messages": [
+            {
+              "text": "Okay, so."
+            },
+            {
+              "text": "You will not believe what happened at lunch…",
+              "big": true
+            }
+          ],
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "Try it at dinner tonight.",
+          "sub": "Send this to someone who also gets “Good.”",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Six hours of school. One word. “Good.”\n\nA smaller question often gets a bigger answer. Tonight, try:\n\nWho did something silly today?\n\nThen put the potatoes down and listen.\n\nWhat is the shortest answer you have ever had? Tell us below.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyHumour",
+        "#ParentingHumour",
+        "#FamilyDinner"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "chat"
+      }
+    },
+    {
+      "id": "R15",
+      "title": "Imagine reading these answers in 10 years",
+      "pillar": "emotional",
+      "status": "concept",
+      "hook": "Imagine reading these answers in 10 years.",
+      "audio": "Warm en rustig. Zoek op \"emotional piano soft\" of \"nostalgic acoustic\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Imagine reading these answers in 10 years.",
+          "duration": 2.6
+        },
+        {
+          "type": "answers",
+          "question": "What do you want to be when you grow up?",
+          "cards": [
+            {
+              "when": "Age 5",
+              "text": "A firefighter. And a cat."
+            },
+            {
+              "when": "Age 8",
+              "text": "The person who names the planets."
+            },
+            {
+              "when": "Age 15",
+              "text": "I don’t know yet. Something with people."
+            }
+          ],
+          "background": "ochreSoft",
+          "duration": 6.2
+        },
+        {
+          "type": "quote",
+          "text": "You think you will remember. Write it down anyway.",
+          "background": "ink",
+          "duration": 3.6
+        },
+        {
+          "type": "end",
+          "cta": "Ask one question tonight.",
+          "sub": "Save this for the last dinner of the year.",
+          "duration": 3
+        }
+      ],
+      "caption": "Imagine reading these answers in 10 years.\n\nThe cat phase. The planets. The first “I don’t know yet”.\n\nThese are made-up examples, but every table has its own. Ask one question tonight and write down who said what: What do you want to be when you grow up?\n\nSend this to someone whose kids are growing up too fast.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#Childhood",
+        "#ParentingJourney"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "plum",
+        "icon": "hourglass"
+      }
+    },
+    {
+      "id": "R16",
+      "title": "31 days. 31 questions. A little closer.",
+      "pillar": "conversation",
+      "status": "concept",
+      "hook": "31 days. 31 questions. A little closer.",
+      "audio": "Vrolijk en fris. Zoek op \"happy acoustic\" of \"fresh start\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "days",
+          "text": "31 days. 31 questions.",
+          "sub": "A little closer.",
+          "background": "ochreSoft",
+          "duration": 3.6
+        },
+        {
+          "type": "ask",
+          "overline": "Day 1",
+          "text": "What are you most excited about this year?",
+          "icon": "fireworks",
+          "accent": "plum",
+          "background": "plumSoft",
+          "duration": 2.6
+        },
+        {
+          "type": "ask",
+          "overline": "Day 2",
+          "text": "If our family had a theme song, what would it be?",
+          "icon": "music",
+          "accent": "sky",
+          "background": "skySoft",
+          "duration": 2.4,
+          "drop": "fromR"
+        },
+        {
+          "type": "ask",
+          "overline": "Day 10",
+          "text": "What would you put on a pizza that nobody else would dare to try?",
+          "icon": "pizza",
+          "accent": "terracotta",
+          "background": "roseSoft",
+          "duration": 2.7,
+          "drop": "fromL"
+        },
+        {
+          "type": "lines",
+          "title": "No rules. No pressure.",
+          "icons": [
+            "calm",
+            "family",
+            "heart"
+          ],
+          "lines": [
+            "Skip a day. Skip three.",
+            "Everyone can join in.",
+            "One question is enough."
+          ],
+          "background": "sageSoft",
+          "duration": 3.8
+        },
+        {
+          "type": "end",
+          "cta": "31 Days of Connection",
+          "sub": "A new question every day in our Stories.",
+          "duration": 3
+        }
+      ],
+      "caption": "31 Days of Connection starts today.\n\nOne question. Every day. A little closer.\n\nAll January we share one question a day in our Stories. Some are silly, some are sweet, all of them are small enough for a Tuesday.\n\nMissed a day? Nothing happens. Just join in at the next dinner.\n\nDay 1: What are you most excited about this year?\n\nSend this to the family you would like to do it with.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DaysOfConnection",
+        "#FamilyTime",
+        "#NewYearTraditions"
+      ],
+      "formatName": "campaign",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "calendarHeart"
+      }
+    },
+    {
+      "id": "R17",
+      "title": "Instead of how was your day, try this",
+      "pillar": "conversation",
+      "status": "concept",
+      "hook": "Instead of asking your kids how their day was, try this.",
+      "audio": "Rustig en licht. Zoek op \"soft lofi\" of \"calm acoustic\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Instead of asking your kids how their day was, try this.",
+          "duration": 2.8
+        },
+        {
+          "type": "ask",
+          "overline": "Try this one",
+          "text": "What was the funniest thing you saw or heard today?",
+          "icon": "laugh",
+          "accent": "ochre",
+          "background": "ochreSoft",
+          "duration": 2.7
+        },
+        {
+          "type": "ask",
+          "overline": "Or this one",
+          "text": "Who helped you today, even if just a little?",
+          "icon": "hug",
+          "accent": "rose",
+          "background": "roseSoft",
+          "duration": 2.5,
+          "drop": "fromR"
+        },
+        {
+          "type": "ask",
+          "overline": "Or this one",
+          "text": "What would you like to do again tomorrow?",
+          "icon": "refresh",
+          "accent": "sage",
+          "background": "sageSoft",
+          "duration": 2.5,
+          "drop": "fromL"
+        },
+        {
+          "type": "end",
+          "cta": "Save this for dinner.",
+          "sub": "One is enough.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Instead of asking your kids how their day was, try one of these:\n\nWhat was the funniest thing you saw or heard today?\nWho helped you today, even if just a little?\nWhat would you like to do again tomorrow?\n\nSmaller questions are easier to answer. And you can answer them too.\n\nSave this for dinner tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#QuestionsForKids",
+        "#ParentingTips",
+        "#DinnerTableTalk"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "question",
+        "text": "Instead of “How was your day?”"
+      }
+    },
+    {
+      "id": "R19",
+      "title": "Things kids say at dinner, translated",
+      "pillar": "humor",
+      "status": "concept",
+      "hook": "Things kids say at dinner, translated.",
+      "audio": "Grappig en licht. Zoek op \"quirky comedy\" of \"sneaky jazz\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Things kids say at dinner, translated.",
+          "duration": 2.4
+        },
+        {
+          "type": "chat",
+          "overline": "What they say. What they mean.",
+          "background": "skySoft",
+          "messages": [
+            {
+              "text": "I’m full."
+            },
+            {
+              "text": "There is no room for peas. There is room for ice cream.",
+              "me": true
+            }
+          ],
+          "duration": 3
+        },
+        {
+          "type": "chat",
+          "overline": "What they say. What they mean.",
+          "background": "roseSoft",
+          "messages": [
+            {
+              "text": "I don’t like this."
+            },
+            {
+              "text": "I have not tried this.",
+              "me": true
+            }
+          ],
+          "duration": 2.8
+        },
+        {
+          "type": "chat",
+          "overline": "What they say. What they mean.",
+          "background": "ochreSoft",
+          "messages": [
+            {
+              "text": "Can I tell you something?"
+            },
+            {
+              "text": "You have twenty minutes, right?",
+              "me": true
+            }
+          ],
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "That last one? Say yes.",
+          "sub": "Follow for a question a day.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Things kids say at dinner, translated.\n\nThe peas can wait. “Can I tell you something?” is the good one.\n\nWhat does your table say every single evening? Tell us below, and send this to someone who hears it too.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyHumour",
+        "#ParentingHumour",
+        "#DinnerWithKids"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "terracotta",
+        "icon": "laugh"
+      }
+    },
+    {
+      "id": "R20",
+      "title": "Same question, age 5 and age 15",
+      "pillar": "humor",
+      "status": "concept",
+      "hook": "Ask a five-year-old. Ask a teenager. Same question.",
+      "audio": "Speels. Zoek op \"playful pizzicato\" of \"funky light\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "size": 33,
+          "text": "Ask a five-year-old.\nAsk a teenager.\nSame question.",
+          "duration": 2.6
+        },
+        {
+          "type": "ask",
+          "overline": "The question",
+          "text": "What is the best thing about being a grown-up?",
+          "icon": "glasses",
+          "accent": "ochre",
+          "background": "skySoft",
+          "duration": 2.5
+        },
+        {
+          "type": "answers",
+          "question": "The best thing about being a grown-up?",
+          "cards": [
+            {
+              "when": "Age 5",
+              "text": "Nobody tells you when to go to bed."
+            },
+            {
+              "when": "Age 15",
+              "text": "Nobody tells you when to get up."
+            },
+            {
+              "when": "The grown-ups",
+              "text": "Can we go to bed now?"
+            }
+          ],
+          "background": "ochreSoft",
+          "duration": 5.4
+        },
+        {
+          "type": "end",
+          "cta": "Ask it at your table.",
+          "sub": "And tell us who gave the best answer.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Ask a five-year-old. Ask a teenager. Same question.\n\nWhat is the best thing about being a grown-up?\n\nThe answers in this video are made up. Yours will be better.\n\nTry it tonight, and let the grown-ups go last.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyHumour",
+        "#TeensAndParents",
+        "#ConversationStarters"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "sage",
+        "icon": "glasses",
+        "text": "Ask a five-year-old.\nAsk a teenager.\nSame question.",
+        "size": 33
+      }
+    },
+    {
+      "id": "R21",
+      "title": "Same child. Same question. Ten years apart.",
+      "pillar": "emotional",
+      "status": "concept",
+      "hook": "Same child. Same question. Ten years apart.",
+      "audio": "Rustig en gevoelig. Zoek op \"emotional piano soft\" of \"cinematic calm\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "size": 38,
+          "text": "Same child.\nSame question.\nTen years apart.",
+          "duration": 2.8
+        },
+        {
+          "type": "answers",
+          "question": "What do you like doing together?",
+          "cards": [
+            {
+              "when": "Age 4",
+              "text": "Jumping in puddles. The big ones."
+            },
+            {
+              "when": "Age 14",
+              "text": "Driving around with music on. You don’t have to talk."
+            }
+          ],
+          "background": "skySoft",
+          "duration": 5.2
+        },
+        {
+          "type": "quote",
+          "text": "It was never about the puddles.",
+          "background": "ink",
+          "duration": 3.2
+        },
+        {
+          "type": "end",
+          "cta": "Same table. Same question.",
+          "sub": "Send this to someone whose kids are growing up.",
+          "duration": 3
+        }
+      ],
+      "caption": "Same child. Same question. Ten years apart.\n\nWhat do you like doing together?\n\nThe answer changes. The together part stays.\n\nThe answers in this video are a made-up example. Ask it at your own table tonight, and write down what they say.\n\nSend this to someone whose kids are growing up too fast.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#GrowingUp",
+        "#ParentingJourney"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "umbrella",
+        "text": "Same child.\nSame question.\nTen years apart.",
+        "size": 39
+      }
+    },
+    {
+      "id": "R23",
+      "title": "31 questions later",
+      "pillar": "conversation",
+      "status": "concept",
+      "hook": "31 questions later.",
+      "audio": "Vrolijk en warm. Zoek op \"happy acoustic\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "days",
+          "text": "31 questions later.",
+          "sub": "Which one should we ask again?",
+          "background": "sageSoft",
+          "duration": 3.8
+        },
+        {
+          "type": "lines",
+          "title": "Maybe you did all 31. Maybe you did four.",
+          "icons": [
+            "laugh",
+            "chat",
+            "heart"
+          ],
+          "lines": [
+            "Someone laughed.",
+            "Someone told you something new.",
+            "That counts."
+          ],
+          "background": "roseSoft",
+          "duration": 4
+        },
+        {
+          "type": "ask",
+          "overline": "Day 31",
+          "text": "Which question from this month should we ask again next year?",
+          "icon": "yearLoop",
+          "accent": "plum",
+          "background": "plumSoft",
+          "duration": 2.9
+        },
+        {
+          "type": "end",
+          "cta": "Keep one question a day.",
+          "sub": "Follow for the next one.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "31 questions later.\n\nMaybe you did all of them. Maybe you did four. Both count.\n\nDay 31: Which question from this month should we ask again next year?\n\nTell us your favourite below. We would love to know which one made your table laugh.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DaysOfConnection",
+        "#FamilyTime",
+        "#ConversationStarters"
+      ],
+      "formatName": "campaign",
+      "coverLook": {
+        "accent": "sage",
+        "icon": "calendarHeart"
+      }
+    },
+    {
+      "id": "R18",
+      "title": "A family tries SameDay on a Wednesday",
+      "pillar": "app",
+      "status": "concept",
+      "hook": "It is 6:31. Nobody is talking yet.",
+      "audio": "Warm en rustig. Zoek op \"warm acoustic\" of \"cozy evening\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "It is 6:31. Nobody is talking yet.",
+          "duration": 2.4
+        },
+        {
+          "type": "screen",
+          "src": "today",
+          "text": "One question appears.",
+          "background": "ochreSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "order",
+          "text": "Someone else goes first each time.",
+          "background": "skySoft",
+          "duration": 2.6
+        },
+        {
+          "type": "screen",
+          "src": "turn2",
+          "text": "Everyone gets a turn. Little ones too.",
+          "background": "roseSoft",
+          "duration": 3
+        },
+        {
+          "type": "screen",
+          "src": "memories2",
+          "text": "And it is all still there next year.",
+          "background": "sageSoft",
+          "duration": 3.2,
+          "pan": 0.12
+        },
+        {
+          "type": "end",
+          "cta": "That is the whole app.",
+          "sub": "One question a day for your family.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "It is 6:31. Nobody is talking yet.\n\nThen someone reads one question out loud, the youngest gets an easier version, and suddenly dinner takes a little longer than planned.\n\nThat is what SameDay does. One question a day, everyone gets a turn, and the answers stay with your family.\n\nThe family in this video is made up. The app is real.\n\nWho would go first at your table?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyApp",
+        "#FamilyDinner",
+        "#DinnerTableTalk"
+      ],
+      "formatName": "demo",
+      "coverLook": {
+        "accent": "ochre",
+        "icon": "clock"
+      }
+    },
+    {
+      "id": "R22",
+      "title": "Then and now, in the app",
+      "pillar": "app",
+      "status": "concept",
+      "hook": "Same question. One year later.",
+      "audio": "Zacht en warm. Zoek op \"nostalgic piano\" of \"tender acoustic\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Same question.\nOne year later.",
+          "size": 38,
+          "duration": 2.4
+        },
+        {
+          "type": "screen",
+          "src": "today",
+          "text": "The question comes back.",
+          "background": "ochreSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "done",
+          "text": "You answer first. Then you look.",
+          "background": "sageSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "then",
+          "text": "Then. And now.",
+          "background": "roseSoft",
+          "duration": 3.4,
+          "pan": 0.1
+        },
+        {
+          "type": "screen",
+          "src": "then2",
+          "text": "Everyone, a little older.",
+          "background": "skySoft",
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "cta": "Ask it once. Ask it again next year.",
+          "sub": "SameDay for iPhone.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Same question. One year later.\n\nIn SameDay a question can come back after a year. You answer first. Only then do you see what everyone said last time.\n\nThe family in this video is made up. The app is real.\n\nWhich question would you like to ask again next year?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyMemories",
+        "#GrowingUp",
+        "#FamilyApp"
+      ],
+      "formatName": "demo",
+      "coverLook": {
+        "accent": "plum",
+        "icon": "yearLoop",
+        "text": "Same question.\nOne year later.",
+        "size": 38
+      }
+    },
+    {
+      "id": "R25",
+      "title": "Signs your kid is about to tell you something important",
+      "pillar": "humor",
+      "status": "concept",
+      "hook": "Signs your kid is about to tell you something important.",
+      "audio": "Speels en zacht. Zoek op \"playful piano\" of \"sneaky jazz\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Signs your kid is about to tell you something important.",
+          "duration": 2.8
+        },
+        {
+          "type": "lines",
+          "title": "",
+          "icons": [
+            "moon",
+            "clock",
+            "sleepy"
+          ],
+          "lines": [
+            "The lights are already off.",
+            "You are already late.",
+            "You finally sat down."
+          ],
+          "background": "skySoft",
+          "duration": 4.2
+        },
+        {
+          "type": "chat",
+          "background": "plumSoft",
+          "messages": [
+            {
+              "text": "Can I tell you something?"
+            },
+            {
+              "text": "Now?",
+              "me": true
+            },
+            {
+              "text": "It’s kind of long."
+            }
+          ],
+          "duration": 3.2
+        },
+        {
+          "type": "end",
+          "cta": "Sit back down.",
+          "sub": "Send this to someone who knows.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Signs your kid is about to tell you something important:\n\nThe lights are already off.\nYou are already late.\nYou finally sat down.\n\nThe timing is terrible. The stories are usually worth it.\n\nWhen do yours start talking? Tell us below.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyHumour",
+        "#ParentingHumour",
+        "#BedtimeStories"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "rose",
+        "icon": "moon"
+      }
+    },
+    {
+      "id": "R26",
+      "title": "Three questions for the car ride home",
+      "pillar": "conversation",
+      "status": "concept",
+      "hook": "Three questions for the car ride home.",
+      "audio": "Vrolijk en licht. Zoek op \"road trip acoustic\" of \"happy ukulele\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Three questions for the car ride home.",
+          "duration": 2.2
+        },
+        {
+          "type": "ask",
+          "overline": "First red light",
+          "text": "Who made you laugh today?",
+          "icon": "laugh",
+          "accent": "ochre",
+          "background": "ochreSoft",
+          "duration": 2.6
+        },
+        {
+          "type": "ask",
+          "overline": "Second red light",
+          "text": "What did you eat, and who did you sit next to?",
+          "icon": "apple",
+          "accent": "sage",
+          "background": "sageSoft",
+          "duration": 2.8,
+          "drop": "fromR"
+        },
+        {
+          "type": "ask",
+          "overline": "Almost home",
+          "text": "What would you skip if you could do today again?",
+          "icon": "refresh",
+          "accent": "sky",
+          "background": "skySoft",
+          "duration": 2.7,
+          "drop": "fromL"
+        },
+        {
+          "type": "end",
+          "cta": "Nobody has to look at anybody.",
+          "sub": "Save this for tomorrow’s drive.",
+          "duration": 2.8
+        }
+      ],
+      "caption": "Three questions for the car ride home:\n\nWho made you laugh today?\nWhat did you eat, and who did you sit next to?\nWhat would you skip if you could do today again?\n\nCars are good for talking. Everyone looks ahead, and nobody has to look at anybody.\n\nSave this for tomorrow’s drive.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#QuestionsForKids",
+        "#ParentingTips",
+        "#AfterSchool"
+      ],
+      "formatName": "own",
+      "coverLook": {
+        "accent": "sky",
+        "icon": "car"
+      }
+    },
+    {
+      "id": "R24",
+      "title": "Launch: SameDay is here",
+      "pillar": "app",
+      "status": "concept",
+      "hook": "Dinner, but with one good question.",
+      "audio": "Licht en feestelijk. Bij promotie geen muziek uit de Instagram-bibliotheek gebruiken. Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "Dinner, but with one good question.",
+          "duration": 2.4
+        },
+        {
+          "type": "screen",
+          "src": "today",
+          "text": "One question a day.",
+          "background": "ochreSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "turn2",
+          "text": "Everyone gets a turn.",
+          "background": "roseSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "then2",
+          "text": "A year later, you ask it again.",
+          "background": "skySoft",
+          "duration": 3.2
+        },
+        {
+          "type": "lines",
+          "title": "What you will not find.",
+          "icons": [
+            "calm",
+            "smile",
+            "heart"
+          ],
+          "lines": [
+            "No streaks.",
+            "No ads.",
+            "No account to make."
+          ],
+          "background": "sageSoft",
+          "duration": 3.4
+        },
+        {
+          "type": "end",
+          "cta": "SameDay is on the App Store.",
+          "sub": "Your first evening is free. Link in bio.",
+          "duration": 3
+        }
+      ],
+      "caption": "SameDay is here.\n\nOne question a day for your whole family. Everyone gets a turn, the answers stay, and a year later the question can come back.\n\nYour first evening is free. After that, new subscribers can try SameDay free for 14 days. It then renews every month unless you cancel at least 24 hours before the trial ends.\n\nOn iPhone. Link in bio.\n\nThe family in this video is made up. The app is real.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyApp",
+        "#FamilyDinner",
+        "#NewApp"
+      ],
+      "formatName": "launch",
+      "coverLook": {
+        "accent": "sage",
+        "icon": "sameTable"
+      },
+      "launch": true
     }
   ]
 }

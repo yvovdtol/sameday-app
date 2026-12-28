@@ -514,7 +514,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The holiday table challenge.",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -539,6 +539,19 @@
       "createdAt": "2026-12-09T11:34:48.931Z"
     },
     {
+      "id": "R14",
+      "date": "2026-12-28",
+      "pillar": "humor",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Six hours of school. One word. “Good.”",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
+    },
+    {
       "id": "R9",
       "date": "2026-12-28",
       "pillar": "conversation",
@@ -550,7 +563,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Before this year ends, ask your table this:",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
@@ -589,8 +602,33 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "The year is almost over. Before it goes, ask your table:",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
+    },
+    {
+      "id": "P21",
+      "date": "2026-12-29",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "bold",
+        "accent": "plum",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-best-year",
+        "q-favorite-together",
+        "q-learn-from",
+        "q-thank-someone",
+        "q-next-year"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "5 questions to ask before 2026 ends:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A261230",
@@ -614,19 +652,17 @@
       "createdAt": "2026-12-09T11:34:48.933Z"
     },
     {
-      "id": "R10",
+      "id": "R15",
       "date": "2026-12-30",
       "pillar": "emotional",
       "format": "reel",
       "look": null,
-      "questionIds": [
-        "q-learn-skill"
-      ],
+      "questionIds": [],
       "bankIds": [],
       "hook": null,
-      "firstLine": "Someone at your table grew up a little this year.",
-      "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.722Z"
+      "firstLine": "Imagine reading these answers in 10 years.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "P09",
@@ -646,8 +682,27 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "For the last dinner of the year, or the first one of the next.",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-09T11:34:48.938Z"
+    },
+    {
+      "id": "P22",
+      "date": "2026-12-31",
+      "pillar": "emotional",
+      "format": "carousel",
+      "look": {
+        "design": "pattern",
+        "accent": "ochre",
+        "bg": "background",
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "A New Year’s Eve tradition worth starting. It takes ten minutes.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270101",
@@ -682,8 +737,21 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "A new year, and a new tradition for your table.",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
+    },
+    {
+      "id": "R16",
+      "date": "2027-01-01",
+      "pillar": "conversation",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "31 Days of Connection starts today.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270102",
@@ -707,25 +775,17 @@
       "createdAt": "2026-12-09T11:34:48.934Z"
     },
     {
-      "id": "A270102b",
+      "id": "R17",
       "date": "2027-01-02",
-      "pillar": "humor",
-      "format": "pickOne",
-      "look": {
-        "design": "grid",
-        "accent": "ochre",
-        "bg": "background",
-        "logo": "tr",
-        "deco": null
-      },
+      "pillar": "conversation",
+      "format": "reel",
+      "look": null,
       "questionIds": [],
-      "bankIds": [
-        "po-01"
-      ],
-      "hook": "Every family table, somewhere tonight.",
-      "firstLine": "Every family table, somewhere tonight.",
-      "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.719Z"
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Instead of asking your kids how their day was, try one of these:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270103",
@@ -777,8 +837,27 @@
       "bankIds": [],
       "hook": "Did your child just say “fine”? Try this.",
       "firstLine": "What's the funniest thing that ever happened to you?",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.720Z"
+    },
+    {
+      "id": "P23",
+      "date": "2027-01-03",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "pattern",
+        "accent": "sage",
+        "bg": "background",
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "5 screen-free minutes that could become your favourite part of the day.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270104",
@@ -802,28 +881,19 @@
       "createdAt": "2026-12-09T11:34:48.934Z"
     },
     {
-      "id": "P17",
+      "id": "A270115b",
       "date": "2027-01-04",
       "pillar": "humor",
-      "format": "carousel",
-      "look": {
-        "design": "chat",
-        "accent": "sky",
-        "bg": null,
-        "logo": null,
-        "deco": null
-      },
-      "questionIds": [
-        "q-gr-helped-today",
-        "q-hu-funniest-today",
-        "q-gr-easier",
-        "q-fe-best-hardest"
+      "format": "momentReel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [
+        "mo-08"
       ],
-      "bankIds": [],
-      "hook": null,
-      "firstLine": "“How was school?” “Fine.”",
-      "status": "approved",
-      "createdAt": "2026-12-24T09:51:38.820Z"
+      "hook": "Every family has one:",
+      "firstLine": "Every family has one:",
+      "status": "pending",
+      "createdAt": "2026-12-11T19:02:33.722Z"
     },
     {
       "id": "A270105",
@@ -885,19 +955,17 @@
       "createdAt": "2026-12-09T11:34:48.935Z"
     },
     {
-      "id": "R12",
+      "id": "R18",
       "date": "2027-01-06",
-      "pillar": "emotional",
+      "pillar": "app",
       "format": "reel",
       "look": null,
-      "questionIds": [
-        "h-hanukkah"
-      ],
+      "questionIds": [],
       "bankIds": [],
       "hook": null,
-      "firstLine": "Dark outside. Lights on at the table.",
-      "status": "approved",
-      "createdAt": "2026-12-24T09:51:38.820Z"
+      "firstLine": "It is 6:31. Nobody is talking yet.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270107",
@@ -948,23 +1016,6 @@
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
-      "id": "A261220",
-      "date": "2027-01-08",
-      "pillar": "conversation",
-      "format": "round",
-      "look": null,
-      "questionIds": [
-        "q-fav-hobby",
-        "q-fav-spot-home",
-        "q-fav-story"
-      ],
-      "bankIds": [],
-      "hook": "Save this for the next three dinners.",
-      "firstLine": "Three questions for your table, from the Favourites set.",
-      "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.717Z"
-    },
-    {
       "id": "A270108",
       "date": "2027-01-08",
       "pillar": "conversation",
@@ -978,6 +1029,19 @@
       "firstLine": "Who are you grateful for, and why?",
       "status": "expired",
       "createdAt": "2026-12-09T11:34:48.936Z"
+    },
+    {
+      "id": "R19",
+      "date": "2027-01-08",
+      "pillar": "humor",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Things kids say at dinner, translated.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270109",
@@ -1001,25 +1065,23 @@
       "createdAt": "2026-12-09T11:34:48.936Z"
     },
     {
-      "id": "A270109b",
+      "id": "P25",
       "date": "2027-01-09",
       "pillar": "conversation",
-      "format": "weekend",
+      "format": "carousel",
       "look": {
-        "design": "split",
-        "accent": "sky",
-        "bg": "skySoft",
-        "logo": "tr",
+        "design": "pattern",
+        "accent": "rose",
+        "bg": "background",
+        "logo": null,
         "deco": null
       },
-      "questionIds": [
-        "q-other-child"
-      ],
+      "questionIds": [],
       "bankIds": [],
-      "hook": "For a lazy weekend lunch.",
-      "firstLine": "For a lazy weekend lunch.",
-      "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.721Z"
+      "hook": null,
+      "firstLine": "The first week of 31 Days of Connection, in one place:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A261227b",
@@ -1033,7 +1095,7 @@
       "bankIds": [],
       "hook": "This question opens the door. These keep it open.",
       "firstLine": "What are you looking forward to tomorrow?",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.718Z"
     },
     {
@@ -1075,6 +1137,36 @@
       "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
+      "id": "R10",
+      "date": "2027-01-10",
+      "pillar": "emotional",
+      "format": "reel",
+      "look": null,
+      "questionIds": [
+        "q-learn-skill"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Someone at your table grew up a little this year.",
+      "status": "approved",
+      "createdAt": "2026-12-11T19:02:33.722Z"
+    },
+    {
+      "id": "A270108b",
+      "date": "2027-01-11",
+      "pillar": "humor",
+      "format": "momentReel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [
+        "mo-13"
+      ],
+      "hook": "Signs it was a good dinner:",
+      "firstLine": "Signs it was a good dinner:",
+      "status": "approved",
+      "createdAt": "2026-12-11T19:02:33.720Z"
+    },
+    {
       "id": "A270111",
       "date": "2027-01-11",
       "pillar": "emotional",
@@ -1094,27 +1186,6 @@
       "firstLine": "Save this for a tired evening.",
       "status": "expired",
       "createdAt": "2026-12-09T11:34:48.937Z"
-    },
-    {
-      "id": "P19",
-      "date": "2027-01-11",
-      "pillar": "emotional",
-      "format": "carousel",
-      "look": {
-        "design": "thenNow",
-        "accent": "ochre",
-        "bg": null,
-        "logo": null,
-        "deco": null
-      },
-      "questionIds": [
-        "q-fu-first-thing-grown"
-      ],
-      "bankIds": [],
-      "hook": null,
-      "firstLine": "The question stays the same. The answer grows up.",
-      "status": "approved",
-      "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
       "id": "A270112",
@@ -1155,19 +1226,19 @@
       "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
-      "id": "A270108b",
+      "id": "A270104b",
       "date": "2027-01-13",
-      "pillar": "humor",
-      "format": "momentReel",
+      "pillar": "interactive",
+      "format": "challengeReel",
       "look": null,
       "questionIds": [],
       "bankIds": [
-        "mo-13"
+        "ch-05"
       ],
-      "hook": "Signs it was a good dinner:",
-      "firstLine": "Signs it was a good dinner:",
+      "hook": "Try this at dinner tonight.",
+      "firstLine": "Try this at dinner tonight.",
       "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.720Z"
+      "createdAt": "2026-12-11T19:02:33.719Z"
     },
     {
       "id": "A270113",
@@ -1252,21 +1323,6 @@
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
-      "id": "A270104b",
-      "date": "2027-01-15",
-      "pillar": "interactive",
-      "format": "challengeReel",
-      "look": null,
-      "questionIds": [],
-      "bankIds": [
-        "ch-05"
-      ],
-      "hook": "Try this at dinner tonight.",
-      "firstLine": "Try this at dinner tonight.",
-      "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.719Z"
-    },
-    {
       "id": "A270115",
       "date": "2027-01-15",
       "pillar": "conversation",
@@ -1282,6 +1338,19 @@
       "firstLine": "Three questions for your table, from the Special days set.",
       "status": "expired",
       "createdAt": "2026-12-11T11:30:14.230Z"
+    },
+    {
+      "id": "R20",
+      "date": "2027-01-15",
+      "pillar": "humor",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Ask a five-year-old. Ask a teenager. Same question.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270116",
@@ -1320,25 +1389,21 @@
       "createdAt": "2026-12-13T07:20:55.429Z"
     },
     {
-      "id": "A270107b",
+      "id": "A261220",
       "date": "2027-01-18",
-      "pillar": "interactive",
-      "format": "challenge",
-      "look": {
-        "design": "rules",
-        "accent": "rose",
-        "bg": "surface",
-        "logo": "tl",
-        "deco": null
-      },
-      "questionIds": [],
-      "bankIds": [
-        "ch-02"
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-fav-hobby",
+        "q-fav-spot-home",
+        "q-fav-story"
       ],
-      "hook": "Everyone plays. Nobody loses.",
-      "firstLine": "Everyone plays. Nobody loses.",
+      "bankIds": [],
+      "hook": "Save this for the next three dinners.",
+      "firstLine": "Three questions for your table, from the Favourites set.",
       "status": "approved",
-      "createdAt": "2026-12-11T19:02:33.720Z"
+      "createdAt": "2026-12-11T19:02:33.717Z"
     },
     {
       "id": "A270114b",
@@ -1358,8 +1423,27 @@
       ],
       "hook": "A small thought for a busy week.",
       "firstLine": "The answers change every year. That is exactly why we ask again.",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.722Z"
+    },
+    {
+      "id": "P24",
+      "date": "2027-01-19",
+      "pillar": "app",
+      "format": "carousel",
+      "look": {
+        "design": "bold",
+        "accent": "ochre",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "What one evening with SameDay looks like.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270111b",
@@ -1373,8 +1457,21 @@
       ],
       "hook": "A small game for tonight’s table.",
       "firstLine": "A small game for tonight’s table.",
-      "status": "approved",
+      "status": "rejected",
       "createdAt": "2026-12-11T19:02:33.721Z"
+    },
+    {
+      "id": "R21",
+      "date": "2027-01-20",
+      "pillar": "emotional",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Same child. Same question. Ten years apart.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270121",
@@ -1397,23 +1494,63 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "Four questions about gratitude for your table.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.779Z"
     },
     {
-      "id": "A270115b",
+      "id": "P26",
+      "date": "2027-01-21",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "bold",
+        "accent": "sky",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Halfway through 31 Days of Connection. Kids are not the only ones with good answers:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
+    },
+    {
+      "id": "A270129",
       "date": "2027-01-22",
       "pillar": "humor",
       "format": "momentReel",
       "look": null,
       "questionIds": [],
       "bankIds": [
-        "mo-08"
+        "mo-01"
       ],
-      "hook": "Every family has one:",
-      "firstLine": "Every family has one:",
+      "hook": "Dinner with kids, a summary:",
+      "firstLine": "Dinner with kids, a summary:",
       "status": "pending",
-      "createdAt": "2026-12-11T19:02:33.722Z"
+      "createdAt": "2026-12-26T09:32:27.303Z"
+    },
+    {
+      "id": "A270109b",
+      "date": "2027-01-23",
+      "pillar": "conversation",
+      "format": "weekend",
+      "look": {
+        "design": "split",
+        "accent": "sky",
+        "bg": "skySoft",
+        "logo": "tr",
+        "deco": null
+      },
+      "questionIds": [
+        "q-other-child"
+      ],
+      "bankIds": [],
+      "hook": "For a lazy weekend lunch.",
+      "firstLine": "For a lazy weekend lunch.",
+      "status": "approved",
+      "createdAt": "2026-12-11T19:02:33.721Z"
     },
     {
       "id": "A270123",
@@ -1433,7 +1570,7 @@
       "bankIds": [],
       "hook": "Weekend table, weekend question.",
       "firstLine": "Weekend table, weekend question.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.789Z"
     },
     {
@@ -1450,8 +1587,21 @@
       "bankIds": [],
       "hook": "Your next three dinners, sorted.",
       "firstLine": "Three questions for your table, from the Family set.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.793Z"
+    },
+    {
+      "id": "R22",
+      "date": "2027-01-24",
+      "pillar": "app",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Same question. One year later.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270125",
@@ -1473,8 +1623,23 @@
       "bankIds": [],
       "hook": "A question that works at every age.",
       "firstLine": "A question that works at every age.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.801Z"
+    },
+    {
+      "id": "R12",
+      "date": "2027-01-25",
+      "pillar": "emotional",
+      "format": "reel",
+      "look": null,
+      "questionIds": [
+        "h-hanukkah"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Dark outside. Lights on at the table.",
+      "status": "approved",
+      "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
       "id": "A270126",
@@ -1494,8 +1659,32 @@
       "bankIds": [],
       "hook": "Tonight, try this one.",
       "firstLine": "Tonight, try this one.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.809Z"
+    },
+    {
+      "id": "P17",
+      "date": "2027-01-26",
+      "pillar": "humor",
+      "format": "carousel",
+      "look": {
+        "design": "chat",
+        "accent": "sky",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-gr-helped-today",
+        "q-hu-funniest-today",
+        "q-gr-easier",
+        "q-fe-best-hardest"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "“How was school?” “Fine.”",
+      "status": "approved",
+      "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
       "id": "A270127",
@@ -1509,8 +1698,21 @@
       "bankIds": [],
       "hook": "For when dinner goes quiet.",
       "firstLine": "What do people all over the world have in common?",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-24T09:51:38.817Z"
+    },
+    {
+      "id": "R25",
+      "date": "2027-01-27",
+      "pillar": "humor",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Signs your kid is about to tell you something important:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270128",
@@ -1534,19 +1736,17 @@
       "createdAt": "2026-12-24T09:51:38.820Z"
     },
     {
-      "id": "A270129",
+      "id": "R26",
       "date": "2027-01-29",
-      "pillar": "humor",
-      "format": "momentReel",
+      "pillar": "conversation",
+      "format": "reel",
       "look": null,
       "questionIds": [],
-      "bankIds": [
-        "mo-01"
-      ],
-      "hook": "Dinner with kids, a summary:",
-      "firstLine": "Dinner with kids, a summary:",
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Three questions for the car ride home:",
       "status": "pending",
-      "createdAt": "2026-12-26T09:32:27.303Z"
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270130",
@@ -1566,8 +1766,27 @@
       "bankIds": [],
       "hook": "A question for a slow weekend breakfast.",
       "firstLine": "A question for a slow weekend breakfast.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-26T09:32:27.318Z"
+    },
+    {
+      "id": "P28",
+      "date": "2027-01-30",
+      "pillar": "conversation",
+      "format": "carousel",
+      "look": {
+        "design": "bold",
+        "accent": "plum",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "The last days of January. These five from 31 Days of Connection work any time of year:",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270131",
@@ -1583,8 +1802,21 @@
       "bankIds": [],
       "hook": "Three questions. Pick one tonight.",
       "firstLine": "Three questions for your table, from the Future set.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-27T05:58:48.039Z"
+    },
+    {
+      "id": "R23",
+      "date": "2027-01-31",
+      "pillar": "conversation",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "31 questions later.",
+      "status": "pending",
+      "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
       "id": "A270201",
@@ -1604,8 +1836,71 @@
       ],
       "hook": "Tonight’s table challenge.",
       "firstLine": "Tonight’s table challenge.",
-      "status": "pending",
+      "status": "expired",
       "createdAt": "2026-12-28T06:17:24.543Z"
+    },
+    {
+      "id": "P19",
+      "date": "2027-02-02",
+      "pillar": "emotional",
+      "format": "carousel",
+      "look": {
+        "design": "thenNow",
+        "accent": "ochre",
+        "bg": null,
+        "logo": null,
+        "deco": null
+      },
+      "questionIds": [
+        "q-fu-first-thing-grown"
+      ],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "The question stays the same. The answer grows up.",
+      "status": "approved",
+      "createdAt": "2026-12-24T09:51:38.820Z"
+    },
+    {
+      "id": "A270107b",
+      "date": "2027-02-04",
+      "pillar": "interactive",
+      "format": "challenge",
+      "look": {
+        "design": "rules",
+        "accent": "rose",
+        "bg": "surface",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "ch-02"
+      ],
+      "hook": "Everyone plays. Nobody loses.",
+      "firstLine": "Everyone plays. Nobody loses.",
+      "status": "approved",
+      "createdAt": "2026-12-11T19:02:33.720Z"
+    },
+    {
+      "id": "A270102b",
+      "date": "2027-02-06",
+      "pillar": "humor",
+      "format": "pickOne",
+      "look": {
+        "design": "grid",
+        "accent": "ochre",
+        "bg": "background",
+        "logo": "tr",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "po-01"
+      ],
+      "hook": "Every family table, somewhere tonight.",
+      "firstLine": "Every family table, somewhere tonight.",
+      "status": "approved",
+      "createdAt": "2026-12-11T19:02:33.719Z"
     }
   ]
 }

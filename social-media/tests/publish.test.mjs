@@ -179,3 +179,23 @@ test('proef zonder publiceren: zet dia\'s klaar, roept media_publish nooit aan e
   await assert.rejects(verifyItem(id, { env: { PUBLISHING_ENABLED: 'false' }, client, host }), /PUBLISHING_ENABLED/);
   saveQueue(q);
 });
+
+test('campagne-Story: na goedkeuring automatisch, één keer, en een fout raakt de feedpost niet', async () => {
+  const q = loadQueue();
+  const { saveQueue } = await import('../generator/queue.mjs');
+  q.add({ id: 'S270101', date: '2027-01-01', time: '15:00Z', kind: 'story', slot: 'story' });
+  saveQueue(q);
+  const env = { PUBLISHING_ENABLED: 'true' };
+  const now = new Date('2027-01-01T15:10:00Z');
+  let f = fakes();
+  await run({ live: true, now, only: ['S270101'], env, client: f.client, host: f.host, log: () => {} });
+  assert.ok(!f.client.calls.some((c) => c[0] === 'POST'), 'zonder goedkeuring niets');
+  applyCommands('/approve S270101', 'eigenaar');
+  f = fakes();
+  const res = await run({ live: true, now, only: ['S270101'], env, client: f.client, host: f.host, log: () => {} });
+  assert.deepEqual(res.published, ['S270101']);
+  assert.equal(f.client.calls.find((c) => c[0] === 'POST' && c[1] === '/me/media')[2].media_type, 'STORIES');
+  f = fakes();
+  await run({ live: true, now, only: ['S270101'], env, client: f.client, host: f.host, log: () => {} });
+  assert.ok(!f.client.calls.some((c) => c[0] === 'POST'), 'nooit dubbel');
+});

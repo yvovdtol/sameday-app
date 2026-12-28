@@ -3,7 +3,9 @@
 // Variatie per post via `v`: { bg, accent, logo, deco, align } — gekozen door variety.mjs op basis van de geschiedenis.
 // Regels: kleuren alleen via var(--sd-color-*), lettertypen alleen via var(--sd-font-*), beeld alleen uit brand/
 // (icon/doodle/logo). Vormen zijn eenvoudige geometrische of organische vlakken in huiskleuren.
-import { CATEGORY_STYLE, category, doodle, icon, logo, question, tokens } from './brand.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CATEGORY_STYLE, category, doodle, icon, logo, question, SM_DIR, tokens } from './brand.mjs';
 import { bg, esc, qSize, shadow, statementCore } from './templates.mjs';
 
 const R = tokens.radii;
@@ -616,6 +618,47 @@ export const DESIGNS = {
     },
   },
 
+  // 27. Stap of idee op een zachte kleur per dia, met groot pictogram en cijfer
+  stepBig: {
+    kinds: ['step'],
+    render(s, ctx, v) {
+      const tones = ['ochre', 'sky', 'rose', 'sage', 'plum', 'terracotta'];
+      const a = tones[(tones.indexOf(v.accent ?? ctx.accent) + s.n - 1 + tones.length) % tones.length];
+      return {
+        style: fill(a + 'Soft'),
+        html: `${chrome({ ...v, logo: 'bl' }, ctx)}
+        <div class="abs fr6" style="left:40px; top:34px; font-size:150px; line-height:160px; letter-spacing:-6px; color:var(--sd-color-${a})">${s.n}</div>
+        <div class="abs ring" style="right:44px; top:92px; width:164px; height:164px; ${fill('surface')}">${icon(s.icon, 104)}</div>
+        <div class="abs" style="left:44px; right:44px; top:292px">
+          ${s.label ? `<div class="ov" style="margin-bottom:12px">${esc(s.label)}</div>` : ''}
+          ${qHtml(s.title, [48, 42, 36, 31], 'font-weight:600')}
+          ${s.body ? `<div class="in" style="font-size:21px; line-height:31px; margin-top:18px; color:var(--sd-color-ink)">${esc(s.body)}</div>` : ''}
+        </div>`,
+      };
+    },
+  },
+
+  // 28. Stap met een echte schermopname van de app (content/screens/, fictief gezin)
+  screenStep: {
+    kinds: ['step'],
+    render(s, ctx, v) {
+      const tones = ['ochre', 'sky', 'rose', 'sage', 'plum', 'terracotta'];
+      const a = tones[(tones.indexOf(v.accent ?? ctx.accent) + s.n - 1 + tones.length) % tones.length];
+      const src = `data:image/png;base64,${readFileSync(join(SM_DIR, 'content/screens', `${s.src}.png`)).toString('base64')}`;
+      return {
+        style: fill(a + 'Soft'),
+        html: `${chrome({ ...v, logo: 'bl' }, ctx)}
+        <div class="abs" style="left:44px; width:210px; top:84px">
+          ${s.label ? `<div class="ov" style="margin-bottom:12px">${esc(s.label)}</div>` : ''}
+          ${qHtml(s.title, [38, 34, 30, 27], 'font-weight:600')}
+          ${s.body ? `<div class="in" style="font-size:17.5px; line-height:26px; margin-top:16px; color:var(--sd-color-ink)">${esc(s.body)}</div>` : ''}
+        </div>
+        <div class="abs in" style="left:44px; bottom:84px; width:180px; font-size:12.5px; line-height:18px">Example family, made up for this demo</div>
+        <div class="abs lift" style="right:36px; top:76px; width:232px; height:502px; border-radius:36px; overflow:hidden; border:6px solid var(--sd-color-ink); ${fill('surface')}"><img src="${src}" style="width:100%; display:block"></div>`,
+      };
+    },
+  },
+
   // 26. Toen en nu: twee fictieve antwoorden op dezelfde vraag (voorbeeld uit de app, nooit echte antwoorden)
   thenNow: {
     kinds: ['thenNow'],
@@ -640,15 +683,15 @@ export const DESIGNS = {
 };
 
 /** Omslag van een Reel (9:16): de haak groot in het midden, binnen de 3:4-uitsnede van het profielraster. */
-export function reelCover({ text, icon: name, accent }) {
-  const s = size(text, [48, 44, 38, 33]);
+export function reelCover({ text, icon: name, accent, size: fixed }) {
+  const s = fixed ?? size(text, [48, 44, 38, 33]);
   return {
     style: fill(accent) + 'padding:0',
     html: `<div class="abs ring" style="width:230px; height:230px; right:-46px; bottom:52px; ${fill(accent + 'Soft')}"></div>
     <div class="abs" style="right:18px; bottom:88px; line-height:0; transform:rotate(-8deg)">${icon(name, 124)}</div>
     <div class="abs" style="left:26px; right:22px; top:100px">
       <div style="line-height:0; margin-bottom:20px">${logo(accent === 'plum' ? 'horizontal-mono-light' : 'horizontal-mono-dark', { height: 33 })}</div>
-      <div class="fr6" style="font-size:${s}px; line-height:${Math.round(s * 1.1)}px; letter-spacing:-1.2px; color:${solidInk(accent)}">${esc(text)}</div>
+      <div class="fr6" style="font-size:${s}px; line-height:${Math.round(s * 1.1)}px; letter-spacing:-1.2px; color:${solidInk(accent)}">${esc(text).replace(/\n/g, '<br>')}</div>
     </div>`,
   };
 }

@@ -42,6 +42,9 @@ export function apiFor(token = '', igUserId = '') {
 const OUT = join(SM_DIR, 'output');
 const TMP = join(SM_DIR, 'tmp/publish');
 
+/** Story van de maandcampagne (generator/campaign.mjs): los beeld zonder sticker, mag na goedkeuring automatisch. */
+export const isAutoStory = (i) => i.kind === 'story' && /^S\d{6}$/.test(i.id);
+
 export function dueItems(queue, now) {
   return Object.values(queue.items)
     .filter((i) => (i.status === 'approved' || i.status === 'publishing') && new Date(`${i.date}T${(i.time ?? '15:00Z').replace('Z', ':00Z')}`) <= now)
@@ -50,6 +53,7 @@ export function dueItems(queue, now) {
 
 /** Welke bestanden horen bij een item (feed + eventuele Story). */
 export function mediaFor(item) {
+  if (isAutoStory(item)) return { image: join(OUT, 'campaign', `${item.date}.png`) };
   const curated = /^[PR]\d+$/.test(item.id);
   if (item.kind === 'reel') {
     const dir = join(OUT, curated ? 'reels' : 'planned', item.id);
@@ -144,7 +148,7 @@ export function assertUploadable(item, file) {
 
 async function publishItem(item, { client, host, log }) {
   const m = mediaFor(item);
-  const caption = readFileSync(m.caption, 'utf8').trim();
+  const caption = m.caption ? readFileSync(m.caption, 'utf8').trim() : '';
   const uploaded = [];
   const up = async (file) => {
     assertUploadable(item, file);
@@ -156,7 +160,9 @@ async function publishItem(item, { client, host, log }) {
     item.publish ??= {};
     if (!item.publish.containerId) {
       let creation;
-      if (item.kind === 'reel') {
+      if (m.image) {
+        creation = await client.call('POST', '/me/media', { media_type: 'STORIES', image_url: await up(toJpeg(m.image)) });
+      } else if (item.kind === 'reel') {
         // ⚠ share_to_feed en cover-keuze testen; muziek uit de Instagram-bibliotheek kan niet via de API.
         creation = await client.call('POST', '/me/media', { media_type: 'REELS', video_url: await up(m.video), caption, share_to_feed: 'true' });
       } else if (m.slides.length === 1) {
@@ -174,7 +180,10 @@ async function publishItem(item, { client, host, log }) {
     }
     await client.waitReady(item.publish.containerId);
     const pub = await client.call('POST', '/me/media_publish', { creation_id: item.publish.containerId });
-    const info = await client.call('GET', `/${pub.id}`, { fields: 'permalink,timestamp' });
+    const info = await client.call('GET', `/${pub.id}`, { fields: 'permalink,timestamp' }).catch((e) => {
+      if (m.image) return {}; // de Story staat al online; een ontbrekende link mag hem niet op 'failed' zetten
+      throw e;
+    });
     Object.assign(item.publish, { mediaId: pub.id, permalink: info.permalink, publishedAt: info.timestamp ?? new Date().toISOString() });
     log(`${item.id}: gepubliceerd ${info.permalink}`);
     // Story los daarna; een mislukte Story maakt de feedpost niet ongedaan.
@@ -252,17 +261,19 @@ export async function run({ live = false, now = new Date(), only = null, env = p
   // Instagram-bibliotheek kan niet via de API) en Stories (stickers kunnen niet via de API) blijven handwerk.
   // Repovariabele AUTO_KINDS (bijv. "carousel,reel") verruimt dit. Losse Story-beelden (slot 'story') nooit.
   const kinds = new Set((env.AUTO_KINDS || 'carousel').split(',').map((k) => k.trim()).filter((k) => ['carousel', 'reel', 'image'].includes(k)));
-  for (const i of dueItems(queue, now)) if (i.slot === 'story' || !kinds.has(i.kind)) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
+  // Uitzondering: goedgekeurde campagne-Stories (S…), die hebben geen sticker nodig.
+  for (const i of dueItems(queue, now)) if (!isAutoStory(i) && (i.slot === 'story' || !kinds.has(i.kind))) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
   // Te laat (meer dan een dag na de geplande datum)? Dan niet alsnog automatisch: misschien is hij al met de hand geplaatst.
   const lateLimit = new Date(now.getTime() - 36 * 3600 * 1000).toISOString().slice(0, 10);
   for (const i of dueItems(queue, now)) if (i.status === 'approved' && i.date < lateLimit) log(`${i.id}: gepland op ${i.date}, te laat voor automatisch plaatsen; overgeslagen (meld /posted of plan opnieuw)`);
-  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && i.slot !== 'story' && kinds.has(i.kind) && (i.status === 'publishing' || i.date >= lateLimit));
+  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && (isAutoStory(i) || (i.slot !== 'story' && kinds.has(i.kind))) && (i.status === 'publishing' || i.date >= lateLimit))
+    .sort((a, b) => isAutoStory(a) - isAutoStory(b)); // eerst de feedposts, dan pas de Story
   log(`Te publiceren: ${due.map((i) => i.id).join(', ') || 'niets'} (live=${live}, PUBLISHING_ENABLED=${enabled}, noodstop=${!!control.stopped})`);
   if (!due.length) return { published: [] };
   if (!live || !enabled || control.stopped) {
     for (const i of due) {
       const m = mediaFor(i);
-      log(`[droge run] ${i.id} ${i.kind}: ${i.kind === 'reel' ? m.video : m.slides.length + ' slide(s)'}${m.story ? ' + Story' : ''}`);
+      log(`[droge run] ${i.id} ${i.kind}: ${m.image ?? (i.kind === 'reel' ? m.video : m.slides.length + ' slide(s)')}${m.story ? ' + Story' : ''}`);
     }
     return { published: [], dryRun: true };
   }
@@ -279,7 +290,16 @@ export async function run({ live = false, now = new Date(), only = null, env = p
   const published = [];
   for (const item of due) {
     if (item.publish?.mediaId) { item.status = 'published'; continue; } // al gepubliceerd: nooit opnieuw
-    if (item.status === 'publishing') {
+    if (item.status === 'publishing' && isAutoStory(item)) {
+      // Een Story is niet op caption terug te vinden: vraag Instagram of de container al geplaatst is. Bij twijfel niets doen.
+      const state = item.publish?.containerId ? (await client.call('GET', `/${item.publish.containerId}`, { fields: 'status_code' }).catch(() => ({ status_code: 'ONBEKEND' }))).status_code : null;
+      if (state && state !== 'FINISHED' && state !== 'IN_PROGRESS') {
+        item.status = state === 'PUBLISHED' ? 'published' : 'failed';
+        item.log.push({ at: new Date().toISOString(), by: 'publisher', action: item.status, note: `na afgebroken run: container ${state}` });
+        saveQueue(queue);
+        continue;
+      }
+    } else if (item.status === 'publishing') {
       // Vorige run brak af: eerst kijken of de post toch al online staat (zelfde caption), dan niet opnieuw.
       const caption = readFileSync(mediaFor(item).caption, 'utf8').trim();
       const recent = await client.call('GET', '/me/media', { fields: 'id,caption,permalink,timestamp', limit: '15' }).catch(() => ({ data: [] }));

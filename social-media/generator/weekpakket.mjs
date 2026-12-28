@@ -9,6 +9,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { join, resolve } from 'node:path';
 import { SM_DIR } from './brand.mjs';
 import { itemSource, localTime } from './manual.mjs';
+import { LOCKED } from './queue.mjs';
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const add = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -40,6 +41,7 @@ const stamp = (date, time) => `${date.replace(/-/g, '')}T${time.replace(':', '')
 const md = [`# Weekpakket ${dayName(from)} t/m ${dayName(to)}`, ''];
 const events = [];
 const skipped = [];
+const automatic = [];
 for (const d of days) {
   const status = queue[d.id]?.status;
   if (!['approved', 'published'].includes(status)) { skipped.push(`${d.date} ${d.id}`); continue; }
@@ -56,6 +58,8 @@ for (const d of days) {
     const audio = specs.get(d.id)?.audio?.split(' Kies alleen')[0] ?? 'Rustig instrumentaal.';
     body = `Reel plaatsen: ${files[0]}\nOmslag: ${files[1]}\nMuziek: ${audio}\nDaarna: vliegtuigje, "Voeg toe aan je verhaal".\n\nCAPTION\n${src.caption}`;
   } else {
+    // Staat er een goedgekeurde campagne-Story op deze dag? Die gaat vanzelf; dan hoeft de eigenaar niets te plaatsen.
+    if (LOCKED.has(queue[`S${d.date.slice(2).replace(/-/g, '')}`]?.status)) { automatic.push(`${dayName(d.date)}: carrousel ${d.id} en de vraag van de dag`); continue; }
     put(src.story, 'story.png');
     const sticker = src.storyNote.split(' Deel daarnaast')[0];
     body = `Story plaatsen: ${files[0]}\n${sticker}\nDe carrousel gaat tussen 16:00 en 17:00 automatisch, die hoef je niet te plaatsen.`;
@@ -66,6 +70,7 @@ for (const d of days) {
   events.push(['BEGIN:VEVENT', `UID:${d.id}-${d.date}@sameday-social`, `DTSTAMP:${stamp(from, '08:00Z')}`, `DTSTART:${stamp(d.date, time)}`, 'DURATION:PT10M',
     `SUMMARY:${title}`, `DESCRIPTION:${icsText(body)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].map(fold).join('\r\n'));
 }
+if (automatic.length) md.push('## Gaat vanzelf, niets te doen', '', ...automatic.map((a) => `- ${a}`), '');
 if (skipped.length) md.push(`Nog niet goedgekeurd, dus niet in dit pakket: ${skipped.join(', ')}.`, '');
 writeFileSync(join(out, 'OVERZICHT.md'), md.join('\n'));
 writeFileSync(join(out, 'agenda.ics'), ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SameDay//Weekpakket//NL', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR', ''].join('\r\n'));

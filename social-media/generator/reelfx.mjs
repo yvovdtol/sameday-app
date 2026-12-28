@@ -4,7 +4,9 @@
 // Regels: kleuren via var(--sd-color-*), lettertypen via var(--sd-font-*), beeld alleen uit brand/.
 // Veilige zone (Instagram-interface): tekst binnen 84px boven en 150px onder, 44px rechts (logische px, 360×640).
 import { createHash } from 'node:crypto';
-import { CATEGORY_STYLE, doodle, icon, logo, question } from './brand.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CATEGORY_STYLE, doodle, icon, logo, question, SM_DIR } from './brand.mjs';
 import { esc, shadow } from './templates.mjs';
 
 export const FPS = 30;
@@ -25,7 +27,8 @@ export function reelCss() {
 .sc.dark .in { color:var(--sd-color-line); }
 .sc.dark .it { color:var(--sd-color-onAccent); }
 .sc.dark .ov { color:var(--sd-color-ochre); }
-.sc.solid .ov { color:var(--sd-color-ink); }
+.sc.solid.lt .fr, .sc.solid.lt .fr6, .sc.solid.lt .ov { color:var(--sd-color-onAccent); }
+.sc.solid:not(.lt) .ov { color:var(--sd-color-ink); }
 .w { display:inline-block; white-space:pre; }
 .bar { height:6px; border-radius:3px; background:var(--sd-color-line); overflow:hidden; }
 .bar > i { display:block; height:100%; background:var(--sd-color-terracotta); transform-origin:left center; }
@@ -45,6 +48,7 @@ export function reelCss() {
 @keyframes fromR { from { opacity:0; transform:translateX(60px) } to { opacity:1; transform:none } }
 @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
 @keyframes spin { from { transform:rotate(0) } to { transform:rotate(8deg) } }
+@keyframes pan { from { transform:translateY(0) } to { transform:translateY(var(--pan)) } }
 @keyframes shrink { from { transform:scaleX(1) } to { transform:scaleX(0) } }
 @keyframes beat { 0%,100% { transform:scale(1) } 50% { transform:scale(1.06) } }
 `;
@@ -68,7 +72,7 @@ const ov = (text, t0) => (text ? `<div class="ov" style="${anim('rise', 0.5, t0)
 
 // ---- Scènes: elk geeft de inhoud van .body terug; t = starttijd van de scène -------------------
 const SCENES = {
-  hook: (s, t) => `${s.icon ? `<span class="ring" style="width:96px; height:96px; ${fill((s.accent ?? 'terracotta') + 'Soft')} ${anim('pop', 0.6, t + 0.05)}"><span style="line-height:0; ${anim('beat', 1.6, t + 0.7, 'ease-in-out', 'infinite')}">${icon(s.icon, 58)}</span></span>` : ''}${ov(s.overline, t + 0.1)}${big(s.text, t + 0.05, [50, 44, 36, 30], { step: 0.09 })}
+  hook: (s, t) => `${s.icon ? `<span class="ring" style="width:96px; height:96px; ${fill((s.accent ?? 'terracotta') + 'Soft')} ${anim('pop', 0.6, t + 0.05)}"><span style="line-height:0; ${anim('beat', 1.6, t + 0.7, 'ease-in-out', 'infinite')}">${icon(s.icon, 58)}</span></span>` : ''}${ov(s.overline, t + 0.1)}${big(s.text, t + 0.05, s.size ? Array(4).fill(s.size) : [50, 44, 36, 30], { step: 0.09 })}
     ${s.doodle ? `<div style="${anim('draw', 0.9, t + 0.8, 'ease-out')}; line-height:0">${doodle(s.doodle, 1)}</div>` : ''}`,
   title: (s, t) => SCENES.hook(s, t),
   question: (s, t) => {
@@ -140,6 +144,41 @@ const SCENES = {
   quote: (s, t) => `${ov(s.overline, t + 0.1)}
       <div class="it" style="font-size:${s.text.length < 60 ? 34 : s.text.length < 95 ? 29 : 25}px; line-height:1.22">${words(s.text, t + 0.3, { step: 0.16, kind: 'rise' })}</div>
       <div style="line-height:0; ${anim('draw', 1, t + 0.6 + s.text.split(' ').length * 0.08, 'ease-out')}">${doodle('HeartTrail', 0.7)}</div>`,
+  // Vraag in eigen woorden (campagne): op een kaart of los, met een pictogram.
+  ask: (s, t) => `<div style="padding:28px 22px; border-radius:28px; display:flex; flex-direction:column; gap:14px; ${fill('surface')} box-shadow:${shadow('lifted')}; ${anim(s.drop ?? 'drop', 0.6, t + 0.05)}">
+      ${s.icon ? `<span class="ring" style="width:76px; height:76px; ${fill((s.accent ?? 'ochre') + 'Soft')} ${anim('pop', 0.5, t + 0.25)}">${icon(s.icon, 48)}</span>` : ''}
+      ${ov(s.overline, t + 0.2)}${big(s.text, t + 0.25, [38, 33, 28, 25], { step: 0.05 })}</div>
+      ${s.note ? `<div class="in" style="font-size:15px; ${anim('rise', 0.5, t + 1.3)}">${esc(s.note)}</div>` : ''}`,
+  // Gesprekje dat binnenkomt als berichten; `me` staat rechts. `typing` laat eerst drie puntjes zien.
+  chat: (s, t, sc) => {
+    const start = s.title ? 0.7 : 0.15;
+    const gap = s.gap ?? (sc.dur - start - 0.9) / s.messages.length;
+    return `${s.title ? big(s.title, t, [36, 32, 28, 25], { step: 0.05 }) : ''}${ov(s.overline, t)}
+      <div style="display:flex; flex-direction:column; gap:11px">${s.messages.map((m, i) => `<div style="align-self:${m.me ? 'flex-end' : 'flex-start'}; max-width:86%; padding:12px 18px; border-radius:${m.me ? '22px 22px 6px 22px' : '22px 22px 22px 6px'}; ${fill(m.me ? 'ink' : 'surface')} color:var(--sd-color-${m.me ? 'onAccent' : 'ink'}); font-family:var(--sd-font-body); font-weight:500; font-size:${m.big ? 27 : 20}px; line-height:1.3; ${anim(m.me ? 'fromR' : 'fromL', 0.4, t + start + i * gap)}">${esc(m.text)}</div>`).join('')}</div>`;
+  },
+  // Verzonnen voorbeeldantwoorden door de jaren heen; het bijschrift dat het een voorbeeld is, is verplicht.
+  answers: (s, t, sc) => {
+    const gap = (sc.dur - 1.7) / s.cards.length;
+    return `${ov(s.overline, t)}${big(s.question, t + 0.05, [30, 27, 24, 22], { step: 0.04 })}
+      <div style="display:flex; flex-direction:column; gap:12px">${s.cards.map((c, i) => `<div style="padding:13px 18px; border-radius:20px; ${fill('surface')} box-shadow:${shadow('soft')}; margin-left:${i % 2 ? 22 : 0}px; margin-right:${i % 2 ? 0 : 22}px; ${anim(i % 2 ? 'fromR' : 'fromL', 0.5, t + 0.7 + i * gap)}">
+        <span class="pill" style="${fill(['ochreSoft', 'skySoft', 'sageSoft', 'roseSoft'][i % 4])} padding:3px 11px; font-size:12px">${esc(c.when)}</span>
+        <div class="it" style="font-size:20px; line-height:26px; margin-top:7px">${esc(c.text)}</div></div>`).join('')}</div>
+      <div class="in" style="font-size:12.5px; ${anim('rise', 0.4, t + 0.5)}">Made-up example answers</div>`;
+  },
+  // Kalenderraster van de maandcampagne: 31 vakjes springen één voor één in beeld.
+  days: (s, t) => `${big(s.text, t, [40, 34, 30, 26], { step: 0.06 })}
+      <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px">${Array.from({ length: 31 }, (_, i) => `<span class="ring fr6" style="aspect-ratio:1; font-size:15px; ${fill(['surface', 'ochreSoft', 'roseSoft', 'skySoft', 'sageSoft'][(i * 3) % 5])} ${anim('pop', 0.35, t + 0.5 + i * 0.045)}">${i + 1}</span>`).join('')}</div>
+      ${s.sub ? `<div class="it" style="font-size:21px; line-height:27px; ${anim('rise', 0.5, t + 2)}">${esc(s.sub)}</div>` : ''}`,
+  // Echte schermopname van de app (content/screens/, fictief gezin) in een toestelrand; `pan` schuift het beeld omhoog (0-1).
+  screen: (s, t, sc) => {
+    const src = `data:image/png;base64,${readFileSync(join(SM_DIR, 'content/screens', `${s.src}.png`)).toString('base64')}`;
+    const [w, h] = [204, 442];
+    return `<div style="display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; margin:-24px 0 -60px 16px">
+      ${big(s.text, t + 0.05, [27, 24, 22, 20], { step: 0.05 })}
+      <div style="width:${w}px; height:${h * (s.crop ?? 0.84)}px; border-radius:30px; overflow:hidden; border:5px solid var(--sd-color-ink); ${fill('surface')} box-shadow:${shadow('lifted')}; ${anim('in-up', 0.6, t + 0.05)}">
+        <img src="${src}" style="width:100%; display:block; ${s.pan ? `--pan:-${s.pan * 100}%; ${anim('pan', Math.max(1, sc.dur - 1.6), t + 0.9, 'ease-in-out')}` : ''}"></div>
+      <div class="in" style="font-size:12px; ${anim('rise', 0.4, t + 0.5)}">Example family, made up for this demo</div></div>`;
+  },
   end: (s, t, sc) => `<div style="display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center">
       <div style="line-height:0; ${anim('pop', 0.7, t + 0.15)}">${logo(sc.dark ? 'full-on-dark' : 'full-on-light', { width: 232 })}</div>
       <div style="line-height:0; ${anim('draw', 0.8, t + 0.7, 'ease-out')}">${doodle('HeartTrail', 0.6)}</div>
@@ -182,7 +221,7 @@ export function timeline(reel) {
     }
     let bgName = s.background ?? (continued ? lastBg : null);
     // Openingsbeeld op een volle kleur: valt op in de feed, waar de rest van de dia's licht is.
-    const solid = i === 0 && !bgName && ['hook', 'title'].includes(s.type) && !reel.id.startsWith('story-');
+    const solid = i === 0 && !bgName && ['hook', 'title', 'chat'].includes(s.type) && !reel.id.startsWith('story-');
     if (solid) bgName = coverOf(reel).accent;
     if (!bgName) {
       const pool = AUTO_BGS.filter((b) => b !== lastBg);
@@ -210,9 +249,9 @@ export function reelPage(reel) {
     const enter = sc.entrance === 'none' ? '' : sc.entrance === 'cut' ? anim('in-fade', 0.01, sc.start, 'linear') : anim(`in-${sc.entrance}`, OVERLAP, sc.start, 'cubic-bezier(.65,0,.35,1)');
     const hide = next ? `, out-hide 0.01s linear ${(next.start + OVERLAP).toFixed(2)}s forwards` : '';
     const cornerPos = ['right:-10px; top:-10px', 'right:24px; bottom:40px', 'left:20px; bottom:36px'][i % 3];
-    const showLogo = !['end', 'table'].includes(s.type) && !s.noLogo; // nooit twee logo's in één beeld
-    return `<div class="sc${sc.dark ? ' dark' : ''}${sc.solid ? ' solid' : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
-      ${showLogo ? `<div class="lg">${logo(sc.solid ? 'horizontal-mono-dark' : sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 33 })}</div>` : ''}
+    const showLogo = !['end', 'table', 'screen'].includes(s.type) && !s.noLogo && !(s.type === 'answers' && s.cards.length > 2); // nooit twee logo's in één beeld
+    return `<div class="sc${sc.dark ? ' dark' : ''}${sc.solid ? (sc.bg === 'plum' ? ' solid lt' : ' solid') : ''}" style="z-index:${i + 1}; ${fill(sc.bg)} ${enter.replace(/;$/, '')}${hide};">
+      ${showLogo ? `<div class="lg">${logo(sc.solid ? (sc.bg === 'plum' ? 'horizontal-mono-light' : 'horizontal-mono-dark') : sc.dark ? 'horizontal-on-dark' : 'horizontal-on-light', { height: 33 })}</div>` : ''}
       ${s.type !== 'end' && s.type !== 'table' ? `<div class="rc" style="${cornerPos}; ${anim('draw', 0.9, t0 + 0.4, 'ease-out')}"><div style="${anim('spin', 2.5, t0, 'ease-in-out', 'infinite alternate')}">${doodle(sc.corner, 1.2)}</div></div>` : ''}
       <div class="body">${render(s, t0, sc)}</div></div>`;
   });
@@ -221,7 +260,7 @@ export function reelPage(reel) {
 
 /** Tijdstip waarop een scène 'af' is (voor stilstaande frames, storyboard en cover). */
 // Regels en gedachten bouwen zich over de hele scène op: die pas aan het eind vastleggen.
-export const settledAt = (tl, i) => Math.min(tl[i].start + tl[i].dur - OVERLAP - 0.05, ['lines', 'quote'].includes(tl[i].type) ? Infinity : tl[i].start + 2.6);
+export const settledAt = (tl, i) => Math.min(tl[i].start + tl[i].dur - OVERLAP - 0.05, ['lines', 'quote', 'chat', 'answers', 'days', 'screen'].includes(tl[i].type) ? Infinity : tl[i].start + 2.6);
 
 /**
  * Story (9:16, stilstaand) bij een post: dezelfde scènes als de Reels, met wisselende achtergrond en compositie.
