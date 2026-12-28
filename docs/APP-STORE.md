@@ -31,7 +31,7 @@ Stap 3 tot en met 6 kunnen al vóór de KvK rond is: TestFlight werkt zonder bet
 | Privacy-manifest | `ios.privacyManifests` in `app.json`: geen tracking, geen verzamelde gegevens, UserDefaults met reden `CA92.1`. De bibliotheken (React Native, Expo-modules, AsyncStorage, view-shot) leveren hun eigen manifest mee; EAS voegt ze samen |
 | Sleutel van de opslag | In de iOS-sleutelhanger met `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`: gaat niet mee naar een ander toestel of een iCloud-back-up. Zie §7 en `docs/ROADMAP.md` |
 | Privacyverklaring | Versie 1.4 (concept, 19-12-2026): nieuw kopje "App Store en TestFlight" en een zin over iPhone-back-ups, in 8 talen. **Pas online na samenvoegen in `main`** (GitHub Pages). Bestaande gebruikers krijgen de kaart om opnieuw akkoord te geven |
-| Schermafbeeldingen | `store/app-store/`: 5 iPhone-schermen 1320×2868 (JPEG, geen transparantie), nl en en, met een korte zin erboven en het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/app-store.cjs` (met de webpreview aan) |
+| Schermafbeeldingen | `store/app-store/`: 5 iPhone-schermen 1206×2622 (JPEG, geen transparantie), nl en en, met een korte zin erboven en het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/app-store.cjs` (met de webpreview aan) |
 | App-pictogram | `assets/icon.png` (1024×1024). Apple maakt de rest zelf |
 
 ## 2. Stappen voor jou
@@ -382,7 +382,7 @@ Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
 Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-**Schermafbeeldingen:** upload de vijf bestanden uit `store/app-store/` bij *iPhone 6.9"*: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Verwijder daarna de oude afbeeldingen (1206×2622) bij *iPhone 6.3"*, anders blijven die zichtbaar op die toestellen. Voor de andere zes talen hoeft niets: Apple gebruikt dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+**Schermafbeeldingen:** vervang bij *iPhone 6.3"* (Dynamic Island, middelgroot; door Apple verplicht) de oude afbeeldingen door de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
 
 ## 4. App Privacy (privacylabel)
 
