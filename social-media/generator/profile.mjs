@@ -10,11 +10,11 @@ export const PROFILE = {
   category: 'Family app · in development',
   bio: ['A question for your dinner table, every day.', 'Small conversations. Big memories.', tokens.slogan],
   highlights: [
-    { label: 'Tonight', icon: 'question' },
-    { label: 'How it works', icon: 'sameTable' },
-    { label: 'Would you…', icon: 'compare' },
-    { label: 'Little ones', icon: 'teddy' },
-    { label: 'Moments', icon: 'candleTable' },
+    { label: 'Start here', icon: 'sameTable' },
+    { label: 'Daily questions', icon: 'question' },
+    { label: 'How it works', icon: 'order' },
+    { label: 'Memories', icon: 'yearLoop' },
+    { label: 'Download', icon: 'heart' },
   ],
 };
 
