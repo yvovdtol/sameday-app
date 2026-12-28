@@ -7,7 +7,7 @@
 
 | Stap | Wat | Waar | Status |
 |------|-----|------|--------|
-| 1. Genereren | Kalender ≥ 35 dagen vooruit, mix 40/20/20/15/5, bijzondere momenten, geen herhaling | `generator/planner.mjs`, workflow `social-generate` (dagelijks 05:23 UTC) | ✅ gebouwd, lokaal getest |
+| 1. Genereren | Kalender ≥ 35 dagen vooruit, mix 30/30/20/15/5, bijzondere momenten, geen herhaling | `generator/planner.mjs`, workflow `social-generate` (dagelijks 05:23 UTC) | ✅ gebouwd, lokaal getest |
 | 2. Brand Kit | Sync met de app-branch vóór elke run; vingerafdruk veranderd → alles opnieuw renderen | `sync-brand.sh`, `render.mjs --missing` | ✅ |
 | 3. Controles | Spelling- en toonregels, emoji, claims, ROADMAP-functies, letterlijke vragen, hashtags, logo, kleuren, variatie | `generator/validate.mjs`, `variety.mjs` | ✅ |
 | 4. Renderen | Posts, carrousels, Stories (9:16) en geanimeerde Reels (mp4, 30 fps) | `generator/render.mjs`, `reelfx.mjs` | ✅ |

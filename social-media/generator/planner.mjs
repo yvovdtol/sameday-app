@@ -25,7 +25,9 @@ const readOpt = (f, d) => (existsSync(join(SM_DIR, 'content', f)) ? read(f) : d)
 /** Redactionele keuzes; vastgelegd in strategie/INSTAGRAM-STRATEGIE.md. */
 export const CONFIG = {
   // Doelmix (aandeel van alle feedposts). Wordt later bijgestuurd op basis van de weekrapporten.
-  mix: { conversation: 0.4, humor: 0.2, emotional: 0.2, interactive: 0.15, app: 0.05 },
+  // 28 december 2026 (opdracht eigenaar): 30% humor, 30% praktische vragen (conversation + interactive), 20% emotie,
+  // 15% app en 5% ontstaan van SameDay; dat laatste maken we met de hand, dus hier telt het bij conversation.
+  mix: { conversation: 0.25, humor: 0.3, emotional: 0.2, interactive: 0.1, app: 0.15 },
   // Formats per pijler (de planner wisselt af en slaat formats zonder voorraad over).
   formats: {
     conversation: ['question', 'set', 'young', 'ages', 'question', 'yearLater'],

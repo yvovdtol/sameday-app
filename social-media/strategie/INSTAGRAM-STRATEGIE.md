@@ -35,6 +35,8 @@ Taal: Engels, in de **Britse spelling van de app** (*favourite, humour, neighbou
 
 ## 4. Contentpijlers en mix
 
+> **Bijgesteld op 28 december 2026 (opdracht eigenaar):** 30% herkenbare humor, 30% praktische vragen, 20% emotie en herinneringen, 15% echte app-demo's (`content/screens/`, fictief gezin), 5% persoonlijk verhaal over het ontstaan van SameDay (alleen met feiten van de eigenaar). Minder algemene quotes. Campagne januari 2027: *31 Days of Connection* (`content/campaign.json`, `generator/campaign.mjs`). De tabel hieronder is de oude verdeling.
+
 De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is een richtlijn, die na de eerste weken bijgestuurd wordt op bewaren en delen.
 
 | Pijler | Aandeel | Formats |
@@ -57,7 +59,7 @@ De planner (`generator/planner.mjs`) houdt deze mix aan over alle posts. Het is 
 
 ## 5. Ritme (groeifase, sinds 11 december 2026)
 
-- **Elke dag één feedpost.** Vanaf 2 januari 2027 per week 3 Reels en 4 carrousels, zodat de eigenaar één handeling per dag heeft:
+- **Elke dag één feedpost.** Vanaf 2 januari 2027 per week 4 Reels en 3 carrousels, zodat de eigenaar één handeling per dag heeft:
 
   | Dag | Format | Tijd (Amsterdam) |
   |-----|--------|------------------|
