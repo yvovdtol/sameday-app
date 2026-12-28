@@ -598,6 +598,62 @@
       "alt": "An illustrated card in warm colours with the SameDay logo and the question: What does a lovely day off look like at our home? Followed by two follow-up questions, and a closing slide: Small question. Big evening.",
       "id": "A270130",
       "status": "auto-concept"
+    },
+    {
+      "pillar": "interactive",
+      "formatName": "pickOne",
+      "hook": "Tonight’s table challenge.",
+      "format": "carousel",
+      "bankIds": [
+        "po-03"
+      ],
+      "slides": [
+        {
+          "type": "pickOne",
+          "title": "Which pet would suit your family?",
+          "options": [
+            {
+              "label": "A dog",
+              "icon": "dog"
+            },
+            {
+              "label": "A cat",
+              "icon": "cat"
+            },
+            {
+              "label": "A fish",
+              "icon": "fish"
+            },
+            {
+              "label": "A snail",
+              "icon": "snail"
+            }
+          ],
+          "footer": "Bonus question: what would you name it?",
+          "design": "grid",
+          "v": {
+            "accent": "sage",
+            "logo": "tl",
+            "bg": "background"
+          }
+        },
+        {
+          "type": "end",
+          "title": "Send it to your table.",
+          "body": "The person you have dinner with will know what to do.",
+          "design": "endSave"
+        }
+      ],
+      "caption": "Tonight’s table challenge.\n\nWhich pet would suit your family?\n\nA dog, A cat, A fish, A snail.\n\nBonus question: what would you name it?\n\nSwipe to the end, then save it for dinner.\n\nTell us below what your table picked.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FamilyGames",
+        "#DinnerTableTalk",
+        "#FamilyFun"
+      ],
+      "alt": "A card with four choices. Which pet would suit your family? A dog, A cat, A fish, A snail. Followed by a closing slide: Send it to your table.",
+      "id": "A270201",
+      "status": "auto-concept"
     }
   ],
   "reels": [

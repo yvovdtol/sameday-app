@@ -1585,6 +1585,27 @@
       "firstLine": "Three questions for your table, from the Future set.",
       "status": "pending",
       "createdAt": "2026-12-27T05:58:48.039Z"
+    },
+    {
+      "id": "A270201",
+      "date": "2027-02-01",
+      "pillar": "interactive",
+      "format": "pickOne",
+      "look": {
+        "design": "grid",
+        "accent": "sage",
+        "bg": "background",
+        "logo": "tl",
+        "deco": null
+      },
+      "questionIds": [],
+      "bankIds": [
+        "po-03"
+      ],
+      "hook": "Tonight’s table challenge.",
+      "firstLine": "Tonight’s table challenge.",
+      "status": "pending",
+      "createdAt": "2026-12-28T06:17:24.543Z"
     }
   ]
 }

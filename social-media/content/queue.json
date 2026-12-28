@@ -2044,6 +2044,23 @@
       "kind": "reel",
       "slot": "feed",
       "story": true
+    },
+    "A270201": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2026-12-28T06:17:24.543Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-02-01"
+        }
+      ],
+      "id": "A270201",
+      "date": "2027-02-01",
+      "time": "15:00Z",
+      "kind": "carousel",
+      "slot": "feed",
+      "story": true
     }
   }
 }

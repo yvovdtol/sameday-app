@@ -766,6 +766,21 @@
       "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
       "source": "auto",
       "status": "pending"
+    },
+    {
+      "date": "2027-02-01",
+      "time": "15:00Z",
+      "id": "A270201",
+      "kind": "carousel",
+      "pillar": "interactive",
+      "format": "pickOne",
+      "title": "Tonight’s table challenge.",
+      "story": true,
+      "storyId": "A270201",
+      "storyTime": "16:00Z",
+      "audio": null,
+      "source": "auto",
+      "status": "pending"
     }
   ]
 }
