@@ -57,7 +57,7 @@ const seen = new Set<string>(); const ids: string[] = [];
 let ents: Entry[] = [];
 for (let i = 0; i < 300; i++) {
   const d = addDays('2027-01-15', i);
-  const q = questionForDay(d, fam, { ...S, categories: S.categories.filter((c) => c !== 'holidays') }, ents).question;
+  const q = questionForDay(d, fam, { ...S, resurfaceAfter: 'year', categories: S.categories.filter((c) => c !== 'holidays') }, ents).question;
   seen.add(q.category); ids.push(q.id);
   ents.push(e(d, q.id, [['a', 'x']]));
 }

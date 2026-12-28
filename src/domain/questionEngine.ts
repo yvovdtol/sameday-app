@@ -1,6 +1,7 @@
 import { HOLIDAYS, holidayNameKey } from '@/content/holidays';
 import { MOMENTS, momentQuestionId } from '@/content/moments';
 import { QUESTION_CATALOG, QUESTIONS_BY_ID, questionWording } from '@/content/questions';
+import { FIRST_QUESTIONS, QUESTION_TIMES, SIMILAR_REST_DAYS, similarGroups } from '@/content/questions/planning';
 import { addDays, addYears, dayNumber, daysBetween, fromISODate, toISODate } from '@/utils/date';
 import { seededRandom, shuffle } from '@/utils/random';
 import { questionAge } from './age';
@@ -260,6 +261,55 @@ export function eligibleQuestions(family: Family | null, settings: Settings, dat
   );
 }
 
+/** With fewer unused questions than this left, slightly older questions join in. */
+const MIN_FRESH = 12;
+/** How many years above the youngest at the table those questions may be meant for. */
+const MAX_AGE_STRETCH = 3;
+
+/** Does the wording ("this year", "this weekend") make sense on `date`? */
+export function fitsDate(q: Question, date: string): boolean {
+  const time = QUESTION_TIMES[q.id];
+  if (!time) return true;
+  const d = fromISODate(date);
+  return (!time.months || time.months.includes(d.getMonth() + 1)) && (!time.weekdays || time.weekdays.includes(d.getDay()));
+}
+
+/**
+ * New questions for the family. A family with a toddler has fewer suitable
+ * questions than evenings in a year. Rather than repeating one after a few
+ * weeks, questions for children a year older join in, then two and three.
+ */
+function freshQuestions(
+  suitable: Question[],
+  asked: Map<string, string>,
+  usable: (q: Question) => boolean,
+  family: Family | null,
+  settings: Settings,
+  date: string,
+): Question[] {
+  const isFresh = (q: Question) => !asked.has(q.id) && usable(q);
+  let fresh = suitable.filter(isFresh);
+  if (!settings.ageAdaptive) return fresh;
+  const youngest = Math.max(youngestAge(family, date), 3);
+  for (let extra = 1; extra <= MAX_AGE_STRETCH && fresh.length < MIN_FRESH; extra++) {
+    fresh = QUESTION_CATALOG.filter(
+      (q) => !isDayQuestion(q) && settings.categories.includes(q.category) && q.minAge <= youngest + extra && isFresh(q),
+    );
+  }
+  return fresh;
+}
+
+/** Leaves out questions that resemble one of the past weeks, as long as something else is left. */
+function withoutSimilar(fresh: Question[], asked: Map<string, string>, date: string): Question[] {
+  const recent = new Set<number>();
+  for (const [id, day] of asked) {
+    if (daysBetween(day, date) < SIMILAR_REST_DAYS) similarGroups(id).forEach((g) => recent.add(g));
+  }
+  if (recent.size === 0) return fresh;
+  const other = fresh.filter((q) => !similarGroups(q.id).some((g) => recent.has(g)));
+  return other.length > 0 ? other : fresh;
+}
+
 /** Last date (before `date`) on which each question was asked. */
 function lastAskedMap(entries: Entry[], date: string): Map<string, string> {
   const map = new Map<string, string>();
@@ -315,7 +365,8 @@ interface Pick {
  * The rotation: new questions, mixed with answered questions whose period has
  * passed. A question never comes back before that period unless every
  * suitable question has been asked. New questions are picked category first,
- * so serious, light and playful evenings alternate.
+ * so serious, light and playful evenings alternate, and look-alike questions
+ * stay weeks apart.
  */
 function rotationPick(
   date: string,
@@ -328,7 +379,9 @@ function rotationPick(
 ): Pick | null {
   const pool = eligibleQuestions(family, settings, date);
   const base = pool.length > 0 ? pool : QUESTION_CATALOG.filter((q) => !isDayQuestion(q));
-  const candidates = base.filter((q) => !exclude.has(q.id));
+  const allowed = base.filter((q) => !exclude.has(q.id));
+  const timely = allowed.filter((q) => fitsDate(q, date));
+  const candidates = timely.length > 0 ? timely : allowed;
   if (candidates.length === 0) return null;
   const period = RESURFACE_DAYS[settings.resurfaceAfter ?? 'year'];
   const last = lastAskedMap(entries, date);
@@ -339,7 +392,13 @@ function rotationPick(
   const rand = seededRandom(dayNumber(date) * 7919 + salt * 104729);
   const pickFrom = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
 
-  const fresh = candidates.filter((q) => !last.has(q.id));
+  let fresh = freshQuestions(candidates, last, (q) => !exclude.has(q.id) && fitsDate(q, date), family, settings, date);
+  fresh = withoutSimilar(fresh, last, date);
+  if (last.size === 0) {
+    // The first evening decides whether a family comes back: start with a sure one.
+    const first = fresh.filter((q) => FIRST_QUESTIONS.includes(q.id));
+    if (first.length > 0) fresh = first;
+  }
   // Thumbs up/down only change the order: a question the family did not like
   // waits behind the others, liked categories come a little more often.
   const prefs = familyPreferences(entries);
@@ -414,7 +473,7 @@ export function questionForDay(
     const past = entries.find((e) => e.date === addYears(date, -years));
     const q = past && QUESTIONS_BY_ID[past.questionId];
     const lastAsked = q && last.get(q.id);
-    if (past && q && !isDayQuestion(q) && settings.categories.includes(q.category) && lastAsked && daysBetween(lastAsked, date) >= period) {
+    if (past && q && !isDayQuestion(q) && fitsDate(q, date) && settings.categories.includes(q.category) && lastAsked && daysBetween(lastAsked, date) >= period) {
       return { question: q, reason: 'anniversary', previous: past };
     }
   }

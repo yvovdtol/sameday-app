@@ -6,6 +6,17 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-28 – Vragen beter gespreid en contactknop (nog niet in een build)
+- **Wat:** controle van de vragenbibliotheek, terugblikken en eerste stappen. Alle 1000 vragen zijn uniek; er is geen vraag of tekst van een vraag gewijzigd. Wel verandert wanneer een vraag komt:
+  - **Jonge kinderen:** met een kind van 3 kwamen vragen al na 68 dagen terug (voor een driejarige zijn er 83 vragen), met een kind van 4 na ongeveer 8 maanden. Nu doen dan nieuwe vragen voor net iets oudere kinderen mee (hooguit 3 jaar ouder).
+  - **Gelijkende vragen** (bijvoorbeeld drie vragen over superkrachten) komen niet meer binnen 45 dagen na elkaar, zolang er iets anders is.
+  - **"Dit jaar", "volgend jaar", "dit weekend" en "vanochtend":** 13 vragen komen alleen nog op een passend moment.
+  - **De eerste avond** begint met een van 8 makkelijke, warme vragen. Ook "Andere vraag" kiest daar die avond uit.
+  - **Terugblikken:** voor nieuwe gezinnen staat "Vragen komen terug" op een halfjaar in plaats van een jaar. Bestaande gezinnen houden hun instelling.
+  - **Instellingen:** onderaan een knop om ons te mailen. "Prototype" bij het versienummer is weg. De schakelaar "Help de vragen verbeteren" staat er alleen nog als er echt iets verstuurd kan worden.
+  - De regels staan in `src/content/questions/planning.ts`.
+- **Gevolg voor social media:** pas na de volgende versie: een vraag kan vanaf een halfjaar terugkomen. Het aantal blijft 1000 vragen.
+
 ## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
 - **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.
 - **Ook nieuw:** `tests/device/`, een proef die het eerste gesprek herhaaldelijk naspeelt op een Android-emulator (GitHub Actions) en een iPhone-simulator (EAS-profiel `toestelproef`). Geen van beide publiceert iets.

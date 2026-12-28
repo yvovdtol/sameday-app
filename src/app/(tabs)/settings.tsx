@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { openStoreReview, storeReviewUrl } from '@/services/review';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Linking, Platform, StyleSheet, Switch, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { CategorySettings } from '@/components/CategorySettings';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
@@ -32,6 +32,9 @@ import { CATEGORIES, toggle, TRADITIONS } from '@/domain/options';
 import { QuestionDays } from '@/components/QuestionDays';
 import { testProfileAvailable } from '@/services/profile';
 import { clearFeedbackOutbox } from '@/services/feedback';
+import { cloudAvailable } from '@/services/cloud';
+import { LINKS } from '@/config/links';
+import { devWarn } from '@/utils/log';
 import { useApp } from '@/state/AppProvider';
 import { useExport } from '@/state/useExport';
 import { colors, spacing } from '@/theme/tokens';
@@ -47,6 +50,16 @@ export default function SettingsScreen() {
   const { exportAs, failed: exportFailed } = useExport();
   const active = activeMembers(family);
   const archived = archivedMembers(family);
+
+  /** Opens the family's own mail app; the address is also shown, for phones without one. */
+  const mailUs = async () => {
+    const subject = `SameDay ${Constants.expoConfig?.version ?? ''} (${Platform.OS})`;
+    try {
+      await Linking.openURL(`mailto:${LINKS.contactEmail}?subject=${encodeURIComponent(subject)}`);
+    } catch (err) {
+      devWarn('No mail app', err);
+    }
+  };
 
   const confirm = (message: string, onOk: () => void, title = t('settings.resetAll'), okLabel = t('common.continue')) => {
     if (Platform.OS === 'web') {
@@ -307,25 +320,28 @@ export default function SettingsScreen() {
                 {t('settings.privacyBody')}
               </AppText>
             </View>
-            <View style={styles.feedbackRow}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <AppText variant="bodyStrong">{t('feedback.setting')}</AppText>
-                <AppText variant="caption" color={colors.inkMuted}>
-                  {t('feedback.settingBody')}
-                </AppText>
+            {/* Only where something can really be sent (not in the store builds). */}
+            {cloudAvailable() ? (
+              <View style={styles.feedbackRow}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="bodyStrong">{t('feedback.setting')}</AppText>
+                  <AppText variant="caption" color={colors.inkMuted}>
+                    {t('feedback.settingBody')}
+                  </AppText>
+                </View>
+                <Switch
+                  value={s.shareFeedback === true}
+                  onValueChange={(v) => {
+                    actions.updateSettings({ shareFeedback: v });
+                    if (!v) void clearFeedbackOutbox();
+                  }}
+                  trackColor={{ false: colors.line, true: colors.sage }}
+                  thumbColor={colors.surface}
+                  ios_backgroundColor={colors.line}
+                  accessibilityLabel={t('feedback.setting')}
+                />
               </View>
-              <Switch
-                value={s.shareFeedback === true}
-                onValueChange={(v) => {
-                  actions.updateSettings({ shareFeedback: v });
-                  if (!v) void clearFeedbackOutbox();
-                }}
-                trackColor={{ false: colors.line, true: colors.sage }}
-                thumbColor={colors.surface}
-                ios_backgroundColor={colors.line}
-                accessibilityLabel={t('feedback.setting')}
-              />
-            </View>
+            ) : null}
             <Divider />
             <View style={{ gap: spacing.sm }}>
               <Button small variant="secondary" icon="download" iconPosition="left" label={t('settings.exportJson')} onPress={() => exportAs('json')} />
@@ -356,6 +372,12 @@ export default function SettingsScreen() {
       </FadeIn>
 
       <FadeIn index={7} style={{ gap: spacing.xs, marginTop: spacing.sm }}>
+        <Card style={{ gap: spacing.xs }}>
+          <ListRow icon="chat" title={t('settings.contact')} onPress={() => void mailUs()} />
+          <AppText variant="caption" color={colors.inkMuted} selectable>
+            {t('settings.contactBody')} {LINKS.contactEmail}
+          </AppText>
+        </Card>
         <DevPanel />
         <View style={styles.signOff} accessible accessibilityLabel={`SameDay. ${t('common.slogan')}`}>
           <LogoMark size={36} />
