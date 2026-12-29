@@ -89,6 +89,11 @@
       "date": "2026-12-28",
       "followers": 3,
       "posts": 15
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 3,
+      "posts": 15
     }
   ],
   "account_days": {
@@ -98,6 +103,13 @@
       "profile_views": 1,
       "profile_links_taps": 0,
       "reach_non_followers": 4
+    },
+    "2026-12-28": {
+      "reach": 28,
+      "views": 46,
+      "profile_views": 2,
+      "profile_links_taps": 0,
+      "reach_non_followers": 26
     }
   }
 }
