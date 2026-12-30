@@ -781,6 +781,63 @@
       "id": "A270201b",
       "status": "auto-concept",
       "audio": "Licht en speels, met een duidelijke tel: pizzicato, ukelele of xylofoon. Zoek in Instagram op \"playful pizzicato\" of \"funny ukulele\". Laat elke nieuwe regel op een tel vallen. Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "round",
+      "hook": "Three questions, one evening.",
+      "title": "Three questions: Family",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "overline": "Family",
+          "text": "Three questions, one evening.",
+          "doodle": "SparkleCluster",
+          "duration": 2.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fa-our-place",
+          "overline": "Question 1",
+          "layout": "plain",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-fa-each-brings",
+          "overline": "Question 2",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "question",
+          "questionId": "q-family-trait",
+          "overline": "Question 3",
+          "layout": "center",
+          "duration": 3.5
+        },
+        {
+          "type": "hook",
+          "text": "Which one will you ask?",
+          "doodle": "Squiggle",
+          "duration": 2.5
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Three questions for your table, from the Family set.\n\nWhich place outside our home really feels like 'ours'?\n\nWhat does each of us bring to the family?\n\nWhat's something that's typically 'us' as a family?\n\nWhich one will you ask tonight?",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#DinnerTableTalk",
+        "#FamilyConversations",
+        "#ParentingTips"
+      ],
+      "id": "A270203",
+      "status": "auto-concept",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

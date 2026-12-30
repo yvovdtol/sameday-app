@@ -255,7 +255,7 @@
       "storyTime": "16:00Z",
       "audio": null,
       "source": "fixed",
-      "status": "approved"
+      "status": "published"
     },
     {
       "date": "2026-12-30",
@@ -781,6 +781,21 @@
       "audio": null,
       "source": "fixed",
       "status": "approved"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "19:00Z",
+      "id": "A270203",
+      "kind": "reel",
+      "pillar": "conversation",
+      "format": "round",
+      "title": "Three questions: Family",
+      "story": true,
+      "storyId": "A270203",
+      "storyTime": "16:00Z",
+      "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "source": "auto",
+      "status": "pending"
     },
     {
       "date": "2027-02-04",

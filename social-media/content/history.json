@@ -627,7 +627,7 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "5 questions to ask before 2026 ends:",
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
@@ -1874,6 +1874,23 @@
       "firstLine": "The question stays the same. The answer grows up.",
       "status": "approved",
       "createdAt": "2026-12-24T09:51:38.820Z"
+    },
+    {
+      "id": "A270203",
+      "date": "2027-02-03",
+      "pillar": "conversation",
+      "format": "round",
+      "look": null,
+      "questionIds": [
+        "q-fa-our-place",
+        "q-fa-each-brings",
+        "q-family-trait"
+      ],
+      "bankIds": [],
+      "hook": "Three questions, one evening.",
+      "firstLine": "Three questions for your table, from the Family set.",
+      "status": "pending",
+      "createdAt": "2026-12-30T06:07:33.889Z"
     },
     {
       "id": "A270107b",
