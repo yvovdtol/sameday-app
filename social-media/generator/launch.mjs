@@ -25,6 +25,14 @@ const STORIES = {
     <div class="abs ring" style="left:50px; top:104px; width:92px; height:92px; ${fill('sky')}">${icon('calendarHeart', 60)}</div>${foot()}` },
   '05-get': { style: fill('ochre') + 'padding:0', html: `<div class="abs" style="top:120px; left:30px; right:30px">${title('Get SameDay for iPhone', 44)}${body('Then ask one question at dinner tonight.', 'margin-top:14px; font-size:19px; line-height:27px')}</div>
     <div class="abs" style="left:30px; top:470px; line-height:0">${doodle('Swirl', 1.1)}</div>${foot('mono-dark')}` },
+  // Founding Families: pas als SameDay in de EU én op Google Play staat (besluit eigenaar 31 december 2026).
+  'founding-1': { style: fill('skySoft') + 'padding:0', html: `<div class="abs" style="top:80px; left:30px; right:30px; text-align:center">${title('Same table. Same question. A little older.', 25)}</div>${phone('then', 176)}` },
+  'founding-2': { style: fill('plum') + 'padding:0', html: `<div class="abs ring" style="width:300px; height:300px; right:-70px; bottom:36px; ${fill('plumSoft')}"></div><div class="abs" style="right:14px; bottom:88px; line-height:0">${icon('family', 168)}</div>
+    <div class="abs" style="top:120px; left:30px; right:30px">${title('We’re looking for our first 100 Founding Families.', 42, 'color:var(--sd-color-surface)')}</div>${foot('mono-light')}` },
+  'founding-3': { style: fill('ochreSoft') + 'padding:0', html: `<div class="abs" style="left:28px; right:28px; top:150px; padding:58px 26px 32px; border-radius:30px; ${fill('surface')} box-shadow:${shadow('lifted')}">${title('Two months free', 32)}${body('iPhone: code FAMILY2027, link in bio.', 'margin-top:16px')}${body('Android: message us the word “family” and we send you your own code.', 'margin-top:10px')}</div>
+    <div class="abs ring" style="left:50px; top:104px; width:92px; height:92px; ${fill('ochre')}">${icon('gift', 60)}</div>${foot()}` },
+  'founding-4': { style: fill('sageSoft') + 'padding:0', html: `<div class="abs" style="left:28px; right:28px; top:116px; padding:58px 26px 32px; border-radius:30px; ${fill('surface')} box-shadow:${shadow('lifted')}">${title('Good to know', 36)}${body('After two months it renews every month at the normal price in your country.', 'margin-top:16px')}${body('Not for you? Cancel at least 24 hours before the free period ends.', 'margin-top:10px')}${body('100 places in total: 70 on iPhone, 30 on Android.', 'margin-top:10px')}</div>
+    <div class="abs ring" style="left:50px; top:70px; width:92px; height:92px; ${fill('sage')}">${icon('calendarHeart', 60)}</div>${foot()}` },
 };
 
 const { chromium } = createRequire(import.meta.url)('playwright');

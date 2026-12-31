@@ -1714,6 +1714,86 @@
       ],
       "alt": "Seven slides introducing SameDay with pictures of the app and a made-up family, how the free trial works, and where to find it.",
       "launch": true
+    },
+    {
+      "id": "P30",
+      "pillar": "app",
+      "format": "carousel",
+      "status": "concept",
+      "accent": "plum",
+      "slides": [
+        {
+          "type": "cover",
+          "design": "bold",
+          "overline": "Founding Families",
+          "title": "Become one of our first 100 families.",
+          "icon": "family",
+          "v": {
+            "accent": "plum"
+          }
+        },
+        {
+          "type": "step",
+          "n": 1,
+          "src": "today",
+          "title": "One question a day",
+          "body": "Everyone at the table gives an answer.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 2,
+          "src": "then2",
+          "title": "Back in a year",
+          "body": "The question returns, with what you all said the first time.",
+          "design": "screenStep",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 3,
+          "icon": "gift",
+          "title": "Two months free",
+          "body": "For our first 100 families: 70 places on iPhone, 30 on Android.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 4,
+          "icon": "key",
+          "title": "How to join",
+          "body": "iPhone: code FAMILY2027, link in bio. Android: message us the word “family” and we send you your own code.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "step",
+          "n": 5,
+          "icon": "calendarHeart",
+          "title": "After two months",
+          "body": "It renews every month at the normal price in your country. Not for you? Cancel at least 24 hours before the free period ends.",
+          "design": "stepBig",
+          "v": {}
+        },
+        {
+          "type": "end",
+          "design": "endSave",
+          "v": {},
+          "title": "Same table. Same question. A little older.",
+          "body": "We would love to have you."
+        }
+      ],
+      "caption": "Become one of our first 100 Founding Families.\n\nSameDay asks your family one question a day. Everyone answers. A year later, the question can come back, with what you all said the first time.\n\nWe’re a small, new app, and we’d love 100 families to start with us. You get two months free.\n\niPhone: use code FAMILY2027 through the link in our bio. Android: send us a message with the word “family” and we’ll send you your own code.\n\nAfter two months it renews every month at the normal price in your country, until you cancel. You can cancel any time in your App Store or Google Play subscriptions, at least 24 hours before the free period ends. Everything you saved stays yours to read.\n\n100 places in total: 70 on iPhone, 30 on Android.\n\nThe family in these pictures is made up. The app is real.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FoundingFamilies",
+        "#FamilyApp",
+        "#FamilyDinner"
+      ],
+      "alt": "Seven slides about the Founding Families offer: the first 100 families get two months of SameDay free, how to join on iPhone and Android, and what happens after two months.",
+      "launch": true
     }
   ]
 }

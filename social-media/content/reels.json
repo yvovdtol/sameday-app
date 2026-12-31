@@ -1751,6 +1751,70 @@
         "icon": "sameTable"
       },
       "launch": true
+    },
+    {
+      "id": "R27",
+      "title": "Founding Families",
+      "pillar": "app",
+      "status": "concept",
+      "hook": "We are looking for 100 families.",
+      "audio": "Warm en licht. Zoek op \"warm acoustic\". Bij promotie geen muziek uit de Instagram-bibliotheek gebruiken. Kies alleen audio die Instagram je zelf in de app aanbiedt.",
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "We are looking for 100 families.",
+          "duration": 2.4
+        },
+        {
+          "type": "screen",
+          "src": "today",
+          "text": "To ask one question a day.",
+          "background": "ochreSoft",
+          "duration": 2.8
+        },
+        {
+          "type": "screen",
+          "src": "then2",
+          "text": "And ask it again a year later.",
+          "background": "skySoft",
+          "duration": 3
+        },
+        {
+          "type": "lines",
+          "title": "Our first 100 get two months free.",
+          "icons": [
+            "key",
+            "chat",
+            "calendarHeart"
+          ],
+          "lines": [
+            "iPhone: code FAMILY2027",
+            "Android: message us “family”",
+            "Renews monthly after that, unless you cancel"
+          ],
+          "background": "roseSoft",
+          "duration": 4.6
+        },
+        {
+          "type": "end",
+          "cta": "Become a Founding Family.",
+          "sub": "100 places. Link in bio.",
+          "duration": 3
+        }
+      ],
+      "caption": "We are looking for 100 families to start with us.\n\nOne question a day at the table. Everyone answers. A year later the question can come back, with what you all said the first time. Our first 100 Founding Families get two months free.\n\niPhone: use code FAMILY2027 through the link in our bio. Android: send us a message with the word “family” and we’ll send you your own code.\n\nAfter two months it renews every month at the normal price in your country, until you cancel. You can cancel any time in your App Store or Google Play subscriptions, at least 24 hours before the free period ends. Everything you saved stays yours to read.\n\n100 places in total: 70 on iPhone, 30 on Android.\n\nThe family in this video is made up. The app is real.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#FoundingFamilies",
+        "#FamilyApp",
+        "#FamilyDinner"
+      ],
+      "formatName": "launch",
+      "coverLook": {
+        "accent": "plum",
+        "icon": "family"
+      },
+      "launch": true
     }
   ]
 }

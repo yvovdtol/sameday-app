@@ -228,6 +228,7 @@ export function timeline(reel) {
       bgName = s.type === 'end' ? 'background' : pool[Math.floor(rnd() * pool.length)];
     }
     const item = { i, type: s.type, start: t, dur: s.duration, entrance, bg: bgName, dark: bgName === 'ink', solid, continued, corner: CORNERS[Math.floor(rnd() * CORNERS.length)] };
+    if (s.type === 'screen' && item.corner === 'SunCorner') item.corner = 'Swirl'; // de zon valt over de regel onder het toestel
     if (entrance !== 'cut') lastIn = entrance;
     lastBg = bgName;
     t += s.duration - OVERLAP;
