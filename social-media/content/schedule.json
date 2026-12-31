@@ -22,7 +22,7 @@
     {"date": "2026-12-26", "id": "P15", "slot": "feed"},
     {"date": "2026-12-28", "id": "R14", "slot": "feed", "note": "opdracht 28 december"},
     {"date": "2026-12-29", "id": "P21", "slot": "feed"},
-    {"date": "2026-12-30", "id": "R15", "slot": "feed", "manualDate": "2026-12-31", "note": "voorstel: eigenaar plaatst op 31 december als dat nog niet gebeurd is"},
+    {"date": "2026-12-30", "id": "R15", "slot": "feed", "manualDate": "2026-12-31", "note": "op 30 december niet geplaatst (bevestigd door de eigenaar); eigenaar plaatst op 31 december"},
     {"date": "2026-12-31", "id": "P22", "slot": "feed"},
     {"date": "2027-01-01", "id": "R16", "slot": "feed", "note": "start 31 Days of Connection"},
     {"date": "2027-01-02", "id": "R17", "slot": "feed"},

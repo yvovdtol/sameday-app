@@ -19,8 +19,11 @@ const to = arg('--to', add(from, 8)); // één dag langer dan een week: reserve 
 const out = resolve(arg('--out', join(SM_DIR, 'output/handmatig', `week-${from}`)));
 const planned = read('planned.json');
 const specs = new Map([...read('posts.json').posts, ...read('reels.json').reels, ...planned.posts, ...planned.reels].map((x) => [x.id, x]));
-const days = read('calendar.json').days.filter((d) => d.date >= from && d.date <= to);
 const queue = read('queue.json').items;
+// Doorgeschoven Reel die nog niet geplaatst is: `manualDate` in schedule.json is de nieuwe plaatsdag (naast de post van die dag).
+const moved = new Map(read('schedule.json').items.filter((x) => x.manualDate && queue[x.id]?.status === 'approved').map((x) => [x.id, x.manualDate]));
+const days = read('calendar.json').days.map((d) => (moved.has(d.id) ? { ...d, date: moved.get(d.id) } : d))
+  .filter((d) => d.date >= from && d.date <= to).sort((a, b) => a.date.localeCompare(b.date));
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
