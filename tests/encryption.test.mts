@@ -67,6 +67,7 @@ await AsyncStorage.removeItem(BACKUP_KEY);
 const failing = createDataCipher(
   { isAvailableAsync: async () => true, getItemAsync: async () => null, setItemAsync: async () => {} },
   async (n) => crypto.getRandomValues(new Uint8Array(n)),
+  async () => false,
 );
 await assert.rejects(() => failing.encode('{}'), /could not store/);
 
