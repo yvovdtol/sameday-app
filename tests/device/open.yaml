@@ -8,5 +8,7 @@ appId: app.sameday.mobile
     when: { true: '${typeof HERINNERING !== "undefined"}' }
     commands:
       - tapOn: 'Herinneringen'
+      # Bij het eerste bezoek ligt de uitleg eroverheen; dan ziet de proef de antwoorden niet.
+      - tapOn: { text: 'Volgende', optional: true }
       - extendedWaitUntil: { visible: '.*${HERINNERING}.*', timeout: 60000 }
       - takeScreenshot: herinneringen
