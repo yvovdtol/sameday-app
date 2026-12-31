@@ -161,12 +161,23 @@ const results=[]; const ok=(name, cond, extra='') => { results.push(`${cond ? 'P
   ok('after replay the today explanation shows again', await p.getByText('Jullie eerste vraag').count() > 0);
   ok('replay stored no examples', (await store()).entries.length === 1);
   // Corrupt storage: error handling
+  const intact = await p.evaluate(() => localStorage.getItem('sameday:data:v1'));
   await p.evaluate(() => localStorage.setItem('sameday:data:v1', '{broken'));
-  await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(2000);
+  await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
   await p.screenshot({ path: `${dir}/e2e-09-corrupt.png` });
   const bodyText = await p.locator('body').innerText();
   ok('corrupt storage shows calm screen, no crash', bodyText.length > 20, bodyText.slice(0, 120).replace(/\n/g,' | '));
   ok('corrupt data not overwritten', (await p.evaluate(() => localStorage.getItem('sameday:data:v1'))) === '{broken');
+  ok('recovery screen instead of the welcome screen', bodyText.includes('Jullie gegevens gaan nu niet open') && !bodyText.includes('Stel je gezin samen'));
+  await p.evaluate((v) => localStorage.setItem('sameday:data:v1', v), intact);
+  await btn('Probeer opnieuw').click(); await p.waitForTimeout(2500);
+  ok('trying again opens the family', (await p.locator('body').innerText()).includes('Vandaag') && (await store()).entries.length === 1);
+  await p.evaluate(() => localStorage.setItem('sameday:data:v1', '{broken'));
+  await p.goto(BASE, { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
+  await btn('Opnieuw beginnen').click(); await p.waitForTimeout(400);
+  await p.screenshot({ path: `${dir}/e2e-09-again.png` });
+  await btn('Opnieuw beginnen').click(); await p.waitForTimeout(1200);
+  ok('starting again keeps the old data aside', (await p.evaluate(() => localStorage.getItem('sameday:data:v1:unreadable'))) === '{broken' && (await store()) === null);
   // Skip path: "I know SameDay already" switches every explanation off; the family setup stays
   {
     const c2 = await b.newContext({ viewport: { width: 320, height: 568 }, locale: 'nl-NL' }); const q = await c2.newPage();

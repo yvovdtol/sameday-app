@@ -19,6 +19,4 @@ export const COMMERCE = {
   trialDays: 0,
   /** Length of the store's free trial, as set in App Store Connect; shown in texts only. */
   storeTrialDays: 14,
-  /** Price as decided by the owner; the store's localised price is shown when available. */
-  priceFallback: '€ 3,99',
 } as const;

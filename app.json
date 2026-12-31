@@ -100,6 +100,7 @@
         }
       ],
       "./plugins/withOptionalMicrophone",
+      "./plugins/withRoomForMemories",
       "expo-status-bar"
     ],
     "scheme": "sameday",

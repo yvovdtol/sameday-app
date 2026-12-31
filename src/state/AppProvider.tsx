@@ -23,6 +23,7 @@ import { freeDayFor, mergeNoteLog, notificationKinds, planNotes, type NoteText }
 import { wipeDeviceExtras } from '@/services/wipe';
 import { setTextLocale } from '@/components/ui/AppText';
 import { createId } from '@/utils/random';
+import { wait, withRetry } from '@/utils/retry';
 import { dateLocaleTag, todayISO, toISODate } from '@/utils/date';
 import { answerStamp, highlightStamp } from '@/domain/age';
 
@@ -30,6 +31,8 @@ export type AppError = 'loadFailed' | 'saveFailed';
 
 interface AppContextValue {
   ready: boolean;
+  /** The stored data could not be opened: show `RecoverScreen` and write nothing. */
+  loadFailed: boolean;
   data: AppData;
   locale: Locale;
   /** Intl tag for dates: language + chosen country (e.g. nl-BE). */
@@ -84,6 +87,10 @@ interface AppContextValue {
     refreshSubscription(restore?: boolean): Promise<Entitlement | null>;
     /** Read the stored data again (after a cloud copy changed it). */
     reload(): Promise<void>;
+    /** Try again to open the stored data (see `loadFailed`). */
+    retryLoad(): void;
+    /** Start with an empty app; the data that cannot be opened stays aside on this phone. */
+    startAgain(): Promise<void>;
     /** Switch between the family's own data and the fictional test profile. */
     setProfile(profile: Profile): Promise<void>;
   };
@@ -120,15 +127,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Latest state for actions, so they never act on a stale closure.
   const dataRef = useRef(data);
 
+  /**
+   * The stored data could not be opened. Nothing is written then: the screens
+   * stay behind `RecoverScreen` until it opens, a backup is restored or the
+   * family chooses to start again.
+   */
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  /** True once `dataRef` holds what is stored, so it may be written back as a whole. */
+  const loaded = useRef(false);
+
   useEffect(() => {
     if (!profile) return;
     let alive = true;
     const copyKey = restoreCopyKey(PROFILE_STORAGE[profile].data);
-    // A restore that stopped halfway is finished or undone first.
-    (repo.kind === 'local' ? finishInterruptedRestore(repo, copyKey).catch(() => 'none') : Promise.resolve())
-      .then(() => repo.load())
+    const load = async () => {
+      // A restore that stopped halfway is finished or undone first.
+      if (repo.kind === 'local') await finishInterruptedRestore(repo, copyKey).catch(() => 'none');
+      return repo.load();
+    };
+    loaded.current = false;
+    // The phone's storage can be briefly unavailable: try a few times before saying so.
+    withRetry(load)
       .then((stored) => {
-        if (!alive || !stored) return;
+        if (!alive) return;
+        loaded.current = true;
+        setLoadFailed(false);
+        if (!stored) return;
         const { data: current, changed } = migrateData(stored);
         dataRef.current = current;
         setData(current);
@@ -155,20 +180,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
       })
       .catch((err) => {
         devWarn('Could not load data', err);
-        if (alive) setError('loadFailed');
+        if (!alive) return;
+        loaded.current = false;
+        setLoadFailed(true);
       })
       .finally(() => alive && setReady(true));
     return () => {
       alive = false;
     };
-  }, [repo, profile]);
+  }, [repo, profile, loadAttempt]);
 
-  const persist = useCallback((task: Promise<void>) => {
-    task.catch((err) => {
-      devWarn('Could not save data', err);
-      setError('saveFailed');
-    });
-  }, []);
+  /**
+   * Save, and when that fails try once more with everything the app holds, so
+   * one bad moment of the phone's storage never costs an answer. Still not
+   * stored? Then the family is told, and the next save tries everything again.
+   */
+  const unsaved = useRef(false);
+  const persist = useCallback(
+    (task: Promise<void>) => {
+      const saveAll = async () => {
+        await wait(400);
+        if (!loaded.current) return;
+        await repo.replaceAll(dataRef.current);
+        unsaved.current = false;
+      };
+      task
+        .then(() => (unsaved.current && repo.kind === 'local' ? saveAll() : undefined))
+        .catch((err) => {
+          if (repo.kind !== 'local') throw err;
+          unsaved.current = true;
+          return saveAll();
+        })
+        .catch((err) => {
+          devWarn('Could not save data', err);
+          setError('saveFailed');
+        });
+    },
+    [repo],
+  );
 
   const commit = useCallback((next: AppData) => {
     dataRef.current = next;
@@ -205,6 +254,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (noteLog) settings.noteLog = noteLog;
         const next: AppData = { ...backup.data, settings };
         await replaceDataSafely(repo, next, restoreCopyKey(PROFILE_STORAGE[profile ?? 'main'].data));
+        loaded.current = true;
+        setLoadFailed(false);
         commit(next);
         setError(null);
         // Later backups on this phone use the same code the family already keeps.
@@ -429,8 +480,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setError('loadFailed');
         }
       },
+      retryLoad() {
+        setReady(false);
+        setLoadAttempt((n) => n + 1);
+      },
+      async startAgain() {
+        await repo.setAside?.();
+        commit(createEmptyData(deviceLocale(), deviceCountry()));
+        loaded.current = true;
+        setLoadFailed(false);
+      },
       async setProfile(next) {
         await saveProfile(next);
+        loaded.current = false;
         // Start from an empty state: never show the other profile's data.
         const empty = createEmptyData(deviceLocale(), deviceCountry());
         commit(empty);
@@ -445,7 +507,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setTerms(null);
         accessRef.current = {};
         setAccessRecord({});
-        persist(repo.clear().then(wipeDeviceExtras));
+        repo
+          .clear()
+          .then(wipeDeviceExtras)
+          .catch((err) => {
+            devWarn('Could not delete data', err);
+            setError('saveFailed');
+          });
       },
     }),
     [commit, persist, repo, profile],
@@ -483,7 +551,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [foreground]);
   useEffect(() => {
     if (COMMERCE.enabled) void finishPendingTransactions();
-  }, []);
+  }, [foreground]);
   const refreshSubscription = useCallback(async (restore = false) => {
     const e = restore ? await storeEntitlements.restore() : await storeEntitlements.current();
     setEntitlement(e);
@@ -504,7 +572,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Wait for the store: until it answers a subscriber looks like "no subscription",
     // and that would wipe the planned reminders.
-    if (!ready || accessLoading) return;
+    // Nothing is known when the data could not be opened: leave the planned reminders alone.
+    if (!ready || loadFailed || accessLoading) return;
     const timer = setTimeout(() => {
       const now = new Date();
       const { notes, log } = planNotes(data, {
@@ -530,16 +599,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (JSON.stringify(log) !== JSON.stringify(s.noteLog ?? {})) updateSettings({ noteLog: log });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [ready, accessLoading, data, t, accessUntil, foreground, updateSettings]);
+  }, [ready, loadFailed, accessLoading, data, t, accessUntil, foreground, updateSettings]);
   // The badge goes as soon as today's question has been started, or when badges or notifications are off.
   const startedToday = data.entries.some((e) => e.date === todayISO());
   const badgeWanted = data.settings.notifications && notificationKinds(data.settings.notifyKinds).badge;
   useEffect(() => {
-    if (ready && (startedToday || !badgeWanted)) void clearAppBadge();
-  }, [ready, startedToday, badgeWanted, foreground]);
+    if (ready && !loadFailed && (startedToday || !badgeWanted)) void clearAppBadge();
+  }, [ready, loadFailed, startedToday, badgeWanted, foreground]);
   const value = useMemo(
-    () => ({ ready, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, accessLoading, actions: allActions }),
-    [ready, data, locale, dateLocale, t, error, dismissError, profile, terms, access, accessLoading, allActions],
+    () => ({ ready, loadFailed, data, locale, dateLocale, t, error, dismissError, profile: profile ?? 'main', terms, access, accessLoading, actions: allActions }),
+    [ready, loadFailed, data, locale, dateLocale, t, error, dismissError, profile, terms, access, accessLoading, allActions],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

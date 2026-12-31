@@ -21,7 +21,7 @@ await AsyncStorage.setItem(KEY, '{broken');
 await assert.rejects(() => repo.load());
 assert.equal(await AsyncStorage.getItem(BACKUP_KEY), '{broken', 'unreadable data is kept');
 assert.equal(await AsyncStorage.getItem(KEY), '{broken', 'and never overwritten by a save');
-await repo.saveEntry(fid, demo.entries[0]);
+await assert.rejects(() => repo.saveEntry(fid, demo.entries[0]), 'the save says it failed');
 assert.equal(await AsyncStorage.getItem(KEY), '{broken');
 // A second failure does not replace the first backup.
 await AsyncStorage.setItem(KEY, '{other');

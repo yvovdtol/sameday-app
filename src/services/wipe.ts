@@ -10,7 +10,7 @@ import { clearTermsAcceptance } from '@/services/terms';
 /** AsyncStorage keys outside the main data that can hold family content. */
 const EXTRA_PREFIXES = ['sameday:drafts:'];
 /** Copies kept aside while a backup is restored (see services/backup). */
-const isRestoreCopy = (key: string) => key.endsWith(':before-restore');
+const isRestoreCopy = (key: string) => /:before-restore(:part:|$)/.test(key);
 
 /** Export files are written to the cache folder as sameday-<date>.json / .txt. */
 export const isExportFile = (name: string) => /^sameday-\d{4}-\d{2}-\d{2}\.(json|txt)$/.test(name);

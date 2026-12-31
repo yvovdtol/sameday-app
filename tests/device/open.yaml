@@ -1,0 +1,12 @@
+# Opent de app zonder iets te wissen en controleert wat er staat (gegevens.sh).
+appId: app.sameday.mobile
+---
+- launchApp: { stopApp: true }
+- extendedWaitUntil: { visible: '${ZIE}', timeout: 60000 }
+- takeScreenshot: open
+- runFlow:
+    when: { true: '${typeof HERINNERING !== "undefined"}' }
+    commands:
+      - tapOn: 'Herinneringen'
+      - extendedWaitUntil: { visible: '.*${HERINNERING}.*', timeout: 60000 }
+      - takeScreenshot: herinneringen

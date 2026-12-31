@@ -15,6 +15,9 @@ import { listenForReminderTaps } from '@/services/reminders';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { colors } from '@/theme/tokens';
 
+// Shown instead of a white screen when a screen fails.
+export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
+
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {

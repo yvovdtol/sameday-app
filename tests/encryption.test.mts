@@ -34,7 +34,7 @@ await repo.replaceAll(demo);
 assert.notEqual(await AsyncStorage.getItem(KEY), stored);
 
 // A new app start (new repository) reads with the same stored key.
-assert.deepEqual(await createLocalRepository().load(), JSON.parse(JSON.stringify(demo)));
+assert.deepEqual(await createLocalRepository(createDataCipher()).load(), JSON.parse(JSON.stringify(demo)));
 
 // Data from older versions (plain JSON) is read, then encrypted on the next save.
 await AsyncStorage.setItem(KEY, JSON.stringify(demo));
@@ -50,7 +50,7 @@ const flipped = good.slice(0, -6) + (good.at(-6) === 'A' ? 'B' : 'A') + good.sli
 await AsyncStorage.setItem(KEY, flipped);
 await assert.rejects(() => createLocalRepository().load());
 assert.equal(await AsyncStorage.getItem(BACKUP_KEY), flipped);
-await createLocalRepository().setOnboarded(false);
+await assert.rejects(() => createLocalRepository().setOnboarded(false));
 assert.equal(await AsyncStorage.getItem(KEY), flipped, 'unreadable data is not overwritten');
 await AsyncStorage.removeItem(BACKUP_KEY);
 
@@ -58,7 +58,7 @@ await AsyncStorage.removeItem(BACKUP_KEY);
 await AsyncStorage.setItem(KEY, good);
 const savedKeys = new Map(g.__secureStore);
 g.__secureStore.clear();
-await assert.rejects(() => createLocalRepository().load(), /key missing/);
+await assert.rejects(() => createLocalRepository(createDataCipher()).load(), /key missing/);
 assert.equal(g.__secureStore.size, 0, 'no key created while reading');
 for (const [k, v] of savedKeys) g.__secureStore.set(k, v);
 await AsyncStorage.removeItem(BACKUP_KEY);
@@ -67,12 +67,13 @@ await AsyncStorage.removeItem(BACKUP_KEY);
 const failing = createDataCipher(
   { isAvailableAsync: async () => true, getItemAsync: async () => null, setItemAsync: async () => {} },
   async (n) => crypto.getRandomValues(new Uint8Array(n)),
+  async () => false,
 );
 await assert.rejects(() => failing.encode('{}'), /could not store/);
 
 // Without a secure key store (web preview) data stays plain JSON, as before.
 g.__secureStoreAvailable = false;
-const web = createLocalRepository();
+const web = createLocalRepository(createDataCipher());
 await web.replaceAll(demo);
 assert.ok((await AsyncStorage.getItem(KEY))!.startsWith('{'));
 assert.equal((await web.load())!.family!.id, demo.family!.id);
