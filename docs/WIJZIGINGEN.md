@@ -6,6 +6,20 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-31 – Family Flashback gebouwd (nog niet in een build)
+- **Wat:** een zeldzame verrassing op Vandaag, onder de vraag van de dag: vijf herinneringen uit eigen antwoorden, met drie soorten vragen (wie zei dit, wat zei die persoon, is je antwoord veranderd) en als slot een gespreksvraag.
+  - **Wanneer:** pas als er minstens 8 geschikte avonden van een halfjaar of ouder zijn; daarna minstens 120 tot 165 dagen ertussen. "Later" schuift het 14 dagen op. Geen melding.
+  - **Nooit twee keer:** elke avond komt hooguit één keer langs. Wat het gezin weglaat, komt hier niet meer terug, maar blijft bij de herinneringen staan.
+  - **Voorzichtig:** alleen de 307 gekozen vragen. Een avond valt af bij een mogelijk verdrietig woord (eenvoudige woordenlijst per taal, `src/content/questions/flashbackWords.ts`), een duim omlaag, of een antwoord dat iemand noemt die niet meer aan tafel zit. Bezoek en gearchiveerde gezinsleden komen niet voor. Met een kind onder de 6 zijn er geen geschreven keuzes.
+  - **Opslag:** alleen welke avonden gebruikt zijn en wanneer, in de bestaande instellingen (`settings.flashback`), dus ook in de back-up. Antwoorden veranderen nooit en er gaat niets naar buiten.
+  - Bestaande huisstijl; geen nieuwe pictogrammen of kleuren. Schakelaar in Instellingen bij de vraagdagen.
+- **Gevolg voor social media:** nog niet noemen, tot de versie met Family Flashback in de winkel staat.
+
+## 2026-12-31 – Vragen gekozen voor Family Flashback (nog niet zichtbaar)
+- **Wat:** alle 1000 vragen zijn één voor één gelezen. 307 vragen mogen later in Family Flashback, in drie soorten: voorkeuren en wensen, fantasie en keuzes, en luchtige dingen van vroeger. Alles over verdriet, zorgen, ruzie, verlies of een ander aan tafel blijft eruit. Lijst: `src/content/questions/flashback.ts`. Er is geen vraag gewijzigd en in de app verandert nog niets.
+- **Terugblikwaarde:** 744 van de 1000 vragen zijn interessant om na een halfjaar of een jaar terug te lezen (doel was 70%).
+- **Gevolg voor social media:** geen. Family Flashback bestaat nog niet; noem het niet.
+
 ## 2026-12-31 – Gegevens beter beschermd, geen onderbroken gesprekken (nog niet in een build)
 - **Wat:** voorbereiding van de volgende versie, met tests in `tests/dataSafety.test.mts`.
   - **Openen lukt niet:** de app toont dan "Jullie gegevens gaan nu niet open" met opnieuw proberen, een back-up terugzetten of (na bevestiging) opnieuw beginnen. Eerst verscheen het welkomstscherm, en wie daar begon, overschreef de bestaande gegevens.

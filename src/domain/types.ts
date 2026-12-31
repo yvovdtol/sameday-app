@@ -225,6 +225,24 @@ export interface Settings {
   backupNudgeAfter?: string;
   /** Step-by-step explanation (coach marks); see src/domain/guide.ts. */
   guide?: GuideState;
+  /** Family Flashback, the occasional family quiz; see src/domain/flashback.ts. */
+  flashback?: FlashbackState;
+}
+
+/** What Family Flashback remembers. Only ids and days, never the texts themselves. */
+export interface FlashbackState {
+  /** Switched off in Settings. */
+  off?: boolean;
+  /** Evenings (entry ids) that were shown or left out before; they never come again. */
+  used?: string[];
+  /** Evenings (entry ids) picked for a Flashback that was opened but not finished yet. */
+  ready?: string[];
+  /** Day the last Flashback was finished (yyyy-mm-dd). */
+  lastOn?: string;
+  /** How many were finished. */
+  count?: number;
+  /** "Later" was chosen: the card stays away until this day (yyyy-mm-dd). */
+  laterUntil?: string;
 }
 
 export interface NotificationKinds {

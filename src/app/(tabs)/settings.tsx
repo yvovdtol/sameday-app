@@ -28,6 +28,7 @@ import {
   ToggleRow,
 } from '@/components/ui';
 import { activeMembers, archivedMembers } from '@/domain/family';
+import { flashbackSwitched } from '@/domain/flashback';
 import { CATEGORIES, toggle, TRADITIONS } from '@/domain/options';
 import { QuestionDays } from '@/components/QuestionDays';
 import { testProfileAvailable } from '@/services/profile';
@@ -202,6 +203,13 @@ export default function SettingsScreen() {
                 ))}
               </ChipGroup>
             </View>
+            <Divider />
+            <ToggleRow
+              title={t('flashback.setting')}
+              body={t('flashback.settingBody')}
+              value={!s.flashback?.off}
+              onValueChange={(v) => actions.updateSettings({ flashback: flashbackSwitched(s.flashback, v) })}
+            />
             <Divider />
             <ReminderSettings />
           </CollapsibleSection>

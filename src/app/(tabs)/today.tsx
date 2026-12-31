@@ -8,6 +8,7 @@ import { LeafSprig } from '@/components/icons/Doodles';
 import { SameDayIcon, type IconName } from '@/components/icons/SameDayIcon';
 import { CATEGORY_ICONS, SPECIAL_DAY_ICONS } from '@/components/icons/semantic';
 import { AvatarStack } from '@/components/MemberRow';
+import { FlashbackCard } from '@/components/flashback/FlashbackCard';
 import { CoachMark } from '@/components/CoachMark';
 import { useGuide } from '@/state/guide';
 import { LEGAL } from '@/config/legal';
@@ -23,6 +24,7 @@ import {
   questionText,
   youngestAge,
 } from '@/domain/questionEngine';
+import { flashbackFor, flashbackLater } from '@/domain/flashback';
 import { familyStats, milestoneLabel, milestones } from '@/domain/stats';
 import type { SpecialDay } from '@/domain/types';
 import { ShareSheet } from '@/components/share/ShareSheet';
@@ -101,7 +103,10 @@ export default function TodayScreen() {
   const ageCheck = ageCheckDue(family, data.settings.lastAgeCheck, today.today);
   // One quiet card at a time: the backup suggestion waits for the others.
   const termsOutdated = terms !== undefined && !termsCurrent(terms, LEGAL.version);
-  const backupNudge = !ageCheck && !termsOutdated && backupNudgeDue(data, today.today);
+  // A rare surprise with the family's own older answers (src/domain/flashback.ts).
+  const flashback = useMemo(() => flashbackFor(data, today.today, today.questionId), [data, today.today, today.questionId]);
+  const showFlashback = !ageCheck && !termsOutdated && !!flashback;
+  const backupNudge = !showFlashback && !ageCheck && !termsOutdated && backupNudgeDue(data, today.today);
   const freshMilestone = useMemo(
     () => milestones(data).find((m) => m.date && daysBetween(m.date, today.today) <= 2),
     [data, today.today],
@@ -265,6 +270,16 @@ export default function TodayScreen() {
         </View>
         </Animated.View>
       </FadeIn>
+
+      {/* Family Flashback: a few times a year, after tonight's question. */}
+      {showFlashback ? (
+        <FadeIn index={3}>
+          <FlashbackCard
+            onOpen={() => router.push('/flashback')}
+            onLater={() => actions.updateSettings({ flashback: flashbackLater(data.settings.flashback, today.today) })}
+          />
+        </FadeIn>
+      ) : null}
 
       {/* Highlights of today: separate from the question, always optional. */}
       <FadeIn index={3}>

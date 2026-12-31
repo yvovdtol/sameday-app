@@ -3,6 +3,7 @@ import { groupForAge, normalizeMember, stampFromAge } from '@/domain/age';
 import { CATALOG_VERSION, CATEGORIES, PRIVACY_VERSION, DAY_CATEGORIES, FREQUENCY_DAYS, NEW_IN_V2, NEW_IN_V3, TRADITIONS } from '@/domain/options';
 import type { Answer, AppData, AvatarTone, Entry, FamilyMember, Highlight, Settings, SpecialDay } from '@/domain/types';
 import { isSupportedLocale } from '@/i18n/locales';
+import { cleanFlashback } from '@/domain/flashback';
 import { cleanGuide } from '@/domain/guide';
 import { DEFAULT_SETTINGS } from './demoFamily';
 
@@ -85,6 +86,10 @@ export function migrateData(raw: AppData): { data: AppData; changed: boolean } {
   for (const k of ['lastBackupAt', 'backupReminderSince', 'backupNudgeAfter'] as const) {
     if (settings[k] !== undefined && (typeof settings[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(settings[k]))) delete settings[k];
   }
+
+  const flashback = cleanFlashback(rest.flashback);
+  if (flashback) settings.flashback = flashback;
+  else delete settings.flashback;
 
   const members = (raw.family?.members ?? []).map(
     (m): FamilyMember => ({
