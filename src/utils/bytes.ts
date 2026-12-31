@@ -45,26 +45,46 @@ export function utf8Decode(bytes: Uint8Array): string {
 
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
+const B64_CODE = Array.from(B64, (c) => c.charCodeAt(0));
+/** Character code → 6-bit value (255: not base64). */
+const B64_VALUE = new Uint8Array(128).fill(255);
+B64_CODE.forEach((code, i) => (B64_VALUE[code] = i));
+
+// Both run over the whole family's data on every save, on phones without a JIT:
+// tables and blocks instead of a search or a new string per character.
 export function toBase64(bytes: Uint8Array): string {
-  let out = '';
-  for (let i = 0; i < bytes.length; i += 3) {
-    const n = (bytes[i] << 16) | ((bytes[i + 1] ?? 0) << 8) | (bytes[i + 2] ?? 0);
-    out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63];
-    out += i + 1 < bytes.length ? B64[(n >> 6) & 63] : '=';
-    out += i + 2 < bytes.length ? B64[n & 63] : '=';
+  const blocks: string[] = [];
+  let codes: number[] = [];
+  const whole = bytes.length - (bytes.length % 3);
+  for (let i = 0; i < whole; i += 3) {
+    const n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+    codes.push(B64_CODE[n >> 18], B64_CODE[(n >> 12) & 63], B64_CODE[(n >> 6) & 63], B64_CODE[n & 63]);
+    if (codes.length >= 4096) {
+      blocks.push(String.fromCharCode(...codes));
+      codes = [];
+    }
   }
-  return out;
+  blocks.push(String.fromCharCode(...codes));
+  const rest = bytes.length - whole;
+  if (rest) {
+    const n = (bytes[whole] << 16) | ((bytes[whole + 1] ?? 0) << 8);
+    blocks.push(B64[n >> 18] + B64[(n >> 12) & 63] + (rest === 2 ? B64[(n >> 6) & 63] : '=') + '=');
+  }
+  return blocks.join('');
 }
 
 export function fromBase64(str: string): Uint8Array {
-  const clean = str.replace(/=+$/, '');
-  if (/[^A-Za-z0-9+/]/.test(clean)) throw new Error('invalid base64');
-  const out = new Uint8Array(Math.floor((clean.length * 3) / 4));
+  let end = str.length;
+  while (end > 0 && str[end - 1] === '=') end--;
+  const out = new Uint8Array(Math.floor((end * 3) / 4));
   let bits = 0;
   let value = 0;
   let o = 0;
-  for (const ch of clean) {
-    value = (value << 6) | B64.indexOf(ch);
+  for (let i = 0; i < end; i++) {
+    const code = str.charCodeAt(i);
+    const v = code < 128 ? B64_VALUE[code] : 255;
+    if (v === 255) throw new Error('invalid base64');
+    value = ((value << 6) | v) & 0xffff;
     bits += 6;
     if (bits >= 8) {
       bits -= 8;

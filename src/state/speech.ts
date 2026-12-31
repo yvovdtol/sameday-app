@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import {
   abortListening,
   downloadSpeechLanguage,
@@ -87,7 +88,12 @@ export function useSpeechInput(lang: string, fallback: string, text: string, set
         setStatus('failed');
       }),
     ];
+    // The microphone never stays on once SameDay is out of sight; what was heard is kept.
+    const app = AppState.addEventListener('change', (state) => {
+      if (state === 'background') stopListening();
+    });
     return () => {
+      app.remove();
       subs.forEach((s) => s.remove());
       abortListening();
     };

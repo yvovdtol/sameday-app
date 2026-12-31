@@ -14,6 +14,7 @@
   - **Jarenlang gebruik:** lange gegevens worden in delen bewaard. Android kan één waarde boven ongeveer 2 MB niet teruglezen. De totale ruimte op Android gaat van 6 naar 64 MB (`plugins/withRoomForMemories.js`, alleen in een nieuwe build).
   - **Begonnen gesprekken** worden niet meer door het abonnementsscherm onderbroken, ook niet om middernacht of als de proef net afloopt.
   - **Vangnet:** loopt een scherm vast, dan verschijnt een rustige melding met "Probeer opnieuw" in plaats van een wit scherm.
+  - **Inspreken** stopt vanzelf zodra SameDay naar de achtergrond gaat.
   - Expo-onderdelen bijgewerkt binnen SDK 58.
 - **Gevolg voor social media:** geen.
 
