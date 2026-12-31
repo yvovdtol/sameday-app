@@ -1,6 +1,6 @@
 {
   "brand": "f7bfa33974dc5c8f",
-  "generated": "2026-12-28T07:49:22.995Z",
+  "generated": "2026-12-30T06:07:34.608Z",
   "files": [
     "output/posts/P01/01-cover.png",
     "output/posts/P01/02-step.png",
@@ -21,6 +21,8 @@
     "output/planned/A270201/01-pickOne.png",
     "output/planned/A270201/02-end.png",
     "output/planned/A270201b/A270201b.mp4",
-    "output/planned/A270201b/storyboard.png"
+    "output/planned/A270201b/storyboard.png",
+    "output/planned/A270203/A270203.mp4",
+    "output/planned/A270203/storyboard.png"
   ]
 }

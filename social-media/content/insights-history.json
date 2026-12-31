@@ -84,6 +84,44 @@
       "date": "2026-12-27",
       "followers": 3,
       "posts": 14
+    },
+    {
+      "date": "2026-12-28",
+      "followers": 3,
+      "posts": 15
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 3,
+      "posts": 15
+    },
+    {
+      "date": "2026-12-30",
+      "followers": 3,
+      "posts": 16
     }
-  ]
+  ],
+  "account_days": {
+    "2026-12-27": {
+      "reach": 7,
+      "views": 10,
+      "profile_views": 1,
+      "profile_links_taps": 0,
+      "reach_non_followers": 4
+    },
+    "2026-12-28": {
+      "reach": 28,
+      "views": 46,
+      "profile_views": 2,
+      "profile_links_taps": 0,
+      "reach_non_followers": 26
+    },
+    "2026-12-29": {
+      "reach": 4,
+      "views": 10,
+      "profile_views": 0,
+      "profile_links_taps": 0,
+      "reach_non_followers": 2
+    }
+  }
 }
