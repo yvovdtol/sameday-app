@@ -6,9 +6,30 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-31 – Gegevens beter beschermd, geen onderbroken gesprekken (nog niet in een build)
+- **Wat:** voorbereiding van de volgende versie, met tests in `tests/dataSafety.test.mts`.
+  - **Openen lukt niet:** de app toont dan "Jullie gegevens gaan nu niet open" met opnieuw proberen, een back-up terugzetten of (na bevestiging) opnieuw beginnen. Eerst verscheen het welkomstscherm, en wie daar begon, overschreef de bestaande gegevens.
+  - **Bewaren lukt niet:** de app probeert het nog eens met alles wat bekend is en meldt het als dat ook niet lukt. Eerst kon een antwoord zonder melding verloren gaan.
+  - **Sleutel:** zolang er versleutelde gegevens zijn, maakt de app nooit een nieuwe sleutel.
+  - **Jarenlang gebruik:** lange gegevens worden in delen bewaard. Android kan één waarde boven ongeveer 2 MB niet teruglezen. De totale ruimte op Android gaat van 6 naar 64 MB (`plugins/withRoomForMemories.js`, alleen in een nieuwe build).
+  - **Begonnen gesprekken** worden niet meer door het abonnementsscherm onderbroken, ook niet om middernacht of als de proef net afloopt.
+  - **Vangnet:** loopt een scherm vast, dan verschijnt een rustige melding met "Probeer opnieuw" in plaats van een wit scherm.
+  - Expo-onderdelen bijgewerkt binnen SDK 58.
+- **Gevolg voor social media:** geen.
+
+## 2026-12-31 – Code inwisselen en betrouwbaarder abonnementsscherm (nog niet in een build)
+- **Wat:** op het abonnementsscherm staat "Heb je een code?". Die opent het eigen inwisselscherm van Apple of Google; de app controleert zelf geen codes.
+  - Een code of aankoop buiten de app wordt afgerond zodra de app weer op de voorgrond komt, niet pas bij de volgende koude start. Google betaalt een niet-bevestigde aankoop na drie dagen terug.
+  - Het scherm toont alleen nog de prijs van de winkel zelf, nooit een vast bedrag in euro's. Zonder antwoord van de winkel verwijst het naar het betaalscherm.
+  - De koopknop blijft niet meer bezig als de App Store alleen een oude, afgelopen periode doorgeeft.
+  - Na het afsluiten is er een knop rechtstreeks naar het gesprek van vandaag. iPhone toont ook wanneer de periode eindigt en wat het daarna kost.
+  - Nog niet op een toestel of met een echte code getest.
+- **Gevolg voor social media:** Founding Families pas aankondigen als de eigenaar de codes heeft aangemaakt en de start heeft goedgekeurd.
+
 ## 2026-12-28 – Wat we over de lancering mogen zeggen
 - **Wat:** `docs/APP-FUNCTIONALITEITEN.md` bijgewerkt: iPhone 1.0.1 is live buiten de EU, Nederland en de rest van de EU nog niet, Android alleen in een gesloten test. Bovenaan staat nu een tabel met wat we wel en niet mogen zeggen over prijs, proef en beschikbaarheid.
 - **Gevolg voor social media:** volg die tabel. De App Store-link mag, zolang duidelijk is dat SameDay nog niet in de EU en op Android te krijgen is.
+
 ## 2026-12-28 – Winkelpagina voor de volgende versie
 - **Wat:** nieuwe ondertitel (Engels en Nederlands), zoekwoorden, teksten en schermafbeeldingen met een korte zin erboven, met akkoord van de eigenaar. De naam blijft SameDay. Pas in te vullen met de eerstvolgende versie na 1.0.1. Teksten: `docs/APP-STORE.md` §3 en `docs/GOOGLE-PLAY.md` §3; afbeeldingen: `store/`.
 - **Gevolg voor social media:** geen, tot die versie in de winkel staat.

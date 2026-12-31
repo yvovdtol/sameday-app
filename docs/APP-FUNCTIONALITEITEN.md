@@ -1,6 +1,6 @@
 # Actuele appfunctionaliteiten
 
-> Gedeeld document. De app-sessie werkt dit bij zodra een functie verandert (zie `CLAUDE.md`). Stand: 28 december 2026.
+> Gedeeld document. De app-sessie werkt dit bij zodra een functie verandert (zie `CLAUDE.md`). Stand: 31 december 2026.
 >
 > **Status:**
 > - ✅ = beschikbaar in de app
@@ -120,4 +120,6 @@
 | SameDay beoordelen | 🟡 | Na minstens vijf afgeronde dagvragen vraagt de app soms om een beoordeling: pas als het gezin na een opgeslagen gesprek terug is op Vandaag, met het eigen venster van Apple of Google. Hooguit drie keer per jaar en minstens 90 dagen ertussen; bijgehouden op het toestel, ook na een update (en niet gewist bij "alle gegevens verwijderen"). Nooit tijdens een gesprek, terugblik, de start of het abonnementsscherm, zonder beloning en voor iedereen gelijk. De winkel bepaalt zelf of het venster echt verschijnt; de app weet niet of iemand een beoordeling gaf. In TestFlight verschijnt niets. Instellingen → "Beoordeel SameDay" opent de pagina in de winkel (Android meteen; iPhone zodra het Apple ID van de app is ingevuld). Gebouwd en met unittests gecontroleerd; **nog niet op echte toestellen getest** |
 | Licenties | ✅ | Instellingen → Licenties: alle open-sourceonderdelen in de app en de lettertypen, met licentie, copyright en volledige tekst. De native Android-bibliotheken staan er alleen in het algemeen (nog niet volledig) |
 | Proefperiode en abonnement | 🟡 | **iPhone (live) en Android (gebouwd, niet getest), alleen in de productiebuild** (`EXPO_PUBLIC_COMMERCE=1`). Eén abonnement van € 3,99 per maand via de App Store (StoreKit, expo-iap), met de gratis proef van Apple van 14 dagen. Abonnementsscherm met prijs, proef, automatische verlenging, opzeggen en links naar voorwaarden en privacyverklaring; "Aankopen herstellen" en "Abonnement beheren". Het abonnement staat in Instellingen (geen kaart op Vandaag). Het eerste gesprek (één avond) is gratis; daarna zonder abonnement geen nieuwe antwoorden, hoogtepunten of toegevoegde avonden; herinneringen blijven te bekijken, exporteren, back-uppen en verwijderen. Status alleen van de winkel, versleuteld op het toestel bewaard, nooit in de back-up. Het abonnement staat sinds de lancering op de App Store-pagina (gecontroleerd 28-12-2026). Een echte aankoop is nog niet door de eigenaar bevestigd |
+| Code inwisselen | 🟡 | "Heb je een code?" op het abonnementsscherm opent het inwisselscherm van Apple of Google. Gebouwd op 31-12-2026, nog niet in een build en niet met een echte code getest |
 | Publicatie in App Store / Google Play | 🟡 | App Store: live buiten de EU, versie 1.0.1. EU: wacht op Apple. Google Play: gesloten test (`docs/GOOGLE-PLAY.md`) |
+| Gegevens gaan niet open | 🟡 | Een herstelscherm in plaats van het welkomstscherm: opnieuw proberen, een back-up terugzetten of opnieuw beginnen. Wat niet open wil, blijft op het toestel staan. Gebouwd op 31-12-2026, nog niet in een build |
