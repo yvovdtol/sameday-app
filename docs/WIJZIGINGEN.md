@@ -9,6 +9,20 @@
 ## 2026-12-28 – Wat we over de lancering mogen zeggen
 - **Wat:** `docs/APP-FUNCTIONALITEITEN.md` bijgewerkt: iPhone 1.0.1 is live buiten de EU, Nederland en de rest van de EU nog niet, Android alleen in een gesloten test. Bovenaan staat nu een tabel met wat we wel en niet mogen zeggen over prijs, proef en beschikbaarheid.
 - **Gevolg voor social media:** volg die tabel. De App Store-link mag, zolang duidelijk is dat SameDay nog niet in de EU en op Android te krijgen is.
+## 2026-12-28 – Winkelpagina voor de volgende versie
+- **Wat:** nieuwe ondertitel (Engels en Nederlands), zoekwoorden, teksten en schermafbeeldingen met een korte zin erboven, met akkoord van de eigenaar. De naam blijft SameDay. Pas in te vullen met de eerstvolgende versie na 1.0.1. Teksten: `docs/APP-STORE.md` §3 en `docs/GOOGLE-PLAY.md` §3; afbeeldingen: `store/`.
+- **Gevolg voor social media:** geen, tot die versie in de winkel staat.
+
+## 2026-12-28 – Vragen beter gespreid en contactknop (nog niet in een build)
+- **Wat:** controle van de vragenbibliotheek, terugblikken en eerste stappen. Alle 1000 vragen zijn uniek; er is geen vraag of tekst van een vraag gewijzigd. Wel verandert wanneer een vraag komt:
+  - **Jonge kinderen:** met een kind van 3 kwamen vragen al na 68 dagen terug (voor een driejarige zijn er 83 vragen), met een kind van 4 na ongeveer 8 maanden. Nu doen dan nieuwe vragen voor net iets oudere kinderen mee (hooguit 3 jaar ouder).
+  - **Gelijkende vragen** (bijvoorbeeld drie vragen over superkrachten) komen niet meer binnen 45 dagen na elkaar, zolang er iets anders is.
+  - **"Dit jaar", "volgend jaar", "dit weekend" en "vanochtend":** 13 vragen komen alleen nog op een passend moment.
+  - **De eerste avond** begint met een van 8 makkelijke, warme vragen. Ook "Andere vraag" kiest daar die avond uit.
+  - **Terugblikken:** voor nieuwe gezinnen staat "Vragen komen terug" op een halfjaar in plaats van een jaar. Bestaande gezinnen houden hun instelling.
+  - **Instellingen:** onderaan een knop om ons te mailen. "Prototype" bij het versienummer is weg. De schakelaar "Help de vragen verbeteren" staat er alleen nog als er echt iets verstuurd kan worden.
+  - De regels staan in `src/content/questions/planning.ts`.
+- **Gevolg voor social media:** pas na de volgende versie: een vraag kan vanaf een halfjaar terugkomen. Het aantal blijft 1000 vragen.
 
 ## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
 - **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.

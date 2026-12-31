@@ -15,7 +15,8 @@ export const DEFAULT_SETTINGS: Settings = {
   locale: 'en',
   frequency: 'daily',
   days: [0, 1, 2, 3, 4, 5, 6],
-  resurfaceAfter: 'year',
+  // New families may see a question again from half a year (owner, 24-12-2026).
+  resurfaceAfter: 'halfYear',
   notifications: false,
   // Privacy by default: nothing is shared until a parent switches it on.
   shareFeedback: false,

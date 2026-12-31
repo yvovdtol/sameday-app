@@ -31,7 +31,7 @@ Stap 3 tot en met 6 kunnen al vóór de KvK rond is: TestFlight werkt zonder bet
 | Privacy-manifest | `ios.privacyManifests` in `app.json`: geen tracking, geen verzamelde gegevens, UserDefaults met reden `CA92.1`. De bibliotheken (React Native, Expo-modules, AsyncStorage, view-shot) leveren hun eigen manifest mee; EAS voegt ze samen |
 | Sleutel van de opslag | In de iOS-sleutelhanger met `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`: gaat niet mee naar een ander toestel of een iCloud-back-up. Zie §7 en `docs/ROADMAP.md` |
 | Privacyverklaring | Versie 1.4 (concept, 19-12-2026): nieuw kopje "App Store en TestFlight" en een zin over iPhone-back-ups, in 8 talen. **Pas online na samenvoegen in `main`** (GitHub Pages). Bestaande gebruikers krijgen de kaart om opnieuw akkoord te geven |
-| Schermafbeeldingen | `store/app-store/`: 5 iPhone-schermen 1206×2622 (JPEG, geen transparantie), nl en en, met het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/app-store.cjs` (met de webpreview aan) |
+| Schermafbeeldingen | `store/app-store/`: 5 iPhone-schermen 1206×2622 (JPEG, geen transparantie), nl en en, met een korte zin erboven en het fictieve voorbeeldgezin. Opnieuw maken: `node scripts/store/app-store.cjs` (met de webpreview aan) |
 | App-pictogram | `assets/icon.png` (1024×1024). Apple maakt de rest zelf |
 
 ## 2. Stappen voor jou
@@ -116,7 +116,9 @@ Na het uploaden verwerkt Apple de build (5 tot 30 minuten). Daarna staat hij ond
 - **Externe test (testgezinnen):** vraagt een korte *Beta App Review* (meestal binnen een dag). Vul dan de testinformatie in (§6) en kies uitnodigen per e-mail of een openbare link. Het e-mailadres van testers staat in de privacyverklaring 1.4, die moet dan dus online staan.
 - Een TestFlight-build verloopt na 90 dagen.
 
-## 3. Winkelteksten (concept)
+## 3. Winkelteksten (voor de eerstvolgende versie na 1.0.1)
+
+> Akkoord van de eigenaar op 28-12-2026: nieuwe ondertitel (Engels en Nederlands), zoekwoorden, teksten en schermafbeeldingen; de naam blijft **SameDay**. Pas invullen samen met die versie: de zin over een halfjaar klopt pas daarin.
 
 Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Het abonnement staat in elke beschrijving (Apple eist prijs, proef, verlenging en links naar de voorwaarden en de standaard-EULA). Zet de **EULA** in App Store Connect op *Standard Apple EULA*. Niet genoemd: inspreken, versleuteling, back-up en "veilig" (nog niet op een iPhone getest), cloud en accounts. Limieten van Apple: naam 30, ondertitel 30, promotietekst 170, trefwoorden 100, beschrijving 4000 tekens.
 
@@ -134,15 +136,15 @@ Regels: alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. He
 
 ### Nederlands
 
-- **Ondertitel:** Eén vraag aan tafel, elke dag
-- **Promotietekst:** Elke vraagdag één vraag voor het hele gezin. Een jaar later komt dezelfde vraag terug, en zie je wat iedereen toen zei.
-- **Trefwoorden:** gezin,vragen,tafel,gesprek,kinderen,herinneringen,dagboek,familie,ouders,avondeten,praten
+- **Ondertitel:** Praten aan tafel & bewaren
+- **Promotietekst:** Elke vraagdag één vraag voor het hele gezin. Later komt een vraag soms terug, en zie je wat iedereen toen zei.
+- **Trefwoorden:** gezin,vragen,kinderen,gesprek,herinneringen,dagboek,ouders,avondeten,familie,samen,opgroeien
 - **Beschrijving:**
 
 ```text
 SameDay brengt op elke vraagdag één vraag op tafel, voor het hele gezin. Iedereen geeft antwoord, om de beurt. Wat jullie zeggen, bewaart SameDay.
 
-Een jaar later komt dezelfde vraag terug. Eerst antwoordt iedereen opnieuw. Daarna zie je de antwoorden van toen naast die van nu. Same table. Same question. A little older.
+Een halfjaar of een jaar later komt een vraag soms terug. Eerst antwoordt iedereen opnieuw. Daarna zie je de antwoorden van toen naast die van nu. Same table. Same question. A little older.
 
 • 1000 vragen in 14 categorieën, met een eenvoudiger versie voor jonge kinderen
 • Vragen rond feestdagen, de seizoenen en jullie eigen bijzondere dagen
@@ -156,7 +158,7 @@ Een jaar later komt dezelfde vraag terug. Eerst antwoordt iedereen opnieuw. Daar
 
 Geen account nodig. Geen streaks, punten of advertenties.
 
-Abonnement: voor nieuwe vragen en antwoorden is een abonnement nodig. Nieuwe abonnees krijgen de eerste 14 dagen gratis, daarna € 3,99 per maand. Het abonnement verlengt automatisch, tot je het uiterlijk 24 uur voor het einde van de periode opzegt in de instellingen van je Apple ID. Jullie herinneringen blijven ook zonder abonnement te bekijken en te exporteren.
+Abonnement: voor nieuwe vragen en antwoorden is een abonnement nodig. Nieuwe abonnees krijgen de eerste 14 dagen gratis, daarna een maandprijs die je in de app ziet voordat je bevestigt. Het abonnement verlengt automatisch, tot je het uiterlijk 24 uur voor het einde van de periode opzegt in de instellingen van je Apple ID. Jullie herinneringen blijven ook zonder abonnement te bekijken en te exporteren.
 
 Voorwaarden: https://yvovdtol.github.io/sameday-app/terms/
 Privacy: https://yvovdtol.github.io/sameday-app/privacy/
@@ -165,15 +167,15 @@ Licentieovereenkomst (EULA): https://www.apple.com/legal/internet-services/itune
 
 ### English (primaire taal, U.K.)
 
-- **Subtitle:** One question at the table
-- **Promotional text:** One question for the whole family on each question day. A year later the same question comes back, and you see what everyone said back then.
-- **Keywords:** family,questions,dinner,table,conversation,kids,memories,journal,parents,talk,keepsake
+- **Subtitle:** Dinner conversation & memories
+- **Promotional text:** One question for the whole family on each question day. Later some questions come back, and you see what everyone said back then.
+- **Keywords:** family,question,kids,parent,table,journal,daily,starter,talk,keepsake,mealtime,children,prompt,diary
 - **Description:**
 
 ```text
 SameDay brings one question to the table on each question day, for the whole family. Everyone answers, one at a time. SameDay keeps what you say.
 
-A year later the same question comes back. First everyone answers again. Then you see the answers from back then next to today's. Same table. Same question. A little older.
+Six months or a year later, some questions come back. First everyone answers again. Then you see the answers from back then next to today's. Same table. Same question. A little older.
 
 • 1000 questions in 14 categories, with a simpler version for young children
 • Questions around holidays, the seasons and your own special days
@@ -187,7 +189,7 @@ A year later the same question comes back. First everyone answers again. Then yo
 
 No account needed. No streaks, points or ads.
 
-Subscription: new questions and answers need a subscription. New subscribers get the first 14 days free, then €3.99 per month. The subscription renews automatically unless you cancel it in your Apple ID settings at least 24 hours before the end of the period. Your memories can still be viewed and exported without a subscription.
+Subscription: new questions and answers need a subscription. New subscribers get the first 14 days free, then a monthly price, shown in the app before you subscribe. The subscription renews automatically unless you cancel it in your Apple ID settings at least 24 hours before the end of the period. Your memories can still be viewed and exported without a subscription.
 
 Terms: https://yvovdtol.github.io/sameday-app/terms/
 Privacy: https://yvovdtol.github.io/sameday-app/privacy/
@@ -197,14 +199,14 @@ Licence agreement (EULA): https://www.apple.com/legal/internet-services/itunes/d
 ### Deutsch
 
 - **Untertitel:** Eine Frage am Tisch, jeden Tag
-- **Werbetext:** An jedem Fragetag eine Frage für die ganze Familie. Ein Jahr später kommt dieselbe Frage zurück, und ihr seht, was alle damals gesagt haben.
+- **Werbetext:** An jedem Fragetag eine Frage für die ganze Familie. Später kommen manche Fragen zurück, und ihr seht, was alle damals gesagt haben.
 - **Schlüsselwörter:** Familie,Fragen,Abendessen,Gespräch,Kinder,Erinnerungen,Tagebuch,Eltern,Esstisch,reden
 - **Beschreibung:**
 
 ```text
 SameDay bringt an jedem Fragetag eine Frage auf den Tisch, für die ganze Familie. Alle antworten, einer nach dem anderen. Was ihr sagt, bewahrt SameDay auf.
 
-Ein Jahr später kommt dieselbe Frage zurück. Zuerst antworten alle noch einmal. Danach seht ihr die Antworten von damals neben denen von heute. Same table. Same question. A little older.
+Nach einem halben oder einem ganzen Jahr kommen manche Fragen zurück. Zuerst antworten alle noch einmal. Danach seht ihr die Antworten von damals neben denen von heute. Same table. Same question. A little older.
 
 • 1000 Fragen in 14 Kategorien, mit einer einfacheren Version für kleine Kinder
 • Fragen zu Feiertagen, Jahreszeiten und euren eigenen besonderen Tagen
@@ -218,7 +220,7 @@ Ein Jahr später kommt dieselbe Frage zurück. Zuerst antworten alle noch einmal
 
 Kein Konto nötig. Keine Streaks, Punkte oder Werbung.
 
-Abo: Für neue Fragen und Antworten braucht ihr ein Abo. Neue Abonnenten bekommen die ersten 14 Tage kostenlos, danach 3,99 € pro Monat. Das Abo verlängert sich automatisch, außer du kündigst es spätestens 24 Stunden vor Ende des Zeitraums in den Einstellungen deiner Apple-ID. Eure Erinnerungen bleiben auch ohne Abo sichtbar und exportierbar.
+Abo: Für neue Fragen und Antworten braucht ihr ein Abo. Neue Abonnenten bekommen die ersten 14 Tage kostenlos, danach zum Monatspreis, den die App vor dem Abschluss anzeigt. Das Abo verlängert sich automatisch, außer du kündigst es spätestens 24 Stunden vor Ende des Zeitraums in den Einstellungen deiner Apple-ID. Eure Erinnerungen bleiben auch ohne Abo sichtbar und exportierbar.
 
 Bedingungen: https://yvovdtol.github.io/sameday-app/terms/
 Datenschutz: https://yvovdtol.github.io/sameday-app/privacy/
@@ -228,14 +230,14 @@ Lizenzvertrag (EULA): https://www.apple.com/legal/internet-services/itunes/dev/s
 ### Français
 
 - **Sous-titre :** Une question à table par jour
-- **Texte promotionnel :** Une question pour toute la famille à chaque jour de question. Un an plus tard, la même question revient, et vous voyez ce que chacun avait dit.
+- **Texte promotionnel :** Une question pour toute la famille à chaque jour de question. Plus tard, certaines questions reviennent, et vous voyez ce que chacun avait dit.
 - **Mots-clés :** famille,questions,dîner,table,conversation,enfants,souvenirs,journal,parents,discuter
 - **Description :**
 
 ```text
 SameDay apporte une question à table à chaque jour de question, pour toute la famille. Chacun répond, à tour de rôle. Ce que vous dites, SameDay le garde.
 
-Un an plus tard, la même question revient. D’abord, chacun répond à nouveau. Ensuite, vous voyez les réponses d’alors à côté de celles d’aujourd’hui. Same table. Same question. A little older.
+Six mois ou un an plus tard, certaines questions reviennent. D’abord, chacun répond à nouveau. Ensuite, vous voyez les réponses d’alors à côté de celles d’aujourd’hui. Same table. Same question. A little older.
 
 • 1000 questions dans 14 catégories, avec une version plus simple pour les jeunes enfants
 • Des questions autour des fêtes, des saisons et de vos propres jours spéciaux
@@ -249,7 +251,7 @@ Un an plus tard, la même question revient. D’abord, chacun répond à nouveau
 
 Aucun compte nécessaire. Pas de séries, de points ni de publicités.
 
-Abonnement : les nouvelles questions et réponses nécessitent un abonnement. Les nouveaux abonnés profitent des 14 premiers jours gratuits, puis 3,99 € par mois. L’abonnement se renouvelle automatiquement, sauf résiliation dans les réglages de votre identifiant Apple au plus tard 24 heures avant la fin de la période. Vos souvenirs restent consultables et exportables sans abonnement.
+Abonnement : les nouvelles questions et réponses nécessitent un abonnement. Les nouveaux abonnés profitent des 14 premiers jours gratuits, puis un prix mensuel, affiché dans l’app avant l’abonnement. L’abonnement se renouvelle automatiquement, sauf résiliation dans les réglages de votre identifiant Apple au plus tard 24 heures avant la fin de la période. Vos souvenirs restent consultables et exportables sans abonnement.
 
 Conditions : https://yvovdtol.github.io/sameday-app/terms/
 Confidentialité : https://yvovdtol.github.io/sameday-app/privacy/
@@ -259,14 +261,14 @@ Contrat de licence (EULA) : https://www.apple.com/legal/internet-services/itunes
 ### Español
 
 - **Subtítulo:** Una pregunta en la mesa al día
-- **Texto promocional:** Una pregunta para toda la familia en cada día de pregunta. Un año después vuelve la misma pregunta y veis lo que dijo cada uno entonces.
+- **Texto promocional:** Una pregunta para toda la familia en cada día de pregunta. Más adelante algunas preguntas vuelven y veis lo que dijo cada uno entonces.
 - **Palabras clave:** familia,preguntas,cena,mesa,conversación,niños,recuerdos,diario,padres,hablar
 - **Descripción:**
 
 ```text
 SameDay lleva una pregunta a la mesa en cada día de pregunta, para toda la familia. Todos responden, por turnos. Lo que decís, SameDay lo guarda.
 
-Un año después vuelve la misma pregunta. Primero todos responden de nuevo. Después veis las respuestas de entonces junto a las de ahora. Same table. Same question. A little older.
+Seis meses o un año después, algunas preguntas vuelven. Primero todos responden de nuevo. Después veis las respuestas de entonces junto a las de ahora. Same table. Same question. A little older.
 
 • 1000 preguntas en 14 categorías, con una versión más sencilla para niños pequeños
 • Preguntas para las fiestas, las estaciones y vuestros propios días especiales
@@ -280,7 +282,7 @@ Un año después vuelve la misma pregunta. Primero todos responden de nuevo. Des
 
 Sin cuenta. Sin rachas, puntos ni anuncios.
 
-Suscripción: las preguntas y respuestas nuevas necesitan una suscripción. Los nuevos suscriptores tienen los primeros 14 días gratis y después 3,99 € al mes. La suscripción se renueva automáticamente, salvo que la canceles en los ajustes de tu ID de Apple al menos 24 horas antes del final del periodo. Vuestros recuerdos se pueden seguir viendo y exportando sin suscripción.
+Suscripción: las preguntas y respuestas nuevas necesitan una suscripción. Los nuevos suscriptores tienen los primeros 14 días gratis y después un precio mensual, que la app muestra antes de suscribirse. La suscripción se renueva automáticamente, salvo que la canceles en los ajustes de tu ID de Apple al menos 24 horas antes del final del periodo. Vuestros recuerdos se pueden seguir viendo y exportando sin suscripción.
 
 Condiciones: https://yvovdtol.github.io/sameday-app/terms/
 Privacidad: https://yvovdtol.github.io/sameday-app/privacy/
@@ -290,14 +292,14 @@ Contrato de licencia (EULA): https://www.apple.com/legal/internet-services/itune
 ### Italiano
 
 - **Sottotitolo:** Una domanda a tavola al giorno
-- **Testo promozionale:** Una domanda per tutta la famiglia in ogni giorno di domanda. Un anno dopo torna la stessa domanda, e vedete cosa aveva detto ognuno allora.
+- **Testo promozionale:** Una domanda per tutta la famiglia in ogni giorno di domanda. Più avanti alcune domande tornano, e vedete cosa aveva detto ognuno allora.
 - **Parole chiave:** famiglia,domande,cena,tavola,conversazione,bambini,ricordi,diario,genitori,parlare
 - **Descrizione:**
 
 ```text
 SameDay porta una domanda a tavola in ogni giorno di domanda, per tutta la famiglia. Tutti rispondono, a turno. Quello che dite, SameDay lo conserva.
 
-Un anno dopo torna la stessa domanda. Prima tutti rispondono di nuovo. Poi vedete le risposte di allora accanto a quelle di oggi. Same table. Same question. A little older.
+Sei mesi o un anno dopo, alcune domande tornano. Prima tutti rispondono di nuovo. Poi vedete le risposte di allora accanto a quelle di oggi. Same table. Same question. A little older.
 
 • 1000 domande in 14 categorie, con una versione più semplice per i bambini piccoli
 • Domande per le feste, le stagioni e i vostri giorni speciali
@@ -311,7 +313,7 @@ Un anno dopo torna la stessa domanda. Prima tutti rispondono di nuovo. Poi vedet
 
 Nessun account necessario. Niente serie, punti o pubblicità.
 
-Abbonamento: per nuove domande e risposte serve un abbonamento. I nuovi abbonati hanno i primi 14 giorni gratis, poi 3,99 € al mese. L’abbonamento si rinnova automaticamente, a meno che tu non lo disdica nelle impostazioni del tuo ID Apple almeno 24 ore prima della fine del periodo. I vostri ricordi restano visibili ed esportabili anche senza abbonamento.
+Abbonamento: per nuove domande e risposte serve un abbonamento. I nuovi abbonati hanno i primi 14 giorni gratis, poi un prezzo mensile, mostrato nell’app prima di abbonarsi. L’abbonamento si rinnova automaticamente, a meno che tu non lo disdica nelle impostazioni del tuo ID Apple almeno 24 ore prima della fine del periodo. I vostri ricordi restano visibili ed esportabili anche senza abbonamento.
 
 Condizioni: https://yvovdtol.github.io/sameday-app/terms/
 Privacy: https://yvovdtol.github.io/sameday-app/privacy/
@@ -321,14 +323,14 @@ Contratto di licenza (EULA): https://www.apple.com/legal/internet-services/itune
 ### Português
 
 - **Subtítulo:** Uma pergunta à mesa por dia
-- **Texto promocional:** Uma pergunta para toda a família em cada dia de pergunta. Um ano depois, a mesma pergunta volta e veem o que cada um disse nessa altura.
+- **Texto promocional:** Uma pergunta para toda a família em cada dia de pergunta. Mais tarde, algumas perguntas voltam e veem o que cada um disse nessa altura.
 - **Palavras-chave:** família,perguntas,jantar,mesa,conversa,crianças,memórias,diário,pais,falar
 - **Descrição:**
 
 ```text
 O SameDay traz uma pergunta para a mesa em cada dia de pergunta, para toda a família. Todos respondem, à vez. O que dizem, o SameDay guarda.
 
-Um ano depois, a mesma pergunta volta. Primeiro, todos respondem de novo. Depois veem as respostas dessa altura ao lado das de agora. Same table. Same question. A little older.
+Seis meses ou um ano depois, algumas perguntas voltam. Primeiro, todos respondem de novo. Depois veem as respostas dessa altura ao lado das de agora. Same table. Same question. A little older.
 
 • 1000 perguntas em 14 categorias, com uma versão mais simples para crianças pequenas
 • Perguntas para as festas, as estações e os vossos dias especiais
@@ -342,7 +344,7 @@ Um ano depois, a mesma pergunta volta. Primeiro, todos respondem de novo. Depois
 
 Sem conta. Sem sequências, pontos ou anúncios.
 
-Subscrição: perguntas e respostas novas precisam de uma subscrição. Os novos subscritores têm os primeiros 14 dias grátis e depois 3,99 € por mês. A subscrição renova-se automaticamente, a menos que a canceles nas definições do teu ID Apple pelo menos 24 horas antes do fim do período. As vossas memórias continuam visíveis e exportáveis sem subscrição.
+Subscrição: perguntas e respostas novas precisam de uma subscrição. Os novos subscritores têm os primeiros 14 dias grátis e depois um preço mensal, que a app mostra antes de subscrever. A subscrição renova-se automaticamente, a menos que a canceles nas definições do teu ID Apple pelo menos 24 horas antes do fim do período. As vossas memórias continuam visíveis e exportáveis sem subscrição.
 
 Termos: https://yvovdtol.github.io/sameday-app/terms/
 Privacidade: https://yvovdtol.github.io/sameday-app/privacy/
@@ -352,14 +354,14 @@ Contrato de licença (EULA): https://www.apple.com/legal/internet-services/itune
 ### Türkçe
 
 - **Alt başlık:** Her gün sofrada bir soru
-- **Tanıtım metni:** Her soru gününde tüm aile için bir soru. Bir yıl sonra aynı soru geri gelir ve herkesin o zaman ne söylediğini görürsünüz.
+- **Tanıtım metni:** Her soru gününde tüm aile için bir soru. Daha sonra bazı sorular geri gelir ve herkesin o zaman ne söylediğini görürsünüz.
 - **Anahtar kelimeler:** aile,sorular,akşam yemeği,sofra,sohbet,çocuklar,anılar,günlük,ebeveyn,konuşma
 - **Açıklama:**
 
 ```text
 SameDay her soru gününde tüm aile için sofraya bir soru getirir. Herkes sırayla cevap verir. Söylediklerinizi SameDay saklar.
 
-Bir yıl sonra aynı soru geri gelir. Önce herkes yeniden cevap verir. Ardından o zamanki cevapları bugünkülerin yanında görürsünüz. Same table. Same question. A little older.
+Altı ay ya da bir yıl sonra bazı sorular geri gelir. Önce herkes yeniden cevap verir. Ardından o zamanki cevapları bugünkülerin yanında görürsünüz. Same table. Same question. A little older.
 
 • 14 kategoride 1000 soru, küçük çocuklar için daha basit bir sürümle
 • Bayramlar, mevsimler ve size özel günler için sorular
@@ -373,14 +375,14 @@ Bir yıl sonra aynı soru geri gelir. Önce herkes yeniden cevap verir. Ardında
 
 Hesap gerekmez. Seri, puan veya reklam yok.
 
-Abonelik: yeni sorular ve cevaplar için abonelik gerekir. Yeni aboneler ilk 14 günü ücretsiz alır, ardından ayda 3,99 €. Abonelik, dönem bitmeden en az 24 saat önce Apple Kimliği ayarlarından iptal edilmezse otomatik olarak yenilenir. Anılarınız abonelik olmadan da görünür ve dışa aktarılabilir kalır.
+Abonelik: yeni sorular ve cevaplar için abonelik gerekir. Yeni aboneler ilk 14 günü ücretsiz alır, ardından abone olmadan önce uygulamada gösterilen aylık ücret geçerlidir. Abonelik, dönem bitmeden en az 24 saat önce Apple Kimliği ayarlarından iptal edilmezse otomatik olarak yenilenir. Anılarınız abonelik olmadan da görünür ve dışa aktarılabilir kalır.
 
 Koşullar: https://yvovdtol.github.io/sameday-app/terms/
 Gizlilik: https://yvovdtol.github.io/sameday-app/privacy/
 Lisans sözleşmesi (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
-**Schermafbeeldingen:** upload bij *iPhone 6.3"* (Dynamic Island, middelgroot) de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple dan de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
+**Schermafbeeldingen:** vervang bij *iPhone 6.3"* (Dynamic Island, middelgroot; door Apple verplicht) de oude afbeeldingen door de vijf bestanden uit `store/app-store/`: de `en`-set bij English (U.K.), de `nl`-set bij Nederlands. Voor de andere zes talen gebruikt Apple de Engelse schermen van de primaire taal; het voorbeeldgezin heeft alleen Nederlandse en Engelse antwoorden.
 
 ## 4. App Privacy (privacylabel)
 

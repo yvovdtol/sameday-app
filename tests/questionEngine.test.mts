@@ -36,7 +36,7 @@ const older: Family = { ...fam, members: [fam.members[0], { ...fam.members[1], b
 const simulate = (start: string, step: number, n: number, f: Family = fam) => {
   const list: Entry[] = []; const reasons: Record<string, number> = {}; let d = start;
   for (let i = 0; i < n; i++) {
-    const q = questionForDay(d, f, nl, list);
+    const q = questionForDay(d, f, { ...nl, resurfaceAfter: 'year' }, list);
     reasons[q.reason] = (reasons[q.reason] ?? 0) + 1;
     list.push({ id: String(i), date: d, questionId: q.question.id, speakingOrder: [], answers: [] });
     d = addDays(d, step);

@@ -85,7 +85,69 @@ We doen dit samen, één handeling per keer.
 
 Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. Noem geen versleuteling, cloud of accounts.
 
-### Nederlands
+### Voor de openbare versie (akkoord 28-12-2026)
+
+In te vullen bij de productieaanvraag; de testteksten hieronder blijven tot dan staan. Afbeeldingen: `store/google-play/phone-…` met een zin erboven.
+
+#### Nederlands
+
+- **Korte beschrijving:** Elke dag één vraag aan tafel. Bewaar wat je gezin zegt, jaar na jaar.
+- **Volledige beschrijving:**
+
+```text
+SameDay brengt op elke vraagdag één vraag op tafel, voor het hele gezin. Iedereen geeft antwoord, om de beurt. Wat jullie zeggen, bewaart SameDay.
+
+Een halfjaar of een jaar later komt een vraag soms terug. Eerst antwoordt iedereen opnieuw. Daarna zie je de antwoorden van toen naast die van nu. Same table. Same question. A little older.
+
+• 1000 vragen in 14 categorieën, met een eenvoudiger versie voor jonge kinderen
+• Vragen rond feestdagen, de seizoenen en jullie eigen bijzondere dagen
+• Elke vraagdag begint iemand anders
+• Vervolgvragen als je nog even wilt doorpraten
+• Hoogtepunten van de dag, los van de vraag
+• Herinneringen met zoeken, filters, favorieten en "Op deze dag"
+• Jullie jaar in woorden: een rustig jaaroverzicht
+• Zelf kiezen op welke dagen er een vraag is
+• In 8 talen
+
+Geen account nodig. Geen streaks, punten of advertenties.
+
+Abonnement: voor nieuwe vragen en antwoorden is een abonnement nodig. Nieuwe abonnees krijgen de eerste 14 dagen gratis, daarna een maandprijs die je in de app ziet voordat je bevestigt. Het abonnement verlengt automatisch, tot je het uiterlijk 24 uur voor het einde van de periode opzegt in je abonnementen in Google Play. Jullie herinneringen blijven ook zonder abonnement te bekijken en te exporteren.
+
+Voorwaarden: https://yvovdtol.github.io/sameday-app/terms/
+Privacy: https://yvovdtol.github.io/sameday-app/privacy/
+```
+
+#### English
+
+- **Korte beschrijving:** One question at the dinner table. Keep your family's answers, year after year.
+- **Volledige beschrijving:**
+
+```text
+SameDay brings one question to the table on each question day, for the whole family. Everyone answers, one at a time. SameDay keeps what you say.
+
+Six months or a year later, some questions come back. First everyone answers again. Then you see the answers from back then next to today's. Same table. Same question. A little older.
+
+• 1000 questions in 14 categories, with a simpler version for young children
+• Questions around holidays, the seasons and your own special days
+• A different person starts each question day
+• Follow-up questions when you want to keep talking
+• Highlights of the day, separate from the question
+• Memories with search, filters, favourites and "On this day"
+• Your year in words: a calm look back
+• Choose which days have a question
+• In 8 languages
+
+No account needed. No streaks, points or ads.
+
+Subscription: new questions and answers need a subscription. New subscribers get the first 14 days free, then a monthly price, shown in the app before you subscribe. The subscription renews automatically unless you cancel it in your Google Play subscriptions at least 24 hours before the end of the period. Your memories can still be viewed and exported without a subscription.
+
+Terms: https://yvovdtol.github.io/sameday-app/terms/
+Privacy: https://yvovdtol.github.io/sameday-app/privacy/
+```
+
+### Testversie
+
+#### Nederlands
 
 - **Naam:** SameDay
 - **Korte beschrijving** (max. 80 tekens): Elke dag één vraag aan tafel. Bewaar wat je gezin zegt, jaar na jaar.
@@ -108,7 +170,7 @@ Beschrijf alleen functies die in `docs/APP-FUNCTIONALITEITEN.md` als ✅ staan. 
 >
 > Dit is een testversie. Laat ons weten wat je opvalt.
 
-### English
+#### English
 
 - **Name:** SameDay
 - **Short description:** One question at the table each day. Keep what your family says, year by year.
