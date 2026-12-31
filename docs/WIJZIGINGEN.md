@@ -6,6 +6,11 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-31 – Vragen gekozen voor Family Flashback (nog niet zichtbaar)
+- **Wat:** alle 1000 vragen zijn één voor één gelezen. 307 vragen mogen later in Family Flashback, in drie soorten: voorkeuren en wensen, fantasie en keuzes, en luchtige dingen van vroeger. Alles over verdriet, zorgen, ruzie, verlies of een ander aan tafel blijft eruit. Lijst: `src/content/questions/flashback.ts`. Er is geen vraag gewijzigd en in de app verandert nog niets.
+- **Terugblikwaarde:** 744 van de 1000 vragen zijn interessant om na een halfjaar of een jaar terug te lezen (doel was 70%).
+- **Gevolg voor social media:** geen. Family Flashback bestaat nog niet; noem het niet.
+
 ## 2026-12-28 – Winkelpagina voor de volgende versie
 - **Wat:** nieuwe ondertitel (Engels en Nederlands), zoekwoorden, teksten en schermafbeeldingen met een korte zin erboven, met akkoord van de eigenaar. De naam blijft SameDay. Pas in te vullen met de eerstvolgende versie na 1.0.1. Teksten: `docs/APP-STORE.md` §3 en `docs/GOOGLE-PLAY.md` §3; afbeeldingen: `store/`.
 - **Gevolg voor social media:** geen, tot die versie in de winkel staat.
