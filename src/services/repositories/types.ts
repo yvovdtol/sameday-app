@@ -18,5 +18,11 @@ export interface SameDayRepository {
   /** Family days and today's chosen question. */
   saveMeta(familyId: string, meta: { specialDays: SpecialDay[]; questionOverrides: Record<string, string> }): Promise<void>;
   setOnboarded(onboarded: boolean): Promise<void>;
+  /**
+   * Move data that cannot be opened out of the way, so the family can start again
+   * or restore a backup. It stays on the device until "delete all data". Only
+   * after the family chose this.
+   */
+  setAside?(): Promise<void>;
   clear(): Promise<void>;
 }

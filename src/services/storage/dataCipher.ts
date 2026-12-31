@@ -1,6 +1,7 @@
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
 import { getRandomBytesAsync } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
+import { readLarge } from './largeValue';
 import { fromBase64, fromHex, toBase64, toHex, utf8Decode, utf8Encode } from '@/utils/bytes';
 
 /**
@@ -29,6 +30,16 @@ export type DataCipher = {
 
 export const isEncrypted = (stored: string) => stored.startsWith(ENCRYPTED_PREFIX);
 
+/** Where the family's data lives (the family's own, and the fictional test profile). */
+const FAMILY_KEYS = ['sameday:data:v1', 'sameday:test:data:v1'];
+async function familyDataIsEncrypted(): Promise<boolean> {
+  for (const k of FAMILY_KEYS) {
+    const raw = await readLarge(k);
+    if (raw && isEncrypted(raw)) return true;
+  }
+  return false;
+}
+
 let shared: DataCipher | null = null;
 /** One cipher for the whole app, so the key is created at most once. */
 export function getDataCipher(): DataCipher {
@@ -45,9 +56,11 @@ export function getDataCipher(): DataCipher {
 export function createDataCipher(
   store: Pick<typeof SecureStore, 'getItemAsync' | 'setItemAsync' | 'isAvailableAsync'> = SecureStore,
   random: (n: number) => Promise<Uint8Array> = getRandomBytesAsync,
+  hasEncryptedData: () => Promise<boolean> = familyDataIsEncrypted,
 ): DataCipher {
   let available: Promise<boolean> | null = null;
   let key: Uint8Array | null = null;
+  let creating: Promise<Uint8Array> | null = null;
   // ThisDeviceOnly: the key never travels in an iCloud or iTunes backup and is not restored
   // on another device, so backed-up ciphertext cannot be read there (iOS only; Android ignores it).
   const options = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
@@ -66,6 +79,17 @@ export function createDataCipher(
       return key;
     }
     if (!create) return null;
+    // One at a time: two first saves at the same moment must not each make a key.
+    creating ??= createKey().finally(() => {
+      creating = null;
+    });
+    return creating;
+  }
+
+  async function createKey(): Promise<Uint8Array> {
+    // The key store can briefly give nothing back while there is data that needs
+    // the existing key. A new key would make that data unreadable for good.
+    if (await hasEncryptedData()) throw new Error('encryption key missing');
     const fresh = await random(32);
     if (fresh.length !== 32) throw new Error('random source failed');
     await store.setItemAsync(KEY_NAME, toHex(fresh), options);
@@ -74,7 +98,7 @@ export function createDataCipher(
       throw new Error('could not store the encryption key');
     }
     key = fresh;
-    return key;
+    return fresh;
   }
 
   return {

@@ -1,7 +1,7 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { AppData } from '@/domain/types';
 import type { SameDayRepository } from '@/services/repositories/types';
 import { getDataCipher, type DataCipher } from '@/services/storage/dataCipher';
+import { readLarge, removeLarge, writeLarge } from '@/services/storage/largeValue';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -21,8 +21,15 @@ export async function replaceDataSafely(
   copyKey: string,
   cipher: DataCipher = getDataCipher(),
 ): Promise<void> {
-  const previous = await repo.load();
-  if (previous) await AsyncStorage.setItem(copyKey, await cipher.encode(JSON.stringify(previous)));
+  let previous: AppData | null = null;
+  try {
+    previous = await repo.load();
+  } catch (err) {
+    // What is stored cannot be opened: exactly when a family needs its backup.
+    if (!repo.setAside) throw err;
+    await repo.setAside();
+  }
+  if (previous) await writeLarge(copyKey, await cipher.encode(JSON.stringify(previous)));
   try {
     await repo.replaceAll(next);
     const check = await repo.load();
@@ -31,7 +38,7 @@ export async function replaceDataSafely(
     if (previous) await repo.replaceAll(previous);
     throw err;
   }
-  await AsyncStorage.removeItem(copyKey);
+  await removeLarge(copyKey);
 }
 
 /** At start-up: undo a restore that stopped halfway, or drop a copy no longer needed. */
@@ -40,19 +47,19 @@ export async function finishInterruptedRestore(
   copyKey: string,
   cipher: DataCipher = getDataCipher(),
 ): Promise<'none' | 'cleaned' | 'rolledBack'> {
-  const copy = await AsyncStorage.getItem(copyKey);
+  const copy = await readLarge(copyKey);
   if (!copy) return 'none';
   try {
     if (await repo.load()) {
       // The current data is readable: the restore finished or never started.
-      await AsyncStorage.removeItem(copyKey);
+      await removeLarge(copyKey);
       return 'cleaned';
     }
   } catch {
     // unreadable: fall through and put the previous data back
   }
   await repo.replaceAll(JSON.parse(await cipher.decode(copy)) as AppData);
-  await AsyncStorage.removeItem(copyKey);
+  await removeLarge(copyKey);
   return 'rolledBack';
 }
 

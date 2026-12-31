@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { FadeIn } from '@/components/FadeIn';
 import { Squiggle } from '@/components/icons/Doodles';
 import { LogoMark, Wordmark } from '@/components/Logo';
+import { RecoverScreen } from '@/components/RecoverScreen';
 import { AppText, Button, Icon, Screen } from '@/components/ui';
 import { LEGAL } from '@/config/legal';
 import { termsCurrent } from '@/services/terms';
@@ -25,7 +26,9 @@ function linkParts(text: string): { text: string; link: number | null }[] {
 
 /** 1. Welcome screen */
 export default function WelcomeScreen() {
-  const { data, t, actions, profile, terms } = useApp();
+  const { data, loadFailed, t, actions, profile, terms } = useApp();
+
+  if (loadFailed) return <RecoverScreen />;
 
   if (data.onboarded) return <Redirect href="/today" />;
 

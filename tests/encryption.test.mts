@@ -50,7 +50,7 @@ const flipped = good.slice(0, -6) + (good.at(-6) === 'A' ? 'B' : 'A') + good.sli
 await AsyncStorage.setItem(KEY, flipped);
 await assert.rejects(() => createLocalRepository().load());
 assert.equal(await AsyncStorage.getItem(BACKUP_KEY), flipped);
-await createLocalRepository().setOnboarded(false);
+await assert.rejects(() => createLocalRepository().setOnboarded(false));
 assert.equal(await AsyncStorage.getItem(KEY), flipped, 'unreadable data is not overwritten');
 await AsyncStorage.removeItem(BACKUP_KEY);
 
