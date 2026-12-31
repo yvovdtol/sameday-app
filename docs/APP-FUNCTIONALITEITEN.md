@@ -93,6 +93,7 @@
 | Mijn gezin | ✅ | Gezinsleden, "samen sinds", gedeelde momenten, antwoorden, hoogtepunten, favorieten, terugkerende vragen |
 | Mijlpalen | ✅ | Rustig gevierd (eerste moment, 10/25/50/100 momenten, half jaar, jaar, ...); geen streaks of punten |
 | Jullie jaar in woorden | ✅ | Jaaroverzicht onder Mijn gezin: momenten, antwoorden, hoogtepunten, favoriete herinneringen, wat er veranderde, mijlpalen en per gezinslid. Werkt ook als het gezin nog geen jaar meedoet |
+| Family Flashback | 🟡 | Gebouwd, nog niet in een uitgebrachte versie: noem het nog niet. Hooguit ongeveer drie keer per jaar een klein gezinsspel met eigen antwoorden van minstens een halfjaar geleden: "Wie zei dit?", "Wat zei papa toen?" en "Is jouw antwoord veranderd?". Geen punten of ranglijst, geen melding. Wordt op het toestel gemaakt, zonder AI of internet. Een ouder kan vooraf kijken en elke herinnering weglaten; uitzetten kan in Instellingen. Regels: `src/domain/flashback.ts` |
 | Persoonlijke tekens (avatars) | ✅ | 73 eigen pictogrammen in 6 groepen (onder meer dieren, eten, spelen) plus "eigen letter", in 6 kleuren |
 | Gezinsleden verwijderen | ✅ | Wie niet meer aan tafel zit, wordt eerst gearchiveerd: antwoorden en hoogtepunten blijven bewaard en terugzetten kan in Instellingen. Een gearchiveerd gezinslid kan daarna ook definitief worden verwijderd, met de eigen antwoorden, hoogtepunten en bijzondere dagen. In het cloud-testprofiel blijft een verwijderd gezinslid voorlopig in de testdatabase staan |
 
