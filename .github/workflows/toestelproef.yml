@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 120
     env:
       EXPO_PUBLIC_COMMERCE: '0'
+      STARTS: '40'
+      RONDES: '1 2'
     steps:
       - uses: actions/checkout@v4
       - id: gebouwd
@@ -54,7 +56,7 @@ jobs:
           key: apk-${{ hashFiles('package-lock.json','app.json','app.config.*','src/**','assets/**','plugins/**') }}
       # De vorige winkelversie (1.0.1), om de update met bestaande gegevens na te spelen.
       - id: oud
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with: { path: oud.apk, key: oud-1.0.1-06b37e9 }
       - if: steps.oud.outputs.cache-hit != 'true'
         run: |
@@ -62,6 +64,9 @@ jobs:
           git worktree add -q ../oud 06b37e9a0162784d4ca6561e8992e4be244ba9b8 && cd ../oud && npm ci && npx expo prebuild --platform android --no-install
           cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/oud.apk"
+      - if: steps.oud.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: oud.apk, key: oud-1.0.1-06b37e9 }
       - name: Maestro
         run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -71,7 +76,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          script: bash tests/device/android.sh && bash tests/device/gegevens.sh
+          script: bash tests/device/alles-android.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: uit, if-no-files-found: ignore }
