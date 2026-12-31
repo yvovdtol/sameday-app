@@ -17,6 +17,9 @@ const specs = new Map([...read('posts.json').posts, ...read('reels.json').reels,
 const queue = read('queue.json').items;
 const campaign = existsSync(join(SM_DIR, 'content/campaign.json')) ? read('campaign.json') : { days: [], month: '' };
 
+// Doorgeschoven Reel: `manualDate` in schedule.json is de nieuwe plaatsdag; het vakje blijft op de oude dag staan.
+const moved = new Map(read('schedule.json').items.filter((x) => x.manualDate).map((x) => [x.id, x.manualDate]));
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'm'), { recursive: true });
 /** Beeld verkleinen tot JPEG; geeft het pad ten opzichte van de pagina. */
@@ -37,6 +40,7 @@ const days = read('calendar.json').days.filter((d) => d.date >= from && d.date <
   if (!src) throw new Error(`${d.id}: eerst renderen`);
   const reel = d.kind === 'reel';
   const base = { date: d.date, reel, time: localTime(d.date, d.time), state: state(d.id), title: specs.get(d.id)?.hook ?? d.title, caption: src.caption };
+  if (reel && base.state === 'goed' && moved.has(d.id)) base.moved = moved.get(d.id);
   if (!reel) return { ...base, img: strip(src.slides, d.id, 640, 800), n: src.slides.length };
   copyFileSync(src.video, join(out, 'm', `${d.id}.mp4`));
   return { ...base, img: jpg(join(src.dir, 'cover.png'), d.id, 1080), video: `m/${d.id}.mp4`, music: (specs.get(d.id)?.audio ?? 'Rustig instrumentaal.').split(' Kies alleen')[0] };
@@ -100,7 +104,8 @@ const dt=(s,o)=>new Intl.DateTimeFormat('nl-NL',o).format(new Date(s+'T12:00:00'
 const long=s=>dt(s,{weekday:'long',day:'numeric',month:'long'}),short=s=>dt(s,{weekday:'short',day:'numeric',month:'short'}).replace(/\\./g,'');
 const st=d=>d.state==='geplaatst'?'Geplaatst':d.state==='wacht'?'Wacht op akkoord':d.state==='mislukt'?'Niet gelukt':'Goedgekeurd';
 const pic=(src,i,n,alt)=>'<div class="i" role="img" aria-label="'+esc(alt)+'" style="background-image:url('+src+');background-size:'+n*100+'% 100%;background-position:'+(n>1?i/(n-1)*100:0)+'% 0"></div>';
-const who=d=>d.reel?'jij plaatst':'gaat vanzelf';
+const day=d=>d.moved||d.date;
+const who=d=>d.moved?'schuift naar '+short(d.moved):d.reel?'jij plaatst':'gaat vanzelf';
 const open=d=>{$('dt').textContent=long(d.date);$('db').innerHTML=(d.video?'<video src="'+d.video+'" poster="'+d.img+'" controls playsinline preload="none"></video>':'<div class="sl" tabindex="0">'+Array.from({length:d.n},(_,i)=>pic(d.img,i,d.n,'Dia '+(i+1)+' van '+d.n)).join('')+'</div>')
 +'<h3>'+esc(d.title)+'</h3><p style="margin-top:6px">'+(d.reel?'Reel, '+d.time:'Carrousel, rond 16:30')+'. '+st(d)+(d.state==='geplaatst'?'':', '+who(d))+'.</p>'
 +(d.reel?'<div class="r" id="dl" hidden><button class="p" data-f="'+d.video+'">Video bewaren</button><button data-f="'+d.img+'">Omslag bewaren</button></div><h3>Muziek</h3><p style="margin-top:6px">'+esc(d.music)+' Zet het geluid zacht. Kies geen nummer uit Instagram als je de Reel wilt promoten.</p>':'')
@@ -114,9 +119,9 @@ $('x').onclick=close;$('dlg').onclick=e=>{if(e.target===$('dlg'))close()};
 const wd=['ma','di','wo','do','vr','za','zo'];
 $('cal').innerHTML=wd.map(w=>'<div class="wd">'+w+'</div>').join('')+days.map((d,i)=>'<button class="d'+(d.reel?' r':'')+(d.date===today?' now':d.date<today?' past':'')+'" data-i="'+i+'"><img src="'+d.img+'" loading="lazy" alt=""><b>'+(d.date===today?'Vandaag':short(d.date))+'</b><span>'+(d.reel?'Reel':'Carrousel')+(d.state==='geplaatst'?'':', '+who(d))+'</span><span>'+st(d)+'</span></button>').join('');
 $('cal').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(days[b.dataset.i])};
-const wait=days.filter(d=>d.state==='wacht').length,nx=days.find(d=>d.reel&&d.state!=='geplaatst'&&d.date>=today);
+const wait=days.filter(d=>d.state==='wacht').length,nx=days.find(d=>d.reel&&d.state!=='geplaatst'&&day(d)>=today);
 $('sum').textContent=long(days[0].date)+' t/m '+long(days.at(-1).date)+'. '+(wait?wait+(wait===1?' post wacht':' posts wachten')+' op je akkoord.':'Alles is goedgekeurd.');
-if(nx){$('next').innerHTML='<img src="'+nx.img+'" alt=""><div><h2>Volgende Reel voor jou</h2><p>'+long(nx.date)+' om '+nx.time+'</p><button class="p" id="go">Open Reel</button></div>';$('go').onclick=()=>open(nx)}else $('next').remove();
+if(nx){$('next').innerHTML='<img src="'+nx.img+'" alt=""><div><h2>Volgende Reel voor jou</h2><p>'+long(day(nx))+' om '+nx.time+'</p><button class="p" id="go">Open Reel</button></div>';$('go').onclick=()=>open(nx)}else $('next').remove();
 if(stories.length)$('st').innerHTML=stories.map((s,i)=>'<figure>'+pic('m/stories.jpg',i,stories.length,s.q)+'<figcaption>'+short(s.date)+'<br>'+st(s)+'</figcaption></figure>').join('');else $('stories').remove();
 }</script></body></html>
 `);
