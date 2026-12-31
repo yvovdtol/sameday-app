@@ -6,6 +6,15 @@
 >
 > Format: `## JJJJ-MM-DD – onderwerp`, met daaronder **Wat** en **Gevolg voor social media**.
 
+## 2026-12-31 – Code inwisselen en betrouwbaarder abonnementsscherm (nog niet in een build)
+- **Wat:** op het abonnementsscherm staat "Heb je een code?". Die opent het eigen inwisselscherm van Apple of Google; de app controleert zelf geen codes.
+  - Een code of aankoop buiten de app wordt afgerond zodra de app weer op de voorgrond komt, niet pas bij de volgende koude start. Google betaalt een niet-bevestigde aankoop na drie dagen terug.
+  - Het scherm toont alleen nog de prijs van de winkel zelf, nooit een vast bedrag in euro's. Zonder antwoord van de winkel verwijst het naar het betaalscherm.
+  - De koopknop blijft niet meer bezig als de App Store alleen een oude, afgelopen periode doorgeeft.
+  - Na het afsluiten is er een knop rechtstreeks naar het gesprek van vandaag. iPhone toont ook wanneer de periode eindigt en wat het daarna kost.
+  - Nog niet op een toestel of met een echte code getest.
+- **Gevolg voor social media:** Founding Families pas aankondigen als de eigenaar de codes heeft aangemaakt en de start heeft goedgekeurd.
+
 ## 2026-12-25 – Wit scherm na het eerste antwoord opgelost
 - **Wat:** bij het wisselen van de beurt kon de app stoppen (wit scherm op Android, app sluit op iPhone). De rand om de persoon die aan de beurt is, kreeg soms een kleur met een getal als `6.6e-8`; de animatiebibliotheek weigert dat. Zulke waarden lopen nu altijd via `src/theme/animatedValue.ts`, met een test die dat bewaakt. Aan het uiterlijk verandert niets; gegeven antwoorden bleven bewaard. Zat in alle versies tot en met iOS build 8 en Android versionCode 23.
 - **Ook nieuw:** `tests/device/`, een proef die het eerste gesprek herhaaldelijk naspeelt op een Android-emulator (GitHub Actions) en een iPhone-simulator (EAS-profiel `toestelproef`). Geen van beide publiceert iets.

@@ -72,3 +72,17 @@ Nagelezen op 12 december 2026 (officiële pagina's). Wat niet bereikbaar was, st
 3. Een kleine controlefunctie voor Google-aankopen, zonder opslag van gegevens, of het risico aanvaarden?
 4. Rol van Apple en Google als verkoper per land, en wat dat betekent voor het herroepingsrecht en terugbetalingen.
 5. ~~Prijs en periodes~~ **Besloten: € 3,99 per maand, geen jaarabonnement** (12-12-2026).
+
+## 7. Aanbiedingen en codes (31 december 2026)
+
+Handleiding voor de eigenaar: https://claude.ai/artifact/8ASRTEwzU6uQs81fZTyoqQ. Nagelezen op developer.apple.com en developer.android.com; de helppagina's van Google Play alleen via zoekresultaten.
+
+| | Apple (offer codes) | Google Play (promotiecodes) |
+|---|---|---|
+| Gedeelde code | Ja, met een zelfgekozen maximum tot 25.000 | Ja, maar minimaal 2.000 inwisselingen, alleen in de app en alleen voor wie nooit abonnee was |
+| Unieke codes | 500 tot 25.000 per keer, hooguit 6 maanden geldig | Tot 10.000 per kwartaal per abonnement, in de app en via een link |
+| Gratis periode | Onder meer 1, 2, 3 of 6 maanden | 3 tot 90 dagen |
+| Samen met de proef van 14 dagen | Instelbaar; voor Founding Families: niet stapelen | De code vervangt de proef |
+
+- De code werkt ook zonder app-update: de app vraagt bij starten en terugkomen de status aan de winkel.
+- Google koppelt een promotiecode aan het basisabonnement dat achterwaarts compatibel is: `monthly` moet dat zijn.

@@ -483,7 +483,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [foreground]);
   useEffect(() => {
     if (COMMERCE.enabled) void finishPendingTransactions();
-  }, []);
+  }, [foreground]);
   const refreshSubscription = useCallback(async (restore = false) => {
     const e = restore ? await storeEntitlements.restore() : await storeEntitlements.current();
     setEntitlement(e);

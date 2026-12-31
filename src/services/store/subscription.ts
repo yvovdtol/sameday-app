@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COMMERCE } from '@/config/commerce';
-import type { SubscriptionOffer } from 'expo-iap';
+import type { Purchase, SubscriptionOffer } from 'expo-iap';
 import type { Entitlement } from '@/domain/access';
 import type { EntitlementProvider } from '@/services/access';
 import { getDataCipher } from '@/services/storage/dataCipher';
@@ -156,6 +156,28 @@ export async function loadOffer(): Promise<SubscriptionOfferInfo | null> {
   }
 }
 
+/** True while the payment sheet of `purchaseSubscription` is open: only that function handles the result then. */
+let buying = false;
+
+/** Finish a confirmed purchase and remember it. False for an old, ended period that the store replays. */
+async function settle(m: Iap, p: Purchase): Promise<boolean> {
+  try {
+    await m.finishTransaction({ purchase: p, isConsumable: false });
+  } catch {
+    // A failed finish replays on the next launch; the status below still counts.
+  }
+  const end = 'expirationDateIOS' in p ? p.expirationDateIOS : undefined;
+  if (typeof end === 'number' && end > 0 && end <= Date.now()) return false;
+  const e = await fromStore(m).catch(() => null);
+  // The store just confirmed this purchase; its status list can lag behind for a moment.
+  const paid: Entitlement = e?.active
+    ? e
+    : { active: true, expiresAt: typeof end === 'number' && end > 0 ? new Date(end).toISOString() : undefined };
+  await writeCache(paid);
+  purchasedAt = Date.now();
+  return true;
+}
+
 export type PurchaseOutcome = 'subscribed' | 'cancelled' | 'pending' | 'failed';
 
 /**
@@ -165,11 +187,14 @@ export type PurchaseOutcome = 'subscribed' | 'cancelled' | 'pending' | 'failed';
 export async function purchaseSubscription(offer: SubscriptionOfferInfo | null): Promise<PurchaseOutcome> {
   const m = await connect();
   if (!m) return 'failed';
+  buying = true;
   return new Promise<PurchaseOutcome>((resolve) => {
     let done = false;
+    let replayed = false;
     const finish = (r: PurchaseOutcome) => {
       if (done) return;
       done = true;
+      buying = false;
       ok.remove();
       err.remove();
       resolve(r);
@@ -177,21 +202,11 @@ export async function purchaseSubscription(offer: SubscriptionOfferInfo | null):
     const ok = m.purchaseUpdatedListener(async (p) => {
       if (p.productId !== SUBSCRIPTION_ID) return;
       if (p.purchaseState === 'pending') return finish('pending');
-      try {
-        await m.finishTransaction({ purchase: p, isConsumable: false });
-      } catch {
-        // A failed finish replays on the next launch; the status below still counts.
-      }
-      const end = 'expirationDateIOS' in p ? p.expirationDateIOS : undefined;
       // An old, ended period that the store replays: not the purchase the parent is making now.
-      if (typeof end === 'number' && end > 0 && end <= Date.now()) return;
-      const e = await fromStore(m).catch(() => null);
-      // The store just confirmed this purchase; its status list can lag behind for a moment.
-      const paid: Entitlement = e?.active
-        ? e
-        : { active: true, expiresAt: typeof end === 'number' && end > 0 ? new Date(end).toISOString() : undefined };
-      await writeCache(paid);
-      purchasedAt = Date.now();
+      if (!(await settle(m, p))) {
+        replayed = true;
+        return;
+      }
       finish('subscribed');
     });
     const err = m.purchaseErrorListener((e) => {
@@ -206,18 +221,62 @@ export async function purchaseSubscription(offer: SubscriptionOfferInfo | null):
           subscriptionOffers: offer?.offerTokenAndroid ? [{ sku: SUBSCRIPTION_ID, offerToken: offer.offerTokenAndroid }] : [],
         },
       },
-    }).catch(() => finish('failed'));
+    })
+      .then(async () => {
+        // The sheet is done but only an old period came back (App Store): never leave the parent waiting.
+        await new Promise((r) => setTimeout(r, 3000));
+        if (done || !replayed) return;
+        const e = await fromStore(m).catch(() => null);
+        if (e?.active) await writeCache(e);
+        finish(e?.active ? 'subscribed' : 'failed');
+      })
+      .catch(() => finish('failed'));
   });
 }
 
-/** Unfinished transactions from an earlier launch (for example after a crash during payment). */
+/**
+ * Open the store's own screen for an offer code (Apple) or promo code (Google). The code is
+ * checked by the store only; the app never sees or judges it. True when the store confirmed a
+ * subscription straight away; otherwise it arrives through `watchPurchases` or on return to the app.
+ */
+export async function redeemCode(): Promise<boolean> {
+  const m = await connect();
+  if (!m) throw new Error('store unavailable');
+  const p = await m.openRedeemOfferCode();
+  return !!p && p.productId === SUBSCRIPTION_ID && p.purchaseState === 'purchased' && settle(m, p);
+}
+
+/** Tell when the store confirms a subscription outside `purchaseSubscription`, such as a redeemed code. */
+export function watchPurchases(onConfirmed: () => void): () => void {
+  let stopped = false;
+  let remove: (() => void) | undefined;
+  void connect().then((m) => {
+    if (!m || stopped) return;
+    const sub = m.purchaseUpdatedListener(async (p) => {
+      if (buying || p.productId !== SUBSCRIPTION_ID || p.purchaseState !== 'purchased') return;
+      if ((await settle(m, p)) && !stopped) onConfirmed();
+    });
+    remove = () => sub.remove();
+  });
+  return () => {
+    stopped = true;
+    remove?.();
+  };
+}
+
+/**
+ * Purchases that still need finishing: after a crash during payment, or made outside the app
+ * (a code redeemed in the store). Google refunds a purchase that is not acknowledged within three days.
+ */
 export async function finishPendingTransactions(): Promise<void> {
+  if (buying) return;
   const m = await connect();
   if (!m) return;
   try {
     const purchases = await m.getAvailablePurchases();
     for (const p of purchases) {
-      if (p.productId === SUBSCRIPTION_ID && p.purchaseState === 'purchased') {
+      const acknowledged = 'isAcknowledgedAndroid' in p && p.isAcknowledgedAndroid === true;
+      if (p.productId === SUBSCRIPTION_ID && p.purchaseState === 'purchased' && !acknowledged) {
         await m.finishTransaction({ purchase: p, isConsumable: false }).catch(() => undefined);
       }
     }

@@ -10,6 +10,8 @@ let onError: (e: unknown) => void = () => undefined;
 let buy: () => void = () => undefined;
 let active: unknown[] = [];
 let offline = false;
+let redeemed: unknown = null;
+let available: unknown[] = [];
 let eligible = true;
 const finished: unknown[] = [];
 const store = {
@@ -23,9 +25,11 @@ const store = {
   purchaseUpdatedListener: (f: typeof onUpdate) => { onUpdate = f; return { remove: () => undefined }; },
   purchaseErrorListener: (f: typeof onError) => { onError = f; return { remove: () => undefined }; },
   requestPurchase: async () => { buy(); },
+  openRedeemOfferCode: async () => redeemed,
+  getAvailablePurchases: async () => available,
 };
 (globalThis as Record<string, unknown>).require = () => store;
-const { loadOffer, pickPlayOffer, purchaseSubscription, storeEntitlements } = await import('@/services/store/subscription');
+const { finishPendingTransactions, loadOffer, pickPlayOffer, purchaseSubscription, redeemCode, storeEntitlements, watchPurchases } = await import('@/services/store/subscription');
 const purchase = (end: number) => ({ productId: ID, purchaseState: 'purchased', expirationDateIOS: end });
 
 // The free trial is only promised to whoever still gets it.
@@ -49,6 +53,10 @@ assert.equal(finished.length, 2, 'both transactions are finished');
 const paid = { active: true, expiresAt: new Date(end).toISOString() };
 assert.deepEqual(await storeEntitlements.current(), paid);
 
+// Only an old period comes back and nothing follows: the button does not stay busy.
+buy = () => onUpdate(purchase(Date.now() - HOUR));
+assert.equal(await purchaseSubscription(null), 'failed');
+
 // Offline: the last known status stays.
 offline = true;
 assert.deepEqual(await storeEntitlements.current(), paid);
@@ -61,6 +69,29 @@ assert.deepEqual(await storeEntitlements.current(), { active: false });
 Date.now = realNow;
 active = [{ productId: ID, isActive: true, expirationDateIOS: end }];
 assert.deepEqual(await storeEntitlements.restore(), paid);
+
+// A code: the store's own screen gives the purchase at once, or later through the listener.
+const twoMonths = Date.now() + 61 * 24 * HOUR;
+assert.equal(await redeemCode(), false, 'closed without a code');
+redeemed = purchase(twoMonths);
+active = [];
+assert.equal(await redeemCode(), true);
+assert.deepEqual(await storeEntitlements.current(), { active: true, expiresAt: new Date(twoMonths).toISOString() });
+let confirmed = 0;
+const stop = watchPurchases(() => { confirmed += 1; });
+await new Promise((r) => setTimeout(r, 0));
+onUpdate(purchase(twoMonths));
+onUpdate(purchase(Date.now() - HOUR));
+onUpdate({ productId: ID, purchaseState: 'pending' });
+await new Promise((r) => setTimeout(r, 20));
+assert.equal(confirmed, 1, 'only a confirmed, current period counts');
+stop();
+
+// Bought in the store itself: finished once, and not again when Google already has the acknowledgement.
+finished.length = 0;
+available = [{ ...purchase(0), isAcknowledgedAndroid: false }, { ...purchase(0), isAcknowledgedAndroid: true }];
+await finishPendingTransactions();
+assert.equal(finished.length, 1);
 
 // Google Play: the trial offer wins from the plain plan, and the price shown is the one after the trial.
 const phase = (priceAmountMicros: string, formattedPrice: string) => ({ priceAmountMicros, formattedPrice });
