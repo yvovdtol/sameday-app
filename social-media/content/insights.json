@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T07:46:47.276Z",
+  "updated": "2026-12-31T07:49:45.889Z",
   "account": {
-    "followers": 3,
+    "followers": 4,
     "posts": 16
   },
   "media": {
@@ -36,8 +36,8 @@
       "time": "15:00Z",
       "kind": "carousel",
       "permalink": "https://www.instagram.com/p/DhIqt4wnVMd/",
-      "views": 10,
-      "reach": 5,
+      "views": 13,
+      "reach": 6,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -49,8 +49,8 @@
       "time": "15:00Z",
       "kind": "carousel",
       "permalink": "https://www.instagram.com/p/DhQah-oDdXA/",
-      "views": 17,
-      "reach": 5,
+      "views": 19,
+      "reach": 6,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -75,8 +75,8 @@
       "time": "15:00Z",
       "kind": "carousel",
       "permalink": "https://www.instagram.com/p/DhasPn_lFTs/",
-      "views": 9,
-      "reach": 5,
+      "views": 11,
+      "reach": 6,
       "likes": 2,
       "comments": 0,
       "saved": 0,
@@ -88,13 +88,13 @@
       "time": "15:00Z",
       "kind": "carousel",
       "permalink": "https://www.instagram.com/p/Dhico7CjCuE/",
-      "views": 5,
-      "reach": 3,
-      "likes": 1,
+      "views": 8,
+      "reach": 4,
+      "likes": 2,
       "comments": 0,
       "saved": 0,
       "shares": 0,
-      "total_interactions": 1
+      "total_interactions": 2
     }
   }
 }
