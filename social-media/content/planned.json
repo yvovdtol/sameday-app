@@ -838,6 +838,66 @@
       "id": "A270203",
       "status": "auto-concept",
       "audio": "Warm en luchtig: akoestische gitaar of zachte piano, rustig tempo. Zoek in Instagram op \"warm acoustic\" of \"cozy instrumental\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
+    },
+    {
+      "pillar": "conversation",
+      "formatName": "keepTalking",
+      "hook": "One question is the start, not the end.",
+      "title": "Keep talking a little longer",
+      "cover": 1,
+      "scenes": [
+        {
+          "type": "hook",
+          "text": "One question is the start, not the end.",
+          "doodle": "Squiggle",
+          "duration": 3
+        },
+        {
+          "type": "question",
+          "questionId": "q-grateful-person",
+          "layout": "card",
+          "duration": 3.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-grateful-person",
+          "count": 1,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-grateful-person",
+          "count": 2,
+          "duration": 2.5
+        },
+        {
+          "type": "followup",
+          "questionId": "q-grateful-person",
+          "count": 3,
+          "duration": 3.5
+        },
+        {
+          "type": "table",
+          "text": "Small conversations. Big memories.",
+          "size": 28,
+          "scale": 1.2,
+          "duration": 3
+        },
+        {
+          "type": "end",
+          "duration": 3
+        }
+      ],
+      "caption": "Who are you grateful for, and why?\n\nThat is where it starts. Then keep going:\n\n\"How could you show them?\"\n\"What did that person do that you'll never forget?\"\n\"Who might be grateful for you?\"\n\nSmall conversations. Big memories. Try it at your table tonight.",
+      "hashtags": [
+        "#SameDayQuestion",
+        "#ConversationStarters",
+        "#FamilyDinner",
+        "#FamilyTime"
+      ],
+      "id": "A270205",
+      "status": "auto-concept",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe."
     }
   ]
 }

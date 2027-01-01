@@ -3369,6 +3369,23 @@
       "story": true,
       "approvedBy": "eigenaar"
     },
+    "A270205": {
+      "status": "pending",
+      "log": [
+        {
+          "at": "2027-01-01T06:12:22.209Z",
+          "by": "planner",
+          "action": "planned",
+          "note": "2027-02-05"
+        }
+      ],
+      "id": "A270205",
+      "date": "2027-02-05",
+      "time": "19:00Z",
+      "kind": "reel",
+      "slot": "feed",
+      "story": true
+    },
     "A270102b": {
       "status": "approved",
       "log": [

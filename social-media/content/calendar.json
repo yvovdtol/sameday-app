@@ -258,7 +258,7 @@
       "status": "published"
     },
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "time": "19:00Z",
       "id": "R15",
       "kind": "reel",
@@ -270,22 +270,7 @@
       "storyTime": "16:00Z",
       "audio": "Warm en rustig. Zoek op \"emotional piano soft\" of \"nostalgic acoustic\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
       "source": "fixed",
-      "status": "approved"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "15:00Z",
-      "id": "P22",
-      "kind": "carousel",
-      "pillar": "emotional",
-      "format": "carousel",
-      "title": "A New Year’s Eve tradition worth starting. It takes ten minutes.",
-      "story": true,
-      "storyId": "P22",
-      "storyTime": "16:00Z",
-      "audio": null,
-      "source": "fixed",
-      "status": "approved"
+      "status": "published"
     },
     {
       "date": "2027-01-01",
@@ -811,6 +796,21 @@
       "audio": null,
       "source": "auto",
       "status": "approved"
+    },
+    {
+      "date": "2027-02-05",
+      "time": "19:00Z",
+      "id": "A270205",
+      "kind": "reel",
+      "pillar": "conversation",
+      "format": "keepTalking",
+      "title": "Keep talking a little longer",
+      "story": true,
+      "storyId": "A270205",
+      "storyTime": "16:00Z",
+      "audio": "Zacht en ingetogen: langzame piano of strijkers, geen zang. Zoek in Instagram op \"soft piano emotional\" of \"calm piano\". Kies alleen audio die Instagram je zelf in de app aanbiedt (zakelijke accounts zien alleen muziek die daarvoor is vrijgegeven). Voeg geen eigen muziekbestanden toe.",
+      "source": "auto",
+      "status": "pending"
     },
     {
       "date": "2027-02-06",

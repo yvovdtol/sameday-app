@@ -652,19 +652,6 @@
       "createdAt": "2026-12-09T11:34:48.933Z"
     },
     {
-      "id": "R15",
-      "date": "2026-12-30",
-      "pillar": "emotional",
-      "format": "reel",
-      "look": null,
-      "questionIds": [],
-      "bankIds": [],
-      "hook": null,
-      "firstLine": "Imagine reading these answers in 10 years.",
-      "status": "approved",
-      "createdAt": "2026-12-28T07:38:51.034Z"
-    },
-    {
       "id": "P09",
       "date": "2026-12-31",
       "pillar": "conversation",
@@ -701,7 +688,20 @@
       "bankIds": [],
       "hook": null,
       "firstLine": "A New Year’s Eve tradition worth starting. It takes ten minutes.",
-      "status": "approved",
+      "status": "failed",
+      "createdAt": "2026-12-28T07:38:51.034Z"
+    },
+    {
+      "id": "R15",
+      "date": "2026-12-31",
+      "pillar": "emotional",
+      "format": "reel",
+      "look": null,
+      "questionIds": [],
+      "bankIds": [],
+      "hook": null,
+      "firstLine": "Imagine reading these answers in 10 years.",
+      "status": "published",
       "createdAt": "2026-12-28T07:38:51.034Z"
     },
     {
@@ -1912,6 +1912,21 @@
       "firstLine": "Everyone plays. Nobody loses.",
       "status": "approved",
       "createdAt": "2026-12-11T19:02:33.720Z"
+    },
+    {
+      "id": "A270205",
+      "date": "2027-02-05",
+      "pillar": "conversation",
+      "format": "keepTalking",
+      "look": null,
+      "questionIds": [
+        "q-grateful-person"
+      ],
+      "bankIds": [],
+      "hook": "One question is the start, not the end.",
+      "firstLine": "Who are you grateful for, and why?",
+      "status": "pending",
+      "createdAt": "2027-01-01T06:12:22.209Z"
     },
     {
       "id": "A270102b",
