@@ -1071,7 +1071,7 @@
       "approvedBy": "eigenaar"
     },
     "P22": {
-      "status": "failed",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-28T07:38:51.033Z",
@@ -1094,6 +1094,12 @@
           "by": "publisher",
           "action": "failed",
           "note": "POST /me/media_publish: Application request limit reached"
+        },
+        {
+          "at": "2027-01-01T09:23:11.000Z",
+          "by": "eigenaar",
+          "action": "published",
+          "note": "stond toch online (schermafbeelding eigenaar); foutmelding van Instagram was onterecht"
         }
       ],
       "id": "P22",
