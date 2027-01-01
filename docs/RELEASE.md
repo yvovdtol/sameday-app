@@ -4,6 +4,7 @@
 
 ## Welke code staat waar
 - **App Store 1.0.1 (build 9)**, live sinds 26-12-2026: appcode van commit `b276a73`, in `main` via PR 10. Android gesloten test: versionCode 24, zelfde code (door de eigenaar geplaatst op 25-12-2026). Daarvoor: 1.0 (build 7), commit `96bb1bf`.
+- **1.1.0 (testversies, 1-1-2027)**: appcode van commit `0917036` op `claude/project-thread-axc153`, nog niet in `main`. iOS build 10 (TestFlight), Android 25 (`playtest`, gesloten test) en 26 (`production`, alleen de interne test).
 - Begin een update altijd vanaf code die `96bb1bf` bevat: `git merge-base --is-ancestor 96bb1bf HEAD`. Zonder die commit verdwijnen het gratis eerste gesprek, de meldingen en het beoordelingsverzoek.
 - Een nieuwe versie gaat alleen via de winkels; updates via Expo staan uit in de productiebuild.
 
