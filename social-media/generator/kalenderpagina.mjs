@@ -35,7 +35,11 @@ const strip = (srcs, name, w, h) => {
 };
 const state = (id) => ({ published: 'geplaatst', approved: 'goed', publishing: 'goed', pending: 'wacht', failed: 'mislukt' })[queue[id]?.status] ?? 'wacht';
 
-const days = read('calendar.json').days.filter((d) => d.date >= from && d.date <= to).map((d) => {
+// De planner houdt één post per dag bij. Staat er door een doorgeschoven Reel een tweede geplaatste post op die dag,
+// dan komt die uit de wachtrij erbij; het lege vakje van de oude dag wordt zo weer gevuld.
+const calendar = read('calendar.json').days.filter((d) => d.date >= from && d.date <= to);
+const extra = Object.values(queue).filter((q) => q.status === 'published' && q.slot === 'feed' && q.date >= from && q.date <= to && !calendar.some((d) => d.id === q.id));
+const days = [...extra, ...calendar].sort((a, b) => a.date.localeCompare(b.date) || (b.kind === 'reel') - (a.kind === 'reel')).map((d) => {
   const src = itemSource(d.id);
   if (!src) throw new Error(`${d.id}: eerst renderen`);
   const reel = d.kind === 'reel';
