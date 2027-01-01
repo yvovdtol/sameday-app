@@ -87,6 +87,7 @@ export function makeClient({ token, igUserId = process.env.IG_USER_ID, fetchImpl
   };
   return {
     call,
+    sleep,
     async waitReady(id, tries = 40) {
       for (let k = 0; k < tries; k++) {
         const { status_code } = await call('GET', `/${id}`, { fields: 'status_code' });
@@ -146,6 +147,55 @@ export function assertUploadable(item, file) {
   if (!/\.(jpe?g|mp4)$/i.test(abs)) throw new Error(`${item.id}: alleen JPEG of MP4 mag naar de mediahost`);
 }
 
+/** Zoekt een feedpost op Instagram terug via de exacte caption; null als hij er niet staat of de vraag mislukt. */
+async function findByCaption(client, caption) {
+  if (!caption) return null;
+  const recent = await client.call('GET', '/me/media', { fields: 'id,caption,permalink,timestamp', limit: '15' }).catch(() => null);
+  return recent?.data?.find((x) => (x.caption ?? '').trim() === caption) ?? null;
+}
+
+/**
+ * media_publish kan een fout geven terwijl de post tóch online komt (P22, 31 december 2026: "Application request
+ * limit reached", maar geplaatst). Daarom na een fout eerst kijken, en nooit opnieuw publiceren.
+ */
+async function publishContainer(item, caption, { client, log }) {
+  try {
+    return await client.call('POST', '/me/media_publish', { creation_id: item.publish.containerId });
+  } catch (e) {
+    log(`${item.id}: ${e.message}; controleren of hij toch is geplaatst`);
+    let known = false;
+    for (let k = 0; k < 4; k++) {
+      await client.sleep(60000 * (k + 1)); // steeds langer wachten, ook omdat de limiet voor verzoeken kan spelen
+      const state = (await client.call('GET', `/${item.publish.containerId}`, { fields: 'status_code' }).catch(() => null))?.status_code;
+      if (state === 'PUBLISHED') {
+        const hit = item.kind === 'story' ? null : await findByCaption(client, caption);
+        log(`${item.id}: staat toch online`);
+        return { id: hit?.id };
+      }
+      if (state) known = true;
+      if (state === 'ERROR' || state === 'EXPIRED') break;
+    }
+    throw new Error(known ? e.message : `${e.message} (niet kunnen controleren of hij toch online staat; kijk op het profiel)`);
+  }
+}
+
+/** Feedposts zonder vastgelegd media-id (als mislukt gemeld, of online zonder link) op Instagram terugzoeken; alleen lezen, hooguit 3 dagen terug. */
+async function reconcileFailed(queue, { client, now, log }) {
+  const since = new Date(now.getTime() - 3 * 864e5).toISOString().slice(0, 10);
+  for (const item of Object.values(queue.items)) {
+    if (!['failed', 'published'].includes(item.status) || item.kind === 'story' || !item.publish?.containerId || item.publish.mediaId || item.date < since) continue;
+    let caption;
+    try { caption = readFileSync(mediaFor(item).caption, 'utf8').trim(); } catch { continue; }
+    const hit = await findByCaption(client, caption);
+    if (!hit) continue;
+    Object.assign(item.publish, { mediaId: hit.id, permalink: hit.permalink, publishedAt: hit.timestamp });
+    item.status = 'published';
+    item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'published', note: `stond toch online: ${hit.permalink}` });
+    log(`${item.id}: stond toch online, status hersteld`);
+    saveQueue(queue);
+  }
+}
+
 async function publishItem(item, { client, host, log }) {
   const m = mediaFor(item);
   const caption = m.caption ? readFileSync(m.caption, 'utf8').trim() : '';
@@ -179,12 +229,11 @@ async function publishItem(item, { client, host, log }) {
       saveQueueNow();
     }
     await client.waitReady(item.publish.containerId);
-    const pub = await client.call('POST', '/me/media_publish', { creation_id: item.publish.containerId });
-    const info = await client.call('GET', `/${pub.id}`, { fields: 'permalink,timestamp' }).catch((e) => {
-      if (m.image) return {}; // de Story staat al online; een ontbrekende link mag hem niet op 'failed' zetten
-      throw e;
-    });
-    Object.assign(item.publish, { mediaId: pub.id, permalink: info.permalink, publishedAt: info.timestamp ?? new Date().toISOString() });
+    const pub = await publishContainer(item, caption, { client, log });
+    item.publish.mediaId = pub.id; // meteen vastleggen: vanaf hier staat de post online
+    // De post staat al online; een ontbrekende link mag hem niet op 'failed' zetten.
+    const info = pub.id ? await client.call('GET', `/${pub.id}`, { fields: 'permalink,timestamp' }).catch(() => ({})) : {};
+    Object.assign(item.publish, { permalink: info.permalink, publishedAt: info.timestamp ?? new Date().toISOString() });
     log(`${item.id}: gepubliceerd ${info.permalink}`);
     // Story los daarna; een mislukte Story maakt de feedpost niet ongedaan.
     if (m.story && !item.publish.storyId) {
@@ -288,6 +337,7 @@ export async function run({ live = false, now = new Date(), only = null, env = p
     log(`Publicatielimiet bereikt (${quota.quota_usage}); niets gedaan.`);
     return { published: [] };
   }
+  await reconcileFailed(queue, { client, now, log });
   const published = [];
   for (const item of due) {
     if (item.publish?.mediaId) { item.status = 'published'; continue; } // al gepubliceerd: nooit opnieuw
