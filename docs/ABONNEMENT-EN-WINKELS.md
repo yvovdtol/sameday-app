@@ -79,7 +79,7 @@ Handleiding voor de eigenaar: https://claude.ai/artifact/8ASRTEwzU6uQs81fZTyoqQ.
 
 | | Apple (offer codes) | Google Play (promotiecodes) |
 |---|---|---|
-| Gedeelde code | Ja, met een zelfgekozen maximum tot 25.000 | Ja, maar minimaal 2.000 inwisselingen, alleen in de app en alleen voor wie nooit abonnee was |
+| Gedeelde code | Ja, maximum 500 tot 25.000 in vaste stappen (gezien in App Store Connect op 1-1-2027) | Ja, maar minimaal 2.000 inwisselingen, alleen in de app en alleen voor wie nooit abonnee was |
 | Unieke codes | 500 tot 25.000 per keer, hooguit 6 maanden geldig | Tot 10.000 per kwartaal per abonnement, in de app en via een link |
 | Gratis periode | Onder meer 1, 2, 3 of 6 maanden | 3 tot 90 dagen |
 | Samen met de proef van 14 dagen | Instelbaar; voor Founding Families: niet stapelen | De code vervangt de proef |
