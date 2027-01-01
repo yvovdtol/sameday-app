@@ -17,7 +17,7 @@ items.P01 = { id: 'P01', date: '2026-12-10', time: '15:00Z', kind: 'carousel', s
 items.R2 = { id: 'R2', date: '2026-12-11', time: '15:00Z', kind: 'reel', status: 'pending', log: [] };
 writeFileSync(join(dir, 'queue.json'), JSON.stringify({ items }));
 process.env.SM_STATE_DIR = dir;
-const { applyCommands, loadQueue } = await import('../generator/queue.mjs');
+const { applyCommands, loadQueue, saveQueue } = await import('../generator/queue.mjs');
 const { run } = await import('../generator/publish.mjs');
 
 function fakes({ failOn = null } = {}) {
@@ -36,6 +36,7 @@ function fakes({ failOn = null } = {}) {
       return {};
     },
     async waitReady() {},
+    async sleep() {},
   };
   const host = { put: async (f, name) => `https://media.example/${name}`, remove: async () => {} };
   return { client, host };
@@ -198,4 +199,43 @@ test('campagne-Story: na goedkeuring automatisch, één keer, en een fout raakt 
   f = fakes();
   await run({ live: true, now, only: ['S270101'], env, client: f.client, host: f.host, log: () => {} });
   assert.ok(!f.client.calls.some((c) => c[0] === 'POST'), 'nooit dubbel');
+});
+
+test('media_publish geeft een fout maar de post staat online: published, nooit opnieuw geplaatst', async () => {
+  const caption = readFileSync(join(SM, 'output/posts/P01/caption.txt'), 'utf8').trim();
+  const reset = (extra = {}) => {
+    const q = loadQueue();
+    q.items.P01 = { id: 'P01', date: '2026-12-10', time: '15:00Z', kind: 'carousel', status: 'approved', log: [], ...extra };
+    saveQueue(q);
+  };
+  const go = async ({ state, online, now = '2026-12-10T16:00:00Z' }) => {
+    const { client, host } = fakes({ failOn: 'media_publish' });
+    const base = client.call;
+    client.call = async (method, path, params) => {
+      const r = await base(method, path, params);
+      if (method === 'GET' && params?.fields === 'status_code') { if (!state) throw new Error('limiet'); return { status_code: state }; }
+      if (method === 'GET' && path === '/me/media') return { data: online ? [{ id: 'echt', caption, permalink: 'https://instagram.example/p/echt', timestamp: 't' }] : [] };
+      return r;
+    };
+    await run({ live: true, now: new Date(now), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+    return client.calls.filter((c) => c[1] === '/me/media_publish').length;
+  };
+  reset();
+  assert.equal(await go({ state: 'PUBLISHED', online: true }), 1);
+  assert.equal(P01().status, 'published');
+  assert.equal(P01().publish.mediaId, 'echt');
+  reset();
+  assert.equal(await go({ state: 'FINISHED', online: false }), 1);
+  assert.equal(P01().status, 'failed');
+  reset();
+  await go({ state: null, online: false });
+  assert.match(P01().errors.at(-1).message, /kijk op het profiel/);
+  // Later alsnog teruggevonden bij een volgende run.
+  const q = loadQueue();
+  q.items.P02T = { id: 'P02T', date: '2026-12-10', time: '15:00Z', kind: 'carousel', status: 'approved', log: [] };
+  q.items.P01.publish = { containerId: 'c1' };
+  saveQueue(q);
+  await go({ state: 'FINISHED', online: true });
+  assert.equal(P01().status, 'published');
+  assert.equal(P01().publish.mediaId, 'echt');
 });
