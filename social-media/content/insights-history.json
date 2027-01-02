@@ -109,6 +109,11 @@
       "date": "2027-01-01",
       "followers": 4,
       "posts": 18
+    },
+    {
+      "date": "2027-01-02",
+      "followers": 4,
+      "posts": 19
     }
   ],
   "account_days": {
@@ -145,6 +150,13 @@
       "profile_views": 0,
       "profile_links_taps": 0,
       "reach_non_followers": 4
+    },
+    "2027-01-01": {
+      "reach": 73,
+      "views": 109,
+      "profile_views": 3,
+      "profile_links_taps": 0,
+      "reach_non_followers": 70
     }
   }
 }
