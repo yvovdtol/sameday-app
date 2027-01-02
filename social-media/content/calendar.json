@@ -259,6 +259,21 @@
     },
     {
       "date": "2026-12-31",
+      "time": "15:00Z",
+      "id": "P22",
+      "kind": "carousel",
+      "pillar": "emotional",
+      "format": "carousel",
+      "title": "A New Year’s Eve tradition worth starting. It takes ten minutes.",
+      "story": true,
+      "storyId": "P22",
+      "storyTime": "16:00Z",
+      "audio": null,
+      "source": "fixed",
+      "status": "published"
+    },
+    {
+      "date": "2026-12-31",
       "time": "19:00Z",
       "id": "R15",
       "kind": "reel",
@@ -285,7 +300,7 @@
       "storyTime": "16:00Z",
       "audio": "Vrolijk en fris. Zoek op \"happy acoustic\" of \"fresh start\". Kies alleen audio die Instagram je zelf in de app aanbiedt.",
       "source": "fixed",
-      "status": "approved"
+      "status": "published"
     },
     {
       "date": "2027-01-02",
