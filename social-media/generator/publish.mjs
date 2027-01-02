@@ -45,6 +45,9 @@ const TMP = join(SM_DIR, 'tmp/publish');
 /** Story van de maandcampagne (generator/campaign.mjs): los beeld zonder sticker, mag na goedkeuring automatisch. */
 export const isAutoStory = (i) => i.kind === 'story' && /^S\d{6}$/.test(i.id);
 
+/** Eenmalig automatisch: de eigenaar vroeg om dit ene item (bijv. een Reel) op precies deze dag te plaatsen ("autoOnce": "JJJJ-MM-DD" in queue.json). */
+export const isAutoOnce = (i, now) => !!i.autoOnce && i.autoOnce === i.date && i.autoOnce === now.toISOString().slice(0, 10);
+
 export function dueItems(queue, now) {
   return Object.values(queue.items)
     .filter((i) => (i.status === 'approved' || i.status === 'publishing') && new Date(`${i.date}T${(i.time ?? '15:00Z').replace('Z', ':00Z')}`) <= now)
@@ -57,7 +60,7 @@ export function mediaFor(item) {
   const curated = /^[PR]\d+$/.test(item.id);
   if (item.kind === 'reel') {
     const dir = join(OUT, curated ? 'reels' : 'planned', item.id);
-    return { video: join(dir, `${item.id}.mp4`), caption: join(dir, 'caption.txt') };
+    return { video: join(dir, `${item.id}.mp4`), caption: join(dir, 'caption.txt'), cover: join(dir, 'cover.png') };
   }
   const dir = join(OUT, curated ? 'posts' : 'planned', item.id);
   const slides = readdirSync(dir).filter((f) => /^\d\d-.*\.png$/.test(f)).sort().map((f) => join(dir, f));
@@ -213,8 +216,9 @@ async function publishItem(item, { client, host, log }) {
       if (m.image) {
         creation = await client.call('POST', '/me/media', { media_type: 'STORIES', image_url: await up(toJpeg(m.image)) });
       } else if (item.kind === 'reel') {
-        // ⚠ share_to_feed en cover-keuze testen; muziek uit de Instagram-bibliotheek kan niet via de API.
-        creation = await client.call('POST', '/me/media', { media_type: 'REELS', video_url: await up(m.video), caption, share_to_feed: 'true' });
+        // ⚠ muziek uit de Instagram-bibliotheek kan niet via de API.
+        const cover = existsSync(m.cover) ? { cover_url: await up(toJpeg(m.cover)) } : {};
+        creation = await client.call('POST', '/me/media', { media_type: 'REELS', video_url: await up(m.video), ...cover, caption, share_to_feed: 'true' });
       } else if (m.slides.length === 1) {
         const alt = existsSync(m.alt) ? readFileSync(m.alt, 'utf8').trim() : '';
         creation = await client.call('POST', '/me/media', { image_url: await up(toJpeg(m.slides[0])), caption, ...(alt ? { alt_text: alt } : {}) }); // ⚠ alt_text testen
@@ -311,11 +315,11 @@ export async function run({ live = false, now = new Date(), only = null, env = p
   // Repovariabele AUTO_KINDS (bijv. "carousel,reel") verruimt dit. Losse Story-beelden (slot 'story') nooit.
   const kinds = new Set((env.AUTO_KINDS || 'carousel').split(',').map((k) => k.trim()).filter((k) => ['carousel', 'reel', 'image'].includes(k)));
   // Uitzondering: goedgekeurde campagne-Stories (S…), die hebben geen sticker nodig.
-  for (const i of dueItems(queue, now)) if (!isAutoStory(i) && (i.slot === 'story' || !kinds.has(i.kind))) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
+  for (const i of dueItems(queue, now)) if (!isAutoStory(i) && !isAutoOnce(i, now) && (i.slot === 'story' || !kinds.has(i.kind))) log(`${i.id}: ${i.slot === 'story' ? 'Story' : i.kind} wordt met de hand geplaatst, overgeslagen`);
   // Te laat (meer dan een dag na de geplande datum)? Dan niet alsnog automatisch: misschien is hij al met de hand geplaatst.
   const lateLimit = new Date(now.getTime() - 36 * 3600 * 1000).toISOString().slice(0, 10);
   for (const i of dueItems(queue, now)) if (i.status === 'approved' && i.date < lateLimit) log(`${i.id}: gepland op ${i.date}, te laat voor automatisch plaatsen; overgeslagen (meld /posted of plan opnieuw)`);
-  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && (isAutoStory(i) || (i.slot !== 'story' && kinds.has(i.kind))) && (i.status === 'publishing' || i.date >= lateLimit)
+  const due = dueItems(queue, now).filter((i) => (!only || only.includes(i.id)) && !manual.has(i.id) && (isAutoStory(i) || isAutoOnce(i, now) || (i.slot !== 'story' && kinds.has(i.kind))) && (i.status === 'publishing' || i.date >= lateLimit)
       && (!isAutoStory(i) || i.date === now.toISOString().slice(0, 10))) // de vraag van gisteren niet alsnog vandaag
     .sort((a, b) => isAutoStory(a) - isAutoStory(b)); // eerst de feedposts, dan pas de Story
   log(`Te publiceren: ${due.map((i) => i.id).join(', ') || 'niets'} (live=${live}, PUBLISHING_ENABLED=${enabled}, noodstop=${!!control.stopped})`);
@@ -359,6 +363,21 @@ export async function run({ live = false, now = new Date(), only = null, env = p
         Object.assign((item.publish ??= {}), { mediaId: hit.id, permalink: hit.permalink, publishedAt: hit.timestamp });
         item.status = 'published';
         item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'published', note: `teruggevonden na afgebroken run: ${hit.permalink}` });
+        saveQueue(queue);
+        continue;
+      }
+    }
+    if (item.autoOnce && !item.publish?.containerId) {
+      // Normaal plaatst de eigenaar dit zelf: eerst zeker weten dat hij er nog niet staat. Lukt de vraag niet, dan niets plaatsen.
+      const caption = readFileSync(mediaFor(item).caption, 'utf8').trim();
+      const recent = await client.call('GET', '/me/media', { fields: 'id,caption,permalink,timestamp', limit: '15' }).catch(() => null);
+      if (!recent?.data) { log(`${item.id}: kon niet controleren of hij al online staat; niets geplaatst`); continue; }
+      const hit = recent.data.find((x) => (x.caption ?? '').trim() === caption);
+      if (hit) {
+        item.publish = { mediaId: hit.id, permalink: hit.permalink, publishedAt: hit.timestamp };
+        item.status = 'published';
+        item.log.push({ at: new Date().toISOString(), by: 'publisher', action: 'published', note: `stond al online: ${hit.permalink}` });
+        log(`${item.id}: stond al online, niet opnieuw geplaatst`);
         saveQueue(queue);
         continue;
       }

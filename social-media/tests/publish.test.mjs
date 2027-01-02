@@ -239,3 +239,34 @@ test('media_publish geeft een fout maar de post staat online: published, nooit o
   assert.equal(P01().status, 'published');
   assert.equal(P01().publish.mediaId, 'echt');
 });
+
+test('autoOnce: één Reel op één dag, met omslag, en nooit als hij al online staat', async () => {
+  const caption = readFileSync(join(SM, 'output/reels/R17/caption.txt'), 'utf8').trim();
+  const go = async ({ autoOnce = '2026-12-05', now = '2026-12-05T19:01:00Z', media = { data: [] } } = {}) => {
+    const q = loadQueue();
+    for (const i of Object.values(q.items)) if (i.id !== 'R17' && i.status === 'approved') i.status = 'pending';
+    q.items.R17 = { id: 'R17', date: '2026-12-05', time: '19:00Z', kind: 'reel', slot: 'feed', status: 'approved', log: [], autoOnce };
+    saveQueue(q);
+    const { client, host } = fakes();
+    const base = client.call;
+    client.call = async (method, path, params) => {
+      const r = await base(method, path, params);
+      if (method === 'GET' && path === '/me/media') { if (!media) throw new Error('limiet'); return media; }
+      return r;
+    };
+    await run({ live: true, now: new Date(now), env: { PUBLISHING_ENABLED: 'true' }, client, host, log: () => {} });
+    return { calls: client.calls, n: client.calls.filter((c) => c[1] === '/me/media_publish').length, status: loadQueue().items.R17.status };
+  };
+  const ok = await go();
+  assert.equal(ok.n, 1);
+  assert.equal(ok.status, 'published');
+  const made = ok.calls.find((c) => c[2]?.media_type === 'REELS')[2];
+  assert.match(made.cover_url, /\.jpg$/);
+  assert.equal((await go({ autoOnce: null })).n, 0);
+  assert.equal((await go({ now: '2026-12-05T15:30:00Z' })).n, 0);
+  assert.equal((await go({ now: '2026-12-06T15:30:00Z' })).n, 0);
+  const there = await go({ media: { data: [{ id: 'x', caption, permalink: 'p', timestamp: 't' }] } });
+  assert.deepEqual([there.n, there.status], [0, 'published']);
+  const unknown = await go({ media: null });
+  assert.deepEqual([unknown.n, unknown.status], [0, 'approved']);
+});
