@@ -1331,7 +1331,7 @@
       "autoOnce": "2027-01-02"
     },
     "S270102": {
-      "status": "approved",
+      "status": "published",
       "log": [
         {
           "at": "2026-12-28T07:38:51.021Z",
@@ -1343,6 +1343,17 @@
           "at": "2026-12-28T07:49:22.328Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2027-01-02T15:34:47.396Z",
+          "by": "publisher",
+          "action": "publishing"
+        },
+        {
+          "at": "2027-01-02T15:35:28.704Z",
+          "by": "publisher",
+          "action": "published",
+          "note": "https://www.instagram.com/stories/sameday_app/4065824909439970904"
         }
       ],
       "id": "S270102",
@@ -1350,7 +1361,13 @@
       "time": "15:00Z",
       "kind": "story",
       "slot": "story",
-      "approvedBy": "eigenaar"
+      "approvedBy": "eigenaar",
+      "publish": {
+        "containerId": "17878717755658734",
+        "mediaId": "18126682102990005",
+        "permalink": "https://www.instagram.com/stories/sameday_app/4065824909439970904",
+        "publishedAt": "2027-01-02T15:35:24+0000"
+      }
     },
     "A270103": {
       "status": "expired",
