@@ -1313,6 +1313,12 @@
           "at": "2026-12-28T07:49:22.328Z",
           "by": "eigenaar",
           "action": "approved"
+        },
+        {
+          "at": "2027-01-02T08:25:59.000Z",
+          "by": "eigenaar",
+          "action": "auto-once",
+          "note": "eigenaar offline; gevraagd om vandaag te plaatsen"
         }
       ],
       "id": "R17",
@@ -1321,7 +1327,8 @@
       "kind": "reel",
       "slot": "feed",
       "story": true,
-      "approvedBy": "eigenaar"
+      "approvedBy": "eigenaar",
+      "autoOnce": "2027-01-02"
     },
     "S270102": {
       "status": "approved",
